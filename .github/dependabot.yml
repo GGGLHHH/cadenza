@@ -9,8 +9,10 @@ updates:
       interval: weekly
     groups:
       # TanStack AI is one family: the core, the client and every provider adapter share types and
-      # only work at matching versions. They move together, whatever the size of the update. Listed
-      # first, because a dependency goes to the first group it matches.
+      # only work at matching versions. They move together, whatever the size of the update. The
+      # family is excluded from minor-and-patch explicitly: dependabot puts a dependency in the group
+      # it considers more specific, not the first one listed, and a wildcard pattern loses to an
+      # update-types rule.
       tanstack-ai:
         patterns:
           - '@tanstack/ai'
@@ -19,14 +21,21 @@ updates:
         update-types:
           - minor
           - patch
+        exclude-patterns:
+          - '@tanstack/ai'
+          - '@tanstack/ai-*'
     ignore:
-      # TanStack AI 1.x is a migration, not a bump: chat() and ChatClient require a threadId, six
-      # provider model catalogs change, and the DeepSeek search / replay adapters behave differently
-      # (23 tests fail with all 16 packages on 1.x). Remove this entry when that work starts; the
+      # TanStack AI is a migration, not a bump, on anything bigger than a patch: its 0.x minors are
+      # breaking too. Measured with all 16 packages on their latest 0.x (core 0.71): 2 type errors,
+      # two new message part kinds to render (activity, subagent) and 5 failing tests, 4 of them in
+      # the DeepSeek search / replay adapter, whose wire shapes can only be confirmed against the
+      # real API. On 1.x: 16 type errors and 23 failing tests (chat() and ChatClient require a
+      # threadId, six provider model catalogs change). Remove this entry when that work starts; the
       # group above then opens it as a single pull request.
       - dependency-name: '@tanstack/ai*'
         update-types:
           - 'version-update:semver-major'
+          - 'version-update:semver-minor'
 
   - package-ecosystem: github-actions
     directory: /
