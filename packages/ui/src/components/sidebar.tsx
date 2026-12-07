@@ -207,10 +207,10 @@ function useMenuHighlight(isActive: boolean, joins: boolean): MenuHighlightItem 
       return
     const place = (): void => {
       const next = { top: node.offsetTop, left: node.offsetLeft, width: node.offsetWidth, height: node.offsetHeight }
-      // A measurement of the laid-out DOM, taken before paint.
-      // eslint-disable-next-line react/set-state-in-effect
       setBox(current => sameBox(current, next) ? current : next)
     }
+    // A measurement of the laid-out DOM, taken before paint.
+    // eslint-disable-next-line react/set-state-in-effect
     place()
     const observer = new ResizeObserver(place)
     observer.observe(node)

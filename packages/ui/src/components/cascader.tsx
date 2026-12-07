@@ -344,7 +344,6 @@ export function Cascader({
     // Synchronous on purpose, panel-mount and echo effects included: the
     // pending latch must be visible before any concurrent caller re-checks,
     // or the same page fires twice. The real state lands async, below.
-    // eslint-disable-next-line react/set-state-in-effect
     setPanels(prev => new Map(prev).set(key, {
       items: current?.items ?? [],
       nextPage: page,

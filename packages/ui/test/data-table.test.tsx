@@ -27,17 +27,23 @@ import {
 beforeAll(() => {
   // Base UI's ScrollArea polls viewport.getAnimations(), absent in jsdom.
   Element.prototype.getAnimations = () => []
-  // TanStack Virtual sizes its window from offsetWidth/offsetHeight, which are
+  // TanStack Virtual sizes its window from the scroll element's box, which is
   // always 0 in layout-less jsdom — every row would be culled. Pretend to be a
-  // viewport.
-  Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
-    configurable: true,
-    get: () => 400,
-  })
-  Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
-    configurable: true,
-    get: () => 800,
-  })
+  // viewport. virtual-core read offsetWidth/offsetHeight up to 3.17 and reads
+  // clientWidth/clientHeight (the content box) since; fake both so the tests do
+  // not depend on which one the installed version uses.
+  for (const property of ['offsetHeight', 'clientHeight'] as const) {
+    Object.defineProperty(HTMLElement.prototype, property, {
+      configurable: true,
+      get: () => 400,
+    })
+  }
+  for (const property of ['offsetWidth', 'clientWidth'] as const) {
+    Object.defineProperty(HTMLElement.prototype, property, {
+      configurable: true,
+      get: () => 800,
+    })
+  }
   // TanStack's measureElement falls back to getBoundingClientRect (jsdom has no
   // ResizeObserver); jsdom's all-zero rect would collapse every measured row.
   Element.prototype.getBoundingClientRect = () =>

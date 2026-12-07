@@ -262,11 +262,11 @@ function useDarkMode(): boolean {
   useEffect(() => {
     const root = document.documentElement
     const read = (): void => {
-      // Synchronous on mount by design: SSR cannot know the html element's
-      // dark markers, so the first client render corrects it here.
-      // eslint-disable-next-line react/set-state-in-effect
       setDark(root.classList.contains('dark') || root.dataset.theme === 'dark')
     }
+    // Synchronous on mount by design: SSR cannot know the html element's
+    // dark markers, so the first client render corrects it here.
+    // eslint-disable-next-line react/set-state-in-effect
     read()
     const observer = new MutationObserver(read)
     observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] })
