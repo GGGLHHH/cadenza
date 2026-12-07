@@ -35,6 +35,11 @@ jobs:
       - name: Build packages
         run: pnpm --filter "@gedatou/*" run build
 
+      # Right after the build it measures. The budget lives in scripts/size-budget.json; when
+      # growth is intended, run `pnpm size --update` and commit the new budget with the change.
+      - name: Size budget
+        run: pnpm size
+
       - name: Lint
         run: pnpm lint
 

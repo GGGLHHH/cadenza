@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # Every version lives in the catalog in pnpm-workspace.yaml, so the root is the only entry.
+  # minor / patch updates arrive as one weekly PR; majors stay out of the group and open one PR
+  # each, so every migration guide gets read.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'

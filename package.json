@@ -13,6 +13,7 @@
     "fix": "eslint --fix",
     "test": "vitest",
     "typecheck": "tsc && pnpm -r run typecheck",
+    "size": "node scripts/size-budget.mjs",
     "release": "bumpp --no-verify",
     "prepare": "git config core.hooksPath .githooks && simple-git-hooks && skills-npm"
   },

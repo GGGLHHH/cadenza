@@ -1,0 +1,22 @@
+{
+  "@gedatou/cadenza-ai": {
+    "raw": 201700,
+    "gzip": 61300
+  },
+  "@gedatou/cadenza-form": {
+    "raw": 6400,
+    "gzip": 2200
+  },
+  "@gedatou/cadenza-icons": {
+    "raw": 577200,
+    "gzip": 196800
+  },
+  "@gedatou/cadenza-ui": {
+    "raw": 507700,
+    "gzip": 167300
+  },
+  "@gedatou/cadenza-utils": {
+    "raw": 2700,
+    "gzip": 1300
+  }
+}
