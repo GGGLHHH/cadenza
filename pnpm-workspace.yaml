@@ -92,7 +92,7 @@ catalogs:
     '@tanstack/ai-persistence': ^0.5.3
     '@tanstack/ai-react': ^0.22.3
     '@tanstack/ai-vercel-gateway': ^0.2.4
-    '@tanstack/ai-vertex': ^0.2.4
+    '@tanstack/ai-vertex': ^1.0.1
     '@tanstack/react-form': ^1.33.4
     '@tanstack/react-virtual': ^3.14.9
     ahooks: ^3.9.7
