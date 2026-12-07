@@ -25,17 +25,22 @@ updates:
           - '@tanstack/ai'
           - '@tanstack/ai-*'
     ignore:
-      # TanStack AI is a migration, not a bump, on anything bigger than a patch: its 0.x minors are
-      # breaking too. Measured with all 16 packages on their latest 0.x (core 0.71): 2 type errors,
-      # two new message part kinds to render (activity, subagent) and 5 failing tests, 4 of them in
-      # the DeepSeek search / replay adapter, whose wire shapes can only be confirmed against the
-      # real API. On 1.x: 16 type errors and 23 failing tests (chat() and ChatClient require a
+      # TanStack AI is frozen at the set in the lockfile until it is migrated as a whole; even its
+      # patch releases need a newer core (15 adapter patches against core 0.51: lint fails on an
+      # unresolved type). Measured with all 16 packages on their latest 0.x (core 0.71): 2 type
+      # errors, two new message part kinds to render (activity, subagent) and 5 failing tests, 4 of
+      # them in the DeepSeek search / replay adapter, whose wire shapes can only be confirmed against
+      # the real API. On 1.x: 16 type errors and 23 failing tests (chat() and ChatClient require a
       # threadId, six provider model catalogs change). Remove this entry when that work starts; the
       # group above then opens it as a single pull request.
       - dependency-name: '@tanstack/ai*'
+      # skills-npm 2+ is a different way of working, not an update: skills are linked under their
+      # own names, the links and a skills-npm-lock.json are meant to be committed, and the tool now
+      # recommends moving to `skills sync`. Merged as a plain bump it leaves three untracked paths
+      # after every install. Decide how skills are managed first, then remove this entry.
+      - dependency-name: skills-npm
         update-types:
           - 'version-update:semver-major'
-          - 'version-update:semver-minor'
 
   - package-ecosystem: github-actions
     directory: /
