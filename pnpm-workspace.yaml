@@ -84,7 +84,7 @@ catalogs:
     '@tanstack/ai-gemini': ^0.26.3
     '@tanstack/ai-grok': ^0.18.2
     '@tanstack/ai-groq': ^0.7.2
-    '@tanstack/ai-llmgateway': ^0.1.4
+    '@tanstack/ai-llmgateway': ^1.0.2
     '@tanstack/ai-mistral': ^0.5.2
     '@tanstack/ai-ollama': ^0.10.2
     '@tanstack/ai-openai': ^0.22.2

@@ -326,8 +326,8 @@ catalogs:
       specifier: ^0.7.2
       version: 0.7.2
     '@tanstack/ai-llmgateway':
-      specifier: ^0.1.4
-      version: 0.1.4
+      specifier: ^1.0.2
+      version: 1.0.2
     '@tanstack/ai-mistral':
       specifier: ^0.5.2
       version: 0.5.2
@@ -539,7 +539,7 @@ importers:
         version: 0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
       '@tanstack/ai-llmgateway':
         specifier: catalog:ui
-        version: 0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
+        version: 1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.10.0)(ws@8.21.3)(zod@4.4.3)
       '@tanstack/ai-mistral':
         specifier: catalog:ui
         version: 0.5.2(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))
@@ -691,7 +691,7 @@ importers:
         version: 0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
       '@tanstack/ai-llmgateway':
         specifier: catalog:ui
-        version: 0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
+        version: 1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.10.0)(ws@8.21.3)(zod@4.4.3)
       '@tanstack/ai-mistral':
         specifier: catalog:ui
         version: 0.5.2(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))
@@ -2415,6 +2415,9 @@ packages:
   '@smithy/core@3.33.3':
     resolution: {integrity: sha512-CsOeKq/9kA3y6VJHt+/+VTCtBaxJ4OTFpgrjIUhPpDIKxBci1k2bJaQASF2h/ELWrulGp+t97DZ0mevfAD8idg==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.5.2':
     resolution: {integrity: sha512-A9uSdn72ozbRUSit0eib0TW7nXuNPlaeM0zcGkJ+nE6tFcSDbnmtwoxbTCFBukVQcszDAyvsd7+rTduPTXpygg==}
@@ -2620,10 +2623,10 @@ packages:
     peerDependencies:
       '@tanstack/ai': ^0.51.0
 
-  '@tanstack/ai-llmgateway@0.1.4':
-    resolution: {integrity: sha512-09nzcI7JWLqg3BjL3PN/XlzLPjzgodO4uWrUkiclXtt+YUXgCrbdWceBssZQLzinBnpw3+jG4ZgJPInsuoEPIw==}
+  '@tanstack/ai-llmgateway@1.0.2':
+    resolution: {integrity: sha512-gOq6N1FmB9QCLUKzFE5NkLVeVxdCynq2ImOvW76dt9Fov6ZjNG9uaY0fj/fMsLqKMr7rpMV1jdi50yn6SWUMNA==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.2.0
 
   '@tanstack/ai-mistral@0.5.2':
     resolution: {integrity: sha512-y82EyI+FSpsbtgSyX0vph3cj2GOqcai7RhlHcgvwEnG05btG/tyrsNmG+eJKJRfveLKT2Jm5mvCxxn1QHKzF9g==}
@@ -2672,6 +2675,9 @@ packages:
   '@tanstack/ai-utils@0.4.0':
     resolution: {integrity: sha512-xqvAgPJkIuGk1m+jZKyb7vBTQIaBmUD9EVzlPkDWWMp80n69uwL0TnBZCVk+OwL9goTQiFy648dnBfLsiJgl6A==}
 
+  '@tanstack/ai-utils@1.1.0':
+    resolution: {integrity: sha512-li47v/794azVLourgteS/+jjH/ZF+cIp/3RMVA1VybtKAFiMy3ZGxREU10OzfUghMzYLdfpK2l6ahvlWxNVHug==}
+
   '@tanstack/ai-vercel-gateway@0.2.4':
     resolution: {integrity: sha512-YNvmEGDwN3+QPQsxLD+YTyB3K2CJ2HLt92jFzXlyDTLmkxI3rxKXjpZwSiHw5uCGiaMpqhMHoxbhqUktJHZ85g==}
     peerDependencies:
@@ -2703,6 +2709,11 @@ packages:
     resolution: {integrity: sha512-gLaoWFboqLw/V/QnxlOY2EfVm0Y0NuwwnsNnnDDW5KFZ9PXb+S855tVOFLRXRdse3cIyBv1ofc+gPKo7DdBnPA==}
     peerDependencies:
       '@tanstack/ai': ^0.51.0
+
+  '@tanstack/openai-base@1.1.3':
+    resolution: {integrity: sha512-1OcdX9wtM7e/1HdL3IwEXmTQ/iORPwBQGtQY9yLFDx4M9wJu/q7dyPoIoigqLTbC2n5P5yuL/aemTD9UfwLrsw==}
+    peerDependencies:
+      '@tanstack/ai': ^1.10.1
 
   '@tanstack/pacer-lite@0.1.1':
     resolution: {integrity: sha512-y/xtNPNt/YeyoVxE/JCx+T7yjEzpezmbb+toK8DDD1P4m7Kzs5YR956+7OKexG3f8aXgC3rLZl7b1V+yNUSy5w==}
@@ -3011,6 +3022,7 @@ packages:
     resolution: {integrity: sha512-BYkCX99TyNer598awpnAuFIkT2HjqaEstwticfOIzcNdNG5FKJVGwhzbQEFhEJOFMmyB6MRNQXo/bNV4QMdlLw==}
     cpu: [arm64]
     os: [darwin]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-darwin-x64@0.8.4':
     resolution: {integrity: sha512-/KiWh6WHN+awHS8uqY27OyGUUG1a/q/NqBxuM5rExV9zFnLjI7jyxDlroL1C7wXRQmkohhoZa3ezEj+yzUNQOw==}
@@ -3088,6 +3100,7 @@ packages:
     resolution: {integrity: sha512-tNLKzPF3FYmEcHSYvWp/LEpjHHAtDR13hwo6/gdCkYMi9x59CWn2obczKzWNe7kDor4/1AMZuJDEVRpFkTSefw==}
     cpu: [arm64]
     os: [darwin]
+    deprecated: yuku-codegen is pure JavaScript since 0.14
 
   '@yuku-codegen/binding-darwin-x64@0.8.4':
     resolution: {integrity: sha512-tK7LWzXNb5JbZpnoCNHB0nEhPFss/LwwehM6m/f0oYDan+iZgFZXzdoy80JdE7dVxjTZDIhUNPx8X8xbIdaoxA==}
@@ -3165,6 +3178,7 @@ packages:
     resolution: {integrity: sha512-Elf/B/2m3OsyvxoQnBk8Dtu+9csHkzBNs5Yv9GbHjT3x0kVKNWjFusyZgm41VwxcPDqdpRi8tWxNX7OqXkmf/A==}
     cpu: [arm64]
     os: [darwin]
+    deprecated: yuku-parser runs on yuku-core since 0.14
 
   '@yuku-parser/binding-darwin-x64@0.8.4':
     resolution: {integrity: sha512-CjZuMoXnL5XUkVpDqh4WDPwpAw8CwmtHHnTerGkS45So/sNuwkXdyIAEqqIZfaLopi5W/V9NApAT2md9XizjsQ==}
@@ -5025,6 +5039,33 @@ packages:
       zod:
         optional: true
 
+  openai@7.69.0:
+    resolution: {integrity: sha512-zFuA6A69+xt/V+y2GKjDjT8hIX4Rtlem+uWvVoQQnbaUwOpWqh8dVwzF+P15ca4uG7mo73jCiSMkWEx1c2lYsg==}
+    engines: {node: '>=22.0.0'}
+    peerDependencies:
+      '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
+      '@smithy/hash-node': '>=4.3.0 <5'
+      '@smithy/signature-v4': '>=5.4.0 <6'
+      google-auth-library: '>=9.15.1 <12'
+      undici: '>=5 <9'
+      ws: ^8.21.0
+      zod: ^3.25 || ^4.0
+    peerDependenciesMeta:
+      '@aws-sdk/credential-provider-node':
+        optional: true
+      '@smithy/hash-node':
+        optional: true
+      '@smithy/signature-v4':
+        optional: true
+      google-auth-library:
+        optional: true
+      undici:
+        optional: true
+      ws:
+        optional: true
+      zod:
+        optional: true
+
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
@@ -6060,15 +6101,19 @@ packages:
 
   yuku-analyzer@0.8.4:
     resolution: {integrity: sha512-793VvcTjw38e2kjWEx+4R9M1A6CUIS+cRQqi6eHKAnn9rt2mufMEf5/0ZPhVamByEaKQrUsHaDkSuXRm7HKGiw==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-ast@0.8.4:
     resolution: {integrity: sha512-s7EWfWIQkaGmsGnyr/BU0jli9YTN5TvrKIsSmALyRD9elumDQInuhv0BrVObENKVCxr9W3Ikmnx5u02KvfuUmw==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-codegen@0.8.4:
     resolution: {integrity: sha512-1Rw+NYcmB1xkHAWlsIpbwIv/Fr50idtEbLf7OjDA+90dny6PM4Krz7Fs0TT+w2PBdjaldZpN4ye5wR4Dhlm8vA==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-parser@0.8.4:
     resolution: {integrity: sha512-sw41wouvT5rUmLIp87hmvm5vtF+MRSI3x6yjq6xqpYmtkQj+Ht6N7xRQ8lMhLv8N7JAzughGj0Rfi0jQRSu9HQ==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   zbsearch@3.3.4:
     resolution: {integrity: sha512-xGsv9rIwrili/fpLpVwmnCovEcvaAJg1ey+3Ur0+m3x1mnGoVO71iAwn4op420QLGNsQJNmScZjFq5TQ+cRi/g==}
@@ -7773,16 +7818,18 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/ai-llmgateway@0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)':
+  '@tanstack/ai-llmgateway@1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.10.0)(ws@8.21.3)(zod@4.4.3)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.10.0)(ws@8.21.3)(zod@4.4.3)
+      openai: 7.69.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.10.0)(ws@8.21.3)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
@@ -7841,6 +7888,8 @@ snapshots:
 
   '@tanstack/ai-utils@0.4.0': {}
 
+  '@tanstack/ai-utils@1.1.0': {}
+
   '@tanstack/ai-vercel-gateway@0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.4.3)
@@ -7891,6 +7940,20 @@ snapshots:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - ws
+      - zod
+
+  '@tanstack/openai-base@1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.10.0)(ws@8.21.3)(zod@4.4.3)':
+    dependencies:
+      '@tanstack/ai': 0.51.0(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
+      openai: 7.69.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.10.0)(ws@8.21.3)(zod@4.4.3)
+    transitivePeerDependencies:
+      - '@aws-sdk/credential-provider-node'
+      - '@smithy/hash-node'
+      - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
@@ -10535,6 +10598,15 @@ snapshots:
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.81
       '@smithy/signature-v4': 5.7.3
+      ws: 8.21.3
+      zod: 4.4.3
+
+  openai@7.69.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.10.0)(ws@8.21.3)(zod@4.4.3):
+    optionalDependencies:
+      '@aws-sdk/credential-provider-node': 3.972.81
+      '@smithy/signature-v4': 5.7.3
+      google-auth-library: 10.9.1(supports-color@7.2.0)
+      undici: 8.10.0
       ws: 8.21.3
       zod: 4.4.3
 
