@@ -126,4 +126,22 @@ export default antfu(
     'react/no-children-to-array': 'off',
     'react/no-clone-element': 'off',
   },
+}).append({
+  name: 'cadenza/formatting-overrides',
+  rules: {
+    // Added by @antfu/eslint-config 10 (once a list wraps, one argument /
+    // element / property per line). Off on purpose: it is formatting only, and
+    // turning it on rewrites 2100 places in 264 files. basereact makes the same
+    // call, so the two repos keep formatting alike.
+    'antfu/reasonable-newline': 'off',
+  },
+}).append({
+  name: 'cadenza/pnpm-settings',
+  files: ['pnpm-workspace.yaml'],
+  rules: {
+    // The config's default also demands minimumReleaseAgeExcludePrune. It
+    // prunes the cooldown's exclude list, and this workspace has neither: the
+    // cooldown is off (minimumReleaseAge: 0, see the note in the file itself).
+    'pnpm/yaml-enforce-settings': ['error', { settings: { shellEmulator: true, trustPolicy: 'no-downgrade' } }],
+  },
 })

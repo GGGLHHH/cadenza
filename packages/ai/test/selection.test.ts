@@ -18,7 +18,7 @@ const fake = definePreset({
 
 function ok(sel: ReturnType<typeof pickSelection>): Exclude<ReturnType<typeof pickSelection>, Response> {
   if (sel instanceof Response)
-    throw new Error(`unexpected ${sel.status}`)
+    throw new TypeError(`unexpected ${sel.status}`)
   return sel
 }
 
