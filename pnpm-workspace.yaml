@@ -86,7 +86,7 @@ catalogs:
     '@tanstack/ai-groq': ^0.7.2
     '@tanstack/ai-llmgateway': ^0.1.4
     '@tanstack/ai-mistral': ^0.5.2
-    '@tanstack/ai-ollama': ^0.10.2
+    '@tanstack/ai-ollama': ^1.1.1
     '@tanstack/ai-openai': ^0.22.2
     '@tanstack/ai-openrouter': ^0.19.4
     '@tanstack/ai-persistence': ^0.5.3
