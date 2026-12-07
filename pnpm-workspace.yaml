@@ -77,7 +77,7 @@ catalogs:
     '@streamdown/math': ^1.0.4
     '@tabler/icons-react': ^3.55.0
     '@tailwindcss/postcss': ^4.3.5
-    '@tanstack/ai': ^0.51.0
+    '@tanstack/ai': ^0.71.0
     '@tanstack/ai-anthropic': ^0.18.2
     '@tanstack/ai-bedrock': ^0.3.2
     '@tanstack/ai-client': ^0.29.1
