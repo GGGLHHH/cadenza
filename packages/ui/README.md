@@ -46,6 +46,10 @@ export function Toolbar() {
 
 `variant`、`size` 之外的 props 全部透传给对应的 Base UI 组件（`onClick`、`disabled`、`render` 等）。
 
+包按模块输出，并声明了 `sideEffects: false`：一律从包入口 import，打包器只会带走用到的组件 ——
+按路由拆包时组件跟着页面走；在 Next.js 里，服务端组件 import 一个 `Button`，进客户端的也只有
+`Button`。没有、也不需要 `@gedatou/cadenza-ui/button` 这样的子路径。
+
 落在 Base UI 槽位上的 `className` 支持函数形式 ——
 `className={({ selected }) => …}`，参数就是各组件文档页状态表里的那组状态。
 
