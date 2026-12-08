@@ -2,6 +2,24 @@
 
 All packages of this repository share one version. Each section is written at release time from the commits since the previous tag, by `pnpm release` (see bump.config.ts).
 
+## v0.11.1
+
+[compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.11.0...v0.11.1)
+
+### ⚠️ Back to motion 14
+
+0.11.0 moved `@gedatou/cadenza-ui` and `@gedatou/cadenza-icons` to `motion` ^15. That was a mistake: `@animate-ui/react`, the animation layer under both packages, declares `motion` ^14 as its peer and has not been released against 15, which changes behaviour it relies on (SVG values written as styles instead of attributes, a new `pathSpacing` default, exiting elements made inert, layout and drag loaded on demand). Installing 0.11.0 reports an unmet peer dependency.
+
+This release goes back to `motion` ^14. If you moved your app's own `motion` to 15 for 0.11.0, move it back to ^14 so the app keeps a single copy.
+
+### 🩹 Fixes
+
+- **deps:** Go back to motion 14, the range animate-ui supports ([48b1ba2](https://github.com/GGGLHHH/cadenza/commit/48b1ba2))
+
+### 📖 Documentation
+
+- **changelog:** Explain the return to motion 14 ([1f914e2](https://github.com/GGGLHHH/cadenza/commit/1f914e2))
+
 ## v0.11.0
 
 [compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.10.0...v0.11.0)
