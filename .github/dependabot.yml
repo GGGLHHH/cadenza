@@ -50,6 +50,16 @@ updates:
       - dependency-name: motion
         update-types:
           - 'version-update:semver-major'
+      # katex is a dependency of the ai package only for its stylesheet. The formulas are rendered
+      # by the katex inside @streamdown/math (^0.16), and a katex stylesheet only fits the renderer
+      # of its own 0.x line: by 0.18 about twenty class names had gained a katex- prefix. The catalog
+      # sat on ^0.18 and then ^0.19 from the first ai release until 0.11.1, which left superscripts
+      # full size and dropped overlines. A test in packages/ai now compares the two. Remove this
+      # entry when @streamdown/math moves to a newer katex, and bump both together.
+      - dependency-name: katex
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
 
   - package-ecosystem: github-actions
     directory: /
