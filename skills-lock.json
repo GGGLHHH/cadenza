@@ -1,11 +1,18 @@
 {
-  "version": 1,
   "skills": {
+    "tsdown": {
+      "computedHash": "29c987891882231833eaf9a44804d09647f5087e529bdf3cfce6d0f14a39c09c",
+      "skillPath": "skills/tsdown/SKILL.md",
+      "source": "tsdown",
+      "sourceType": "node_modules",
+      "version": "0.23.8"
+    },
     "zod": {
-      "source": "pproenca/dot-skills",
-      "sourceType": "github",
+      "computedHash": "0dda8a9c32affa99f4981924798d7399f0f5bd3ecc37910cfc4b05f260f442cd",
       "skillPath": "skills/.curated/zod/SKILL.md",
-      "computedHash": "c69b5133b65643317236707f2cd3e521b4fc6e5ee5fd6c6c00cf62a37dfd0144"
+      "source": "pproenca/dot-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

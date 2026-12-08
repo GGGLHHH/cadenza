@@ -34,13 +34,6 @@ updates:
       # threadId, six provider model catalogs change). Remove this entry when that work starts; the
       # group above then opens it as a single pull request.
       - dependency-name: '@tanstack/ai*'
-      # skills-npm 2+ is a different way of working, not an update: skills are linked under their
-      # own names, the links and a skills-npm-lock.json are meant to be committed, and the tool now
-      # recommends moving to `skills sync`. Merged as a plain bump it leaves three untracked paths
-      # after every install. Decide how skills are managed first, then remove this entry.
-      - dependency-name: skills-npm
-        update-types:
-          - 'version-update:semver-major'
       # motion has to stay inside the peer range of @animate-ui/react, the animation layer under ui
       # and icons: ^14 as of 2.4.6. motion 15 changes behaviour that layer relies on (SVG values
       # written as styles instead of attributes, a new pathSpacing default, exiting elements made

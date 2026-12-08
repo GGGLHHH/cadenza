@@ -15,7 +15,7 @@
     "typecheck": "tsc && pnpm -r run typecheck",
     "size": "node scripts/size-budget.mjs",
     "release": "bumpp --no-verify",
-    "prepare": "git config core.hooksPath .githooks && simple-git-hooks && skills-npm"
+    "prepare": "git config core.hooksPath .githooks && simple-git-hooks && DO_NOT_TRACK=1 skills sync -y -a claude-code --no-frozen-lockfile"
   },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:cli",
@@ -38,7 +38,7 @@
     "nano-staged": "catalog:cli",
     "publint": "catalog:cli",
     "simple-git-hooks": "catalog:cli",
-    "skills-npm": "catalog:cli",
+    "skills": "catalog:cli",
     "tailwindcss": "catalog:ui",
     "tsdown": "catalog:cli",
     "tsx": "catalog:cli",

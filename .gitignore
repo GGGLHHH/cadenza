@@ -11,7 +11,10 @@ dist
 lib-cov
 logs
 node_modules
-**/skills/npm-*
+# Links that `skills sync` (the prepare script) makes into node_modules, one per skill a
+# dependency ships. What is committed is skills-lock.json.
+.agents/skills/tsdown
+.claude/skills/tsdown
 temp
 .next
 .source
