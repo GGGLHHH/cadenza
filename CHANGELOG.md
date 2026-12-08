@@ -2,6 +2,31 @@
 
 All packages of this repository share one version. Each section is written at release time from the commits since the previous tag, by `pnpm release` (see bump.config.ts).
 
+## v0.11.0
+
+[compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.10.0...v0.11.0)
+
+### ⚠️ motion 15
+
+`@gedatou/cadenza-ui` and `@gedatou/cadenza-icons` now depend on `motion` ^15 (was ^14). Their own API is unchanged.
+
+If your app also imports `motion` itself, move it to ^15 in the same change. Left on 14, the package manager installs both majors side by side and the app ships two copies of the animation runtime — measured on a TanStack Start + Vite 8 app: +146 kB of client JavaScript, +52 kB gzipped.
+
+`@gedatou/cadenza-ai` picks up `@streamdown/code` 2 (was 1); its own API is unchanged too.
+
+### 📖 Documentation
+
+- **changelog:** Note the move to motion 15 ([b451989](https://github.com/GGGLHHH/cadenza/commit/b451989))
+
+### 📦 Build
+
+- **deps:** Bump the github-actions group with 3 updates ([#10](https://github.com/GGGLHHH/cadenza/pull/10))
+- **deps:** Update dependencies within their major versions ([e0efc4a](https://github.com/GGGLHHH/cadenza/commit/e0efc4a))
+- **deps:** Bump @streamdown/code from 1.1.1 to 2.0.1 ([#18](https://github.com/GGGLHHH/cadenza/pull/18))
+- **deps:** Bump motion from 14.6.0 to 15.0.0 ([#19](https://github.com/GGGLHHH/cadenza/pull/19))
+- **deps-dev:** Move to vitest 5 and jsdom 31 ([025f108](https://github.com/GGGLHHH/cadenza/commit/025f108))
+- **deps-dev:** Move to @antfu/eslint-config 10 ([58d82df](https://github.com/GGGLHHH/cadenza/commit/58d82df))
+
 ## v0.10.0
 
 [compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.9.2...v0.10.0)
