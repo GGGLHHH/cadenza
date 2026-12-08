@@ -41,6 +41,15 @@ updates:
       - dependency-name: skills-npm
         update-types:
           - 'version-update:semver-major'
+      # motion has to stay inside the peer range of @animate-ui/react, the animation layer under ui
+      # and icons: ^14 as of 2.4.6. motion 15 changes behaviour that layer relies on (SVG values
+      # written as styles instead of attributes, a new pathSpacing default, exiting elements made
+      # inert, layout and drag loaded on demand) and no animate-ui release has been made against it.
+      # 0.11.0 shipped with 15 by mistake and the next release went back. Remove this entry once
+      # animate-ui's peer range admits 15, and bump motion together with it.
+      - dependency-name: motion
+        update-types:
+          - 'version-update:semver-major'
 
   - package-ecosystem: github-actions
     directory: /
