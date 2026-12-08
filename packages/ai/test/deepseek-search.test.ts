@@ -71,9 +71,9 @@ describe('deepseek built-in search', () => {
     const chunks: StreamChunk[] = []
     for await (const chunk of searching({ n: 0 }).chatStream(streamOptions))
       chunks.push(chunk)
-    const starts = chunks.filter(c => c.type === EventType.TOOL_CALL_START) as unknown as Array<{ toolName: string, metadata: { providerExecuted?: boolean } }>
+    const starts = chunks.filter(c => c.type === EventType.TOOL_CALL_START) as unknown as Array<{ toolCallName: string, metadata: { providerExecuted?: boolean } }>
     expect(starts).toHaveLength(2)
-    expect(starts.every(s => s.toolName === 'web_search')).toBe(true)
+    expect(starts.every(s => s.toolCallName === 'web_search')).toBe(true)
     expect(starts.every(s => s.metadata.providerExecuted === true)).toBe(true)
     const ends = chunks.filter(c => c.type === EventType.TOOL_CALL_END) as unknown as Array<{ input: unknown }>
     expect(ends.map(e => e.input)).toEqual([{ type: 'search', query: 'q1' }, { type: 'search', query: 'q2' }])
@@ -83,7 +83,7 @@ describe('deepseek built-in search', () => {
     const chunks: StreamChunk[] = []
     for await (const chunk of searching({ n: 0 }).chatStream(streamOptions))
       chunks.push(chunk)
-    const client = new ChatClient({ fetcher: () => (async function* () {
+    const client = new ChatClient({ threadId: 'thread-1', fetcher: () => (async function* () {
       for (const chunk of chunks)
         yield chunk
     })() })
@@ -116,7 +116,7 @@ describe('deepseek built-in search', () => {
 
   it('does not send the agent loop round again looking for someone to run the search', async () => {
     const calls = { n: 0 }
-    const stream = chat({ adapter: searching(calls) as never, messages: [{ role: 'user', content: 'q' }], tools: [], stream: true })
+    const stream = chat({ adapter: searching(calls) as never, messages: [{ role: 'user', content: 'q' }], tools: [], threadId: 'thread-1', stream: true })
     for await (const _chunk of stream) { /* drain */ }
     expect(calls.n).toBe(1)
   })

@@ -164,7 +164,7 @@ InputGroup 的自增高与底部工具条规则靠 `>` 选择器；附件条也�
 <ComponentPreview name="ai/queue" align="stretch" />
 
 ```tsx
-const chat = useChat({ fetcher, queue: { whenBusy: 'queue', drain: 'fifo', maxSize: 3, onOverflow: 'drop-oldest' } })
+const chat = useChat({ fetcher, threadId: 'demo', queue: { whenBusy: 'queue', drain: 'fifo', maxSize: 3, onOverflow: 'drop-oldest' } })
 
 <QueueList queue={chat.queue} onCancel={id => chat.cancelQueued(id)}>
   <p className="text-xs text-muted-foreground">Sends when the reply finishes.</p>

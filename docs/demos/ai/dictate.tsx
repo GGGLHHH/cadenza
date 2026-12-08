@@ -12,7 +12,7 @@ import { mockFetcher } from './mock'
 // browser's permission; the button is disabled where recording is unsupported.
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(echo()))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ threadId: 'docs-dictate', fetcher })
   const draft = useAttachmentDraft({ accept: ['audio'] })
   return (
     <ChatShell

@@ -27,7 +27,7 @@ function Body(): ReactElement {
   }, [])
   const snapshot = useByok(byok)
   const [fetcher] = useState(() => mockFetcher(() => byokMissing('openai')))
-  const chat = useChat({ fetcher, byok, byokProvider: () => 'openai' })
+  const chat = useChat({ threadId: 'docs-byok-dialog', fetcher, byok, byokProvider: () => 'openai' })
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">

@@ -56,6 +56,7 @@ function Chat(): ReactElement {
   const { selection, forwardedProps } = useModelSelection()
   const chat = useChat({
     connection: fetchServerSentEvents('/api/ai/chat'),
+    threadId: 'demo',
     byok,
     byokProvider: () => selection.provider,
     forwardedProps,
@@ -546,6 +547,7 @@ export async function POST(request: Request): Promise<Response> {
   const stream = chat({
     adapter: createOpenaiChat('gpt-5.2', process.env.OPENAI_API_KEY ?? ''),
     messages: params.messages,
+    threadId: params.threadId,
     // `clients` is any `MCPToolSource` — TanStack AI's `@tanstack/ai-mcp` MCPClient fits by shape.
     mcp: { clients: [mcpClient], connection: 'keep-alive' },
   })

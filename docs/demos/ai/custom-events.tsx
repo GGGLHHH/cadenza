@@ -26,6 +26,7 @@ function Body(): ReactElement {
   ]))
   const [progress, setProgress] = useState<Progress | null>(null)
   const chat = useChat({
+    threadId: 'docs-custom-events',
     fetcher,
     onCustomEvent: (name, data) => {
       if (name === 'progress' && isProgress(data))

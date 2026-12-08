@@ -12,7 +12,7 @@ import { mockFetcher } from './mock'
 // the echo lists their MIME types.
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(echo()))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ threadId: 'docs-attachments', fetcher })
   // 64 KiB instead of the 3 MiB default, so the over-limit error is easy to reach.
   const draft = useAttachmentDraft({ maxBytes: 64 * 1024 })
   return (

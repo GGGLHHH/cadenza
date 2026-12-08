@@ -62,8 +62,9 @@ TranscriptParts               dispatch on part.type; a type hit in the registry 
 └─ Sources                    at the end, when sourcesOf(message) is non-empty
 ```
 
-Two part types have no built-in part: `tool-result` is already folded into its `ToolCallCard`,
-and `ui-resource` renders only once `renderers.uiResource` is registered.
+Four part types have no built-in part: `tool-result` is already folded into its `ToolCallCard`,
+and `ui-resource`, `activity` and `subagent` each render only once their renderer
+(`renderers.uiResource` / `activity` / `subagent`) is registered.
 
 ## Reasoning
 
@@ -138,7 +139,7 @@ Top-level `null`s are dropped — models write `null` for an optional argument t
 and a destructuring default only applies to `undefined`. The generic takes your argument shape:
 `const { tz } = toolInput<{ tz: string }>(part)`. A call whose tool has a renderer registered by
 name **never joins a [group](#groups)**; it lays out flat, one row each. The other keys — `text`, `thinking`, `toolResult`, `image` / `audio` / `video` / `document`,
-`structuredOutput`, `uiResource` — each receive their own part (plus `message` for `text` and
+`structuredOutput`, `uiResource`, `activity`, `subagent` — each receive their own part (plus `message` for `text` and
 media, `complete` for `thinking`, `streaming` for `text`). `definePartRenderers()` is an identity
 function with a type check, so a registry can be declared outside a component.
 
@@ -170,10 +171,9 @@ the `ToolCallCard`'s `children`:
   two buttons; a custom card reads the original arguments from `interrupt.originalArgs` and hands
   the edited object to `ApprovalApprove editedArgs`.
 
-An `approval-requested` part without a live interrupt (restored history) takes the other path:
-when `part.approval` is present and `TranscriptProvider` was given `addToolApprovalResponse`, a
-pair of plain buttons calls `addToolApprovalResponse({ id: part.approval.id, approved })` — that
-pair is also `data-slot="approval-actions"`, but carries no `data-approved` / `data-denied`.
+An `approval-requested` part without a live interrupt (history restored after a reload) renders no
+buttons: since TanStack AI 1.0 only an approval bound to an interrupt can be resumed, so such a part
+has nothing left to answer.
 
 ## Client tools
 
@@ -189,7 +189,7 @@ import { z } from 'zod'
 const getViewport = toolDefinition({ name: 'get_viewport', inputSchema: z.object({}) })
   .client(() => ({ width: window.innerWidth, height: window.innerHeight }))
 
-const chat = useChat({ fetcher, tools: [getViewport] })
+const chat = useChat({ fetcher, threadId: 'demo', tools: [getViewport] })
 // Manual path, for a tool declared without .client():
 await chat.addToolResult({ toolCallId, tool: 'get_viewport', output: { width: 1280, height: 720 } })
 ```
@@ -302,7 +302,7 @@ completed JSON while streaming, the validated data once complete.
 <ComponentPreview name="ai/structured-output" align="stretch" />
 
 ```tsx
-const chat = useChat({ fetcher, outputSchema: z.object({ works: z.array(z.string()), minutes: z.number() }) })
+const chat = useChat({ fetcher, threadId: 'demo', outputSchema: z.object({ works: z.array(z.string()), minutes: z.number() }) })
 // chat.partial / chat.final are typed by the schema; the message carries the part as well.
 ```
 
@@ -320,6 +320,7 @@ A custom event is not a part: it never enters the message; `useChat`'s callback 
 ```tsx
 const chat = useChat({
   fetcher,
+  threadId: 'demo',
   onCustomEvent: (name, data, { toolCallId }) => {
     if (name === 'progress')
       setProgress(data as { done: number, total: number })

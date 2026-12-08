@@ -43,7 +43,7 @@ import { scripted, text } from '@gedatou/cadenza-ai/mock'
 ```tsx
 function Chat(): ReactElement {
   const [fetcher] = useState(() => scripted(() => [text('Interval after La Mer.')]))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ fetcher, threadId: 'demo' })
 
   return (
     <TranscriptProvider status={chat.status} interrupts={chat.interrupts}>
@@ -94,7 +94,7 @@ A conversation is four kinds of thing, each with one home:
 The full component tree of the demo at the top:
 
 ```text
-TranscriptProvider            hands down status / interrupts / addToolApprovalResponse
+TranscriptProvider            hands down status / interrupts
 ├─ Transcript                 the MessageScroller frame: follow, anchor, keep the reader's place
 │  ├─ TranscriptEmpty         while messages is empty
 │  ├─ TranscriptMessage       one row: Message + Bubble, data-role / data-streaming
@@ -135,19 +135,23 @@ const fetcher = scripted(respond([
     text('Ravel opens; La Mer follows; interval after La Mer.'),
   ]],
 ]))
-const chat = useChat({ fetcher })
+const chat = useChat({ fetcher, threadId: 'demo' })
 ```
 
 To talk to a real service, swap that one line — `/api/ai/chat` comes from
 [`createChatHandler`](/docs/ai/providers#route-handler):
 
 ```tsx
-const chat = useChat({ connection: fetchServerSentEvents('/api/ai/chat') })
+const chat = useChat({ connection: fetchServerSentEvents('/api/ai/chat'), threadId: 'demo' })
 ```
 
 Create the `fetcher` inside `useState(() => scripted(...))` so it lives with the component;
 every other `useChat` option (`tools`, `persistence`, `forwardedProps`, `onChunk` …) is
 TanStack AI's, unchanged.
+
+`threadId` is required: since TanStack AI 1.0 the client no longer makes one up. Give each
+conversation a stable id (a route param, a database key); a new id on every render starts a new
+conversation every time. [Threads](/docs/ai/threads) covers keeping several.
 
 ### Render messages
 
@@ -156,7 +160,7 @@ TanStack AI's, unchanged.
 ```tsx
 const keyOf = useMessageKeys(chat.messages)
 
-<TranscriptProvider status={chat.status} interrupts={chat.interrupts} addToolApprovalResponse={chat.addToolApprovalResponse}>
+<TranscriptProvider status={chat.status} interrupts={chat.interrupts}>
   <Transcript>
     {chat.messages.length === 0 && <TranscriptEmpty>Try: “Plan the programme.”</TranscriptEmpty>}
     {chat.messages.map(message => (
@@ -443,7 +447,6 @@ Transcript parts throw `cadenza-ai: TranscriptContext is missing…`.
 | --- | --- | --- | --- |
 | `status` | `ChatClientState` | — | `chat.status` |
 | `interrupts` | `readonly TranscriptInterrupt[]` | `[]` | `chat.interrupts`; approval cards find their own interrupt here by `toolCallId` |
-| `addToolApprovalResponse` | `(input: { id, approved }) => void \| Promise<void>` | — | how an `approval-requested` part without a live interrupt (restored history, say) answers |
 | `children` | `ReactNode` | — | — |
 
 ### Transcript

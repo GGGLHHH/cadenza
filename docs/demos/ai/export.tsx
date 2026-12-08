@@ -13,7 +13,7 @@ import { getTime } from './tools'
 // that JSON back — Export JSON, Clear, Import JSON restores the thread.
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(rehearsalScript()))
-  const chat = useChat({ fetcher, tools: [getTime] })
+  const chat = useChat({ threadId: 'docs-export', fetcher, tools: [getTime] })
   const [out, setOut] = useState('')
   const empty = chat.messages.length === 0
   return (

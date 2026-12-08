@@ -21,7 +21,7 @@ const PROMPTS = ['First', 'Second', 'Third']
 
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(ctx => [text(`**Re: ${ctx.lastUserText}**\n\n${REPLIES.long}`)], { pace: 4 }))
-  const chat = useChat({ fetcher, queue: { whenBusy: 'queue' } })
+  const chat = useChat({ threadId: 'docs-queue', fetcher, queue: { whenBusy: 'queue' } })
   const [whenBusy, setWhenBusy] = useState<WhenBusy>('queue')
   const send = (message: string): Promise<void> => chat.sendMessage(message, { whenBusy })
   return (

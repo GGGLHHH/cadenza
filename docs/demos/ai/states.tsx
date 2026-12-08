@@ -15,7 +15,7 @@ import { getTime } from './tools'
 // `chat.reload()`, and stopping a long stream ends in `ready`, not an error.
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(sequence([[error('Rate limited', '429')], rehearsalScript()])))
-  const chat = useChat({ fetcher, tools: [getTime] })
+  const chat = useChat({ threadId: 'docs-states', fetcher, tools: [getTime] })
   const send = (value: string): void => {
     void chat.sendMessage(value)
   }

@@ -12,7 +12,7 @@ import { getTime } from './tools'
 // The chips live in the transcript's empty slot, so they leave with it.
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(rehearsalScript()))
-  const chat = useChat({ fetcher, tools: [getTime] })
+  const chat = useChat({ threadId: 'docs-suggestions', fetcher, tools: [getTime] })
   return (
     <ChatShell
       chat={chat}

@@ -11,7 +11,7 @@ import { getTime } from './tools'
 // tool, streams Markdown and reports usage — and the transcript follows it.
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(rehearsalScript()))
-  const chat = useChat({ fetcher, tools: [getTime] })
+  const chat = useChat({ threadId: 'docs-basic', fetcher, tools: [getTime] })
   return <ChatShell chat={chat} empty="Try: “Plan the programme.”" />
 }
 

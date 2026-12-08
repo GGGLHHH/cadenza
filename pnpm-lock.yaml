@@ -305,53 +305,53 @@ catalogs:
       specifier: ^4.3.5
       version: 4.3.5
     '@tanstack/ai':
-      specifier: ^0.51.0
-      version: 0.51.0
+      specifier: ^1.11.0
+      version: 1.11.0
     '@tanstack/ai-anthropic':
-      specifier: ^0.18.2
-      version: 0.18.2
+      specifier: ^1.2.4
+      version: 1.2.4
     '@tanstack/ai-bedrock':
-      specifier: ^0.3.2
-      version: 0.3.2
+      specifier: ^1.4.1
+      version: 1.4.1
     '@tanstack/ai-client':
-      specifier: ^0.29.1
-      version: 0.29.1
+      specifier: ^1.4.0
+      version: 1.4.0
     '@tanstack/ai-gemini':
-      specifier: ^0.26.3
-      version: 0.26.3
+      specifier: ^1.3.1
+      version: 1.3.1
     '@tanstack/ai-grok':
-      specifier: ^0.18.2
-      version: 0.18.2
+      specifier: ^1.1.2
+      version: 1.1.2
     '@tanstack/ai-groq':
-      specifier: ^0.7.2
-      version: 0.7.2
+      specifier: ^1.0.2
+      version: 1.0.2
     '@tanstack/ai-llmgateway':
-      specifier: ^0.1.4
-      version: 0.1.4
+      specifier: ^1.0.2
+      version: 1.0.2
     '@tanstack/ai-mistral':
-      specifier: ^0.5.2
-      version: 0.5.2
+      specifier: ^1.1.3
+      version: 1.1.3
     '@tanstack/ai-ollama':
-      specifier: ^0.10.2
-      version: 0.10.2
+      specifier: ^1.1.1
+      version: 1.1.1
     '@tanstack/ai-openai':
-      specifier: ^0.22.2
-      version: 0.22.2
+      specifier: ^1.2.1
+      version: 1.2.1
     '@tanstack/ai-openrouter':
-      specifier: ^0.19.4
-      version: 0.19.4
+      specifier: ^1.1.3
+      version: 1.1.3
     '@tanstack/ai-persistence':
-      specifier: ^0.5.3
-      version: 0.5.3
+      specifier: ^1.2.0
+      version: 1.2.0
     '@tanstack/ai-react':
-      specifier: ^0.22.3
-      version: 0.22.3
+      specifier: ^1.3.0
+      version: 1.3.0
     '@tanstack/ai-vercel-gateway':
-      specifier: ^0.2.4
-      version: 0.2.4
+      specifier: ^1.1.3
+      version: 1.1.3
     '@tanstack/ai-vertex':
-      specifier: ^0.2.4
-      version: 0.2.4
+      specifier: ^1.0.1
+      version: 1.0.1
     '@tanstack/react-form':
       specifier: ^1.33.6
       version: 1.33.6
@@ -425,7 +425,7 @@ importers:
     devDependencies:
       '@antfu/eslint-config':
         specifier: catalog:cli
-        version: 10.0.0(@eslint-react/eslint-plugin@5.30.8(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.75.0(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.13)(eslint-plugin-react-refresh@0.5.8(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
+        version: 10.0.0(@eslint-react/eslint-plugin@5.30.8(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.75.0(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.13)(eslint-plugin-react-refresh@0.5.8(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
       '@antfu/ni':
         specifier: catalog:cli
         version: 30.6.0
@@ -500,7 +500,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: catalog:testing
-        version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
 
   docs:
     dependencies:
@@ -524,43 +524,43 @@ importers:
         version: link:../packages/utils
       '@tanstack/ai-anthropic':
         specifier: catalog:ui
-        version: 0.18.2(@tanstack/ai@0.51.0(zod@4.6.7))(zod@4.6.7)
+        version: 1.2.4(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(zod@4.6.7)
       '@tanstack/ai-bedrock':
         specifier: catalog:ui
-        version: 0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+        version: 1.4.1(@aws-sdk/client-bedrock-runtime@3.1120.0)(@aws-sdk/credential-provider-node@3.972.81)(@aws-sdk/credential-providers@3.1120.0)(@smithy/signature-v4@5.7.3)(@smithy/types@4.17.2)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-gemini':
         specifier: catalog:ui
-        version: 0.26.3(@tanstack/ai@0.51.0(zod@4.6.7))(supports-color@7.2.0)
+        version: 1.3.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(supports-color@7.2.0)
       '@tanstack/ai-grok':
         specifier: catalog:ui
-        version: 0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.1)(zod@4.6.7)
+        version: 1.1.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-groq':
         specifier: catalog:ui
-        version: 0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+        version: 1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-llmgateway':
         specifier: catalog:ui
-        version: 0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+        version: 1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-mistral':
         specifier: catalog:ui
-        version: 0.5.2(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))
+        version: 1.1.3(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))
       '@tanstack/ai-ollama':
         specifier: catalog:ui
-        version: 0.10.2(@tanstack/ai@0.51.0(zod@4.6.7))
+        version: 1.1.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))
       '@tanstack/ai-openai':
         specifier: catalog:ui
-        version: 0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+        version: 1.2.1(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-openrouter':
         specifier: catalog:ui
-        version: 0.19.4(@tanstack/ai@0.51.0(zod@4.6.7))
+        version: 1.1.3(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))
       '@tanstack/ai-persistence':
         specifier: catalog:ui
-        version: 0.5.3(@tanstack/ai@0.51.0(zod@4.6.7))(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
+        version: 1.2.0(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
       '@tanstack/ai-vercel-gateway':
         specifier: catalog:ui
-        version: 0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+        version: 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-vertex':
         specifier: catalog:ui
-        version: 0.2.4(@tanstack/ai@0.51.0(zod@4.6.7))(supports-color@7.2.0)
+        version: 1.0.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(supports-color@7.2.0)
       '@upstash/vector':
         specifier: catalog:docs
         version: 1.2.6
@@ -572,16 +572,16 @@ importers:
         version: 4.4.0
       fumadocs-core:
         specifier: catalog:docs
-        version: 16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7)
+        version: 16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7)
       fumadocs-mdx:
         specifier: catalog:docs
-        version: 15.6.6(@oxc-project/types@0.160.0)(@types/mdast@4.0.4)(@types/mdx@2.0.14)(@types/react@19.3.3)(fumadocs-core@16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7))(mdast-util-directive@3.1.0(supports-color@7.2.0))(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
+        version: 15.6.6(@oxc-project/types@0.160.0)(@types/mdast@4.0.4)(@types/mdx@2.0.14)(@types/react@19.3.3)(fumadocs-core@16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7))(mdast-util-directive@3.1.0(supports-color@7.2.0))(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
       motion:
         specifier: catalog:ui
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next:
         specifier: catalog:docs
-        version: 16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-themes:
         specifier: catalog:ui
         version: 0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -654,13 +654,13 @@ importers:
         version: 1.0.4(react@19.3.1)(supports-color@7.2.0)
       '@tanstack/ai':
         specifier: catalog:ui
-        version: 0.51.0(zod@4.4.3)
+        version: 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
       '@tanstack/ai-client':
         specifier: catalog:ui
-        version: 0.29.1(zod@4.4.3)
+        version: 1.4.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
       '@tanstack/ai-react':
         specifier: catalog:ui
-        version: 0.22.3(@tanstack/ai@0.51.0(zod@4.4.3))(@types/react@19.3.3)(react@19.3.1)(zod@4.4.3)
+        version: 1.3.0(@opentelemetry/api@1.10.0)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.4.3)
       katex:
         specifier: catalog:ui
         version: 0.16.47
@@ -676,43 +676,43 @@ importers:
         version: link:../ui
       '@tanstack/ai-anthropic':
         specifier: catalog:ui
-        version: 0.18.2(@tanstack/ai@0.51.0(zod@4.4.3))(zod@4.4.3)
+        version: 1.2.4(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(zod@4.4.3)
       '@tanstack/ai-bedrock':
         specifier: catalog:ui
-        version: 0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+        version: 1.4.1(@aws-sdk/client-bedrock-runtime@3.1120.0)(@aws-sdk/credential-provider-node@3.972.81)(@aws-sdk/credential-providers@3.1120.0)(@smithy/signature-v4@5.7.3)(@smithy/types@4.17.2)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-gemini':
         specifier: catalog:ui
-        version: 0.26.3(@tanstack/ai@0.51.0(zod@4.4.3))(supports-color@7.2.0)
+        version: 1.3.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(supports-color@7.2.0)
       '@tanstack/ai-grok':
         specifier: catalog:ui
-        version: 0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.1)(zod@4.4.3)
+        version: 1.1.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-groq':
         specifier: catalog:ui
-        version: 0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+        version: 1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-llmgateway':
         specifier: catalog:ui
-        version: 0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+        version: 1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-mistral':
         specifier: catalog:ui
-        version: 0.5.2(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))
+        version: 1.1.3(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))
       '@tanstack/ai-ollama':
         specifier: catalog:ui
-        version: 0.10.2(@tanstack/ai@0.51.0(zod@4.4.3))
+        version: 1.1.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))
       '@tanstack/ai-openai':
         specifier: catalog:ui
-        version: 0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+        version: 1.2.1(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-openrouter':
         specifier: catalog:ui
-        version: 0.19.4(@tanstack/ai@0.51.0(zod@4.4.3))
+        version: 1.1.3(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))
       '@tanstack/ai-persistence':
         specifier: catalog:ui
-        version: 0.5.3(@tanstack/ai@0.51.0(zod@4.4.3))(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
+        version: 1.2.0(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
       '@tanstack/ai-vercel-gateway':
         specifier: catalog:ui
-        version: 0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+        version: 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-vertex':
         specifier: catalog:ui
-        version: 0.2.4(@tanstack/ai@0.51.0(zod@4.4.3))(supports-color@7.2.0)
+        version: 1.0.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(supports-color@7.2.0)
       '@testing-library/react':
         specifier: catalog:testing
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -897,8 +897,8 @@ importers:
 
 packages:
 
-  '@ag-ui/core@0.1.1-canary.beta.0':
-    resolution: {integrity: sha512-zcP3RH5p3HJTZ0kyQxNOL1blnVFTDpaShitR7UMS/thwFdl48V6CAG+WQBcYEu/dfa8mKonRez88N0Ok+nEI+w==}
+  '@ag-ui/core@1.0.0':
+    resolution: {integrity: sha512-yCRhsQvb4+lmGMrDsi4TOJxqKpm/kb3H64wwL+Z90jNVrkhy17RErfzsNgybfbjNKLM0nenEDYDVJsZHJJSigQ==}
     peerDependencies:
       zod: ^3.25.18 || ^4.0.0
     peerDependenciesMeta:
@@ -1022,21 +1022,14 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  '@anthropic-ai/sdk@0.97.1':
-    resolution: {integrity: sha512-wOf7AUeJPitcVpvKO4UMu63mWH5SaVipkGd7OOQJt/G6VYGlV8D2Gp9dLxOrttDJh/9gqPqdaBwDGcBevumeAg==}
+  '@anthropic-ai/sdk@0.135.0':
+    resolution: {integrity: sha512-WWrdL57JhU5KoynpTjt9GXK6k7ud9nPw2uw/Trn+oBXh6s0KpjhAccWZm2Qxw08ARYG1UDQj5iC+JO42j1rt/g==}
     hasBin: true
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
     peerDependenciesMeta:
       zod:
         optional: true
-
-  '@aws-crypto/sha256-js@5.2.0':
-    resolution: {integrity: sha512-FFQQyu7edu4ufvIZ+OadFpHHOt+eSTBaYaki44c+akjg7qZg9oOQeLlk77F6tSYqjDAFClrHJk9tMf0HdVyOvA==}
-    engines: {node: '>=16.0.0'}
-
-  '@aws-crypto/util@5.2.0':
-    resolution: {integrity: sha512-4RkU9EsI6ZpBve5fseQlGNUWKMa1RLPQ1dnjnQoe07ldfIzcsGb5hC5W0Dm7u423KWzawlrpbjXBrXCEv9zazQ==}
 
   '@aws-sdk/client-bedrock-runtime@3.1120.0':
     resolution: {integrity: sha512-Ln7lPnXhssqTwCDW2uxyivW9BEnpt12Bx0T3F2JzwsfKF+X+LJxdC1S7F9UVrS6ShJ7sIaaezT5+nNGjpQ8iEA==}
@@ -1229,6 +1222,9 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@cfworker/json-schema@4.1.8':
+    resolution: {integrity: sha512-VwbbNDbsYFimYnp9xSdm37HwWj8EAomlWWdPB37wzxUF6CREMB5jXvJB2+/EwLiOVmbyotefzWekLWCwVhMM8Q==}
 
   '@clack/core@1.6.0':
     resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
@@ -1986,6 +1982,10 @@ packages:
   '@openrouter/sdk@0.13.20':
     resolution: {integrity: sha512-fx4o19FHgadEldfrSOgSbXAi32hCE3O708q1nxcoxYrW6fP6/WggX3o5PmnlnObzmxrqLMkZpqg188K+Twguhg==}
 
+  '@opentelemetry/api@1.10.0':
+    resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
+    engines: {node: '>=8.0.0'}
+
   '@ota-meshi/ast-token-store@0.3.0':
     resolution: {integrity: sha512-XRO0zi2NIUKq2lUk3T1ecFSld1fMWRKE6naRFGkgkdeosx7IslyUKNv5Dcb5PJTja9tHJoFu0v/7yEpAkrkrTg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
@@ -2378,10 +2378,6 @@ packages:
     resolution: {integrity: sha512-nZyWTmSpJEXl6VtWVMBJve/7x12DZu6sIX1z1a+ZMaHlQQRs9Zpu6NbTe/gmxYXVRpkjxyDYpZ5gx2IM6f/Wkw==}
     engines: {node: '>=18.0.0'}
 
-  '@smithy/is-array-buffer@2.2.0':
-    resolution: {integrity: sha512-GGP3O9QFD24uGeAXYUjwSTXARoqpZykHadOmA8G5vfJPK0/DC67qa//0qvqrJzL1xc8WQWX7/yc7fwudjPHPhA==}
-    engines: {node: '>=14.0.0'}
-
   '@smithy/node-http-handler@4.11.3':
     resolution: {integrity: sha512-2jY1tSpERfPfWqyBV2pH+iGFaghVsIJszJNsT7hxtQYhVJpWDyc0LqOWI+nXOxOAHaEfZ4PXXtp1wW1TGpHhkA==}
     engines: {node: '>=18.0.0'}
@@ -2393,14 +2389,6 @@ packages:
   '@smithy/types@4.17.2':
     resolution: {integrity: sha512-FOKpVZob9MPTn2znRzGrnsMHv7BOsKVw3XiP/cOyYLDVZ9qKp4nifIiSCuUU/fIj5Vu0UOAxCFr+qRAtG0NUkA==}
     engines: {node: '>=18.0.0'}
-
-  '@smithy/util-buffer-from@2.2.0':
-    resolution: {integrity: sha512-IJdWBbTcMQ6DA0gdNhh/BwrLkDR+ADW5Kr1aZmd4k3DIF6ezMV4R2NIAmT08wQJ3yUK82thHWmC/TnK/wpMMIA==}
-    engines: {node: '>=14.0.0'}
-
-  '@smithy/util-utf8@2.3.0':
-    resolution: {integrity: sha512-R8Rdn8Hy72KKcebgLiv8jQcQkXoLMOGGv5uI1/k0l+snqkOzQ1R0ChUBCxWMlBsFMekWjq0wRudIweFs7sKT5A==}
-    engines: {node: '>=14.0.0'}
 
   '@stablelib/base64@1.0.1':
     resolution: {integrity: sha512-1bnPQqSxSuc3Ii6MhBysoWCg58j97aUjuCSZrGSmDxNqtytIi0k8utUenAwTZN4V5mXXYGsVUI9zeBqy+jBOSQ==}
@@ -2535,109 +2523,122 @@ packages:
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
 
-  '@tanstack/ai-anthropic@0.18.2':
-    resolution: {integrity: sha512-HNGWbMMDHIzT0snAh7M3Pdgn3oLniyviOBlaZnJBrIR/zJTmCDXhH2MMxNN29bllnVgNa6dFL7KujwPwcT8rag==}
+  '@tanstack/ai-anthropic@1.2.4':
+    resolution: {integrity: sha512-4JQNcIx0sKmUbi1OgaGcoou2ilL09hky5kl+jDPAI1LKwREmfI/5igi/QqdanKsaIlahZ1bjLmwCeOw8PgbImA==}
     peerDependencies:
       '@anthropic-ai/vertex-sdk': ^0.19.0
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.11.0
     peerDependenciesMeta:
       '@anthropic-ai/vertex-sdk':
         optional: true
 
-  '@tanstack/ai-bedrock@0.3.2':
-    resolution: {integrity: sha512-8PfWDaztn8YvLxcr+7QzxoqwivedYNF/ejQwjUzi4lcc5hs5CDJEKiEFFh8krNca6T/6bakb7VJYe95F8kTlXA==}
+  '@tanstack/ai-bedrock@1.4.1':
+    resolution: {integrity: sha512-Wm4REINe3lVq3AfVqlmDXFu9X+T8wt5yg1VTwm6/tYQkpufYol+loP1bbfLbzqycr7Bs9smLOa+Px4t83cLiRQ==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@aws-sdk/client-bedrock-runtime': ^3.1057.0
+      '@aws-sdk/credential-providers': ^3.1057.0
+      '@smithy/types': ^4.14.2
+      '@tanstack/ai': ^1.7.0
+    peerDependenciesMeta:
+      '@aws-sdk/client-bedrock-runtime':
+        optional: true
+      '@aws-sdk/credential-providers':
+        optional: true
+      '@smithy/types':
+        optional: true
 
-  '@tanstack/ai-client@0.29.1':
-    resolution: {integrity: sha512-OTs7FwHI95oT0nuVOkhjU6lNGHNWFI1lokuNHDNYgffqHfdtn40sSScrzg8ADiNTKsi3r0Y0sXMEPeYQehcJfA==}
+  '@tanstack/ai-client@1.4.0':
+    resolution: {integrity: sha512-crtxLXpUEUu3NwY60UzPY+Voc7uONxdDb/ZBYKFYv48xTvhwpblgjBPBcVttFNUQRzsyyXJZ1HcrWZQ4i954HA==}
 
-  '@tanstack/ai-event-client@0.11.1':
-    resolution: {integrity: sha512-Au8hDtfk73XCtVIw9KSiGuWF5Wxl5+rIISW1NHvGNmdKiR39TeiA+/r+ryoXiJydXrkDECoe2Q3qijjUJR5O3A==}
+  '@tanstack/ai-event-client@1.2.0':
+    resolution: {integrity: sha512-TvGe2ph27AiDjqCbERQu7ots/Q1E747JO5oPigw/t3wG0H9BRGmobPQGVI7ti4hjx3dcHTzOKgBweeyzTxQqRg==}
 
-  '@tanstack/ai-gemini@0.26.3':
-    resolution: {integrity: sha512-XZtlgI+1pF3Kwy4Q4JQude+mUeSXN5zMv8rswWsjKOA2rD+MWGjLZCsTazplr6+i8vw0J4wrwvrPgxwYgFzWyg==}
+  '@tanstack/ai-gemini@1.3.1':
+    resolution: {integrity: sha512-2ooHNUVqu2fmXvIqKeS517wpdXu2X0dUNRtJAyyNs3HXMoyEIC9hC5bT0B+m7RCMZQC0qtnR9QuuupUFH3HFWw==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.10.1
 
-  '@tanstack/ai-grok@0.18.2':
-    resolution: {integrity: sha512-BSjBLJHGKhNc/SD+I39PgR8LD6HptUReOf63rdAPqOQ3IkAAdp5XWpSKpL0DJeabsuLqQPHwbFpQIku+Rbo9YA==}
+  '@tanstack/ai-grok@1.1.2':
+    resolution: {integrity: sha512-7DYvtzcaxAalLu3ZNDOdQe+hLVDvwCyUJJNK7eES59gyZbG8NtC+WCBTjHhoyc8SkQp/8uT8erCtE0UPRn2FEA==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.11.0
       google-auth-library: ^10.5.0
     peerDependenciesMeta:
       google-auth-library:
         optional: true
 
-  '@tanstack/ai-groq@0.7.2':
-    resolution: {integrity: sha512-3YCd7LNzCSX8m6uuXPK6qx+5AYeZaIxaKImq0rcxzpINFrpC+XUP2jE+CqrKj52mo1GcxOtJxV59ZwDESzFjBw==}
+  '@tanstack/ai-groq@1.0.2':
+    resolution: {integrity: sha512-ED45lWxeY4/hZ141dG2HaCtF1uiyUMzwx0wUXaeex1Dr2tqoQn5zgxYS6ilxmLJjnS7XfesO1w5cNEH20L1BqA==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.2.0
 
-  '@tanstack/ai-llmgateway@0.1.4':
-    resolution: {integrity: sha512-09nzcI7JWLqg3BjL3PN/XlzLPjzgodO4uWrUkiclXtt+YUXgCrbdWceBssZQLzinBnpw3+jG4ZgJPInsuoEPIw==}
+  '@tanstack/ai-llmgateway@1.0.2':
+    resolution: {integrity: sha512-gOq6N1FmB9QCLUKzFE5NkLVeVxdCynq2ImOvW76dt9Fov6ZjNG9uaY0fj/fMsLqKMr7rpMV1jdi50yn6SWUMNA==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.2.0
 
-  '@tanstack/ai-mistral@0.5.2':
-    resolution: {integrity: sha512-y82EyI+FSpsbtgSyX0vph3cj2GOqcai7RhlHcgvwEnG05btG/tyrsNmG+eJKJRfveLKT2Jm5mvCxxn1QHKzF9g==}
+  '@tanstack/ai-mistral@1.1.3':
+    resolution: {integrity: sha512-OtpUJxPyQSeFz0XMq5TrLUGxaRocGsdjUTeYn+DHhyq5Zhpojc80jHqQUjUtMTR0h5/hsihKv3bD0D55spt5Kg==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.7.0
       google-auth-library: ^10.5.0
     peerDependenciesMeta:
       google-auth-library:
         optional: true
 
-  '@tanstack/ai-ollama@0.10.2':
-    resolution: {integrity: sha512-4bCTsj0VHJ9Zak7yHbaT7lcfZ+xUCz2u+GeJN3K8le8Mh9cr01Wrr7ojAR74CbdQPaMqJELCYdpE+sQ/OwTEQw==}
+  '@tanstack/ai-ollama@1.1.1':
+    resolution: {integrity: sha512-mxWIZp/1p2Q4+ctbjQVAq1fkExpLpOTT1TRsQcWJM1HObc/4W12SV2b3oQfmL8BoMq61LWrj+s6Sv0JVCwxBsw==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.3.0
 
-  '@tanstack/ai-openai@0.22.2':
-    resolution: {integrity: sha512-RkYP1SwhfZNPrGzsv4kmjrr01FFQfEW/p2YuQlhnsu+YgZCrYfFYYdm3AQ5qRfHQJwHoGFLGVwUf93yCILa6Aw==}
+  '@tanstack/ai-openai@1.2.1':
+    resolution: {integrity: sha512-pponoXFabLcCgy0YROP0lscs2vtipr0ZxKxh5RLONZkDg8Azoj+QgC5XDhhxAAkwimLPs9nsyC5DAu1Z7uCBwg==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.10.1
 
-  '@tanstack/ai-openrouter@0.19.4':
-    resolution: {integrity: sha512-2mlBkDpQ/Rezq/QCxvj1Kr7m+39wMdRfj6gif4v1heR9feQcO6agh3QG6n7bs0A9jbMPS29MHQYHv9QoY5qfLQ==}
+  '@tanstack/ai-openrouter@1.1.3':
+    resolution: {integrity: sha512-/+vWGUsKE06RXX9IxRy+AROlWU5ErZEoNlUX2SAHXIX602KcHD3R4nOxx1PHZQhJy9yI25LRZhMjzxmf1NoNLw==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.10.1
 
-  '@tanstack/ai-persistence@0.5.3':
-    resolution: {integrity: sha512-EUO2dasvaesrJTAxd4Ax21ijn9+HG0jkih9qKzesbQaWtLbgJIjnpkbO9ZmlGW4wVZOSZh+bFZicyxe7XDp1uQ==}
+  '@tanstack/ai-persistence@1.2.0':
+    resolution: {integrity: sha512-ut7Sv4YkSCZKxMRVFaTVhLsWIyan3dkI0KCkiFiq3jbSLLMNniHqFKfgSEsps64WZ+qnfch4xKcJLUqr6qwF+w==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.10.1
       vitest: ^4.1.10
     peerDependenciesMeta:
       vitest:
         optional: true
 
-  '@tanstack/ai-react@0.22.3':
-    resolution: {integrity: sha512-sFgxo5KthVMF5NptNRVmuHqAeRAKzBVsX1DR+966kNI+ZSWi4KNneAAEC5M3CMJxKXul2U046FKwJphlpYUR6A==}
+  '@tanstack/ai-react@1.3.0':
+    resolution: {integrity: sha512-GBDLrX004HuvmRXBU/iSNz4XerPRg9m11dMPp8B7afsgHuXNDRn5fLr3Q1VQF0uxR/nWDvQSSGcsCDjwiAn7Bw==}
     peerDependencies:
       '@mcp-ui/client': ^7
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.10.1
       '@types/react': '>=18.0.0'
       react: '>=18.0.0'
+      react-dom: '>=18.0.0'
     peerDependenciesMeta:
       '@mcp-ui/client':
         optional: true
+      react-dom:
+        optional: true
 
-  '@tanstack/ai-utils@0.4.0':
-    resolution: {integrity: sha512-xqvAgPJkIuGk1m+jZKyb7vBTQIaBmUD9EVzlPkDWWMp80n69uwL0TnBZCVk+OwL9goTQiFy648dnBfLsiJgl6A==}
+  '@tanstack/ai-utils@1.1.0':
+    resolution: {integrity: sha512-li47v/794azVLourgteS/+jjH/ZF+cIp/3RMVA1VybtKAFiMy3ZGxREU10OzfUghMzYLdfpK2l6ahvlWxNVHug==}
 
-  '@tanstack/ai-vercel-gateway@0.2.4':
-    resolution: {integrity: sha512-YNvmEGDwN3+QPQsxLD+YTyB3K2CJ2HLt92jFzXlyDTLmkxI3rxKXjpZwSiHw5uCGiaMpqhMHoxbhqUktJHZ85g==}
+  '@tanstack/ai-vercel-gateway@1.1.3':
+    resolution: {integrity: sha512-udjfsU6kEzX0jJ9iicyj+wEHKZBoCcUc76zWFZaCdBfhjpLI1B44ktRY8a3PCDQYTzX2/kJEjgVha5Ka9BZyXg==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.10.1
 
-  '@tanstack/ai-vertex@0.2.4':
-    resolution: {integrity: sha512-IuiwaTzSZbU4vJwkh1o3dBbodH5/6x5dv4K824ENlQbSmt0Kzm7t0HtN0kEQefCXm5+WViocEIPNOiyn/jDgNw==}
+  '@tanstack/ai-vertex@1.0.1':
+    resolution: {integrity: sha512-PYsriD3VzcTh7pLMUw+x2g6vVejMXcFREb8U3hUnWPJgUHZXmkVbt0FzyVDee23lmmVmktB58gfIPtcxUOTJpw==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      '@tanstack/ai': ^1.2.0
 
-  '@tanstack/ai@0.51.0':
-    resolution: {integrity: sha512-tEaDXXF8C5daQ8ruu1vep6DktHDF3FFdnX9ivfw4zk1Hh/2L+IhoKVYlGad85Wjy7BSBhb6xzkUWyhX/b+0kyw==}
+  '@tanstack/ai@1.11.0':
+    resolution: {integrity: sha512-5RsKfASeCRWlXUDBKxWO8CpRxYOdOIuiwBGeebI1Bd1+ZhsQ2Azjwk1WcEcQW4hhXgslBovqcklJcynAg0jdiw==}
     engines: {node: '>=18'}
     peerDependencies:
       '@opentelemetry/api': '>=1.9.0'
@@ -2657,10 +2658,21 @@ packages:
   '@tanstack/form-core@1.33.6':
     resolution: {integrity: sha512-kyJN+qYVIxv4dXatQzKkay++NwEDkwS2hmZe80lRGxs4i+AbWKAucbKPndYgwSczbEoZms2VRqNeR+WnM4jucg==}
 
-  '@tanstack/openai-base@0.10.7':
-    resolution: {integrity: sha512-gLaoWFboqLw/V/QnxlOY2EfVm0Y0NuwwnsNnnDDW5KFZ9PXb+S855tVOFLRXRdse3cIyBv1ofc+gPKo7DdBnPA==}
+  '@tanstack/markdown@1.2.1':
+    resolution: {integrity: sha512-D/W8VHZe39mTGh74E5ZdmUPz9f/Gqso7ogKab3TRt3Mcto/IUGP94FTeI53hcNz1djwmo/s4hwU1og0rCPinOQ==}
     peerDependencies:
-      '@tanstack/ai': ^0.51.0
+      octane: '>=0.1.12'
+      react: '>=18'
+    peerDependenciesMeta:
+      octane:
+        optional: true
+      react:
+        optional: true
+
+  '@tanstack/openai-base@1.1.3':
+    resolution: {integrity: sha512-1OcdX9wtM7e/1HdL3IwEXmTQ/iORPwBQGtQY9yLFDx4M9wJu/q7dyPoIoigqLTbC2n5P5yuL/aemTD9UfwLrsw==}
+    peerDependencies:
+      '@tanstack/ai': ^1.10.1
 
   '@tanstack/pacer-lite@0.1.1':
     resolution: {integrity: sha512-y/xtNPNt/YeyoVxE/JCx+T7yjEzpezmbb+toK8DDD1P4m7Kzs5YR956+7OKexG3f8aXgC3rLZl7b1V+yNUSy5w==}
@@ -2789,9 +2801,6 @@ packages:
 
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
-
-  '@types/node@26.2.0':
-    resolution: {integrity: sha512-5IviulTZeRNp2vAJ514cc/HUlY5nZ9fCbq9DMyC52BrhFZACo3nI0R7qBxhQmo/d27NFe96ur/b7Wwxklda+kg==}
 
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
@@ -3881,6 +3890,9 @@ packages:
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
+  fast-json-patch@3.1.2:
+    resolution: {integrity: sha512-Dhr5mVii8hIvjkp0Xdrun9B3GlXe3j+L4Ymv8J0h3Di996xoBi8qSDQ/sqSNKZd1NEqx55ZfcseG1MphW7MkHg==}
+
   fast-json-stable-stringify@2.1.0:
     resolution: {integrity: sha512-lhd/wF+Lk98HZoTCtlVraHtfh5XYijIjalXck7saUtuanSDyLMxnHhSXEDJqHxD7msR8D0uCmqlkwjCV8xvwHw==}
 
@@ -4900,13 +4912,16 @@ packages:
     resolution: {integrity: sha512-YgBpdJHPyQ2UE5x+hlSXcnejzAvD0b22U2OuAP+8OnlJT+PjWPxtgmGqKKc+RgTM63U9gN0YzrYc71R2WT/hTA==}
     engines: {node: '>=18'}
 
-  openai@6.49.0:
-    resolution: {integrity: sha512-aYCc0C6L864eR6WSYIwQGyXriw/nIyZx0ObvhzOEVuk0zoBDpynjSbrionWI7q65B5H8jJX0DXR9snEzM6bfPg==}
+  openai@7.71.0:
+    resolution: {integrity: sha512-kvKhj1q0VhpW+hL4ABELLvOrneaWuBQ16gtj+BvjMwz7vSWneZIwoR1Dhah/eEM7wtt9UuoiD6+BoV3tJbG8CA==}
+    engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
       '@smithy/hash-node': '>=4.3.0 <5'
       '@smithy/signature-v4': '>=5.4.0 <6'
-      ws: ^8.18.0
+      google-auth-library: '>=9.15.1 <12'
+      undici: '>=5 <9'
+      ws: ^8.21.0
       zod: ^3.25 || ^4.0
     peerDependenciesMeta:
       '@aws-sdk/credential-provider-node':
@@ -4914,6 +4929,10 @@ packages:
       '@smithy/hash-node':
         optional: true
       '@smithy/signature-v4':
+        optional: true
+      google-auth-library:
+        optional: true
+      undici:
         optional: true
       ws:
         optional: true
@@ -5692,9 +5711,6 @@ packages:
   unconfig@7.5.0:
     resolution: {integrity: sha512-oi8Qy2JV4D3UQ0PsopR28CzdQ3S/5A1zwsUwp/rosSbfhJ5z7b90bIyTwi/F7hCLD4SGcZVjDzd4XoUQcEanvA==}
 
-  undici-types@8.3.0:
-    resolution: {integrity: sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ==}
-
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
@@ -6069,11 +6085,11 @@ packages:
 
 snapshots:
 
-  '@ag-ui/core@0.1.1-canary.beta.0(zod@4.4.3)':
+  '@ag-ui/core@1.0.0(zod@4.4.3)':
     optionalDependencies:
       zod: 4.4.3
 
-  '@ag-ui/core@0.1.1-canary.beta.0(zod@4.6.7)':
+  '@ag-ui/core@1.0.0(zod@4.6.7)':
     optionalDependencies:
       zod: 4.6.7
 
@@ -6094,7 +6110,7 @@ snapshots:
       react-aria-components: 1.23.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       shiki: 4.6.0
 
-  '@antfu/eslint-config@10.0.0(@eslint-react/eslint-plugin@5.30.8(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.75.0(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.13)(eslint-plugin-react-refresh@0.5.8(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))':
+  '@antfu/eslint-config@10.0.0(@eslint-react/eslint-plugin@5.30.8(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.75.0(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.13)(eslint-plugin-react-refresh@0.5.8(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))':
     dependencies:
       '@antfu/install-pkg': 2.1.0
       '@clack/prompts': 1.9.0
@@ -6104,7 +6120,7 @@ snapshots:
       '@stylistic/eslint-plugin': 5.10.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
       '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       '@typescript-eslint/parser': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
-      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
+      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
       ansis: 4.5.0
       cac: 7.1.1
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -6160,31 +6176,21 @@ snapshots:
       tinyexec: 1.3.0
       tinyglobby: 0.2.17
 
-  '@anthropic-ai/sdk@0.97.1(zod@4.4.3)':
+  '@anthropic-ai/sdk@0.135.0(zod@4.4.3)':
     dependencies:
+      '@opentelemetry/api': 1.10.0
       json-schema-to-ts: 3.1.1
       standardwebhooks: 1.0.0
     optionalDependencies:
       zod: 4.4.3
 
-  '@anthropic-ai/sdk@0.97.1(zod@4.6.7)':
+  '@anthropic-ai/sdk@0.135.0(zod@4.6.7)':
     dependencies:
+      '@opentelemetry/api': 1.10.0
       json-schema-to-ts: 3.1.1
       standardwebhooks: 1.0.0
     optionalDependencies:
       zod: 4.6.7
-
-  '@aws-crypto/sha256-js@5.2.0':
-    dependencies:
-      '@aws-crypto/util': 5.2.0
-      '@aws-sdk/types': 3.974.5
-      tslib: 2.8.1
-
-  '@aws-crypto/util@5.2.0':
-    dependencies:
-      '@aws-sdk/types': 3.974.5
-      '@smithy/util-utf8': 2.3.0
-      tslib: 2.8.1
 
   '@aws-sdk/client-bedrock-runtime@3.1120.0':
     dependencies:
@@ -6200,6 +6206,7 @@ snapshots:
       '@smithy/node-http-handler': 4.11.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/core@3.977.9':
     dependencies:
@@ -6211,6 +6218,7 @@ snapshots:
       '@smithy/types': 4.17.2
       bowser: 2.14.1
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-cognito-identity@3.972.69':
     dependencies:
@@ -6219,6 +6227,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-env@3.972.70':
     dependencies:
@@ -6227,6 +6236,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-http@3.972.72':
     dependencies:
@@ -6237,6 +6247,7 @@ snapshots:
       '@smithy/node-http-handler': 4.11.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-ini@3.973.15':
     dependencies:
@@ -6253,6 +6264,7 @@ snapshots:
       '@smithy/credential-provider-imds': 4.5.2
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-login@3.972.77':
     dependencies:
@@ -6262,6 +6274,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-node@3.972.81':
     dependencies:
@@ -6276,6 +6289,7 @@ snapshots:
       '@smithy/credential-provider-imds': 4.5.2
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-process@3.972.70':
     dependencies:
@@ -6284,6 +6298,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-sso@3.973.14':
     dependencies:
@@ -6294,6 +6309,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-provider-web-identity@3.972.76':
     dependencies:
@@ -6303,6 +6319,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/credential-providers@3.1120.0':
     dependencies:
@@ -6322,6 +6339,7 @@ snapshots:
       '@smithy/credential-provider-imds': 4.5.2
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/eventstream-handler-node@3.972.34':
     dependencies:
@@ -6329,6 +6347,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/middleware-eventstream@3.972.29':
     dependencies:
@@ -6336,6 +6355,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/middleware-websocket@3.972.52':
     dependencies:
@@ -6346,6 +6366,7 @@ snapshots:
       '@smithy/signature-v4': 5.7.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/nested-clients@3.997.44':
     dependencies:
@@ -6357,6 +6378,7 @@ snapshots:
       '@smithy/node-http-handler': 4.11.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/signature-v4-multi-region@3.996.46':
     dependencies:
@@ -6364,6 +6386,7 @@ snapshots:
       '@smithy/signature-v4': 5.7.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/token-providers@3.1116.0':
     dependencies:
@@ -6373,6 +6396,7 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/token-providers@3.1120.0':
     dependencies:
@@ -6382,18 +6406,22 @@ snapshots:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/types@3.974.5':
     dependencies:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@aws-sdk/xml-builder@3.972.40':
     dependencies:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
-  '@aws/lambda-invoke-store@0.3.0': {}
+  '@aws/lambda-invoke-store@0.3.0':
+    optional: true
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -6533,6 +6561,8 @@ snapshots:
     dependencies:
       hashery: 1.5.1
       keyv: 5.6.0
+
+  '@cfworker/json-schema@4.1.8': {}
 
   '@clack/core@1.6.0':
     dependencies:
@@ -7183,6 +7213,8 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
+  '@opentelemetry/api@1.10.0': {}
+
   '@ota-meshi/ast-token-store@0.3.0': {}
 
   '@oxc-project/types@0.160.0': {}
@@ -7475,48 +7507,40 @@ snapshots:
     dependencies:
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@smithy/credential-provider-imds@4.5.2':
     dependencies:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@smithy/fetch-http-handler@5.7.2':
     dependencies:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
-
-  '@smithy/is-array-buffer@2.2.0':
-    dependencies:
-      tslib: 2.8.1
+    optional: true
 
   '@smithy/node-http-handler@4.11.3':
     dependencies:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@smithy/signature-v4@5.7.3':
     dependencies:
       '@smithy/core': 3.33.3
       '@smithy/types': 4.17.2
       tslib: 2.8.1
+    optional: true
 
   '@smithy/types@4.17.2':
     dependencies:
       tslib: 2.8.1
-
-  '@smithy/util-buffer-from@2.2.0':
-    dependencies:
-      '@smithy/is-array-buffer': 2.2.0
-      tslib: 2.8.1
-
-  '@smithy/util-utf8@2.3.0':
-    dependencies:
-      '@smithy/util-buffer-from': 2.2.0
-      tslib: 2.8.1
+    optional: true
 
   '@stablelib/base64@1.0.1': {}
 
@@ -7640,72 +7664,77 @@ snapshots:
       postcss: 8.5.25
       tailwindcss: 4.3.5
 
-  '@tanstack/ai-anthropic@0.18.2(@tanstack/ai@0.51.0(zod@4.4.3))(zod@4.4.3)':
+  '@tanstack/ai-anthropic@1.2.4(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(zod@4.4.3)':
     dependencies:
-      '@anthropic-ai/sdk': 0.97.1(zod@4.4.3)
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
+      '@anthropic-ai/sdk': 0.135.0(zod@4.4.3)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
     transitivePeerDependencies:
       - zod
 
-  '@tanstack/ai-anthropic@0.18.2(@tanstack/ai@0.51.0(zod@4.6.7))(zod@4.6.7)':
+  '@tanstack/ai-anthropic@1.2.4(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(zod@4.6.7)':
     dependencies:
-      '@anthropic-ai/sdk': 0.97.1(zod@4.6.7)
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
+      '@anthropic-ai/sdk': 0.135.0(zod@4.6.7)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
     transitivePeerDependencies:
       - zod
 
-  '@tanstack/ai-bedrock@0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
+  '@tanstack/ai-bedrock@1.4.1(@aws-sdk/client-bedrock-runtime@3.1120.0)(@aws-sdk/credential-provider-node@3.972.81)(@aws-sdk/credential-providers@3.1120.0)(@smithy/signature-v4@5.7.3)(@smithy/types@4.17.2)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)':
     dependencies:
-      '@aws-crypto/sha256-js': 5.2.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
+    optionalDependencies:
       '@aws-sdk/client-bedrock-runtime': 3.1120.0
       '@aws-sdk/credential-providers': 3.1120.0
-      '@smithy/signature-v4': 5.7.3
       '@smithy/types': 4.17.2
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
+      - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-bedrock@0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
+  '@tanstack/ai-bedrock@1.4.1(@aws-sdk/client-bedrock-runtime@3.1120.0)(@aws-sdk/credential-provider-node@3.972.81)(@aws-sdk/credential-providers@3.1120.0)(@smithy/signature-v4@5.7.3)(@smithy/types@4.17.2)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
-      '@aws-crypto/sha256-js': 5.2.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
+    optionalDependencies:
       '@aws-sdk/client-bedrock-runtime': 3.1120.0
       '@aws-sdk/credential-providers': 3.1120.0
-      '@smithy/signature-v4': 5.7.3
       '@smithy/types': 4.17.2
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
+      - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-client@0.29.1(zod@4.4.3)':
+  '@tanstack/ai-client@1.4.0(@opentelemetry/api@1.10.0)(zod@4.4.3)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-event-client': 0.11.1
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-event-client': 1.2.0
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/store': 0.11.1
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - zod
 
-  '@tanstack/ai-event-client@0.11.1':
+  '@tanstack/ai-event-client@1.2.0':
     dependencies:
       '@tanstack/devtools-event-client': 0.4.4
 
-  '@tanstack/ai-gemini@0.26.3(@tanstack/ai@0.51.0(zod@4.4.3))(supports-color@7.2.0)':
+  '@tanstack/ai-gemini@1.3.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(supports-color@7.2.0)':
     dependencies:
       '@google/genai': 2.19.0(supports-color@7.2.0)
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
       partial-json: 0.1.7
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -7713,11 +7742,11 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@tanstack/ai-gemini@0.26.3(@tanstack/ai@0.51.0(zod@4.6.7))(supports-color@7.2.0)':
+  '@tanstack/ai-gemini@1.3.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(supports-color@7.2.0)':
     dependencies:
       '@google/genai': 2.19.0(supports-color@7.2.0)
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
       partial-json: 0.1.7
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -7725,249 +7754,279 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@tanstack/ai-grok@0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.1)(zod@4.4.3)':
+  '@tanstack/ai-grok@1.1.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
     optionalDependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-grok@0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.1)(zod@4.6.7)':
+  '@tanstack/ai-grok@1.1.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
     optionalDependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-groq@0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
+  '@tanstack/ai-groq@1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-groq@0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
+  '@tanstack/ai-groq@1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-llmgateway@0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
+  '@tanstack/ai-llmgateway@1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-llmgateway@0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
+  '@tanstack/ai-llmgateway@1.0.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-mistral@0.5.2(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))':
+  '@tanstack/ai-mistral@1.1.3(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))':
     dependencies:
       '@mistralai/mistralai': 2.2.0
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
     optionalDependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@tanstack/ai-mistral@0.5.2(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))':
+  '@tanstack/ai-mistral@1.1.3(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))':
     dependencies:
       '@mistralai/mistralai': 2.2.0
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
     optionalDependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@tanstack/ai-ollama@0.10.2(@tanstack/ai@0.51.0(zod@4.4.3))':
+  '@tanstack/ai-ollama@1.1.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
       ollama: 0.6.3
 
-  '@tanstack/ai-ollama@0.10.2(@tanstack/ai@0.51.0(zod@4.6.7))':
+  '@tanstack/ai-ollama@1.1.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
       ollama: 0.6.3
 
-  '@tanstack/ai-openai@0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
+  '@tanstack/ai-openai@1.2.1(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-openai@0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
+  '@tanstack/ai-openai@1.2.1(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-openrouter@0.19.4(@tanstack/ai@0.51.0(zod@4.4.3))':
+  '@tanstack/ai-openrouter@1.1.3(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))':
     dependencies:
       '@openrouter/sdk': 0.13.20
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
 
-  '@tanstack/ai-openrouter@0.19.4(@tanstack/ai@0.51.0(zod@4.6.7))':
+  '@tanstack/ai-openrouter@1.1.3(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))':
     dependencies:
       '@openrouter/sdk': 0.13.20
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
 
-  '@tanstack/ai-persistence@0.5.3(@tanstack/ai@0.51.0(zod@4.4.3))(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))':
+  '@tanstack/ai-persistence@1.2.0(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
     optionalDependencies:
-      vitest: 4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
 
-  '@tanstack/ai-persistence@0.5.3(@tanstack/ai@0.51.0(zod@4.6.7))(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))':
+  '@tanstack/ai-persistence@1.2.0(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
     optionalDependencies:
-      vitest: 4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
 
-  '@tanstack/ai-react@0.22.3(@tanstack/ai@0.51.0(zod@4.4.3))(@types/react@19.3.3)(react@19.3.1)(zod@4.4.3)':
+  '@tanstack/ai-react@1.3.0(@opentelemetry/api@1.10.0)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.4.3)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-client': 0.29.1(zod@4.4.3)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-client': 1.4.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/markdown': 1.2.1(react@19.3.1)
       '@types/react': 19.3.3
       react: 19.3.1
+    optionalDependencies:
+      react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@opentelemetry/api'
+      - octane
       - zod
 
-  '@tanstack/ai-utils@0.4.0': {}
+  '@tanstack/ai-utils@1.1.0': {}
 
-  '@tanstack/ai-vercel-gateway@0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
+  '@tanstack/ai-vercel-gateway@1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-vercel-gateway@0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
+  '@tanstack/ai-vercel-gateway@1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
+      '@tanstack/openai-base': 1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/ai-vertex@0.2.4(@tanstack/ai@0.51.0(zod@4.4.3))(supports-color@7.2.0)':
+  '@tanstack/ai-vertex@1.0.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(supports-color@7.2.0)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-gemini': 0.26.3(@tanstack/ai@0.51.0(zod@4.4.3))(supports-color@7.2.0)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-gemini': 1.3.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
       - bufferutil
       - supports-color
       - utf-8-validate
 
-  '@tanstack/ai-vertex@0.2.4(@tanstack/ai@0.51.0(zod@4.6.7))(supports-color@7.2.0)':
+  '@tanstack/ai-vertex@1.0.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(supports-color@7.2.0)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-gemini': 0.26.3(@tanstack/ai@0.51.0(zod@4.6.7))(supports-color@7.2.0)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-gemini': 1.3.1(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
       - bufferutil
       - supports-color
       - utf-8-validate
 
-  '@tanstack/ai@0.51.0(zod@4.4.3)':
+  '@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)':
     dependencies:
-      '@ag-ui/core': 0.1.1-canary.beta.0(zod@4.4.3)
+      '@ag-ui/core': 1.0.0(zod@4.4.3)
+      '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
-      '@tanstack/ai-event-client': 0.11.1
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai-event-client': 1.2.0
+      '@tanstack/ai-utils': 1.1.0
+      fast-json-patch: 3.1.2
       partial-json: 0.1.7
+    optionalDependencies:
+      '@opentelemetry/api': 1.10.0
     transitivePeerDependencies:
       - zod
 
-  '@tanstack/ai@0.51.0(zod@4.6.7)':
+  '@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)':
     dependencies:
-      '@ag-ui/core': 0.1.1-canary.beta.0(zod@4.6.7)
+      '@ag-ui/core': 1.0.0(zod@4.6.7)
+      '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
-      '@tanstack/ai-event-client': 0.11.1
-      '@tanstack/ai-utils': 0.4.0
+      '@tanstack/ai-event-client': 1.2.0
+      '@tanstack/ai-utils': 1.1.0
+      fast-json-patch: 3.1.2
       partial-json: 0.1.7
+    optionalDependencies:
+      '@opentelemetry/api': 1.10.0
     transitivePeerDependencies:
       - zod
 
@@ -7981,27 +8040,35 @@ snapshots:
       '@tanstack/pacer-lite': 0.1.1
       '@tanstack/store': 0.11.1
 
-  '@tanstack/openai-base@0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
+  '@tanstack/markdown@1.2.1(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
+
+  '@tanstack/openai-base@1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/ai-utils': 0.4.0
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.4.3)
+      '@tanstack/ai-utils': 1.1.0
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
-  '@tanstack/openai-base@0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
+  '@tanstack/openai-base@1.1.3(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
-      '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/ai-utils': 0.4.0
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
+      '@tanstack/ai': 1.11.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@tanstack/ai-utils': 1.1.0
+      openai: 7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - '@smithy/signature-v4'
+      - google-auth-library
+      - undici
       - ws
       - zod
 
@@ -8121,10 +8188,6 @@ snapshots:
   '@types/mdx@2.0.14': {}
 
   '@types/ms@2.1.0': {}
-
-  '@types/node@26.2.0':
-    dependencies:
-      undici-types: 8.3.0
 
   '@types/node@26.6.11':
     dependencies:
@@ -8306,7 +8369,7 @@ snapshots:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)
 
-  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))':
+  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))':
     dependencies:
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/utils': 8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
@@ -8314,7 +8377,7 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       typescript: 6.0.3
-      vitest: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -8512,7 +8575,8 @@ snapshots:
 
   boolbase@1.0.0: {}
 
-  bowser@2.14.1: {}
+  bowser@2.14.1:
+    optional: true
 
   brace-expansion@5.1.2:
     dependencies:
@@ -9365,6 +9429,8 @@ snapshots:
 
   fast-deep-equal@3.1.3: {}
 
+  fast-json-patch@3.1.2: {}
+
   fast-json-stable-stringify@2.1.0: {}
 
   fast-levenshtein@2.0.6: {}
@@ -9431,7 +9497,7 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  fumadocs-core@16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7):
+  fumadocs-core@16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7):
     dependencies:
       '@fumari/image-size': 0.1.1
       acorn: 8.19.0
@@ -9460,14 +9526,14 @@ snapshots:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       '@types/react': 19.3.3
-      next: 16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
 
-  fumadocs-mdx@15.6.6(@oxc-project/types@0.160.0)(@types/mdast@4.0.4)(@types/mdx@2.0.14)(@types/react@19.3.3)(fumadocs-core@16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7))(mdast-util-directive@3.1.0(supports-color@7.2.0))(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)):
+  fumadocs-mdx@15.6.6(@oxc-project/types@0.160.0)(@types/mdast@4.0.4)(@types/mdx@2.0.14)(@types/react@19.3.3)(fumadocs-core@16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7))(mdast-util-directive@3.1.0(supports-color@7.2.0))(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(rolldown@1.3.4)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)):
     dependencies:
       '@fumari/oxc-wasm': 0.1.0(@oxc-project/types@0.160.0)
       '@mdx-js/mdx': 3.1.1(supports-color@7.2.0)
@@ -9475,7 +9541,7 @@ snapshots:
       chokidar: 6.0.0
       esbuild: 0.28.2
       estree-util-value-to-estree: 3.5.0
-      fumadocs-core: 16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7)
+      fumadocs-core: 16.20.0(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7)
       github-slugger: 2.0.0
       magic-string: 1.4.5
       mdast-util-mdx: 3.0.0(supports-color@7.2.0)
@@ -9493,7 +9559,7 @@ snapshots:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.3
       mdast-util-directive: 3.1.0(supports-color@7.2.0)
-      next: 16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       rolldown: 1.3.4
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)
@@ -10601,7 +10667,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.5.0(@babel/core@7.29.7(supports-color@7.2.0))(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.0
       '@next/safe-image-optimization': 0.0.5
@@ -10621,6 +10687,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.5.0
       '@next/swc-win32-arm64-msvc': 16.5.0
       '@next/swc-win32-x64-msvc': 16.5.0
+      '@opentelemetry/api': 1.10.0
       sharp: 0.35.6(@types/node@26.6.11)
     transitivePeerDependencies:
       - '@babel/core'
@@ -10686,17 +10753,21 @@ snapshots:
       is-inside-container: 1.0.0
       wsl-utils: 0.1.0
 
-  openai@6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3):
+  openai@7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.4.3):
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.81
       '@smithy/signature-v4': 5.7.3
+      google-auth-library: 10.9.1(supports-color@7.2.0)
+      undici: 8.14.1
       ws: 8.23.1
       zod: 4.4.3
 
-  openai@6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7):
+  openai@7.71.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1(supports-color@7.2.0))(undici@8.14.1)(ws@8.23.1)(zod@4.6.7):
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.81
       '@smithy/signature-v4': 5.7.3
+      google-auth-library: 10.9.1(supports-color@7.2.0)
+      undici: 8.14.1
       ws: 8.23.1
       zod: 4.6.7
 
@@ -10833,7 +10904,7 @@ snapshots:
       '@protobufjs/path': 1.1.2
       '@protobufjs/pool': 1.1.0
       '@protobufjs/utf8': 1.1.2
-      '@types/node': 26.2.0
+      '@types/node': 26.6.11
       long: 5.3.2
 
   publint@0.3.25:
@@ -11572,8 +11643,6 @@ snapshots:
       quansync: 1.0.0
       unconfig-core: 7.5.0
 
-  undici-types@8.3.0: {}
-
   undici-types@8.9.0: {}
 
   undici@8.14.1: {}
@@ -11731,7 +11800,7 @@ snapshots:
       tsx: 4.23.15
       yaml: 2.9.0
 
-  vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)):
+  vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.12
       '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
@@ -11754,13 +11823,14 @@ snapshots:
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
+      '@opentelemetry/api': 1.10.0
       '@types/node': 26.6.11
       jsdom: 31.0.1
     transitivePeerDependencies:
       - msw
     optional: true
 
-  vitest@5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)):
+  vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0))
@@ -11777,6 +11847,7 @@ snapshots:
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)
       why-is-node-running: 3.2.1
     optionalDependencies:
+      '@opentelemetry/api': 1.10.0
       '@types/node': 26.6.11
       jsdom: 31.0.1
     transitivePeerDependencies:

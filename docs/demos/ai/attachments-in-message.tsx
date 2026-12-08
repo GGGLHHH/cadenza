@@ -31,7 +31,7 @@ const history: UIMessage[] = [
 
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(echo()))
-  const chat = useChat({ fetcher, initialMessages: history })
+  const chat = useChat({ threadId: 'docs-attachments-in-message', fetcher, initialMessages: history })
   return <ChatShell chat={chat} />
 }
 

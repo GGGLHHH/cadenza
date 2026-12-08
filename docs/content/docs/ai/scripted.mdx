@@ -23,7 +23,7 @@ const [fetcher] = useState(() => scripted(() => [
   text('Ravel opens; La Mer follows; interval after La Mer.'),
   usage({ inputTokens: 412, outputTokens: 96 }),
 ]))
-const chat = useChat({ fetcher })
+const chat = useChat({ fetcher, threadId: 'demo' })
 ```
 
 `./mock` 是独立子入口，只依赖 `@tanstack/ai/client`——进浏览器包不会带上任何 provider adapter。
@@ -70,7 +70,7 @@ export function mockFetcher(script: Script, options: ScriptedOptions = {}): Chat
 | 构造器 | 发出的事件 | 说明 |
 | --- | --- | --- |
 | `text(content, { chunk?, pace? })` | `TEXT_MESSAGE_START`（首个）+ `TEXT_MESSAGE_CONTENT` × n | 同一轮里多个 `text` 共享一条 assistant 消息；`TEXT_MESSAGE_END` 在整轮结束时补 |
-| `reasoning(content, { chunk?, pace?, signature? })` | `STEP_STARTED` + `REASONING_START / MESSAGE_START / MESSAGE_CONTENT × n / MESSAGE_END / END` | 每个块独立 step id，连续两个落成两个 `ThinkingPart`；`signature` 经 `STEP_FINISHED` 附上 |
+| `reasoning(content, { chunk?, pace?, signature? })` | `REASONING_START / MESSAGE_START / MESSAGE_CONTENT × n / MESSAGE_END / END` | 每个块独立的 reasoning id，连续两个落成两个 `ThinkingPart`；`signature` 作为 `REASONING_ENCRYPTED_VALUE` 跟在 `MESSAGE_END` 后面 |
 | `tool(name, input, { output?, error?, argsChunk?, approval?, client?, providerExecuted?, metadata?, toolCallId? })` | `TOOL_CALL_START / ARGS / END`，随后 `TOOL_CALL_RESULT` | `argsChunk` 把参数 JSON 分片；`error` 让结果带 `state: 'output-error'`；`approval` / `client` 不发结果，本轮收在中断上；`providerExecuted` 写进 `metadata` |
 | `tool.result(toolCallId, output, { error? })` | `TOOL_CALL_RESULT` | 给上一轮停在中断上的调用补结果 |
 | `custom(name, value)` | `CUSTOM` | `useChat({ onCustomEvent })` 收到 |
@@ -117,7 +117,7 @@ const fetcher = scripted(sequence([
     ? [tool.result('call-1', { moved: true }), text('Moved.')]
     : [text('Left alone.')]),
 ]), { toolCallId: () => 'call-1' })
-const chat = useChat({ fetcher, tools: [move] })
+const chat = useChat({ fetcher, threadId: 'demo', tools: [move] })
 ```
 
 脚本也可以直接返回一个 `Response`，客户端按真实响应处理。`byokMissing('openai')` 造的就是
@@ -148,7 +148,7 @@ it('streams text, reasoning and a tool call into parts', async () => {
     text('Done.'),
     usage({ inputTokens: 12, outputTokens: 3 }),
   ], { pace: 'instant' })
-  const client = new ChatClient({ fetcher })
+  const client = new ChatClient({ fetcher, threadId: 'test' })
   client.attach()
   await client.sendMessage('hi')
   await settle(client)

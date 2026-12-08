@@ -26,7 +26,7 @@ function Body(): ReactElement {
     text(REPLIES.plan),
     usage({ inputTokens: 412 + 140 * ctx.turn, outputTokens: 96 }),
   ]))
-  const chat = useChat({ fetcher, onChunk: tracker.onChunk, onFinish: tracker.onFinish })
+  const chat = useChat({ threadId: 'docs-usage', fetcher, onChunk: tracker.onChunk, onFinish: tracker.onFinish })
   return (
     <div className="flex flex-col gap-2">
       <p aria-live="polite" className="text-xs text-muted-foreground">

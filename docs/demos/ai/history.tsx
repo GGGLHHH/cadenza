@@ -29,7 +29,7 @@ const INITIAL = HISTORY.slice(-PAGE)
 
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(echo()))
-  const chat = useChat({ fetcher, initialMessages: INITIAL })
+  const chat = useChat({ threadId: 'docs-history', fetcher, initialMessages: INITIAL })
   // Index of the oldest loaded row in HISTORY; 0 means the whole thread is in.
   const [cursor, setCursor] = useState(HISTORY.length - PAGE)
   const exhausted = cursor === 0

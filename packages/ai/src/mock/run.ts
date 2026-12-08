@@ -249,17 +249,16 @@ async function* run(ctx: ScriptContext, steps: Iterable<Step> | AsyncIterable<St
         break
       }
       case 'reasoning': {
-        // One step id per block so consecutive blocks land in separate ThinkingParts.
+        // One reasoning id per block so consecutive blocks land in separate ThinkingParts.
         const stepId = generateMessageId()
-        yield { type: EventType.STEP_STARTED, stepName: stepId }
         yield { type: EventType.REASONING_START, messageId: stepId }
         yield { type: EventType.REASONING_MESSAGE_START, messageId: stepId, role: 'reasoning' }
         for await (const delta of deltas(step.content, step.chunk, step.pace))
           yield { type: EventType.REASONING_MESSAGE_CONTENT, messageId: stepId, delta }
         yield { type: EventType.REASONING_MESSAGE_END, messageId: stepId }
-        yield { type: EventType.REASONING_END, messageId: stepId }
         if (step.signature !== undefined)
-          yield { type: EventType.STEP_FINISHED, stepName: stepId, signature: step.signature }
+          yield { type: EventType.REASONING_ENCRYPTED_VALUE, subtype: 'message', entityId: stepId, encryptedValue: step.signature }
+        yield { type: EventType.REASONING_END, messageId: stepId }
         break
       }
       case 'tool': {

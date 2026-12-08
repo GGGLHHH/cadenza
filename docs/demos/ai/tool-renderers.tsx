@@ -51,7 +51,7 @@ function Body(): ReactElement {
     tool('lookup_hall', { city: 'Paris' }, { output: { hall: 'Philharmonie de Paris', seats: 2400 } }),
     text('Downbeat at 19:30 at the Philharmonie.'),
   ]))
-  const chat = useChat({ fetcher, tools: [getTime] })
+  const chat = useChat({ threadId: 'docs-tool-renderers', fetcher, tools: [getTime] })
   return (
     <PartRenderersProvider renderers={renderers}>
       <ChatShell chat={chat} empty="Ask when and where the concert is." />

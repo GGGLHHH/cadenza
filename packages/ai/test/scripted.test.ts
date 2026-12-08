@@ -20,7 +20,7 @@ describe('scripted transport', () => {
   it('streams text, reasoning and a tool call into parts, then finishes with usage', async () => {
     const fetcher = scripted(() => [reasoning('Think.'), tool('get_time', { tz: 'UTC' }, { output: { iso: '2026-08-28' } }), text('Done.'), usage({ inputTokens: 12, outputTokens: 3 })], { pace: 'instant' })
     const chunks: StreamChunk[] = []
-    const client = new ChatClient({ fetcher, onChunk: c => chunks.push(c) })
+    const client = new ChatClient({ threadId: 'thread-1', fetcher, onChunk: c => chunks.push(c) })
     client.attach()
     await client.sendMessage('hi')
     await settle(client)
@@ -53,7 +53,7 @@ describe('scripted transport', () => {
       ),
     ], { pace: 'instant' })
     const chunks: StreamChunk[] = []
-    const client = new ChatClient({ fetcher, onChunk: c => chunks.push(c) })
+    const client = new ChatClient({ threadId: 'thread-1', fetcher, onChunk: c => chunks.push(c) })
     client.attach()
     await client.sendMessage('hi')
     await settle(client)
@@ -76,7 +76,7 @@ describe('scripted transport', () => {
     const body = await (raw as Response).text()
     expect(body.startsWith('data: {')).toBe(true)
     expect((body.match(/"type":"TOOL_CALL_ARGS"/g) ?? []).length).toBeGreaterThan(1)
-    const client = new ChatClient({ fetcher: scripted(() => [reasoning('Think.'), tool('get_time', { tz: 'UTC' }, { output: { iso: '2026-08-28' } }), text('Done.')], { pace: 'instant', sse: true }) })
+    const client = new ChatClient({ threadId: 'thread-1', fetcher: scripted(() => [reasoning('Think.'), tool('get_time', { tz: 'UTC' }, { output: { iso: '2026-08-28' } }), text('Done.')], { pace: 'instant', sse: true }) })
     client.attach()
     await client.sendMessage('hi')
     await settle(client)
@@ -92,7 +92,7 @@ describe('scripted transport', () => {
 
   it('keeps consecutive reasoning blocks in separate thinking parts', async () => {
     const fetcher = scripted(() => [reasoning('One.', { signature: 'sig-1' }), reasoning('Two.')], { pace: 'instant' })
-    const client = new ChatClient({ fetcher })
+    const client = new ChatClient({ threadId: 'thread-1', fetcher })
     client.attach()
     await client.sendMessage('hi')
     await settle(client)
@@ -110,7 +110,7 @@ describe('scripted transport', () => {
     // Binding to a typed `tool-approval` interrupt needs the same tool registered
     // client-side with the scripted transport's permissive input schema.
     const move = toolDefinition({ name: 'move', description: 'Move the meeting', inputSchema: { type: 'object', additionalProperties: true }, needsApproval: true })
-    const client = new ChatClient({ fetcher, tools: [move] })
+    const client = new ChatClient({ threadId: 'thread-1', fetcher, tools: [move] })
     client.attach()
     await client.sendMessage('move it')
     await settle(client)
@@ -128,7 +128,7 @@ describe('scripted transport', () => {
 
   it('stops yielding once the signal aborts', async () => {
     const fetcher = scripted(() => [text('a '.repeat(500), { chunk: 'word' })], { pace: 5 })
-    const client = new ChatClient({ fetcher })
+    const client = new ChatClient({ threadId: 'thread-1', fetcher })
     client.attach()
     const send = client.sendMessage('go')
     await new Promise(r => setTimeout(r, 30))
@@ -147,7 +147,7 @@ describe('scripted transport', () => {
       if (p)
         requests.push(p.provider)
     })
-    const client = new ChatClient({ fetcher: scripted(() => byokMissing('openai')), byok, byokProvider: () => 'openai' })
+    const client = new ChatClient({ threadId: 'thread-1', fetcher: scripted(() => byokMissing('openai')), byok, byokProvider: () => 'openai' })
     client.attach()
     await client.sendMessage('hi').catch(() => {})
     await settle(client)

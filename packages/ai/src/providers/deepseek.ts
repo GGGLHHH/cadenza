@@ -41,10 +41,24 @@ function asFunctionCall(event: Record<string, unknown>): Record<string, unknown>
   return { ...event, item: { type: 'function_call', id: item.id, call_id: item.id, name: SEARCH_TOOL, arguments: JSON.stringify(item.action ?? {}) } }
 }
 
+/**
+ * The same rewrite for the `output` list a `response.*` event carries. Since
+ * 1.0 the base reads `web_search_call` items there as well and reports each as
+ * a search of its own, so one left in place shows up twice: once from the item
+ * events above, once from the summary.
+ */
+function withRewrittenOutput(event: Record<string, unknown>): Record<string, unknown> {
+  const response = event.response as { output?: unknown } | undefined
+  if (!Array.isArray(response?.output))
+    return event
+  const output = response.output.map((item: unknown) => asFunctionCall({ item }).item)
+  return { ...event, response: { ...response, output } }
+}
+
 async function* rewriteSearchCalls(stream: AsyncIterable<unknown>): AsyncIterable<unknown> {
   for await (const event of stream) {
     const raw = event as Record<string, unknown>
-    yield raw.type === 'response.output_item.added' || raw.type === 'response.output_item.done' ? asFunctionCall(raw) : raw
+    yield raw.type === 'response.output_item.added' || raw.type === 'response.output_item.done' ? asFunctionCall(raw) : withRewrittenOutput(raw)
   }
 }
 
@@ -140,8 +154,8 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
   override async* chatStream(options: TextOptions): AsyncGenerator<AdapterYieldChunk> {
     const searches = new Set<string>()
     for await (const chunk of super.chatStream(options)) {
-      const event = chunk as { type: string, toolName?: string, toolCallId?: string, input?: unknown, metadata?: Record<string, unknown> }
-      if (event.type === EventType.TOOL_CALL_START && event.toolName === SEARCH_TOOL && event.toolCallId !== undefined) {
+      const event = chunk as { type: string, toolCallName?: string, toolCallId?: string, input?: unknown, metadata?: Record<string, unknown> }
+      if (event.type === EventType.TOOL_CALL_START && event.toolCallName === SEARCH_TOOL && event.toolCallId !== undefined) {
         searches.add(event.toolCallId)
         yield { ...chunk, metadata: { ...event.metadata, providerExecuted: true } }
         continue
@@ -165,70 +179,92 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
   }
 
   /**
-   * Rebuild one assistant turn the way DeepSeek wants to read it back.
+   * Lay a history out the way DeepSeek wants to read it back, one assistant
+   * turn at a time: `[assistant message, calls, outputs, searches]`.
    *
-   * Two things have to be true at once, both measured against the live API on
-   * 2026-08-30 rather than reasoned about:
+   * Three things have to be true at once. All three were measured against the
+   * live API on 2026-08-30 rather than reasoned about:
    *
    * 1. **Every `function_call` must sit next to its `function_call_output`.**
-   *    The base emits an assistant message as `[...function_call, message]`
-   *    while the outputs arrive as the *next* messages, so a turn that called a
-   *    tool and then answered replays as `function_call → message →
-   *    function_call_output`. DeepSeek documents `function_call` as "merged into
-   *    the adjacent assistant message": the call is folded into the message
-   *    behind it, that turn closes, and the output left over pairs with nothing
-   *    — `400 No tool output found for tool call <call_id>` on the user's next
+   *    DeepSeek documents `function_call` as "merged into the adjacent assistant
+   *    message": a call followed by a message is folded into it, that turn
+   *    closes, and the output left over pairs with nothing —
+   *    `400 No tool output found for tool call <call_id>` on the user's next
    *    question, every time the previous one used a tool. A `web_search_call`
-   *    between the two breaks it in exactly the same way.
+   *    between the two breaks it in exactly the same way. So the turn's text
+   *    goes first, as one message, then the calls, then their outputs.
    * 2. **A built-in search must go back as the `web_search_call` it was.** We
    *    rewrite those items into `function_call`s on the way in, because that is
    *    the only signal that keeps the client's text segments apart (see
    *    `asFunctionCall`) — but the rewrite must not reach the wire. DeepSeek
    *    "automatically restores the search results" for a `web_search_call`
    *    passed back as-is; hand it the rewritten `function_call` instead and the
-   *    results are gone, so the model searches again on every follow-up.
+   *    results are gone, so the model searches again on every follow-up. The
+   *    search items carry no output of their own, so their
+   *    `function_call_output` is dropped. A search whose action no longer
+   *    parses simply stays a plain function call: accepted too, only costing
+   *    the re-search.
+   * 3. **Nothing else goes back.** No reasoning items, no item ids on messages.
    *
-   * Hence the order `[assistant message, calls, outputs, searches]`. The search
-   * items carry no output of their own, so their own `function_call_output` is
-   * dropped. A search whose action no longer parses simply stays a plain
-   * function call: accepted too, only costing the re-search.
+   * The base's own conversion is not used for assistant turns. Since 1.0 it
+   * follows a turn step by step (call, output, then the text), replays
+   * reasoning, and leaves a provider-executed call out while keeping its
+   * output — each a shape DeepSeek was never sent. `deepseek-replay.test.ts`
+   * pins the layout; it is the one the 0.x adapter produced.
    */
   protected override convertMessagesToInput(messages: Array<ModelMessage>): ReturnType<OpenAICompatibleResponsesAdapter<string>['convertMessagesToInput']> {
     const searches = restorableSearches(messages)
-    const input = super.convertMessagesToInput(messages) as unknown as Item[]
     const output: Item[] = []
-    for (let i = 0; i < input.length;) {
-      if (input[i].type !== 'function_call') {
-        output.push(input[i])
-        i += 1
+    let turn: { text: string, calls: Item[], outputs: Item[], restored: Item[] } | undefined
+    const flush = (): void => {
+      if (turn === undefined)
+        return
+      if (turn.text !== '')
+        output.push({ type: 'message', role: 'assistant', content: turn.text })
+      output.push(...turn.calls, ...turn.outputs, ...turn.restored)
+      turn = undefined
+    }
+    for (const message of messages) {
+      if (message.role === 'assistant') {
+        turn ??= { text: '', calls: [], outputs: [], restored: [] }
+        for (const toolCall of message.toolCalls ?? []) {
+          const search = searches.get(toolCall.id)
+          if (search !== undefined) {
+            turn.restored.push(search)
+            continue
+          }
+          const raw: unknown = toolCall.function.arguments
+          const itemId = (toolCall.metadata as { itemId?: unknown } | undefined)?.itemId
+          turn.calls.push({
+            type: 'function_call',
+            call_id: toolCall.id,
+            ...(typeof itemId === 'string' && { id: itemId }),
+            name: toolCall.function.name,
+            arguments: typeof raw === 'string' ? raw : JSON.stringify(raw),
+          })
+        }
+        turn.text += this.extractTextContent(message.content)
         continue
       }
-      const calls: Item[] = []
-      const restored: Item[] = []
-      let end = i
-      while (end < input.length && input[end].type === 'function_call') {
-        const search = searches.get(String(input[end].call_id))
-        if (search === undefined)
-          calls.push(input[end])
-        else
-          restored.push(search)
-        end += 1
+      if (message.role === 'tool') {
+        if (message.toolCallId !== undefined && searches.has(message.toolCallId))
+          continue
+        const content: unknown = message.content
+        turn ??= { text: '', calls: [], outputs: [], restored: [] }
+        turn.outputs.push({
+          type: 'function_call_output',
+          call_id: message.toolCallId ?? '',
+          output: Array.isArray(message.content)
+            ? message.content.map(part => this.convertContentPartToInput(part))
+            : typeof content === 'string' ? content : JSON.stringify(content),
+        })
+        continue
       }
-      const next: Item | undefined = input[end]
-      const message = next?.type === 'message' && next.role === 'assistant' ? next : undefined
-      if (message !== undefined)
-        end += 1
-      const outputs: Item[] = []
-      while (end < input.length && input[end].type === 'function_call_output') {
-        if (!searches.has(String(input[end].call_id)))
-          outputs.push(input[end])
-        end += 1
-      }
-      if (message !== undefined)
-        output.push(message)
-      output.push(...calls, ...outputs, ...restored)
-      i = end
+      flush()
+      // A user message has nothing DeepSeek-specific in it: the base converts its parts.
+      output.push(...super.convertMessagesToInput([message]) as unknown as Item[])
     }
+    flush()
     return output as unknown as ReturnType<OpenAICompatibleResponsesAdapter<string>['convertMessagesToInput']>
   }
 

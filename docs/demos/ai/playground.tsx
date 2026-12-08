@@ -83,6 +83,8 @@ function Chat({ anchorTurns, byok, catalog, className, resumeRef, threadId }: { 
   const lastAudioRef = useRef<string>(null)
   const transcription = useTranscription({
     connection: dictation,
+    // Generation hooks need a thread id too; a suffix keeps their runs apart from the chat's.
+    threadId: `${threadId}:dictation`,
     byok,
     byokProvider: () => 'openai',
     // Each recording appends to whatever is already typed.
@@ -94,6 +96,7 @@ function Chat({ anchorTurns, byok, catalog, className, resumeRef, threadId }: { 
   // if that fails, fall back to the first message so the row is not blank forever.
   const summary = useSummarize({
     connection: titling,
+    threadId: `${threadId}:title`,
     // `body` lands in the request's `forwardedProps`, so the title route picks
     // this thread's provider / model — without it the route would fall back to a
     // provider the user never chose and prompt for its key after every reply.

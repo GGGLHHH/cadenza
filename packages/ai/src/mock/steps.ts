@@ -29,7 +29,7 @@ export type Step
 
 /** Assistant text. Several `text` steps in one run share a single assistant message. */
 export const text = (content: string, o: Omit<Extract<Step, { kind: 'text' }>, 'kind' | 'content'> = {}): Step => ({ kind: 'text', content, ...o })
-/** A thinking block; `signature` is attached via `STEP_FINISHED` the way the engine does it. */
+/** A thinking block; `signature` follows it as a `REASONING_ENCRYPTED_VALUE` event, the way the adapters send it. */
 export const reasoning = (content: string, o: Omit<Extract<Step, { kind: 'reasoning' }>, 'kind' | 'content'> = {}): Step => ({ kind: 'reasoning', content, ...o })
 /**
  * A tool call. Without `approval` / `client` the result follows immediately;

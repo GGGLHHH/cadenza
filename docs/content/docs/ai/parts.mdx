@@ -62,8 +62,8 @@ TranscriptParts               按 part.type 分发；注册表命中的类型用
 └─ Sources                    末尾；sourcesOf(message) 非空时
 ```
 
-`tool-result` 与 `ui-resource` 两种 part 没有内置部件：前者已经并进对应的 `ToolCallCard`，
-后者只有注册了 `renderers.uiResource` 才渲染。
+四种 part 没有内置部件：`tool-result` 已经并进对应的 `ToolCallCard`；`ui-resource`、`activity`、`subagent`
+只有注册了对应的渲染器（`renderers.uiResource` / `activity` / `subagent`）才渲染。
 
 ## 推理
 
@@ -131,7 +131,7 @@ TranscriptParts               按 part.type 分发；注册表命中的类型用
 什么都还解析不出时是 `{}`；顶层的 `null` 当作没给——模型常把想省略的可选参数写成 `null`，而解构默认值
 只对 `undefined` 生效。泛型收你的参数形状：`const { tz } = toolInput<{ tz: string }>(part)`。
 按工具名注册了渲染器的调用**不参与[分组](#分组)**，一条一行平铺。其他键——`text`、`thinking`、`toolResult`、`image` / `audio` / `video` / `document`、
-`structuredOutput`、`uiResource`——各收自己的 part（以及 `text` / 媒体的 `message`、`thinking` 的 `complete`、
+`structuredOutput`、`uiResource`、`activity`、`subagent`——各收自己的 part（以及 `text` / 媒体的 `message`、`thinking` 的 `complete`、
 `text` 的 `streaming`）。`definePartRenderers()` 只是带类型检查的恒等函数，让注册表可以写在组件外面。
 
 两条合并规则都是**与上层合并**：`labels` 只写要改的键；`renderers` 同样，`toolCall` 再按工具名合并一层。`usePartRenderers()` 返回 `{ renderers, labels }`，
@@ -156,10 +156,8 @@ part 进入 `approval-requested`，`useChat().interrupts` 里出现一条 `kind:
 - **要编辑参数就得自定义渲染器**（demo 就是）：默认卡片只有两个按钮；自定义卡片从
   `interrupt.originalArgs` 取原参数，把改好的对象交给 `ApprovalApprove editedArgs`。
 
-没有活中断的 `approval-requested` part（恢复的历史）走另一条路：`part.approval` 在且
-`TranscriptProvider` 传了 `addToolApprovalResponse`，就渲染一对普通按钮调
-`addToolApprovalResponse({ id: part.approval.id, approved })`——这对按钮同样是 `data-slot="approval-actions"`，
-但没有 `data-approved` / `data-denied`。
+没有活中断的 `approval-requested` part（刷新后恢复的历史）不渲染按钮：TanStack AI 1.0 起只有绑定着中断的审批
+才能继续，这样的 part 已经没有可以回应的对象。
 
 ## 客户端工具
 
@@ -174,7 +172,7 @@ import { z } from 'zod'
 const getViewport = toolDefinition({ name: 'get_viewport', inputSchema: z.object({}) })
   .client(() => ({ width: window.innerWidth, height: window.innerHeight }))
 
-const chat = useChat({ fetcher, tools: [getViewport] })
+const chat = useChat({ fetcher, threadId: 'demo', tools: [getViewport] })
 // Manual path, for a tool declared without .client():
 await chat.addToolResult({ toolCallId, tool: 'get_viewport', output: { width: 1280, height: 720 } })
 ```
@@ -274,7 +272,7 @@ text('The Philharmonie seats 2,400.')
 <ComponentPreview name="ai/structured-output" align="stretch" />
 
 ```tsx
-const chat = useChat({ fetcher, outputSchema: z.object({ works: z.array(z.string()), minutes: z.number() }) })
+const chat = useChat({ fetcher, threadId: 'demo', outputSchema: z.object({ works: z.array(z.string()), minutes: z.number() }) })
 // chat.partial / chat.final are typed by the schema; the message carries the part as well.
 ```
 
@@ -291,6 +289,7 @@ const chat = useChat({ fetcher, outputSchema: z.object({ works: z.array(z.string
 ```tsx
 const chat = useChat({
   fetcher,
+  threadId: 'demo',
   onCustomEvent: (name, data, { toolCallId }) => {
     if (name === 'progress')
       setProgress(data as { done: number, total: number })

@@ -23,7 +23,7 @@ const noSubscribe = (): (() => void) => () => {}
 
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(rehearsalScript()))
-  const chat = useChat({ fetcher, tools: [getTime] })
+  const chat = useChat({ threadId: 'docs-actions', fetcher, tools: [getTime] })
   const [editing, setEditing] = useState<{ id: string, text: string } | null>(null)
   const [feedback, setFeedback] = useStoredState<Record<string, Verdict>>(FEEDBACK_KEY, {})
   // Server snapshot is false so the markup hydrates identically; the client

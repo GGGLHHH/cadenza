@@ -2,8 +2,8 @@
 
 export interface Envelope {
   forwardedProps: Record<string, unknown>
-  threadId?: string
-  runId?: string
+  threadId: string
+  runId: string
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -16,8 +16,9 @@ export interface SummarizeParams extends Envelope {
 
 const SUMMARY_STYLES = ['bullet-points', 'paragraph', 'concise'] as const
 
-// `generationParamsFromRequest` knows only the media kinds (no `'summarize'`),
-// so this reads the same envelope `GenerationClient` posts: `{ data, forwardedProps, threadId, runId }` or the bare input.
+// `generationParamsFromRequest` knows only the media kinds (no `'summarize'`), so this reads the same
+// AG-UI body `GenerationClient` posts and holds it to the same rule: `threadId` and `runId` are required,
+// and the input sits in `forwardedProps`, next to whatever the hook's `body` added (provider, model).
 export async function summarizeParamsFromRequest(request: Request): Promise<SummarizeParams> {
   let body: unknown
   try {
@@ -28,7 +29,9 @@ export async function summarizeParamsFromRequest(request: Request): Promise<Summ
   }
   if (!isRecord(body))
     throw new Error('Summarize request body must be a JSON object.')
-  const input = isRecord(body.data) ? body.data : body
+  if (typeof body.threadId !== 'string' || body.threadId === '' || typeof body.runId !== 'string' || body.runId === '')
+    throw new Error('Summarize request body must include threadId and runId.')
+  const input = isRecord(body.forwardedProps) ? body.forwardedProps : {}
   if (typeof input.text !== 'string')
     throw new TypeError('Summarize input must include text.')
   const style = SUMMARY_STYLES.find(s => s === input.style)
@@ -40,8 +43,8 @@ export async function summarizeParamsFromRequest(request: Request): Promise<Summ
       style,
       focus,
     },
-    forwardedProps: isRecord(body.forwardedProps) ? body.forwardedProps : {},
-    threadId: typeof body.threadId === 'string' ? body.threadId : undefined,
-    runId: typeof body.runId === 'string' ? body.runId : undefined,
+    forwardedProps: input,
+    threadId: body.threadId,
+    runId: body.runId,
   }
 }

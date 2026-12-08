@@ -17,7 +17,7 @@ function Body(): ReactElement {
     [/math/i, [text(REPLIES.math)]],
     [/code/i, [text(REPLIES.code)]],
   ], [text(REPLIES.plan)])))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ threadId: 'docs-markdown', fetcher })
   return (
     <ChatShell
       chat={chat}

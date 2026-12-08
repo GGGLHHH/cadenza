@@ -16,7 +16,7 @@ function Body(): ReactElement {
     [tool('get_time', { tz: 'Europe/Paris' }, { output: { iso: '2026-10-14T19:30:00+02:00' } })],
     [tool('get_time', { tz: 'Mars/Olympus' }, { error: 'Unknown timezone' })],
   ])))
-  const chat = useChat({ fetcher, tools: [getTime] })
+  const chat = useChat({ threadId: 'docs-tool-call', fetcher, tools: [getTime] })
   return (
     <div className="flex flex-col gap-2">
       <Button

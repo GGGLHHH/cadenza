@@ -13,7 +13,7 @@ import { mockFetcher } from './mock'
 // streams character by character so there is time to press stop.
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(echo()))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ threadId: 'docs-composer', fetcher })
   return (
     <ChatShell
       chat={chat}

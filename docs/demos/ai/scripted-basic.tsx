@@ -30,6 +30,7 @@ function Body(): ReactElement {
   const [events, setEvents] = useState<string[]>([])
   const [fetcher] = useState(() => mockFetcher(sequence([tour, [error('The scripted provider is over quota.', 'rate_limited')]])))
   const chat = useChat({
+    threadId: 'docs-scripted-basic',
     fetcher,
     tools: [getTime],
     onChunk: tracker.onChunk,

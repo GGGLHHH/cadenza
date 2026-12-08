@@ -19,7 +19,7 @@ function Body(): ReactElement {
     tool('get_time', { tz: 'America/New_York' }, { output: { iso: '2026-10-14T13:30:00-04:00' } }),
     text('Paris downbeat at **19:30** is 18:30 in London and 13:30 in New York — the remote section leaders can all join the call.'),
   ]))
-  const chat = useChat({ fetcher, tools: [getTime] })
+  const chat = useChat({ threadId: 'docs-tool-group', fetcher, tools: [getTime] })
   const last = chat.messages.at(-1)
   const keyOf = useMessageKeys(chat.messages)
   return (

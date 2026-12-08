@@ -2,6 +2,7 @@ import type { Provider } from '../types'
 import { defineByokProvider } from '@tanstack/ai/byok'
 
 // sourceVersion: @tanstack/ai-openai 0.22.2 (model-meta.ts) — 升级 adapter 时 diff 这张表
+// 1.2.1:只核对了 id —— 去掉适配器已删除的 gpt-5.6(现在是 gpt-5.6-sol / -terra / -luna);其余各列没有重新 diff。
 // reasoning = `OpenAIChatModelProviderOptionsByName[id]` 含 `OpenAIReasoningOptions`
 export const openai: Provider = {
   id: 'openai',
@@ -10,7 +11,6 @@ export const openai: Provider = {
   keyRequired: true,
   runtime: 'node',
   models: [
-    { id: 'gpt-5.6', name: 'GPT-5.6', provider: 'openai', input: ['image', 'text'], reasoning: true, contextWindow: 1_050_000, maxOutputTokens: 128_000, cost: { input: 5, output: 30, cacheRead: 0.5 } },
     { id: 'gpt-5.5', name: 'GPT-5.5', provider: 'openai', input: ['text', 'image', 'document'], reasoning: true, contextWindow: 1_050_000, maxOutputTokens: 128_000, cost: { input: 5, output: 30, cacheRead: 0.5 } },
     { id: 'gpt-5.4-mini', name: 'GPT-5.4 mini', provider: 'openai', input: ['image', 'text'], reasoning: true, contextWindow: 400_000, maxOutputTokens: 128_000, cost: { input: 0.75, output: 4.5, cacheRead: 0.075 } },
     { id: 'gpt-5.2', name: 'GPT-5.2', provider: 'openai', input: ['text', 'image', 'document'], reasoning: true, contextWindow: 400_000, maxOutputTokens: 128_000, cost: { input: 1.75, output: 14, cacheRead: 0.175 } },

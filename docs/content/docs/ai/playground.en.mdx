@@ -43,6 +43,7 @@ const { coverage } = useServerCoverage(byok)
 const sel = useModelSelection()
 const chat = useChat({
   connection: fetchServerSentEvents('/api/ai/chat'),
+  threadId,
   forwardedProps: sel.forwardedProps,
   byok,
   byokProvider: () => sel.selection.provider,
@@ -72,6 +73,7 @@ into it:
 const [draft, setDraft] = useState('')
 const transcription = useTranscription({
   connection: fetchServerSentEvents('/api/ai/transcription'),
+  threadId: `${threadId}:dictation`,
   byok,
   byokProvider: () => 'openai',
   onResult: r => setDraft(d => (d === '' ? r.text : `${d} ${r.text}`)),
@@ -115,6 +117,7 @@ only; a thread renamed by hand is left alone; only a failed request falls back t
 ```tsx
 const summary = useSummarize({
   connection: fetchServerSentEvents('/api/ai/title'),
+  threadId: `${threadId}:title`,
   byok,
   byokProvider: () => sel.selection.provider,
   onResult: r => index.rename(threadId, r.summary.trim()),
@@ -193,7 +196,7 @@ The four routes and three client exports this page uses. The adapter is passed i
 | `/api/ai/chat` | `GET` | serves only with `persistence` (`?threadId=`) or `durability` (`?runId=` / `last-event-id`) configured; otherwise 404 |
 | `/api/ai/catalog` | `GET` | `createCatalogHandler(presets)`: `{ providers, coverage, generatedAt }` |
 | `/api/ai/transcription` | `POST` | `createTranscriptionHandler({ adapter, byok, defaultModel })`: size guard (8 MiB by default) → `generationParamsFromRequest('transcription')` → `forwardedProps.model` ?? `defaultModel` → BYOK key → `generateTranscription({ stream: true })` → SSE, with the result in a `generation:result` event |
-| `/api/ai/summarize` | `POST` | `createSummarizeHandler({ adapter, byok, defaultModel })`: the same lifecycle; the body carries `{ data: { text, style, maxLength, focus } }` → `summarize({ stream: true })` → SSE |
+| `/api/ai/summarize` | `POST` | `createSummarizeHandler({ adapter, byok, defaultModel })`: the same lifecycle; the input (`text`, `style`, `maxLength`, `focus`) is read from `forwardedProps`, and `threadId` / `runId` are required → `summarize({ stream: true })` → SSE |
 | `/api/ai/title` | `POST` | `createTitleHandler({ providers, defaultModel, maxWords?, prompt? })`: the same envelope, but the preset comes from `forwardedProps` — the thread's own model, thinking off — with a ChatGPT-style instruction; `cleanTitle` strips quotes / fences / trailing punctuation, and the reply is still summarize-shaped SSE, so the client keeps `useSummarize` |
 
 The full option table of the route lives in [Providers](/docs/ai/providers#route-handler).

@@ -39,7 +39,7 @@ const script = respond([
 
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(script))
-  const chat = useChat({ fetcher, tools: [getTime, move] })
+  const chat = useChat({ threadId: 'docs-scripted-routing', fetcher, tools: [getTime, move] })
   return <ChatShell chat={chat} empty="Try: “/plan”, “move Firebird”, or anything else." />
 }
 

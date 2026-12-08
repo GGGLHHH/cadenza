@@ -15,7 +15,7 @@ const KEY = 'docs-model-picker'
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(echo()))
   const sel = useModelSelection({ key: KEY })
-  const chat = useChat({ fetcher, forwardedProps: sel.forwardedProps })
+  const chat = useChat({ threadId: 'docs-model-picker', fetcher, forwardedProps: sel.forwardedProps })
   return (
     <ChatShell
       chat={chat}

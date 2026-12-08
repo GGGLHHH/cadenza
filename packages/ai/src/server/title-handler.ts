@@ -50,18 +50,19 @@ function titleAdapter(adapter: AnyTextAdapter, systemPrompt: string, modelOption
     'name': adapter.name,
     'model': model,
     '~types': { providerOptions: {} },
-    'summarize': async ({ text, abortSignal }: SummarizationOptions<object>): Promise<SummarizationResult> => {
+    'summarize': async ({ text, threadId, abortSignal }: SummarizationOptions<object>): Promise<SummarizationResult> => {
       const abortController = new AbortController()
       abortSignal?.addEventListener('abort', () => abortController.abort(), { once: true })
-      const raw = await chat<AnyTextAdapter, undefined, false>({
+      const reply = await chat<AnyTextAdapter, undefined, false>({
         adapter,
         messages: [{ role: 'user', content: text }],
         systemPrompts: [systemPrompt],
         modelOptions,
+        threadId,
         stream: false,
         abortController,
       })
-      return { id: crypto.randomUUID(), model, summary: cleanTitle(raw), usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 } }
+      return { id: crypto.randomUUID(), model, summary: cleanTitle(reply.text), usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 } }
     },
   }
 }

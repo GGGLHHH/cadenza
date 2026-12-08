@@ -37,11 +37,6 @@ import { ToolCallCard, ToolCallGroup, ToolCallGroupTrigger } from './tool-call'
 /* Provider                                                                    */
 /* -------------------------------------------------------------------------- */
 
-export interface ApprovalResponseInput {
-  id: string
-  approved: boolean
-}
-
 /**
  * `ChatInterrupt`'s default generic folds the approval member away, and the
  * per-tool `ToolApprovalInterrupt<T>` instantiations do not unify (see
@@ -52,8 +47,6 @@ export type TranscriptInterrupt = ChatInterrupt | AnyToolApprovalInterrupt
 export interface TranscriptContextValue {
   status: ChatClientState
   interrupts: readonly TranscriptInterrupt[]
-  /** Fallback for `approval-requested` parts that carry no live interrupt (e.g. restored history). */
-  addToolApprovalResponse?: (input: ApprovalResponseInput) => Promise<void> | void
 }
 
 const TranscriptContext = createContext<TranscriptContextValue | null>(null)
@@ -63,15 +56,14 @@ if (process.env.NODE_ENV !== 'production')
 export interface TranscriptProviderProps {
   status: ChatClientState
   interrupts?: readonly TranscriptInterrupt[]
-  addToolApprovalResponse?: TranscriptContextValue['addToolApprovalResponse']
   children: ReactNode
 }
 
 const NO_INTERRUPTS: readonly TranscriptInterrupt[] = []
 
 /** Hands `useChat()`'s run state to every Transcript part below it. */
-export function TranscriptProvider({ status, interrupts = NO_INTERRUPTS, addToolApprovalResponse, children }: TranscriptProviderProps): ReactElement {
-  const value = useMemo<TranscriptContextValue>(() => ({ status, interrupts, addToolApprovalResponse }), [status, interrupts, addToolApprovalResponse])
+export function TranscriptProvider({ status, interrupts = NO_INTERRUPTS, children }: TranscriptProviderProps): ReactElement {
+  const value = useMemo<TranscriptContextValue>(() => ({ status, interrupts }), [status, interrupts])
   return <TranscriptContext value={value}>{children}</TranscriptContext>
 }
 
@@ -263,7 +255,7 @@ function isApproval(interrupt: TranscriptInterrupt): interrupt is AnyToolApprova
 /** Dispatches every part of a message through the renderer registry and the default parts. */
 export function TranscriptParts({ message, className }: TranscriptPartsProps): ReactElement {
   const { renderers, labels } = usePartRenderers()
-  const { status, interrupts, addToolApprovalResponse } = useTranscript()
+  const { status, interrupts } = useTranscript()
   const results = useMemo(() => {
     const map = new Map<string, ToolResultPart>()
     for (const part of message.parts) {
@@ -281,26 +273,16 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
     const custom = renderers.toolCall?.[part.name] ?? renderers.toolCall?.default
     if (custom)
       return custom({ part, result, interrupt, streaming })
-    let approval: ReactNode = null
-    if (part.state === 'approval-requested') {
-      if (interrupt) {
-        approval = (
+    // Only a live interrupt can be answered: an `approval-requested` part without one (history
+    // restored after a reload) has nothing left to resume, so it shows no buttons.
+    const approval: ReactNode = part.state === 'approval-requested' && interrupt
+      ? (
           <ApprovalActions interrupt={interrupt}>
             <ApprovalApprove>{labels.approve}</ApprovalApprove>
             <ApprovalDeny>{labels.deny}</ApprovalDeny>
           </ApprovalActions>
         )
-      }
-      else if (part.approval && addToolApprovalResponse) {
-        const id = part.approval.id
-        approval = (
-          <div role="group" data-slot="approval-actions" className="flex gap-2">
-            <Button size="sm" onClick={() => void addToolApprovalResponse({ id, approved: true })}>{labels.approve}</Button>
-            <Button size="sm" variant="outline" onClick={() => void addToolApprovalResponse({ id, approved: false })}>{labels.deny}</Button>
-          </div>
-        )
-      }
-    }
+      : null
     return <ToolCallCard part={part} result={result} interrupt={interrupt} streaming={streaming}>{approval}</ToolCallCard>
   }
 
@@ -420,6 +402,15 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
       case 'ui-resource':
         if (renderers.uiResource)
           nodes.push(<div key={key}>{renderers.uiResource({ part })}</div>)
+        break
+      // What an activity or a child run means is the app's to say, so neither has a built-in view.
+      case 'activity':
+        if (renderers.activity)
+          nodes.push(<div key={key}>{renderers.activity({ part })}</div>)
+        break
+      case 'subagent':
+        if (renderers.subagent)
+          nodes.push(<div key={key}>{renderers.subagent({ part })}</div>)
         break
       default:
         break

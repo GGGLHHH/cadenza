@@ -36,7 +36,7 @@ const script: Script = (ctx) => {
 
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(script))
-  const chat = useChat({ fetcher, tools: [getViewport, getLocale] })
+  const chat = useChat({ threadId: 'docs-client-tool', fetcher, tools: [getViewport, getLocale] })
   const waiting = chat.messages
     .flatMap(message => message.parts)
     .some(part => part.type === 'tool-call' && part.name === 'get_locale' && part.state === 'input-complete')

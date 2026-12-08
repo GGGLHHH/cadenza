@@ -1,0 +1,419 @@
+{
+  "toolTurn": {
+    "model": "deepseek-v4-flash",
+    "input": [
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "现在几点"
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "assistant",
+        "content": "现在是下午 1:41(北京时间)。"
+      },
+      {
+        "type": "function_call",
+        "call_id": "call_00_REAL",
+        "name": "get_time",
+        "arguments": "{\"tz\":\"Asia/Shanghai\"}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_00_REAL",
+        "output": "{\"iso\":\"1:41 PM\"}"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "联网搜索一下"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "searchTurnParts": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "content": "联网搜索 shadcn select"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "thinking",
+          "content": "先搜一下"
+        },
+        {
+          "type": "tool-call",
+          "name": "web_search"
+        },
+        {
+          "type": "tool-result",
+          "content": "{\"type\":\"search\",\"queries\":[\"shadcn select\"]}"
+        },
+        {
+          "type": "text",
+          "content": "Select 是下拉选择组件。"
+        }
+      ]
+    }
+  ],
+  "searchTurn": {
+    "model": "deepseek-v4-flash",
+    "input": [
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "联网搜索 shadcn select"
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "assistant",
+        "content": "Select 是下拉选择组件。"
+      },
+      {
+        "type": "web_search_call",
+        "id": "call_00_WS",
+        "action": {
+          "type": "search",
+          "queries": [
+            "shadcn select"
+          ]
+        },
+        "status": "completed"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "再补充一句"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "fullRequest": {
+    "reasoning": {
+      "effort": "high"
+    },
+    "model": "deepseek-v4-flash",
+    "instructions": "You are helpful.",
+    "input": [
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "你好"
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "type": "web_search"
+      },
+      {
+        "type": "function",
+        "name": "get_time",
+        "description": "Current time",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "tz": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tz"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "stream": true
+  },
+  "multiStep": {
+    "model": "deepseek-v4-flash",
+    "input": [
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "时间和天气"
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "assistant",
+        "content": "先查时间。再查天气。结论:下午 1:41,21 度。"
+      },
+      {
+        "type": "function_call",
+        "call_id": "call_A",
+        "name": "get_time",
+        "arguments": "{\"tz\":\"Asia/Shanghai\"}"
+      },
+      {
+        "type": "function_call",
+        "call_id": "call_B",
+        "name": "get_weather",
+        "arguments": "{\"city\":\"上海\"}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_A",
+        "output": "{\"iso\":\"1:41 PM\"}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_B",
+        "output": "{\"temp\":21}"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "谢谢"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "threeRoundsParts": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "content": "连搜三轮"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "thinking",
+          "content": "think1"
+        },
+        {
+          "type": "text",
+          "content": "A."
+        },
+        {
+          "type": "tool-call",
+          "name": "web_search"
+        },
+        {
+          "type": "tool-result",
+          "content": "{\"type\":\"search\",\"query\":\"q1\"}"
+        },
+        {
+          "type": "thinking",
+          "content": "think2"
+        },
+        {
+          "type": "text",
+          "content": "B."
+        },
+        {
+          "type": "tool-call",
+          "name": "web_search"
+        },
+        {
+          "type": "tool-result",
+          "content": "{\"type\":\"search\",\"query\":\"q2\"}"
+        },
+        {
+          "type": "thinking",
+          "content": "think3"
+        },
+        {
+          "type": "text",
+          "content": "C."
+        }
+      ]
+    }
+  ],
+  "threeRounds": {
+    "model": "deepseek-v4-flash",
+    "input": [
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "连搜三轮"
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "assistant",
+        "content": "A.B.C."
+      },
+      {
+        "type": "web_search_call",
+        "id": "ws_1",
+        "action": {
+          "type": "search",
+          "query": "q1"
+        },
+        "status": "completed"
+      },
+      {
+        "type": "web_search_call",
+        "id": "ws_2",
+        "action": {
+          "type": "search",
+          "query": "q2"
+        },
+        "status": "completed"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "继续"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "foreignProviderTool": {
+    "model": "deepseek-v4-flash",
+    "input": [
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "q"
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "assistant",
+        "content": "A."
+      },
+      {
+        "type": "function_call",
+        "call_id": "ci_1",
+        "id": "ci_1",
+        "name": "code_interpreter",
+        "arguments": "{\"code\":\"1+1\"}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "ci_1",
+        "output": "{\"result\":2}"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "再问一句"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "twoTurns": {
+    "model": "deepseek-v4-flash",
+    "input": [
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "现在几点"
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "assistant",
+        "content": "现在是下午 1:41(北京时间)。"
+      },
+      {
+        "type": "function_call",
+        "call_id": "call_00_REAL",
+        "name": "get_time",
+        "arguments": "{\"tz\":\"Asia/Shanghai\"}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "call_00_REAL",
+        "output": "{\"iso\":\"1:41 PM\"}"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "谢谢"
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "assistant",
+        "content": "不客气。"
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "再见"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  }
+}

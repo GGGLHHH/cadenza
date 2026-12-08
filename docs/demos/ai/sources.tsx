@@ -20,7 +20,7 @@ function Body(): ReactElement {
     }),
     text('2,400 seats in the Grande salle Pierre Boulez.'),
   ]))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ threadId: 'docs-sources', fetcher })
   return <ChatShell chat={chat} empty="Ask how many seats the Philharmonie has." />
 }
 

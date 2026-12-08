@@ -40,7 +40,7 @@ import { scripted, text } from '@gedatou/cadenza-ai/mock'
 ```tsx
 function Chat(): ReactElement {
   const [fetcher] = useState(() => scripted(() => [text('Interval after La Mer.')]))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ fetcher, threadId: 'demo' })
 
   return (
     <TranscriptProvider status={chat.status} interrupts={chat.interrupts}>
@@ -88,7 +88,7 @@ Markdown 样式与 KaTeX 都在 `@gedatou/cadenza-ai/styles.css` 里）：
 页顶那个 demo 的完整组件树：
 
 ```text
-TranscriptProvider            status / interrupts / addToolApprovalResponse 下发
+TranscriptProvider            status / interrupts 下发
 ├─ Transcript                 MessageScroller 外壳：滚动跟随、锚定、保持阅读位置
 │  ├─ TranscriptEmpty         messages 为空时
 │  ├─ TranscriptMessage       一行：Message + Bubble，data-role / data-streaming
@@ -127,17 +127,20 @@ const fetcher = scripted(respond([
     text('Ravel opens; La Mer follows; interval after La Mer.'),
   ]],
 ]))
-const chat = useChat({ fetcher })
+const chat = useChat({ fetcher, threadId: 'demo' })
 ```
 
 接真实服务时只换这一行——`/api/ai/chat` 由 [`createChatHandler`](/docs/ai/providers#route-handler) 提供：
 
 ```tsx
-const chat = useChat({ connection: fetchServerSentEvents('/api/ai/chat') })
+const chat = useChat({ connection: fetchServerSentEvents('/api/ai/chat'), threadId: 'demo' })
 ```
 
 `fetcher` 在 `useState(() => scripted(...))` 里创建，让它随组件生命周期存在；
 `useChat` 的其余 options（`tools`、`persistence`、`forwardedProps`、`onChunk` …）与 TanStack AI 一字不差。
+
+`threadId` 必填：TanStack AI 1.0 起客户端不再代为生成。每个对话给一个稳定的 id（路由参数、数据库主键都行）；
+每次渲染都换一个新 id，等于每次都开一个新对话。多个线程怎么管见 [线程](/docs/ai/threads)。
 
 ### 渲染消息
 
@@ -146,7 +149,7 @@ const chat = useChat({ connection: fetchServerSentEvents('/api/ai/chat') })
 ```tsx
 const keyOf = useMessageKeys(chat.messages)
 
-<TranscriptProvider status={chat.status} interrupts={chat.interrupts} addToolApprovalResponse={chat.addToolApprovalResponse}>
+<TranscriptProvider status={chat.status} interrupts={chat.interrupts}>
   <Transcript>
     {chat.messages.length === 0 && <TranscriptEmpty>Try: “Plan the programme.”</TranscriptEmpty>}
     {chat.messages.map(message => (
@@ -397,7 +400,6 @@ import { ContextUsage, DEFAULT_CONTEXT_USAGE_LABELS } from '@gedatou/cadenza-ai'
 | --- | --- | --- | --- |
 | `status` | `ChatClientState` | — | `chat.status` |
 | `interrupts` | `readonly TranscriptInterrupt[]` | `[]` | `chat.interrupts`；审批卡片按 `toolCallId` 从这里找到自己的中断 |
-| `addToolApprovalResponse` | `(input: { id, approved }) => void \| Promise<void>` | — | 没有活中断的 `approval-requested` 部件（例如恢复的历史）用它回应 |
 | `children` | `ReactNode` | — | — |
 
 ### Transcript

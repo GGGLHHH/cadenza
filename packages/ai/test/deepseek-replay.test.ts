@@ -21,7 +21,7 @@ async function historyAfterAToolTurn(): Promise<unknown[]> {
     tool('get_time', { tz: 'Asia/Shanghai' }, { output: { iso: '1:41 PM' }, toolCallId: 'call_00_REAL' }),
     text('现在是下午 1:41（北京时间）。'),
   ], { pace: 'instant' })
-  const client = new ChatClient({ fetcher: first as never })
+  const client = new ChatClient({ threadId: 'thread-1', fetcher: first as never })
   client.attach()
   await client.sendMessage('现在几点')
   await settle(client)
@@ -67,7 +67,7 @@ async function replayedSearchInput(): Promise<Array<Record<string, unknown>>> {
   const chunks: unknown[] = []
   for await (const chunk of adapter.chatStream({ model: 'deepseek-v4-flash', messages: [{ role: 'user', content: 'q' }], threadId: 't', runId: 'r', tools: [], request: {}, logger }))
     chunks.push(chunk)
-  const client = new ChatClient({ fetcher: () => (async function* () {
+  const client = new ChatClient({ threadId: 'thread-1', fetcher: () => (async function* () {
     for (const chunk of chunks)
       yield chunk
   })() as never })

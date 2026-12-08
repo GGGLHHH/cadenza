@@ -24,7 +24,7 @@ const [fetcher] = useState(() => scripted(() => [
   text('Ravel opens; La Mer follows; interval after La Mer.'),
   usage({ inputTokens: 412, outputTokens: 96 }),
 ]))
-const chat = useChat({ fetcher })
+const chat = useChat({ fetcher, threadId: 'demo' })
 ```
 
 `./mock` is a separate sub-entry that depends only on `@tanstack/ai/client` — no provider
@@ -77,7 +77,7 @@ Every constructor once — the demo at the top is this script.
 | Constructor | Events emitted | Notes |
 | --- | --- | --- |
 | `text(content, { chunk?, pace? })` | `TEXT_MESSAGE_START` (first one) + `TEXT_MESSAGE_CONTENT` × n | several `text` steps in one run share one assistant message; `TEXT_MESSAGE_END` is added when the run ends |
-| `reasoning(content, { chunk?, pace?, signature? })` | `STEP_STARTED` + `REASONING_START / MESSAGE_START / MESSAGE_CONTENT × n / MESSAGE_END / END` | one step id per block, so two in a row land in two `ThinkingPart`s; `signature` is attached via `STEP_FINISHED` |
+| `reasoning(content, { chunk?, pace?, signature? })` | `REASONING_START / MESSAGE_START / MESSAGE_CONTENT × n / MESSAGE_END / END` | one reasoning id per block, so two in a row land in two `ThinkingPart`s; `signature` follows `MESSAGE_END` as a `REASONING_ENCRYPTED_VALUE` |
 | `tool(name, input, { output?, error?, argsChunk?, approval?, client?, providerExecuted?, metadata?, toolCallId? })` | `TOOL_CALL_START / ARGS / END`, then `TOOL_CALL_RESULT` | `argsChunk` slices the argument JSON; `error` gives the result `state: 'output-error'`; `approval` / `client` send no result and the run ends on an interrupt; `providerExecuted` is written into `metadata` |
 | `tool.result(toolCallId, output, { error? })` | `TOOL_CALL_RESULT` | completes a call the previous run left on an interrupt |
 | `custom(name, value)` | `CUSTOM` | received by `useChat({ onCustomEvent })` |
@@ -129,7 +129,7 @@ const fetcher = scripted(sequence([
     ? [tool.result('call-1', { moved: true }), text('Moved.')]
     : [text('Left alone.')]),
 ]), { toolCallId: () => 'call-1' })
-const chat = useChat({ fetcher, tools: [move] })
+const chat = useChat({ fetcher, threadId: 'demo', tools: [move] })
 ```
 
 A script may also return a `Response` directly; the client handles it like a real one.
@@ -161,7 +161,7 @@ it('streams text, reasoning and a tool call into parts', async () => {
     text('Done.'),
     usage({ inputTokens: 12, outputTokens: 3 }),
   ], { pace: 'instant' })
-  const client = new ChatClient({ fetcher })
+  const client = new ChatClient({ fetcher, threadId: 'test' })
   client.attach()
   await client.sendMessage('hi')
   await settle(client)

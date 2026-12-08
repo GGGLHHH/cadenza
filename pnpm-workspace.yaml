@@ -89,22 +89,22 @@ catalogs:
     '@streamdown/math': ^1.0.4
     '@tabler/icons-react': ^3.55.0
     '@tailwindcss/postcss': ^4.3.5
-    '@tanstack/ai': ^0.51.0
-    '@tanstack/ai-anthropic': ^0.18.2
-    '@tanstack/ai-bedrock': ^0.3.2
-    '@tanstack/ai-client': ^0.29.1
-    '@tanstack/ai-gemini': ^0.26.3
-    '@tanstack/ai-grok': ^0.18.2
-    '@tanstack/ai-groq': ^0.7.2
-    '@tanstack/ai-llmgateway': ^0.1.4
-    '@tanstack/ai-mistral': ^0.5.2
-    '@tanstack/ai-ollama': ^0.10.2
-    '@tanstack/ai-openai': ^0.22.2
-    '@tanstack/ai-openrouter': ^0.19.4
-    '@tanstack/ai-persistence': ^0.5.3
-    '@tanstack/ai-react': ^0.22.3
-    '@tanstack/ai-vercel-gateway': ^0.2.4
-    '@tanstack/ai-vertex': ^0.2.4
+    '@tanstack/ai': ^1.11.0
+    '@tanstack/ai-anthropic': ^1.2.4
+    '@tanstack/ai-bedrock': ^1.4.1
+    '@tanstack/ai-client': ^1.4.0
+    '@tanstack/ai-gemini': ^1.3.1
+    '@tanstack/ai-grok': ^1.1.2
+    '@tanstack/ai-groq': ^1.0.2
+    '@tanstack/ai-llmgateway': ^1.0.2
+    '@tanstack/ai-mistral': ^1.1.3
+    '@tanstack/ai-ollama': ^1.1.1
+    '@tanstack/ai-openai': ^1.2.1
+    '@tanstack/ai-openrouter': ^1.1.3
+    '@tanstack/ai-persistence': ^1.2.0
+    '@tanstack/ai-react': ^1.3.0
+    '@tanstack/ai-vercel-gateway': ^1.1.3
+    '@tanstack/ai-vertex': ^1.0.1
     '@tanstack/react-form': ^1.33.6
     '@tanstack/react-virtual': ^3.14.32
     ahooks: ^3.11.0

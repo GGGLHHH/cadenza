@@ -65,7 +65,7 @@ function Body(): ReactElement {
         : [text('Left where it was.')]
     },
   ]), { toolCallId: () => 'call-1' }))
-  const chat = useChat({ fetcher, tools: [move] })
+  const chat = useChat({ threadId: 'docs-approval', fetcher, tools: [move] })
   return (
     <PartRenderersProvider renderers={renderers}>
       <ChatShell chat={chat} empty="Ask to move the Firebird." />

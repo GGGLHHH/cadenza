@@ -18,7 +18,7 @@ function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(() => [
     structured({ works: [{ title: 'Pavane', minutes: 6 }, { title: 'La Mer', minutes: 24 }, { title: 'Firebird', minutes: 21 }] }, { chunk: 6 }),
   ]))
-  const chat = useChat({ fetcher, outputSchema: schema })
+  const chat = useChat({ threadId: 'docs-structured-output', fetcher, outputSchema: schema })
   const works = chat.final?.works ?? chat.partial.works ?? []
   return (
     <div className="flex flex-col gap-2">

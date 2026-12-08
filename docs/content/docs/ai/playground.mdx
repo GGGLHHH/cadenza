@@ -37,6 +37,7 @@ const { coverage } = useServerCoverage(byok)
 const sel = useModelSelection()
 const chat = useChat({
   connection: fetchServerSentEvents('/api/ai/chat'),
+  threadId,
   forwardedProps: sel.forwardedProps,
   byok,
   byokProvider: () => sel.selection.provider,
@@ -61,6 +62,7 @@ composer 工具栏最左边是 `ComposerDictate`：按一下开始录音，再�
 const [draft, setDraft] = useState('')
 const transcription = useTranscription({
   connection: fetchServerSentEvents('/api/ai/transcription'),
+  threadId: `${threadId}:dictation`,
   byok,
   byokProvider: () => 'openai',
   onResult: r => setDraft(d => (d === '' ? r.text : `${d} ${r.text}`)),
@@ -99,6 +101,7 @@ const transcription = useTranscription({
 ```tsx
 const summary = useSummarize({
   connection: fetchServerSentEvents('/api/ai/title'),
+  threadId: `${threadId}:title`,
   byok,
   byokProvider: () => sel.selection.provider,
   onResult: r => index.rename(threadId, r.summary.trim()),
@@ -166,7 +169,7 @@ pnpm --filter docs index:components
 | `/api/ai/chat` | `GET` | 只在配了 `persistence`（`?threadId=`）或 `durability`（`?runId=` / `last-event-id`）时有内容，否则 404 |
 | `/api/ai/catalog` | `GET` | `createCatalogHandler(presets)`：`{ providers, coverage, generatedAt }` |
 | `/api/ai/transcription` | `POST` | `createTranscriptionHandler({ adapter, byok, defaultModel })`：体积门禁（默认 8 MiB）→ `generationParamsFromRequest('transcription')` → `forwardedProps.model` ?? `defaultModel` → BYOK key → `generateTranscription({ stream: true })` → SSE，结果在 `generation:result` 事件里 |
-| `/api/ai/summarize` | `POST` | `createSummarizeHandler({ adapter, byok, defaultModel })`：同一生命周期，body 取 `{ data: { text, style, maxLength, focus } }` → `summarize({ stream: true })` → SSE |
+| `/api/ai/summarize` | `POST` | `createSummarizeHandler({ adapter, byok, defaultModel })`：同一生命周期，输入（`text`、`style`、`maxLength`、`focus`）从 `forwardedProps` 里取，`threadId` / `runId` 必填 → `summarize({ stream: true })` → SSE |
 | `/api/ai/title` | `POST` | `createTitleHandler({ providers, defaultModel, maxWords?, prompt? })`：同一 envelope，但按 `forwardedProps` 选线程自己的 preset（thinking 关），用 ChatGPT 式提示词让模型起标题，`cleanTitle` 去掉引号 / 围栏 / 句尾标点，回复仍是 summarize 形态的 SSE，所以客户端还是 `useSummarize` |
 
 route 的 options 全表见 [接入提供者](/docs/ai/providers#route-handler)。

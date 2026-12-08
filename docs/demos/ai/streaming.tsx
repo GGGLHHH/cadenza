@@ -12,7 +12,7 @@ import { REPLIES } from './scripts'
 // with no error.
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(() => [text(REPLIES.long)]))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ threadId: 'docs-streaming', fetcher })
   return (
     <div className="flex flex-col gap-2">
       <p aria-live="polite" className="text-xs text-muted-foreground">

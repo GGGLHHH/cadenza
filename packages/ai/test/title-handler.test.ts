@@ -45,6 +45,11 @@ function post(h: { POST: (r: Request) => Promise<Response> }, body: unknown, hea
   return h.POST(new Request('http://x/api/ai/title', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) }))
 }
 
+// Mirrors what `useSummarize` posts: the input rides in `forwardedProps`, next to the hook's `body`.
+function body(input: Record<string, unknown>, props: Record<string, unknown> = {}): Record<string, unknown> {
+  return { threadId: 't1', runId: 'r1', forwardedProps: { ...props, ...input } }
+}
+
 describe('cleanTitle', () => {
   it('drops quotes, labels, fences and trailing punctuation, keeps one line', () => {
     expect(cleanTitle('"Rehearsal plan."')).toBe('Rehearsal plan')
@@ -59,7 +64,7 @@ describe('createTitleHandler', () => {
   it('names the thread with the conversation\'s own model, thinking off, and the title prompt', async () => {
     const seen: Seen = {}
     const h = createTitleHandler({ providers: [preset('"Rehearsal plan."', seen)] })
-    const res = await post(h, { data: { text: 'user: hi\nassistant: hello' }, forwardedProps: { provider: 'fake', model: 'm1', thinking: 'high' } }, { 'x-byok-fake': 'sk' })
+    const res = await post(h, body({ text: 'user: hi\nassistant: hello' }, { provider: 'fake', model: 'm1', thinking: 'high' }), { 'x-byok-fake': 'sk' })
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toContain('text/event-stream')
     const sse = await res.text()
@@ -73,19 +78,19 @@ describe('createTitleHandler', () => {
   it('401 byok_missing without a key, 400 without text, 400 on an unknown provider, 400 when nothing names a model', async () => {
     const h = createTitleHandler({ providers: [preset('t', {})] })
     // No forwardedProps and no defaultModel: never fall back to a provider the user did not pick (that would prompt for its key).
-    const unnamed = await post(h, { data: { text: 'x' } }, { 'x-byok-fake': 'sk' })
+    const unnamed = await post(h, body({ text: 'x' }), { 'x-byok-fake': 'sk' })
     expect(unnamed.status).toBe(400)
     expect(await unnamed.json()).toEqual({ error: { type: 'unknown_model' } })
-    expect((await post(h, { data: { text: 'x' }, forwardedProps: { provider: 'fake', model: 'm1' } })).status).toBe(401)
-    expect((await post(h, { data: {}, forwardedProps: { provider: 'fake', model: 'm1' } }, { 'x-byok-fake': 'sk' })).status).toBe(400)
-    expect((await post(h, { data: { text: 'x' }, forwardedProps: { provider: 'nope', model: 'm1' } }, { 'x-byok-fake': 'sk' })).status).toBe(400)
+    expect((await post(h, body({ text: 'x' }, { provider: 'fake', model: 'm1' }))).status).toBe(401)
+    expect((await post(h, body({}, { provider: 'fake', model: 'm1' }), { 'x-byok-fake': 'sk' })).status).toBe(400)
+    expect((await post(h, body({ text: 'x' }, { provider: 'nope', model: 'm1' }), { 'x-byok-fake': 'sk' })).status).toBe(400)
   })
 
   it('honours maxWords and a custom prompt', async () => {
     const seen: Seen = {}
     const h = createTitleHandler({ providers: [preset('t', seen)], maxWords: 3, prompt: n => `name it in ${n} words` })
     // The activity starts when the SSE body is read, not when the Response is returned.
-    await (await post(h, { data: { text: 'x' }, forwardedProps: { provider: 'fake', model: 'm1' } }, { 'x-byok-fake': 'sk' })).text()
+    await (await post(h, body({ text: 'x' }, { provider: 'fake', model: 'm1' }), { 'x-byok-fake': 'sk' })).text()
     expect(JSON.stringify(seen.system)).toContain('name it in 3 words')
   })
 })

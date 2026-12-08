@@ -1,4 +1,6 @@
 'use client'
+// `ActivityPart` and `SubagentPart` are only on the `@tanstack/ai` root; type-only, so the browser bundle never touches the server package.
+import type { ActivityPart, SubagentPart } from '@tanstack/ai'
 import type { InterruptItemStatus, UIMessage } from '@tanstack/ai-client'
 import type { AudioPart, DocumentPart, ImagePart, StructuredOutputPart, TextPart, ThinkingPart, ToolCallPart, ToolResultPart, UIResourcePart, VideoPart } from '@tanstack/ai/client'
 import type { ReactElement, ReactNode } from 'react'
@@ -97,6 +99,10 @@ export interface PartRenderers {
   document?: (props: { part: DocumentPart, message: UIMessage }) => ReactNode
   structuredOutput?: (props: { part: StructuredOutputPart }) => ReactNode
   uiResource?: (props: { part: UIResourcePart }) => ReactNode
+  /** A frontend-only AG-UI activity (a sandbox status, say). No built-in view: it renders only when this is set. */
+  activity?: (props: { part: ActivityPart }) => ReactNode
+  /** The handle of a child run. No built-in view: it renders only when this is set. */
+  subagent?: (props: { part: SubagentPart }) => ReactNode
 }
 
 /** Identity with a type check, so a registry can be declared outside a component. */

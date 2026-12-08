@@ -14,7 +14,7 @@ function Body(): ReactElement {
     reasoning('Loudest work last; harps move once; interval after La Mer.'),
     text('Interval after La Mer.'),
   ]))
-  const chat = useChat({ fetcher })
+  const chat = useChat({ threadId: 'docs-reasoning', fetcher })
   return <ChatShell chat={chat} empty="Ask anything — the reply thinks first." />
 }
 

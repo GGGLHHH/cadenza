@@ -27,7 +27,6 @@ export interface ChatShellChat {
   status: ChatClientState
   error: Error | undefined
   interrupts: TranscriptProviderProps['interrupts']
-  addToolApprovalResponse: TranscriptProviderProps['addToolApprovalResponse']
   sendMessage: (content: string | MultimodalContent) => Promise<void>
   stop: () => void
   /** When present, the error row offers Retry. */
@@ -87,7 +86,7 @@ export function ChatShell({
   const last = chat.messages.at(-1)
   const keyOf = useMessageKeys(chat.messages)
   return (
-    <TranscriptProvider status={chat.status} interrupts={chat.interrupts} addToolApprovalResponse={chat.addToolApprovalResponse}>
+    <TranscriptProvider status={chat.status} interrupts={chat.interrupts}>
       <div className={cn('flex flex-col rounded-xl border', className)}>
         {before}
         {/* Turn anchoring pins the sent message flush to the top (no peek of the previous row, as ChatGPT does); the jump-to-latest button shows whenever the reader is above the end. */}

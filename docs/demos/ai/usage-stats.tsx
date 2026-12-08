@@ -28,7 +28,7 @@ function Body(): ReactElement {
       { promptTokensDetails: { cacheWriteTokens: 900, textTokens: 7_100, imageTokens: 1_300 }, cost: 0.0412 },
     ),
   ]))
-  const chat = useChat({ fetcher, onChunk: tracker.onChunk, onFinish: tracker.onFinish })
+  const chat = useChat({ threadId: 'docs-usage-stats', fetcher, onChunk: tracker.onChunk, onFinish: tracker.onFinish })
   const last = chat.messages.filter(m => m.role === 'assistant').at(-1)
   const perMessage = last && tracker.byMessage.get(last.id)
   return (

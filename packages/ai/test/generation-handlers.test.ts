@@ -30,7 +30,7 @@ function post(handler: { POST: (r: Request) => Promise<Response> }, body: unknow
 
 // Mirrors what `GenerationClient` posts through `fetchServerSentEvents`.
 function envelope(data: Record<string, unknown>, forwardedProps: Record<string, unknown> = {}): Record<string, unknown> {
-  return { threadId: 't1', runId: 'r1', state: {}, messages: [], tools: [], context: [], forwardedProps: { ...forwardedProps, ...data }, data: { ...forwardedProps, ...data } }
+  return { threadId: 't1', runId: 'r1', state: {}, messages: [], tools: [], context: [], forwardedProps: { ...forwardedProps, ...data } }
 }
 
 describe.each([
@@ -70,18 +70,22 @@ describe.each([
     expect(sse).toContain('RUN_FINISHED')
     expect(seen).toEqual({ model: 'm2', key: 'k' })
   })
-  it('falls back to defaultModel and accepts the bare input shape', async () => {
+  it('falls back to defaultModel when forwardedProps names none', async () => {
     const seen: Seen = {}
-    const res = await post(make(seen), input, { 'x-byok-fake': 'k' })
+    const res = await post(make(seen), envelope(input), { 'x-byok-fake': 'k' })
     expect(res.status).toBe(200)
     expect(seen.model).toBe(_name === 'createTranscriptionHandler' ? 'whisper-1' : 'gpt-mini')
+  })
+  it('400 on the bare input, with no threadId and runId around it', async () => {
+    const res = await post(make({}), input, { 'x-byok-fake': 'k' })
+    expect(res.status).toBe(400)
   })
 })
 
 it('keyless handlers pass null to the adapter', async () => {
   const seen: Seen = {}
   const handler = createSummarizeHandler({ adapter: summarizeAdapter(seen), defaultModel: 'local' })
-  const res = await post(handler, { text: 'x' })
+  const res = await post(handler, envelope({ text: 'x' }))
   expect(res.status).toBe(200)
   expect(seen).toEqual({ model: 'local', key: null })
 })
