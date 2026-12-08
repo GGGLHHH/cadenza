@@ -527,19 +527,19 @@ importers:
         version: 0.18.2(@tanstack/ai@0.51.0(zod@4.6.7))(zod@4.6.7)
       '@tanstack/ai-bedrock':
         specifier: catalog:ui
-        version: 0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
+        version: 0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-gemini':
         specifier: catalog:ui
         version: 0.26.3(@tanstack/ai@0.51.0(zod@4.6.7))(supports-color@7.2.0)
       '@tanstack/ai-grok':
         specifier: catalog:ui
-        version: 0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.21.3)(zod@4.6.7)
+        version: 0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-groq':
         specifier: catalog:ui
-        version: 0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
+        version: 0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-llmgateway':
         specifier: catalog:ui
-        version: 0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
+        version: 0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-mistral':
         specifier: catalog:ui
         version: 0.5.2(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))
@@ -548,7 +548,7 @@ importers:
         version: 0.10.2(@tanstack/ai@0.51.0(zod@4.6.7))
       '@tanstack/ai-openai':
         specifier: catalog:ui
-        version: 0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
+        version: 0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-openrouter':
         specifier: catalog:ui
         version: 0.19.4(@tanstack/ai@0.51.0(zod@4.6.7))
@@ -557,7 +557,7 @@ importers:
         version: 0.5.3(@tanstack/ai@0.51.0(zod@4.6.7))(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.1.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
       '@tanstack/ai-vercel-gateway':
         specifier: catalog:ui
-        version: 0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
+        version: 0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
       '@tanstack/ai-vertex':
         specifier: catalog:ui
         version: 0.2.4(@tanstack/ai@0.51.0(zod@4.6.7))(supports-color@7.2.0)
@@ -679,19 +679,19 @@ importers:
         version: 0.18.2(@tanstack/ai@0.51.0(zod@4.4.3))(zod@4.4.3)
       '@tanstack/ai-bedrock':
         specifier: catalog:ui
-        version: 0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
+        version: 0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-gemini':
         specifier: catalog:ui
         version: 0.26.3(@tanstack/ai@0.51.0(zod@4.4.3))(supports-color@7.2.0)
       '@tanstack/ai-grok':
         specifier: catalog:ui
-        version: 0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.21.3)(zod@4.4.3)
+        version: 0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-groq':
         specifier: catalog:ui
-        version: 0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
+        version: 0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-llmgateway':
         specifier: catalog:ui
-        version: 0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
+        version: 0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-mistral':
         specifier: catalog:ui
         version: 0.5.2(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))
@@ -700,7 +700,7 @@ importers:
         version: 0.10.2(@tanstack/ai@0.51.0(zod@4.4.3))
       '@tanstack/ai-openai':
         specifier: catalog:ui
-        version: 0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
+        version: 0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-openrouter':
         specifier: catalog:ui
         version: 0.19.4(@tanstack/ai@0.51.0(zod@4.4.3))
@@ -709,7 +709,7 @@ importers:
         version: 0.5.3(@tanstack/ai@0.51.0(zod@4.4.3))(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.1.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.0)))
       '@tanstack/ai-vercel-gateway':
         specifier: catalog:ui
-        version: 0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
+        version: 0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
       '@tanstack/ai-vertex':
         specifier: catalog:ui
         version: 0.2.4(@tanstack/ai@0.51.0(zod@4.4.3))(supports-color@7.2.0)
@@ -6077,8 +6077,8 @@ packages:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
     engines: {node: '>=0.10.0'}
 
-  ws@8.21.3:
-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6526,7 +6526,7 @@ snapshots:
     dependencies:
       '@babel/compat-data': 7.29.7
       '@babel/helper-validator-option': 7.29.7
-      browserslist: 4.28.8
+      browserslist: 4.29.6
       lru-cache: 5.1.1
       semver: 6.3.1
 
@@ -6998,7 +6998,7 @@ snapshots:
       google-auth-library: 10.9.1(supports-color@7.2.0)
       p-retry: 4.6.2
       protobufjs: 7.6.6
-      ws: 8.21.3
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -7143,7 +7143,7 @@ snapshots:
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
       '@jridgewell/trace-mapping': 0.3.31
 
   '@jridgewell/remapping@2.3.5':
@@ -7202,7 +7202,7 @@ snapshots:
 
   '@mistralai/mistralai@2.2.0':
     dependencies:
-      ws: 8.21.3
+      ws: 8.23.1
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     transitivePeerDependencies:
@@ -7817,7 +7817,7 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@tanstack/ai-bedrock@0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)':
+  '@tanstack/ai-bedrock@0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
     dependencies:
       '@aws-crypto/sha256-js': 5.2.0
       '@aws-sdk/client-bedrock-runtime': 3.1120.0
@@ -7825,15 +7825,15 @@ snapshots:
       '@smithy/signature-v4': 5.7.3
       '@smithy/types': 4.17.2
       '@tanstack/ai': 0.51.0(zod@4.4.3)
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
       - ws
       - zod
 
-  '@tanstack/ai-bedrock@0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)':
+  '@tanstack/ai-bedrock@0.3.2(@aws-sdk/credential-provider-node@3.972.81)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@aws-crypto/sha256-js': 5.2.0
       '@aws-sdk/client-bedrock-runtime': 3.1120.0
@@ -7841,8 +7841,8 @@ snapshots:
       '@smithy/signature-v4': 5.7.3
       '@smithy/types': 4.17.2
       '@tanstack/ai': 0.51.0(zod@4.6.7)
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.6.7)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -7886,12 +7886,12 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@tanstack/ai-grok@0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.21.3)(zod@4.4.3)':
+  '@tanstack/ai-grok@0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.1)(zod@4.4.3)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.4.3)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
     optionalDependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -7901,12 +7901,12 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/ai-grok@0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.21.3)(zod@4.6.7)':
+  '@tanstack/ai-grok@0.18.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.6.7)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.6.7)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
     optionalDependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -7916,12 +7916,12 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/ai-groq@0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)':
+  '@tanstack/ai-groq@0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.4.3)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -7929,12 +7929,12 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/ai-groq@0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)':
+  '@tanstack/ai-groq@0.7.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.6.7)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.6.7)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -7942,12 +7942,12 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/ai-llmgateway@0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)':
+  '@tanstack/ai-llmgateway@0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.4.3)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -7955,12 +7955,12 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/ai-llmgateway@0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)':
+  '@tanstack/ai-llmgateway@0.1.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.6.7)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.6.7)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -8002,12 +8002,12 @@ snapshots:
       '@tanstack/ai-utils': 0.4.0
       ollama: 0.6.3
 
-  '@tanstack/ai-openai@0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)':
+  '@tanstack/ai-openai@0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.4.3)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -8015,12 +8015,12 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/ai-openai@0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)':
+  '@tanstack/ai-openai@0.22.2(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.6.7)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.6.7)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -8066,12 +8066,12 @@ snapshots:
 
   '@tanstack/ai-utils@0.4.0': {}
 
-  '@tanstack/ai-vercel-gateway@0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)':
+  '@tanstack/ai-vercel-gateway@0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.4.3)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -8079,12 +8079,12 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/ai-vercel-gateway@0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)':
+  '@tanstack/ai-vercel-gateway@0.2.4(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.6.7)
       '@tanstack/ai-utils': 0.4.0
-      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.6.7)
+      '@tanstack/openai-base': 0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -8142,11 +8142,11 @@ snapshots:
       '@tanstack/pacer-lite': 0.1.1
       '@tanstack/store': 0.11.1
 
-  '@tanstack/openai-base@0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.21.3)(zod@4.4.3)':
+  '@tanstack/openai-base@0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.4.3))(ws@8.23.1)(zod@4.4.3)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.4.3)
       '@tanstack/ai-utils': 0.4.0
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -8154,11 +8154,11 @@ snapshots:
       - ws
       - zod
 
-  '@tanstack/openai-base@0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.21.3)(zod@4.6.7)':
+  '@tanstack/openai-base@0.10.7(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(@tanstack/ai@0.51.0(zod@4.6.7))(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@tanstack/ai': 0.51.0(zod@4.6.7)
       '@tanstack/ai-utils': 0.4.0
-      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.6.7)
+      openai: 6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
       - '@smithy/hash-node'
@@ -9517,7 +9517,7 @@ snapshots:
 
   estree-walker@3.0.3:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.11
 
   esutils@2.0.3: {}
 
@@ -9834,7 +9834,7 @@ snapshots:
 
   hast-util-to-jsx-runtime@2.3.7(supports-color@7.2.0):
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.11
       '@types/hast': 3.0.5
       '@types/unist': 3.0.3
       comma-separated-tokens: 2.0.3
@@ -10843,18 +10843,18 @@ snapshots:
       is-inside-container: 1.0.0
       wsl-utils: 0.1.0
 
-  openai@6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.4.3):
+  openai@6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.4.3):
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.81
       '@smithy/signature-v4': 5.7.3
-      ws: 8.21.3
+      ws: 8.23.1
       zod: 4.4.3
 
-  openai@6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.21.3)(zod@4.6.7):
+  openai@6.49.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(ws@8.23.1)(zod@4.6.7):
     optionalDependencies:
       '@aws-sdk/credential-provider-node': 3.972.81
       '@smithy/signature-v4': 5.7.3
-      ws: 8.21.3
+      ws: 8.23.1
       zod: 4.6.7
 
   optionator@0.9.4:
@@ -11997,7 +11997,7 @@ snapshots:
 
   word-wrap@1.2.5: {}
 
-  ws@8.21.3: {}
+  ws@8.23.1: {}
 
   wsl-utils@0.1.0:
     dependencies:
