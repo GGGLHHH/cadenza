@@ -36,9 +36,8 @@ export default function CheckboxDemo(): ReactElement {
         description: (
           <pre
             className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -77,7 +76,7 @@ export default function CheckboxDemo(): ReactElement {
                             return
                           }
                           const index = field.state.value.indexOf(task.id)
-                          if (index > -1) void field.removeValue(index)
+                          if (index !== -1) field.removeValue(index)
                         }}
                       />
                       <FieldLabel htmlFor={`tasks-${task.id}`}>{task.label}</FieldLabel>

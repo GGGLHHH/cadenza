@@ -68,7 +68,7 @@ describe('pickSelection', () => {
     expect(
       ok(pickSelection({ provider: 'fake', model: 'm1', search: true }, [fake], {})).search,
     ).toBe(false)
-    const searching = definePreset({ ...fake, models: [{ ...fake.models[0], search: true }] })
+    const searching = definePreset({ ...fake, models: [{ ...fake.models[0]!, search: true }] })
     expect(
       ok(pickSelection({ provider: 'fake', model: 'm1', search: true }, [searching], {})).search,
     ).toBe(true)

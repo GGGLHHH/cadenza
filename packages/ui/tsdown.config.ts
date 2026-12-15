@@ -55,8 +55,9 @@ export default defineConfig([
               !RE_USE_CLIENT.test(chunk.code),
           )
           .map(chunk => chunk.fileName)
-        if (bare.length > 0)
+        if (bare.length > 0) {
           throw new Error(`dist modules missing 'use client': ${bare.join(', ')}`)
+        }
       },
     },
   },

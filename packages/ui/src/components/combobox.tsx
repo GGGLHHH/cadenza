@@ -131,15 +131,10 @@ export function ComboboxTrigger({
     // Hovering the arrow plays its animate-ui icon.
     <AnimateIcon animateOnHover asChild>
       <ComboboxPrimitive.Trigger aria-label="Open list" className={cn(`
-          [&_svg:not([class*='size-'])]:block-4
-          [&_svg:not([class*='size-'])]:inline-4
-        `, className)} data-slot="combobox-trigger" {...props}>
+        [&_svg:not([class*='size-'])]:block-4 [&_svg:not([class*='size-'])]:inline-4
+      `, className)} data-slot="combobox-trigger" {...props}>
         {children}
-        <ChevronDownIcon
-          className="
-          pointer-events-none text-muted-foreground block-4 inline-4
-        "
-        />
+        <ChevronDownIcon className="pointer-events-none text-muted-foreground block-4 inline-4" />
       </ComboboxPrimitive.Trigger>
     </AnimateIcon>
   )
@@ -276,18 +271,15 @@ export function ComboboxPopup({
         sideOffset={sideOffset}
       >
         <ComboboxPrimitive.Popup className={cn(`
-              group/combobox-popup relative overflow-hidden rounded-lg
-              bg-popover text-popover-foreground shadow-md ring-1
-              ring-foreground/10 inline-(--anchor-width)
-              max-block-(--available-height) max-inline-(--available-width)
-              *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mbe-0
-              *:data-[slot=input-group]:border-input/30
-              *:data-[slot=input-group]:bg-input/30
-              *:data-[slot=input-group]:shadow-none
-              *:data-[slot=input-group]:block-8
-              *:data-[slot=input-group]:focus-within:border-inherit
-              *:data-[slot=input-group]:focus-within:ring-0
-            `, className)} data-chips={dataAttr(anchor !== undefined)} data-slot="combobox-popup" {...props} />
+          group/combobox-popup relative overflow-hidden rounded-lg bg-popover
+          text-popover-foreground shadow-md ring-1 ring-foreground/10 inline-(--anchor-width)
+          max-block-(--available-height) max-inline-(--available-width)
+          *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mbe-0
+          *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30
+          *:data-[slot=input-group]:shadow-none *:data-[slot=input-group]:block-8
+          *:data-[slot=input-group]:focus-within:border-inherit
+          *:data-[slot=input-group]:focus-within:ring-0
+        `, className)} data-chips={dataAttr(anchor !== undefined)} data-slot="combobox-popup" {...props} />
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>
   )
@@ -296,33 +288,32 @@ export function ComboboxPopup({
 /** The scrolling list of items. Takes a render function over the filtered items. */
 export function ComboboxList({ className, ...props }: ComboboxListProps): ReactElement {
   return <ComboboxPrimitive.List className={cn(`
-          no-scrollbar scroll-py-1 overflow-y-auto overscroll-contain p-1
-          max-block-[min(calc(--spacing(72)-(--spacing(9))),calc(var(--available-height)-(--spacing(9))))]
-          data-empty:p-0
-        `, className)} data-slot="combobox-list" {...props} />
+    no-scrollbar scroll-py-1 overflow-y-auto overscroll-contain p-1
+    max-block-[min(calc(--spacing(72)-(--spacing(9))),calc(var(--available-height)-(--spacing(9))))]
+    data-empty:p-0
+  `, className)} data-slot="combobox-list" {...props} />
 }
 
 /** One option. `value` is what lands in the combobox's value. */
 export function ComboboxItem({ children, className, ...props }: ComboboxItemProps): ReactElement {
   return (
     <ComboboxPrimitive.Item className={cn(`
-          relative flex cursor-default items-center gap-2 rounded-md py-1 ps-1.5
-          pe-8 text-sm outline-hidden select-none inline-full
-          data-highlighted:bg-accent data-highlighted:text-accent-foreground
-          not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
-          data-disabled:pointer-events-none data-disabled:opacity-50
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
-          [&_svg:not([class*='size-'])]:block-4
-          [&_svg:not([class*='size-'])]:inline-4
-        `, className)} data-slot="combobox-item" {...props}>
+      relative flex cursor-default items-center gap-2 rounded-md py-1 ps-1.5 pe-8 text-sm
+      outline-hidden select-none inline-full
+      data-highlighted:bg-accent data-highlighted:text-accent-foreground
+      not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
+      data-disabled:pointer-events-none data-disabled:opacity-50
+      [&_svg]:pointer-events-none [&_svg]:shrink-0
+      [&_svg:not([class*='size-'])]:block-4 [&_svg:not([class*='size-'])]:inline-4
+    `, className)} data-slot="combobox-item" {...props}>
       {children}
       <ComboboxPrimitive.ItemIndicator
         render={
           <span
             className="
-            pointer-events-none absolute inset-e-2 flex items-center
-            justify-center block-4 inline-4
-          "
+              pointer-events-none absolute inset-e-2 flex items-center justify-center block-4
+              inline-4
+            "
           />
         }
       >
@@ -357,10 +348,9 @@ export function ComboboxCollection(props: ComboboxCollectionProps): ReactElement
 /** Shown when the filter matches nothing. The library ships no copy — write it. */
 export function ComboboxEmpty({ className, ...props }: ComboboxEmptyProps): ReactElement {
   return <ComboboxPrimitive.Empty className={cn(`
-          hidden justify-center py-2 text-center text-sm text-muted-foreground
-          inline-full
-          group-data-empty/combobox-popup:flex
-        `, className)} data-slot="combobox-empty" {...props} />
+    hidden justify-center py-2 text-center text-sm text-muted-foreground inline-full
+    group-data-empty/combobox-popup:flex
+  `, className)} data-slot="combobox-empty" {...props} />
 }
 
 export function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProps): ReactElement {
@@ -380,17 +370,14 @@ export function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProp
  */
 export function ComboboxChips({ className, ...props }: ComboboxChipsProps): ReactElement {
   return <ComboboxPrimitive.Chips className={cn(`
-          flex flex-wrap items-center gap-1 rounded-lg border border-input
-          bg-transparent bg-clip-padding px-2.5 py-1 text-sm transition-colors
-          min-block-8
-          focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50
-          has-aria-invalid:border-destructive has-aria-invalid:ring-3
-          has-aria-invalid:ring-destructive/20
-          has-data-[slot=combobox-chip]:px-1
-          dark:bg-input/30
-          dark:has-aria-invalid:border-destructive/50
-          dark:has-aria-invalid:ring-destructive/40
-        `, className)} data-slot="combobox-chips" {...props} />
+    flex flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent bg-clip-padding
+    px-2.5 py-1 text-sm transition-colors min-block-8
+    focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50
+    has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20
+    has-data-[slot=combobox-chip]:px-1
+    dark:bg-input/30
+    dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40
+  `, className)} data-slot="combobox-chips" {...props} />
 }
 
 /** One selected value in a `ComboboxChips` row. */
@@ -402,13 +389,11 @@ export function ComboboxChip({
 }: ComboboxChipProps): ReactElement {
   return (
     <ComboboxPrimitive.Chip className={cn(`
-          flex items-center justify-center gap-1 rounded-sm bg-muted px-1.5
-          text-xs font-medium whitespace-nowrap text-foreground
-          block-[calc(--spacing(5.25))] inline-fit
-          has-disabled:pointer-events-none has-disabled:cursor-not-allowed
-          has-disabled:opacity-50
-          has-data-[slot=combobox-chip-remove]:pe-0
-        `, className)} data-slot="combobox-chip" {...props}>
+      flex items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium
+      whitespace-nowrap text-foreground block-[calc(--spacing(5.25))] inline-fit
+      has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50
+      has-data-[slot=combobox-chip-remove]:pe-0
+    `, className)} data-slot="combobox-chip" {...props}>
       {children}
       {removable && (
         <AnimateIcon animateOnHover asChild>

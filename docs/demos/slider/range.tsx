@@ -24,9 +24,7 @@ export default function RangeDemo(): ReactElement {
         value={price}
       />
       <FieldDescription className="tabular-nums">
-        ${price[0]}
-        {' – $'}
-        {price[1]}; on submit, price appears twice -- one input per thumb.
+        {`$${price[0]} – $${price[1]}`}; on submit, price appears twice -- one input per thumb.
       </FieldDescription>
     </Field>
   )

@@ -9,26 +9,26 @@
 // animate-ui is MIT + Commons Clause — see ANIMATE-UI-LICENSE.md and README.md.
 import { createHash } from 'node:crypto'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
-import { dirname, join, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import process from 'node:process'
-import { fileURLToPath } from 'node:url'
 
 import { iconDataFile } from './icon-to-data.mjs'
 
 const REGISTRY = 'https://animate-ui.com/r'
 const PREFIX = 'icons-lucide-'
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const root = join(import.meta.dirname, '..')
 const outFlag = process.argv.indexOf('--out')
 const iconsDir = outFlag === -1 ? join(root, 'src') : resolve(process.argv[outFlag + 1])
 const vendorDir = join(iconsDir, 'animate-ui')
 
 // The one change made to the pulled source before converting it: two files
 // import the `Variants` type as a value, which `verbatimModuleSyntax` rejects.
-const normalize = content =>
-  content.replace(
+function normalize(content) {
+  return content.replace(
     /import \{ motion, Variants \} from 'motion\/react';/,
     "import { motion, type Variants } from 'motion/react';",
   )
+}
 
 const index = await (await fetch(`${REGISTRY}/registry.json`)).json()
 const names = index.items
@@ -48,8 +48,9 @@ for (let i = 0; i < names.length; i += 16) {
       const res = await fetch(`${REGISTRY}/${name}.json`)
       if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`)
       const item = await res.json()
-      if (item.files.length !== 1)
+      if (item.files.length !== 1) {
         throw new Error(`${name}: expected one file, got ${item.files.length}`)
+      }
       const pulled = item.files[0].content
       const slug = name.slice(PREFIX.length)
       // Throws on anything outside the icon template, so an upstream change is
@@ -85,6 +86,6 @@ await writeFile(
 )
 await writeFile(
   join(vendorDir, 'manifest.json'),
-  `${JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2)}\n`,
+  `${JSON.stringify(Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => (a < b ? -1 : 1))), null, 2)}\n`,
 )
 console.log(`synced ${names.length} icons`)

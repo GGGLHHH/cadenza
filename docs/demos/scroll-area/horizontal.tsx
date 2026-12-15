@@ -12,8 +12,8 @@ export default function HorizontalDemo(): ReactElement {
         {PEOPLE.slice(0, 12).map(person => (
           <figure
             className="
-              flex shrink-0 flex-col items-center justify-center gap-1
-              rounded-lg bg-muted/50 text-sm block-24 inline-32
+              flex shrink-0 flex-col items-center justify-center gap-1 rounded-lg bg-muted/50
+              text-sm block-24 inline-32
             "
             key={person.id}
           >

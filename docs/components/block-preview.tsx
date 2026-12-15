@@ -15,7 +15,8 @@ import { DemoRenderer } from '@/demos'
  */
 export async function BlockPreview({ name }: { name: string }): Promise<ReactElement> {
   const dir = path.join(process.cwd(), 'demos', name)
-  const files = (await fs.readdir(dir, { recursive: true }))
+  const entries = await fs.readdir(dir, { recursive: true })
+  const files = entries
     .filter(file => file.endsWith('.tsx'))
     .map(file =>
       file
@@ -35,12 +36,7 @@ export async function BlockPreview({ name }: { name: string }): Promise<ReactEle
         <div className="flex flex-col">
           {files.map(file => (
             <div key={file}>
-              <div
-                className="
-                border-bs bg-muted/40 px-4 py-2 font-mono text-xs
-                text-muted-foreground
-              "
-              >
+              <div className="border-bs bg-muted/40 px-4 py-2 font-mono text-xs text-muted-foreground">
                 {`${file}.tsx`}
               </div>
               <ComponentSource name={`${name}/${file}`} />

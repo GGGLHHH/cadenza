@@ -152,15 +152,17 @@ interface DateTimePickerContextValue extends DateTimePickerState {
 }
 
 const DateTimePickerContext = createContext<DateTimePickerContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   DateTimePickerContext.displayName = 'DateTimePickerContext'
+}
 
 function useDateTimePickerContext(): DateTimePickerContextValue {
   const context = use(DateTimePickerContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: DateTimePickerContext is missing. DateTimePicker parts must be placed within <DateTimePicker>.',
     )
+  }
   return context
 }
 
@@ -282,6 +284,7 @@ export function DateTimePickerInput({
       // Claimed, not taken: the caller's ref still gets the element. The
       // root's label-press and final-focus wiring need it.
       ref={(node: HTMLInputElement | null) => {
+        // oxlint-disable-next-line react/immutability -- callback ref: it runs at commit, not during render
         field.inputRef.current = node
         if (typeof ref === 'function') return ref(node)
         if (ref !== null && ref !== undefined) ref.current = node
@@ -301,8 +304,9 @@ export function DateTimePickerInput({
           return
         }
         field.commitDraft(event.nativeEvent)
-        if (field.open)
+        if (field.open) {
           field.setOpen(false, createChangeEventDetails('focus-out', event.nativeEvent))
+        }
       }}
       onChange={event => {
         const raw = event.target.value
@@ -312,8 +316,9 @@ export function DateTimePickerInput({
           const same = field.preview !== null && dateTime.getTime() === field.preview.getTime()
           if (field.isAllowed(dateTime) && !same) {
             if (field.confirmMode) field.stage(dateTime)
-            else
+            else {
               field.setValue(dateTime, createChangeEventDetails('input-change', event.nativeEvent))
+            }
             field.setMonth(startOfDay(dateTime))
           }
         }
@@ -322,8 +327,9 @@ export function DateTimePickerInput({
       onClick={event => {
         onClick?.(event)
         if (event.defaultPrevented) return
-        if (!field.open && !field.readOnly && !field.disabled)
+        if (!field.open && !field.readOnly && !field.disabled) {
           field.setOpen(true, createChangeEventDetails('input-press', event.nativeEvent))
+        }
       }}
       onKeyDown={event => {
         onKeyDown?.(event)
@@ -344,8 +350,9 @@ export function DateTimePickerInput({
             else field.setOpen(false, createChangeEventDetails('keyboard', event.nativeEvent))
           }
         }
-        if (event.key === 'ArrowDown' && !field.open && !field.readOnly)
+        if (event.key === 'ArrowDown' && !field.open && !field.readOnly) {
           field.setOpen(true, createChangeEventDetails('list-navigation', event.nativeEvent))
+        }
       }}
     />
   )
@@ -593,9 +600,13 @@ export function DateTimePickerFooter({
     setFooterMounted(true)
     return () => setFooterMounted(false)
   }, [setFooterMounted])
-  return <div className={cn(`
-        flex items-center justify-end gap-2 border-bs border-border p-2
-      `, className)} data-slot="date-time-picker-footer" {...props} />
+  return (
+    <div
+      className={cn(`flex items-center justify-end gap-2 border-bs border-border p-2`, className)}
+      data-slot="date-time-picker-footer"
+      {...props}
+    />
+  )
 }
 
 /**
@@ -638,8 +649,9 @@ export function DateTimePickerCancel({
       {...props}
       onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           field.setOpen(false, createChangeEventDetails('close-press', event.nativeEvent))
+        }
       }}
     />
   )
@@ -748,8 +760,9 @@ export function DateTimePicker({
   const clamp = (dateTime: Date): Date => {
     if (min !== undefined && dateTime.getTime() < min.getTime()) {
       let up = truncateTime(min, granularity)
-      if (up.getTime() < min.getTime())
+      if (up.getTime() < min.getTime()) {
         up = granularity === 'second' ? addSeconds(up, 1) : addMinutes(up, 1)
+      }
       const over = up.getMinutes() % minuteStep
       return over === 0 ? up : set(addMinutes(up, minuteStep - over), { seconds: 0 })
     }
@@ -888,37 +901,37 @@ export function DateTimePicker({
   // exception to the provider-value-must-memo rule.)
   const context: DateTimePickerContextValue = {
     ...state,
-    value: value,
-    preview: preview,
+    value,
+    preview,
     confirmMode: footerMounted,
-    draft: draft,
-    clearable: clearable,
-    format: format,
-    granularity: granularity,
-    locale: locale,
-    minuteStep: minuteStep,
-    min: min,
-    max: max,
-    disabledDays: disabledDays,
-    placeholder: placeholder,
-    id: id,
+    draft,
+    clearable,
+    format,
+    granularity,
+    locale,
+    minuteStep,
+    min,
+    max,
+    disabledDays,
+    placeholder,
+    id,
     'aria-label': ariaLabel,
-    inputRef: inputRef,
-    rootRef: rootRef,
-    portalRef: portalRef,
-    setDraft: setDraft,
-    setValue: setValue,
-    commitDraft: commitDraft,
-    parseText: parseText,
-    isAllowed: isAllowed,
-    clamp: clamp,
-    setOpen: setOpen,
-    month: month,
-    setMonth: setMonth,
+    inputRef,
+    rootRef,
+    portalRef,
+    setDraft,
+    setValue,
+    commitDraft,
+    parseText,
+    isAllowed,
+    clamp,
+    setOpen,
+    month,
+    setMonth,
     stage: setPending,
-    confirm: confirm,
-    setFooterMounted: setFooterMounted,
-    resolveReturnFocus: resolveReturnFocus,
+    confirm,
+    setFooterMounted,
+    resolveReturnFocus,
   }
 
   const defaultChildren = (
@@ -934,6 +947,7 @@ export function DateTimePicker({
   const resolvedChildren = resolveRenderChildren(children, state, defaultChildren)
   const hasComposedPopup = findComposedPart(resolvedChildren, DateTimePickerPopup) !== undefined
   return (
+    // oxlint-disable-next-line react/jsx-no-constructed-context-values -- most of it changes with every keystroke; memoising would buy nothing
     <DateTimePickerContext value={context}>
       <div
         className={cn('group/date-time-picker inline-full', className)}

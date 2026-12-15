@@ -65,7 +65,6 @@ function renderNodes(
   controls: unknown,
 ): ReactElement[] {
   // An icon's shapes are a fixed list that never reorders: the index is the key.
-  /* eslint-disable react/no-array-index-key */
   return nodes.map(([tag, attrs, mode, children], index) => {
     const inner = children ? renderNodes(children, variants, controls) : undefined
     if (mode === null) return createElement(tag, { key: index, ...attrs }, inner)
@@ -77,7 +76,6 @@ function renderNodes(
           : { variants: variants[mode.variants] }
     return createElement(MOTION[tag], { key: index, ...attrs, ...own }, inner)
   })
-  /* eslint-enable react/no-array-index-key */
 }
 
 /**
@@ -123,7 +121,10 @@ export function createIcon<A extends IconAnimations>(
         strokeLinejoin="round"
         aria-hidden={named ? undefined : true}
         className={
-          options.pathStyle ? [pathClassName, className].filter(Boolean).join(' ') : className
+          options.pathStyle
+            ? // oxlint-disable-next-line typescript/no-base-to-string -- both are strings; Motion widens the prop
+              [pathClassName, className].filter(Boolean).join(' ')
+            : className
         }
         {...svgMotion}
         {...props}

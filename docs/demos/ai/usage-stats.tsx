@@ -45,7 +45,7 @@ function Body(): ReactElement {
     onChunk: tracker.onChunk,
     onFinish: tracker.onFinish,
   })
-  const last = chat.messages.filter(m => m.role === 'assistant').at(-1)
+  const last = chat.messages.findLast(m => m.role === 'assistant')
   const perMessage = last && tracker.byMessage.get(last.id)
   return (
     <div className="flex flex-col gap-4">

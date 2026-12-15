@@ -31,8 +31,8 @@ export interface ChatHandlerOptions<TContext = unknown> {
    * per vendor, and an adapter that does not recognise the brand silently
    * degrades the tool into a schema-less function call nothing can execute.
    */
-  tools?: ReadonlyArray<AnyTool> | ((selection: Selection) => ReadonlyArray<AnyTool>)
-  middleware?: Array<ChatMiddleware<TContext>>
+  tools?: readonly AnyTool[] | ((selection: Selection) => readonly AnyTool[])
+  middleware?: ChatMiddleware<TContext>[]
   context?: (request: Request) => TContext | Promise<TContext>
   agentLoopStrategy?: AgentLoopStrategy
   /** Inspect or replace the resolved selection; return a `Response` to refuse the request. */
@@ -77,8 +77,9 @@ export function createChatHandler<TContext = unknown>(
     // (HTTP/2, chunked) gets past this, so it is a cheap first cut and not the
     // real limit — that is the platform's, and the parse below is what meets it.
     const declared = request.headers.get('content-length')
-    if (declared !== null && !(Number(declared) <= maxBody))
+    if (declared !== null && !(Number(declared) <= maxBody)) {
       return new Response('Payload too large', { status: 413 })
+    }
     let params: Awaited<ReturnType<typeof chatParamsFromRequest>>
     try {
       params = await chatParamsFromRequest(request)
@@ -95,8 +96,9 @@ export function createChatHandler<TContext = unknown>(
     const { preset, model, thinking } = selection
     const key = preset.byok ? getByokKey(request, preset.byok) : null
     if (preset.keyRequired && key === null && preset.byok) return byokMissing(preset.byok)
-    if (preset.id === 'ollama' && key !== null && !ollamaHostAllowed(key, options.ollamaHosts))
+    if (preset.id === 'ollama' && key !== null && !ollamaHostAllowed(key, options.ollamaHosts)) {
       return new Response('Ollama host not allowed', { status: 400 })
+    }
     const adapter = preset.create(model.id, key)
     const modelOptions = resolveThinking(preset, model, thinking)
     const abortController = new AbortController()

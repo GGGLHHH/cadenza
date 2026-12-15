@@ -222,15 +222,15 @@ export function ThreadPane({
   return (
     <>
       <ThreadSidebar {...props} footer={footer} untitled={untitled} className={cn(`
-          hidden shrink-0 border-e pe-3 inline-64
-          md:flex
-        `, sidebarClassName)} />
+        hidden shrink-0 border-e pe-3 inline-64
+        md:flex
+      `, sidebarClassName)} />
       <Dialog open={open} onOpenChange={setOpen}>
         <AnimateIcon animateOnHover asChild>
           <DialogTrigger render={<Button className={cn(`
-                self-start
-                md:hidden
-              `, triggerClassName)} size="sm" variant="outline" />}>
+            self-start
+            md:hidden
+          `, triggerClassName)} size="sm" variant="outline" />}>
             <MenuIcon />
             Threads
           </DialogTrigger>
@@ -272,9 +272,9 @@ function Workspace(): ReactElement {
   return (
     <div
       className="
-      flex flex-col gap-3
-      md:flex-row
-    "
+        flex flex-col gap-3
+        md:flex-row
+      "
     >
       <ThreadPane
         index={index}

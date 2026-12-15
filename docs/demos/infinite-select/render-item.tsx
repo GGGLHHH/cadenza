@@ -28,11 +28,7 @@ export default function RenderItemDemo(): ReactElement {
       state={state}
       renderItem={({ item, index, selected }) => (
         <>
-          <span
-            className="
-            text-end text-xs text-muted-foreground tabular-nums inline-8
-          "
-          >
+          <span className="text-end text-xs text-muted-foreground tabular-nums inline-8">
             {index + 1}.
           </span>
           <span className="flex-1 truncate">{item.name}</span>

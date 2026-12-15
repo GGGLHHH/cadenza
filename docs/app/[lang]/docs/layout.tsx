@@ -15,9 +15,9 @@ export default async function DocsLayout({
   return (
     <div
       className="
-      mx-auto flex flex-1 items-start px-4 inline-full max-inline-350
-      lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:px-8
-    "
+        mx-auto flex flex-1 items-start px-4 inline-full max-inline-350
+        lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:px-8
+      "
     >
       <DocsSidebar tree={source.getPageTree(lang)} />
       <div className="block-full inline-full">{children}</div>

@@ -24,7 +24,8 @@ export async function ComponentSource({
   className?: string
 }): Promise<ReactElement> {
   const file = path.join(process.cwd(), 'demos', `${name}.tsx`)
-  const code = (await fs.readFile(file, 'utf-8')).trimEnd()
+  const source = await fs.readFile(file, 'utf-8')
+  const code = source.trimEnd()
 
   const display = maxLines === undefined ? code : code.split('\n').slice(0, maxLines).join('\n')
   const highlighted = await highlightCode(display)
@@ -36,7 +37,7 @@ export async function ComponentSource({
         <CopyButton value={code} />
         <CodeScrollArea>
           {/* shiki 构建期输出,非用户输入 */}
-          {/* eslint-disable-next-line react/dom-no-dangerously-set-innerhtml */}
+          {/* oxlint-disable-next-line react/no-danger */}
           <div dangerouslySetInnerHTML={{ __html: highlighted }} />
         </CodeScrollArea>
       </figure>

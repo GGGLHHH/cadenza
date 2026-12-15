@@ -216,9 +216,9 @@ export default function SidebarExample(): ReactElement {
                   <SidebarInput id={searchId} placeholder="Search the docs..." className="ps-8" />
                   <SearchIcon
                     className="
-                    pointer-events-none absolute inset-s-2 inset-bs-1/2
-                    -translate-y-1/2 opacity-50 select-none block-4 inline-4
-                  "
+                      pointer-events-none absolute inset-s-2 inset-bs-1/2 -translate-y-1/2
+                      opacity-50 select-none block-4 inline-4
+                    "
                   />
                 </SidebarGroupContent>
               </SidebarGroup>
@@ -254,9 +254,9 @@ export default function SidebarExample(): ReactElement {
           <div className="flex flex-1 flex-col gap-4 p-4">
             <div
               className="
-              grid auto-rows-min gap-4
-              md:grid-cols-3
-            "
+                grid auto-rows-min gap-4
+                md:grid-cols-3
+              "
             >
               <div className="aspect-video rounded-xl bg-muted/50" />
               <div className="aspect-video rounded-xl bg-muted/50" />
@@ -264,9 +264,9 @@ export default function SidebarExample(): ReactElement {
             </div>
             <div
               className="
-              flex-1 rounded-xl bg-muted/50 min-block-screen
-              md:min-block-min
-            "
+                flex-1 rounded-xl bg-muted/50 min-block-screen
+                md:min-block-min
+              "
             />
           </div>
         </SidebarInset>

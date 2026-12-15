@@ -62,9 +62,9 @@ export type TabsPanelProps = AnimatedTabs.Panel.Props & {
  */
 export function Tabs({ className, ...props }: TabsProps): ReactElement {
   return <AnimatedTabs.Root className={cn(`
-        group/tabs flex gap-2
-        data-horizontal:flex-col
-      `, className)} data-slot="tabs" {...props} />
+    group/tabs flex gap-2
+    data-horizontal:flex-col
+  `, className)} data-slot="tabs" {...props} />
 }
 
 /**

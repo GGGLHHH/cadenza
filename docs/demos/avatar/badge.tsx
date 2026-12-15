@@ -14,9 +14,9 @@ export default function BadgeDemo(): ReactElement {
         <AvatarFallback>ER</AvatarFallback>
         <AvatarBadge
           className="
-          bg-green-600
-          dark:bg-green-800
-        "
+            bg-green-600
+            dark:bg-green-800
+          "
         />
       </Avatar>
     </div>

@@ -17,9 +17,10 @@ export interface ProviderPreset extends Provider {
 
 /** 恒等 + 校验 byok slug 与 preset id 一致（客户端头名 `x-byok-<id>` 由 id 生成）。 */
 export function definePreset(preset: ProviderPreset): ProviderPreset {
-  if (preset.byok && preset.byok.id !== preset.id)
+  if (preset.byok && preset.byok.id !== preset.id) {
     throw new Error(
       `cadenza-ai: preset "${preset.id}" declares a BYOK provider with a different id "${preset.byok.id}".`,
     )
+  }
   return preset
 }

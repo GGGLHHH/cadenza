@@ -41,9 +41,8 @@ export default function SelectDemo(): ReactElement {
         description: (
           <pre
             className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>

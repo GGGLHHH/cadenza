@@ -39,18 +39,16 @@ export function TeamSwitcher({
               <SidebarMenuButton
                 size="lg"
                 className="
-                  data-popup-open:bg-sidebar-accent
-                  data-popup-open:text-sidebar-accent-foreground
+                  data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground
                 "
               />
             }
           >
             <div
               className="
-              flex aspect-square items-center justify-center rounded-lg
-              bg-sidebar-primary text-sidebar-primary-foreground block-8
-              inline-8
-            "
+                flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                text-sidebar-primary-foreground block-8 inline-8
+              "
             >
               {activeTeam.logo}
             </div>
@@ -76,12 +74,7 @@ export function TeamSwitcher({
                   onClick={() => setActiveTeam(team)}
                   className="gap-2 p-2"
                 >
-                  <div
-                    className="
-                    flex items-center justify-center rounded-md border block-6
-                    inline-6
-                  "
-                  >
+                  <div className="flex items-center justify-center rounded-md border block-6 inline-6">
                     {team.logo}
                   </div>
                   {team.name}
@@ -94,9 +87,9 @@ export function TeamSwitcher({
               <DropdownMenuItem className="gap-2 p-2">
                 <div
                   className="
-                  flex items-center justify-center rounded-md border
-                  bg-transparent block-6 inline-6
-                "
+                    flex items-center justify-center rounded-md border bg-transparent block-6
+                    inline-6
+                  "
                 >
                   <PlusIcon className="block-4 inline-4" />
                 </div>

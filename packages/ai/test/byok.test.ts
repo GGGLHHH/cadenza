@@ -8,6 +8,7 @@ describe('createByok', () => {
     const byok = createByok({ persistent: false, catalog: defaultCatalog })
     await byok.ready()
     await expect(byok.prepare('vertex')).resolves.toBeUndefined()
+    // oxlint-disable-next-line vitest/require-to-throw-message -- only that it refuses matters here
     await expect(byok.prepare('openai')).rejects.toThrow()
   })
 })

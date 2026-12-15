@@ -13,7 +13,8 @@ import { deepseek } from '../src/providers/deepseek'
 function settle(client: ChatClient): Promise<void> {
   return new Promise(resolve => {
     const tick = (): void => {
-      client.getIsLoading() ? setTimeout(tick, 5) : resolve()
+      if (client.getIsLoading()) setTimeout(tick, 5)
+      else resolve()
     }
     tick()
   })
@@ -44,7 +45,7 @@ async function historyAfterAToolTurn(): Promise<unknown[]> {
 }
 
 /** The production round trip: the browser's AG-UI wire body, parsed server-side, converted for the wire. */
-async function replay(ui: unknown[]): Promise<Array<Record<string, unknown>>> {
+async function replay(ui: unknown[]): Promise<Record<string, unknown>[]> {
   const body = {
     threadId: 't',
     runId: 'r',
@@ -54,15 +55,16 @@ async function replay(ui: unknown[]): Promise<Array<Record<string, unknown>>> {
     forwardedProps: {},
     messages: uiMessagesToWire(ui as never),
   }
+  // oxlint-disable-next-line unicorn/prefer-structured-clone -- what goes over the wire: undefined has to disappear
   const params = await chatParamsFromRequestBody(JSON.parse(JSON.stringify(body)) as never)
   const model = convertMessagesToModelMessages(params.messages)
   const adapter = deepseek.create('deepseek-v4-flash', 'sk-x') as unknown as {
-    convertMessagesToInput: (m: unknown) => Array<Record<string, unknown>>
+    convertMessagesToInput: (m: unknown) => Record<string, unknown>[]
   }
   return adapter.convertMessagesToInput(model)
 }
 
-async function replayedInput(): Promise<Array<Record<string, unknown>>> {
+async function replayedInput(): Promise<Record<string, unknown>[]> {
   return replay(await historyAfterAToolTurn())
 }
 
@@ -108,7 +110,7 @@ function searchTurn(): unknown[] {
 }
 
 /** Drive the real adapter, fold the stream into UI messages, then replay them the production way. */
-async function replayedSearchInput(): Promise<Array<Record<string, unknown>>> {
+async function replayedSearchInput(): Promise<Record<string, unknown>[]> {
   const adapter = deepseek.create('deepseek-v4-flash', 'sk-x') as unknown as {
     client: unknown
     chatStream: (o: Record<string, unknown>) => AsyncIterable<unknown>
@@ -131,8 +133,9 @@ async function replayedSearchInput(): Promise<Array<Record<string, unknown>>> {
     tools: [],
     request: {},
     logger,
-  }))
+  })) {
     chunks.push(chunk)
+  }
   const client = new ChatClient({
     threadId: 'thread-1',
     fetcher: () =>
@@ -182,10 +185,8 @@ describe('deepseek history replay', () => {
   it('keeps every function_call next to its output, with the assistant text ahead of them', async () => {
     const input = await replayedInput()
     expect(
-      input.map(
-        item => `${String(item.type)}${item.role === undefined ? '' : `:${String(item.role)}`}`,
-      ),
-    ).toEqual([
+      input.map(item => [item.type, item.role].filter(part => typeof part === 'string').join(':')),
+    ).toStrictEqual([
       'message:user',
       'message:assistant',
       'function_call',
@@ -200,12 +201,12 @@ describe('deepseek history replay', () => {
     const output = input.findIndex(item => item.type === 'function_call_output')
     expect(call).toBeGreaterThanOrEqual(0)
     expect(output).toBe(call + 1)
-    expect(input[call].call_id).toBe(input[output].call_id)
+    expect(input[call]!.call_id).toBe(input[output]!.call_id)
   })
 
   it('sends a built-in search back as the web_search_call it was, not as the rewritten function call', async () => {
     const input = await replayedSearchInput()
-    expect(input.map(item => String(item.type))).toEqual([
+    expect(input.map(item => String(item.type))).toStrictEqual([
       'message',
       'message',
       'web_search_call',
@@ -225,7 +226,7 @@ describe('deepseek history replay', () => {
 
   it('restores only the search — another provider-executed tool stays a function call, output and all', async () => {
     const input = await replay(foreignProviderToolTurn())
-    expect(input.map(item => String(item.type))).toEqual([
+    expect(input.map(item => String(item.type))).toStrictEqual([
       'message',
       'message',
       'function_call',

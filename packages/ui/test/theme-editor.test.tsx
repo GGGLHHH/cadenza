@@ -30,7 +30,7 @@ function createMemoryStorage(): Storage {
       map.delete(key)
     },
     setItem: (key, value) => {
-      map.set(key, String(value))
+      map.set(key, value)
     },
   }
 }
@@ -128,7 +128,7 @@ describe('themeEditor', () => {
     render(<ThemeEditor defaultOpen groups={GROUPS} storageKey={null} />)
     await waitFor(() => expect(primaryInput().value).toBe('#112233'))
     fireEvent.change(primaryInput(), { target: { value: 'teal' } })
-    expect(localStorage.length).toBe(0)
+    expect(localStorage).toHaveLength(0)
   })
 
   it('export downloads both full sets as a CSS file', async () => {
@@ -136,9 +136,9 @@ describe('themeEditor', () => {
     // jsdom 没有 createObjectURL(类型上存在、运行时缺);打桩捕获 Blob
     let exported: Blob | null = null
     // 静态方法无 this 依赖,摘下来只为测试后原样放回
-    // eslint-disable-next-line ts/unbound-method
+    // oxlint-disable-next-line typescript/unbound-method
     const originalCreate = URL.createObjectURL
-    // eslint-disable-next-line ts/unbound-method
+    // oxlint-disable-next-line typescript/unbound-method
     const originalRevoke = URL.revokeObjectURL
     URL.createObjectURL = blob => {
       exported = blob as Blob

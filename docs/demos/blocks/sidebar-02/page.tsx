@@ -27,9 +27,9 @@ export default function SidebarBlock02(): ReactElement {
         <SidebarInset className="overflow-y-auto">
           <header
             className="
-            sticky inset-bs-0 flex shrink-0 items-center gap-2 border-be
-            bg-background px-4 block-16
-          "
+              sticky inset-bs-0 flex shrink-0 items-center gap-2 border-be bg-background px-4
+              block-16
+            "
           >
             <SidebarTrigger className="-ms-1" />
             <Separator
@@ -43,17 +43,17 @@ export default function SidebarBlock02(): ReactElement {
               <BreadcrumbList>
                 <BreadcrumbItem
                   className="
-                  hidden
-                  md:block
-                "
+                    hidden
+                    md:block
+                  "
                 >
                   <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator
                   className="
-                  hidden
-                  md:block
-                "
+                    hidden
+                    md:block
+                  "
                 />
                 <BreadcrumbItem>
                   <BreadcrumbPage>Data Fetching</BreadcrumbPage>
@@ -65,9 +65,7 @@ export default function SidebarBlock02(): ReactElement {
             {Array.from({ length: 24 }).map((_, index) => (
               <div
                 key={index}
-                className="
-                  aspect-video rounded-lg bg-muted/50 block-12 inline-full
-                "
+                className="aspect-video rounded-lg bg-muted/50 block-12 inline-full"
               />
             ))}
           </div>

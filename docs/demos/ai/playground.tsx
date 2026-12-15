@@ -145,8 +145,9 @@ function Chat({
       if (title !== '' && (index.get(threadId)?.title ?? '') === '') index.rename(threadId, title)
     },
     onError: () => {
-      if ((index.get(threadId)?.title ?? '') === '')
+      if ((index.get(threadId)?.title ?? '') === '') {
         index.rename(threadId, threadTitleFrom(messagesRef.current))
+      }
     },
   })
   const chat = useChat({
@@ -162,29 +163,35 @@ function Chat({
       usage.onFinish(message)
       // First assistant reply and the thread is still unnamed: ask the model for a title, once.
       const user = messagesRef.current.find(m => m.role === 'user')
-      if (titledRef.current || user === undefined || (index.get(threadId)?.title ?? '') !== '')
+      if (titledRef.current || user === undefined || (index.get(threadId)?.title ?? '') !== '') {
         return
+      }
       titledRef.current = true
       void summary.generate({
         text: `User: ${messageText(user)}\nAssistant: ${messageText(message)}`,
       })
     },
   })
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   messagesRef.current = chat.messages
   // The key dialog closing is the moment to finish what a missing key refused:
   // the last send (still in the transcript, with `chat.error`) or the last dictation.
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   resumeRef.current = () => {
+    // oxlint-disable-next-line unicorn/consistent-function-scoping -- reads better next to the two places that use it
     const keyed = (id: string): boolean =>
       snapshot.status[id]?.state === 'set' || catalog.getProvider(id)?.keyRequired === false
-    if (chat.error !== undefined && isByokError(chat.error) && keyed(sel.selection.provider))
+    if (chat.error !== undefined && isByokError(chat.error) && keyed(sel.selection.provider)) {
       void chat.reload()
+    }
     if (
       transcription.error !== undefined &&
       isByokError(transcription.error) &&
       lastAudioRef.current !== null &&
       keyed('openai')
-    )
+    ) {
       void transcription.generate({ audio: lastAudioRef.current })
+    }
   }
   return (
     <ChatShell

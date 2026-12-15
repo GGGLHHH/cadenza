@@ -18,17 +18,8 @@ export function SiteHeader(): ReactElement {
   const { toggleSidebar } = useSidebar()
 
   return (
-    <header
-      className="
-      sticky inset-bs-0 z-50 flex items-center border-be bg-background
-      inline-full
-    "
-    >
-      <div
-        className="
-        flex items-center gap-2 px-4 block-(--header-height) inline-full
-      "
-      >
+    <header className="sticky inset-bs-0 z-50 flex items-center border-be bg-background inline-full">
+      <div className="flex items-center gap-2 px-4 block-(--header-height) inline-full">
         <Button className="block-8 inline-8" variant="ghost" size="icon" onClick={toggleSidebar}>
           <PanelLeftIcon />
         </Button>
@@ -41,9 +32,9 @@ export function SiteHeader(): ReactElement {
         />
         <Breadcrumb
           className="
-          hidden
-          sm:block
-        "
+            hidden
+            sm:block
+          "
         >
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -57,9 +48,9 @@ export function SiteHeader(): ReactElement {
         </Breadcrumb>
         <SearchForm
           className="
-          inline-full
-          sm:ms-auto sm:inline-auto
-        "
+            inline-full
+            sm:ms-auto sm:inline-auto
+          "
         />
       </div>
     </header>

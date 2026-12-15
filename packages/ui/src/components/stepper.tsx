@@ -68,10 +68,11 @@ if (process.env.NODE_ENV !== 'production') StepperContext.displayName = 'Stepper
 
 function useStepperContext(): StepperContextValue {
   const context = use(StepperContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: StepperContext is missing. Stepper parts must be placed within <Stepper>.',
     )
+  }
   return context
 }
 
@@ -88,10 +89,11 @@ if (process.env.NODE_ENV !== 'production') StepperItemContext.displayName = 'Ste
 
 function useStepperItemContext(): StepperItemContextValue {
   const context = use(StepperItemContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: StepperItemContext is missing. StepperItem parts must be placed within <StepperItem>.',
     )
+  }
   return context
 }
 
@@ -164,6 +166,7 @@ export function Stepper({
   // when activeStep changes, unrelated re-renders keep the origin (and every
   // in-flight transition-delay) stable until the next real step change.
   const previousRef = useRef(activeStep)
+  // oxlint-disable-next-line react/refs -- the step of the previous render is exactly what is wanted
   const previousStep = previousRef.current
   useEffect(() => {
     previousRef.current = activeStep
@@ -171,7 +174,7 @@ export function Stepper({
 
   const context = useMemo(
     () => ({ activeStep, previousStep, setValue }),
-    // eslint-disable-next-line react/exhaustive-deps -- previousStep is derived from activeStep's history
+    // oxlint-disable-next-line react/exhaustive-deps, react/memo-dependencies -- previousStep is derived from activeStep's history
     [activeStep, setValue],
   )
 
@@ -193,10 +196,10 @@ export function Stepper({
   return (
     <StepperContext value={context}>
       <div className={cn(`
-          group/stepper inline-flex
-          data-horizontal:inline-full
-          data-vertical:flex-col
-        `, className)} data-orientation={orientation} data-slot="stepper" {...props}>
+        group/stepper inline-flex
+        data-horizontal:inline-full
+        data-vertical:flex-col
+      `, className)} data-orientation={orientation} data-slot="stepper" {...props}>
         {children ?? defaultChildren}
       </div>
     </StepperContext>
@@ -299,8 +302,9 @@ export function StepperTrigger({
       // silently take the step change away; preventDefault opts out.
       onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           setValue(item.step, createChangeEventDetails('trigger-press', event.nativeEvent))
+        }
       }}
     />
   )
@@ -326,33 +330,30 @@ export function StepperIndicator({
   const item = useStepperItemContext()
   return (
     <span className={cn(`
-        relative flex shrink-0 items-center justify-center rounded-full bg-muted
-        text-xs font-medium text-muted-foreground transition-colors
-        [transition-delay:var(--stepper-ring-delay)] duration-(--stepper-beat)
-        block-6 inline-6
-        group-data-completed/stepper-item:bg-primary
-        group-data-completed/stepper-item:text-primary-foreground
-        group-data-active/stepper-item:bg-primary
-        group-data-active/stepper-item:text-primary-foreground
-        motion-reduce:transition-none
-      `, className)} data-slot="stepper-indicator" {...props}>
+      relative flex shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium
+      text-muted-foreground transition-colors [transition-delay:var(--stepper-ring-delay)]
+      duration-(--stepper-beat) block-6 inline-6
+      group-data-completed/stepper-item:bg-primary
+      group-data-completed/stepper-item:text-primary-foreground
+      group-data-active/stepper-item:bg-primary
+      group-data-active/stepper-item:text-primary-foreground
+      motion-reduce:transition-none
+    `, className)} data-slot="stepper-indicator" {...props}>
       {/* The number mirrors the checkmark's timing so the swap stays one
           gesture in both directions (the checkmark overlays it meanwhile). */}
       <span className={`
-          transition-transform [transition-delay:var(--stepper-ring-delay)]
-          duration-(--stepper-beat)
-          group-data-completed/stepper-item:scale-0
-          group-data-loading/stepper-item:scale-0
-          motion-reduce:transition-none
-        `}>{children ?? item.step}</span>
+        transition-transform [transition-delay:var(--stepper-ring-delay)] duration-(--stepper-beat)
+        group-data-completed/stepper-item:scale-0
+        group-data-loading/stepper-item:scale-0
+        motion-reduce:transition-none
+      `}>{children ?? item.step}</span>
       {/* animate-ui's check plays once as the step completes, and stays drawn. */}
       <CheckIcon animate={item.completed} aria-hidden className={`
-          absolute scale-0 transition-transform
-          [transition-delay:var(--stepper-ring-delay)] duration-(--stepper-beat)
-          block-4 inline-4
-          group-data-completed/stepper-item:scale-100
-          motion-reduce:transition-none
-        `} />
+        absolute scale-0 transition-transform [transition-delay:var(--stepper-ring-delay)]
+        duration-(--stepper-beat) block-4 inline-4
+        group-data-completed/stepper-item:scale-100
+        motion-reduce:transition-none
+      `} />
       {/* aria-hidden: the loading announcement is the caller's (spinner.tsx JSDoc). */}
       {item.loading && <Spinner aria-hidden className="absolute" />}
     </span>
@@ -372,21 +373,18 @@ export function StepperIndicator({
 export function StepperSeparator({ className, ...props }: StepperSeparatorProps): ReactElement {
   return (
     <div aria-hidden className={cn(`
-        relative m-0.5 bg-muted
-        group-data-horizontal/stepper:flex-1
-        group-data-horizontal/stepper:block-0.5
-        group-data-vertical/stepper:block-12
-        group-data-vertical/stepper:inline-0.5
-      `, className)} data-slot="stepper-separator" {...props}>
+      relative m-0.5 bg-muted
+      group-data-horizontal/stepper:flex-1 group-data-horizontal/stepper:block-0.5
+      group-data-vertical/stepper:block-12 group-data-vertical/stepper:inline-0.5
+    `, className)} data-slot="stepper-separator" {...props}>
       <span className={`
-          absolute inset-0 origin-left scale-0 bg-primary transition-transform
-          [transition-delay:var(--stepper-line-delay)] duration-(--stepper-beat)
-          ease-out
-          group-data-completed/stepper-item:scale-100
-          group-data-vertical/stepper:origin-top
-          motion-reduce:transition-none
-          rtl:origin-right
-        `} />
+        absolute inset-0 origin-left scale-0 bg-primary transition-transform
+        [transition-delay:var(--stepper-line-delay)] duration-(--stepper-beat) ease-out
+        group-data-completed/stepper-item:scale-100
+        group-data-vertical/stepper:origin-top
+        motion-reduce:transition-none
+        rtl:origin-right
+      `} />
     </div>
   )
 }

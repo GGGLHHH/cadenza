@@ -1,11 +1,13 @@
 /**
- * Fixture for eslint-plugin-better-tailwindcss. Every enabled rule has one line here.
+ * Fixture for eslint-plugin-better-tailwindcss. Every enabled rule has one line here, plus two that
+ * oxfmt took over (class order, stray whitespace).
  *
- *   npx eslint --no-ignore eslint-fixtures/tailwind-rules.tsx          # see all 14 fire
- *   npx eslint --no-ignore --fix eslint-fixtures/tailwind-rules.tsx    # see what autofix does
+ *   cp lint-fixtures/tailwind-rules.tsx packages/ui/src/fixture.tsx
+ *   npx oxlint packages/ui/src/fixture.tsx          # see them fire; add --fix to see what autofix does
+ *   rm packages/ui/src/fixture.tsx
  *
- * It is in eslint.config.js `ignores` so `pnpm run lint` stays green — the file exists
- * to be broken. After --fix, `git checkout eslint-fixtures` puts it back.
+ * The copy is needed because this directory is in the ignorePatterns of oxlint.config.ts, which no
+ * flag overrides: the file exists to be broken, and `pnpm run lint` has to stay green.
  */
 import type { ReactElement } from 'react'
 

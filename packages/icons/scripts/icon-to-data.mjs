@@ -35,7 +35,7 @@ function valueSource(name, attr) {
   if (!init) return 'true'
   if (ts.isStringLiteral(init)) return JSON.stringify(init.text)
   if (ts.isJsxExpression(init) && init.expression) return init.expression.getText()
-  return fail(name, `unsupported attribute value ${attr.getText()}`)
+  fail(name, `unsupported attribute value ${attr.getText()}`)
 }
 
 function nodeOf(name, element) {
@@ -70,8 +70,9 @@ function nodeOf(name, element) {
   const driven = initial === '"initial"' && animate === '{controls}'
   const inherits = initial === null && animate === null
   if (!driven && !inherits) fail(name, `<${raw}> initial=${initial} animate=${animate}`)
-  if (!motion && (variant !== null || driven))
+  if (!motion && (variant !== null || driven)) {
     fail(name, `<${raw}> animates without being a motion element`)
+  }
   // null: a plain shape. 'key': driven by its own variants. { variants }: its
   // variants follow the parent's state. {}: a motion shape with no variants.
   const mode = !motion
@@ -135,12 +136,14 @@ export function iconToData(name, source) {
   for (const statement of file.statements) {
     if (ts.isImportDeclaration(statement)) {
       const from = statement.moduleSpecifier.text
-      if (!['react', 'motion/react', '@animate-ui/react/icons'].includes(from))
+      if (!['react', 'motion/react', '@animate-ui/react/icons'].includes(from)) {
         fail(name, `imports ${from}`)
+      }
       const bindings = statement.importClause?.namedBindings
       if (bindings && ts.isNamedImports(bindings)) {
         for (const spec of bindings.elements) {
           const typeOnly =
+            // oxlint-disable-next-line typescript/no-deprecated -- phaseModifier replaces it only as of TypeScript 5.9; this reads the same everywhere
             statement.importClause.isTypeOnly || spec.isTypeOnly || TYPE_NAMES.has(spec.name.text)
           imported.set(spec.name.text, { from, typeOnly })
         }
@@ -152,8 +155,9 @@ export function iconToData(name, source) {
       ts.isExpressionStatement(statement) &&
       ts.isStringLiteral(statement.expression) &&
       statement.expression.text === 'use client'
-    )
+    ) {
       continue
+    }
     if (ts.isVariableStatement(statement)) {
       const [decl] = statement.declarationList.declarations
       if (decl.name.getText() === 'animations') animations = decl.initializer.getText()
@@ -166,25 +170,28 @@ export function iconToData(name, source) {
       if (fn === 'IconComponent') {
         const body = statement.body.statements
         const ret = body.at(-1)
-        const head = body.slice(0, -1).map(s => s.getText().replace(/\s+/g, ' '))
+        const head = body.slice(0, -1).map(s => s.getText().replaceAll(/\s+/g, ' '))
         if (
           head.join(' | ') !==
           'const { controls } = useAnimateIconContext(); | const variants = getVariants(animations);'
-        )
+        ) {
           fail(name, `IconComponent body: ${head.join(' | ')}`)
+        }
         let expr = ret.expression
         while (ts.isParenthesizedExpression(expr)) expr = expr.expression
         // <><IconPathStyle /><motion.svg className={[pathClassName, className]…}>
         if (ts.isJsxFragment(expr)) {
           const kids = expr.children.filter(c => !ts.isJsxText(c) || c.getText().trim() !== '')
-          if (kids.length !== 2 || kids[0].getText() !== '<IconPathStyle />')
+          // oxlint-disable-next-line max-depth -- one shape of the source, matched step by step
+          if (kids.length !== 2 || kids[0].getText() !== '<IconPathStyle />') {
             fail(name, 'fragment other than IconPathStyle + svg')
+          }
           pathStyle = true
           expr = kids[1]
         }
         svg = expr
       } else if (
-        statement.body.getText().replace(/\s+/g, ' ') ===
+        statement.body.getText().replaceAll(/\s+/g, ' ') ===
         '{ return <IconWrapper icon={IconComponent} {...props} />; }'
       ) {
         component = fn
@@ -198,14 +205,16 @@ export function iconToData(name, source) {
     fail(name, `unexpected statement ${statement.getText().slice(0, 60)}`)
   }
   if (!animations || !svg || !component) fail(name, 'missing animations, IconComponent or wrapper')
-  if (!ts.isJsxElement(svg) || tagOf(svg.openingElement) !== 'motion.svg')
+  if (!ts.isJsxElement(svg) || tagOf(svg.openingElement) !== 'motion.svg') {
     fail(name, 'IconComponent does not return <motion.svg>')
+  }
   const seen = {}
   let svgOption = null
   for (const attr of svg.openingElement.attributes.properties) {
     if (ts.isJsxSpreadAttribute(attr)) {
-      if (attr.expression.getText() !== 'props')
+      if (attr.expression.getText() !== 'props') {
         fail(name, 'svg spreads something other than props')
+      }
       continue
     }
     const key = attr.name.getText()
@@ -215,18 +224,21 @@ export function iconToData(name, source) {
       if (!m) fail(name, `svg variants ${text}`)
       svgOption = m[1]
     } else if (key === 'initial' || key === 'animate') {
-      if (text !== (key === 'initial' ? '"initial"' : '{controls}'))
+      if (text !== (key === 'initial' ? '"initial"' : '{controls}')) {
         fail(name, `svg ${key}=${text}`)
+      }
       svgOption ??= true
     } else if (key === 'className') {
-      if (!pathStyle || text !== "{[pathClassName, className].filter(Boolean).join(' ')}")
+      if (!pathStyle || text !== "{[pathClassName, className].filter(Boolean).join(' ')}") {
         fail(name, `svg className ${text}`)
+      }
     } else {
       seen[key] = text
     }
   }
-  if (JSON.stringify(seen) !== JSON.stringify(SVG_ATTRS))
+  if (JSON.stringify(seen) !== JSON.stringify(SVG_ATTRS)) {
     fail(name, `svg attributes ${JSON.stringify(seen)}`)
+  }
   const nodes = childrenOf(name, svg)
 
   // Imports the kept text still needs (types, and helpers from motion).
@@ -238,8 +250,9 @@ export function iconToData(name, source) {
     imports[from].push(typeOnly ? `type ${id}` : id)
   }
   const options = []
-  if (svgOption !== null)
+  if (svgOption !== null) {
     options.push(`svg: ${svgOption === true ? 'true' : JSON.stringify(svgOption)}`)
+  }
   if (pathStyle) options.push('pathStyle: true')
   return { component, animations, nodes, preamble, imports, options }
 }

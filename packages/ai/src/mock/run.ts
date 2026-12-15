@@ -106,7 +106,7 @@ function toSseResponse(chunks: AsyncIterable<StreamChunk>, signal: AbortSignal):
 }
 
 /** Turn n answers with `turns[n]`; past the end the last entry repeats. */
-export function sequence(turns: Array<Step[] | Script>): Script {
+export function sequence(turns: (Step[] | Script)[]): Script {
   return ctx => {
     const t = turns[Math.min(ctx.turn, turns.length - 1)] ?? []
     return typeof t === 'function' ? t(ctx) : t
@@ -212,6 +212,7 @@ function toContext(input: ChatFetcherInput, signal: AbortSignal, turn: number): 
 function wait(signal: AbortSignal, ms: number): Promise<void> {
   if (ms <= 0 || signal.aborted) return Promise.resolve()
   return new Promise(resolve => {
+    // oxlint-disable-next-line prefer-const -- done has to exist before the timer that calls it
     let timer: ReturnType<typeof setTimeout> | undefined
     const done = (): void => {
       clearTimeout(timer)
@@ -261,6 +262,7 @@ async function* run(
     stepPace: number | undefined,
   ): AsyncGenerator<string, boolean, undefined> {
     for (const delta of split(content, chunk ?? chunking)) {
+      // oxlint-disable-next-line no-await-in-loop -- this is the pacing
       await wait(signal, stepPace ?? pace)
       if (signal.aborted) return false
       yield delta
@@ -276,8 +278,9 @@ async function* run(
           textStarted = true
           yield { type: EventType.TEXT_MESSAGE_START, messageId, role: 'assistant' }
         }
-        for await (const delta of deltas(step.content, step.chunk, step.pace))
+        for await (const delta of deltas(step.content, step.chunk, step.pace)) {
           yield { type: EventType.TEXT_MESSAGE_CONTENT, messageId, delta }
+        }
         break
       }
       case 'reasoning': {
@@ -285,16 +288,18 @@ async function* run(
         const stepId = generateMessageId()
         yield { type: EventType.REASONING_START, messageId: stepId }
         yield { type: EventType.REASONING_MESSAGE_START, messageId: stepId, role: 'reasoning' }
-        for await (const delta of deltas(step.content, step.chunk, step.pace))
+        for await (const delta of deltas(step.content, step.chunk, step.pace)) {
           yield { type: EventType.REASONING_MESSAGE_CONTENT, messageId: stepId, delta }
+        }
         yield { type: EventType.REASONING_MESSAGE_END, messageId: stepId }
-        if (step.signature !== undefined)
+        if (step.signature !== undefined) {
           yield {
             type: EventType.REASONING_ENCRYPTED_VALUE,
             subtype: 'message',
             entityId: stepId,
             encryptedValue: step.signature,
           }
+        }
         yield { type: EventType.REASONING_END, messageId: stepId }
         break
       }
@@ -313,6 +318,7 @@ async function* run(
         const args = JSON.stringify(step.input ?? {})
         const argsChunk = step.argsChunk ?? options.argsChunk
         for (const delta of argsChunk !== undefined ? split(args, argsChunk) : [args]) {
+          // oxlint-disable-next-line no-await-in-loop -- this is the pacing
           await wait(signal, pace)
           if (signal.aborted) return
           yield { type: EventType.TOOL_CALL_ARGS, toolCallId, delta }
@@ -347,8 +353,9 @@ async function* run(
           textStarted = true
           yield { type: EventType.TEXT_MESSAGE_START, messageId, role: 'assistant' }
         }
-        for await (const delta of deltas(raw, step.chunk ?? 8, undefined))
+        for await (const delta of deltas(raw, step.chunk ?? 8, undefined)) {
           yield { type: EventType.TEXT_MESSAGE_CONTENT, messageId, delta }
+        }
         yield {
           type: EventType.CUSTOM,
           name: 'structured-output.complete',

@@ -56,8 +56,9 @@ function Body(): ReactElement {
     onFinish: tracker.onFinish,
     onCustomEvent: (name, value) => {
       // The structured step rides on custom events too; only list the demo's own.
-      if (!name.startsWith('structured-output'))
+      if (!name.startsWith('structured-output')) {
         setEvents(list => [...list, `${name} ${JSON.stringify(value)}`])
+      }
     },
   })
   return (

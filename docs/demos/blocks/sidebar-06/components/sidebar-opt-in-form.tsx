@@ -20,12 +20,7 @@ export function SidebarOptInForm(): ReactElement {
         <form>
           <div className="grid gap-2.5">
             <SidebarInput type="email" placeholder="Email" />
-            <Button
-              className="
-              bg-sidebar-primary text-sidebar-primary-foreground shadow-none
-              inline-full
-            "
-            >
+            <Button className="bg-sidebar-primary text-sidebar-primary-foreground shadow-none inline-full">
               Subscribe
             </Button>
           </div>

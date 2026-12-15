@@ -209,10 +209,11 @@ if (process.env.NODE_ENV !== 'production') SelectContext.displayName = 'SelectCo
 
 function useSelectContext(): SelectContextValue {
   const context = use(SelectContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: SelectContext is missing. Select parts must be placed within <Select>.',
     )
+  }
   return context
 }
 
@@ -255,6 +256,7 @@ export function Select<Value = string, Multiple extends boolean | undefined = fa
   // The context's clear() reads through a ref so the memoised value does not
   // have to chase the per-render handler identity.
   const handleValueChangeRef = useRef(handleValueChange)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   handleValueChangeRef.current = handleValueChange
 
   const triggerRef = useRef<HTMLButtonElement | null>(null)
@@ -356,9 +358,7 @@ export function Select<Value = string, Multiple extends boolean | undefined = fa
  * Base UI, Combobox included). A dev warning points at the composition path
  * when headings would be lost.
  */
-function renderDefaultOptions(
-  items: SelectPrimitive.Root.Props<unknown, false>['items'],
-): ReactNode {
+function renderDefaultOptions(items: SelectPrimitive.Root.Props<unknown>['items']): ReactNode {
   if (items === undefined) return null
   if (!Array.isArray(items)) {
     return Object.entries(items).map(([value, label]) => (
@@ -379,10 +379,10 @@ function renderDefaultOptions(
     )
   }
   const flatItems = isGrouped
-    ? (
-        items as ReadonlyArray<{ items: ReadonlyArray<{ label: ReactNode; value: unknown }> }>
-      ).flatMap(group => group.items)
-    : (items as ReadonlyArray<{ label: ReactNode; value: unknown }>)
+    ? (items as readonly { items: readonly { label: ReactNode; value: unknown }[] }[]).flatMap(
+        group => group.items,
+      )
+    : (items as readonly { label: ReactNode; value: unknown }[])
   return flatItems.map(item => (
     <SelectItem key={String(item.value)} value={item.value}>
       {item.label}
@@ -522,8 +522,8 @@ export function SelectTrigger({
         // button, so it may live inside the trigger.
         <span
           className="
-            pointer-events-none absolute inset-e-2 inset-bs-1/2 flex
-            -translate-y-1/2 items-center justify-center
+            pointer-events-none absolute inset-e-2 inset-bs-1/2 flex -translate-y-1/2 items-center
+            justify-center
           "
           data-slot="select-pending"
         >
@@ -579,11 +579,11 @@ function SelectClearOverlay({
         data-slot="select-clear"
         type="button"
         className={cn(`
-            absolute inset-e-2 inset-bs-1/2 flex -translate-y-1/2 items-center
-            justify-center rounded-sm text-muted-foreground outline-none
-            hover:text-foreground
-            focus-visible:ring-2 focus-visible:ring-ring/50
-          `, className)}
+          absolute inset-e-2 inset-bs-1/2 flex -translate-y-1/2 items-center justify-center
+          rounded-sm text-muted-foreground outline-none
+          hover:text-foreground
+          focus-visible:ring-2 focus-visible:ring-ring/50
+        `, className)}
         {...props}
         // After the spread, same as SearchFieldClear: a caller listening for
         // clicks must not silently take clearing away.
@@ -633,11 +633,7 @@ function SelectTriggerPart({
         {children}
         <AnimatedSelect.Icon
           render={
-            <ChevronUpDownIcon
-              className="
-            pointer-events-none text-muted-foreground block-4 inline-4
-          "
-            />
+            <ChevronUpDownIcon className="pointer-events-none text-muted-foreground block-4 inline-4" />
           }
         />
       </AnimatedSelect.Trigger>
@@ -652,11 +648,9 @@ function SelectScrollArrow({ direction }: { direction: 'up' | 'down' }): ReactEl
   return (
     <AnimateIcon animateOnHover asChild>
       <Arrow className={cn(direction === 'up' ? 'inset-bs-0' : 'inset-be-0', `
-            z-10 flex cursor-default items-center justify-center bg-popover py-1
-            inline-full
-            [&_svg:not([class*='size-'])]:block-4
-            [&_svg:not([class*='size-'])]:inline-4
-          `)} data-slot={`select-scroll-${direction}-button`}>
+        z-10 flex cursor-default items-center justify-center bg-popover py-1 inline-full
+        [&_svg:not([class*='size-'])]:block-4 [&_svg:not([class*='size-'])]:inline-4
+      `)} data-slot={`select-scroll-${direction}-button`}>
         {direction === 'up' ? <ChevronUpIcon /> : <ChevronDownIcon />}
       </Arrow>
     </AnimateIcon>
@@ -673,9 +667,9 @@ export type SelectEmptyProps = ComponentProps<'div'>
  */
 export function SelectEmpty({ className, ...props }: SelectEmptyProps): ReactElement {
   return <div className={cn(`
-        hidden px-2 py-3 text-center text-sm text-muted-foreground
-        only:block
-      `, className)} data-slot="select-empty" role="status" {...props} />
+    hidden px-2 py-3 text-center text-sm text-muted-foreground
+    only:block
+  `, className)} data-slot="select-empty" role="status" {...props} />
 }
 
 /**
@@ -689,30 +683,25 @@ export function SelectEmpty({ className, ...props }: SelectEmptyProps): ReactEle
 export function SelectItem({ children, className, ...props }: SelectItemProps): ReactElement {
   return (
     <AnimatedSelect.Item className={cn(`
-          relative flex cursor-default items-center gap-1.5 rounded-md py-1
-          ps-1.5 pe-8 text-sm outline-hidden select-none inline-full
-          data-highlighted:bg-accent data-highlighted:text-accent-foreground
-          not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
-          data-disabled:pointer-events-none data-disabled:opacity-50
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
-          [&_svg:not([class*='size-'])]:block-4
-          [&_svg:not([class*='size-'])]:inline-4
-          *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2
-        `, className)} data-slot="select-item" {...props}>
-      <AnimatedSelect.ItemText
-        className="
-        flex flex-1 shrink-0 gap-2 whitespace-nowrap
-      "
-      >
+      relative flex cursor-default items-center gap-1.5 rounded-md py-1 ps-1.5 pe-8 text-sm
+      outline-hidden select-none inline-full
+      data-highlighted:bg-accent data-highlighted:text-accent-foreground
+      not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
+      data-disabled:pointer-events-none data-disabled:opacity-50
+      [&_svg]:pointer-events-none [&_svg]:shrink-0
+      [&_svg:not([class*='size-'])]:block-4 [&_svg:not([class*='size-'])]:inline-4
+      *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2
+    `, className)} data-slot="select-item" {...props}>
+      <AnimatedSelect.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
         {children}
       </AnimatedSelect.ItemText>
       <AnimatedSelect.ItemIndicator
         render={
           <span
             className="
-            pointer-events-none absolute inset-e-2 flex items-center
-            justify-center block-4 inline-4
-          "
+              pointer-events-none absolute inset-e-2 flex items-center justify-center block-4
+              inline-4
+            "
           />
         }
       >

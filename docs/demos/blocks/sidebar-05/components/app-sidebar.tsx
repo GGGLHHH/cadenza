@@ -168,10 +168,9 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
             <SidebarMenuButton size="lg" render={<a href="#" />}>
               <div
                 className="
-                flex aspect-square items-center justify-center rounded-lg
-                bg-sidebar-primary text-sidebar-primary-foreground block-8
-                inline-8
-              "
+                  flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                  text-sidebar-primary-foreground block-8 inline-8
+                "
               >
                 <GalleryVerticalEndIcon animateOnHover className="block-4 inline-4" />
               </div>
@@ -194,15 +193,15 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
                     {item.title}{' '}
                     <PlusIcon
                       className="
-                      ms-auto
-                      group-aria-expanded/menu-button:hidden
-                    "
+                        ms-auto
+                        group-aria-expanded/menu-button:hidden
+                      "
                     />
                     <MinusIcon
                       className="
-                      ms-auto hidden
-                      group-aria-expanded/menu-button:block
-                    "
+                        ms-auto hidden
+                        group-aria-expanded/menu-button:block
+                      "
                     />
                   </SidebarMenuButton>
                   {item.items?.length ? (

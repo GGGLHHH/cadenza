@@ -56,14 +56,15 @@ function Outline(): ReactElement {
         <button
           aria-current={turn.id === currentAnchorId}
           className="
-            truncate rounded-md px-2 py-1 text-start text-xs
-            text-muted-foreground
+            truncate rounded-md px-2 py-1 text-start text-xs text-muted-foreground
             hover:bg-muted
             aria-current:bg-muted aria-current:text-foreground
           "
           key={turn.id}
           type="button"
-          onClick={() => scrollToMessage(turn.id, { align: 'start' })}
+          onClick={() => {
+            scrollToMessage(turn.id, { align: 'start' })
+          }}
         >
           {index + 1}. {turn.content}
         </button>

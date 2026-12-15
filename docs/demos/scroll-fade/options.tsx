@@ -22,11 +22,7 @@ export default function OptionsDemo(): ReactElement {
               ))}
             </ul>
           </ScrollFade>
-          <figcaption
-            className="
-            text-center font-mono text-xs text-muted-foreground
-          "
-          >
+          <figcaption className="text-center font-mono text-xs text-muted-foreground">
             {label}
           </figcaption>
         </figure>

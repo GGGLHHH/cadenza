@@ -81,7 +81,7 @@ export function InputOTP({ className, containerClassName, ...props }: InputOTPPr
         containerClassName={cn(
           // A marker, not a utility: the `in-[.cn-input-otp…]` variants below
           // key off it, as they did off the vendored root.
-          // eslint-disable-next-line better-tailwindcss/no-unknown-classes
+          // oxlint-disable-next-line better-tailwindcss/no-unknown-classes
           'cn-input-otp',
           `
             flex items-center
@@ -107,20 +107,20 @@ export function InputOTP({ className, containerClassName, ...props }: InputOTPPr
  */
 export function InputOTPGroup({ className, ...props }: InputOTPGroupProps): ReactElement {
   return <InputOTPGroupPrimitive className={cn(`
-          in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-3
-          in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-destructive/20
-          dark:in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-destructive/40
-        `, className)} {...props} />
+    in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-3
+    in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-destructive/20
+    dark:in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-destructive/40
+  `, className)} {...props} />
 }
 
 export function InputOTPSlot({ className, ...props }: InputOTPSlotProps): ReactElement {
   return <InputOTPSlotPrimitive className={cn(`
-          in-[.cn-input-otp:has(input[aria-invalid="true"])]:border-destructive
-          data-[active=true]:in-[.cn-input-otp:has(input[aria-invalid="true"])]:border-destructive
-          data-[active=true]:in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-destructive/20
-          dark:in-[.cn-input-otp:has(input[aria-invalid="true"])]:border-destructive/50
-          dark:data-[active=true]:in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-destructive/40
-        `, className)} {...props} />
+    in-[.cn-input-otp:has(input[aria-invalid="true"])]:border-destructive
+    data-[active=true]:in-[.cn-input-otp:has(input[aria-invalid="true"])]:border-destructive
+    data-[active=true]:in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-destructive/20
+    dark:in-[.cn-input-otp:has(input[aria-invalid="true"])]:border-destructive/50
+    dark:data-[active=true]:in-[.cn-input-otp:has(input[aria-invalid="true"])]:ring-destructive/40
+  `, className)} {...props} />
 }
 
 /**
@@ -148,8 +148,7 @@ export function InputOTPSeparator({ className, ...props }: InputOTPSeparatorProp
 
         `
           flex items-center
-          [&_svg:not([class*='size-'])]:block-4
-          [&_svg:not([class*='size-'])]:inline-4
+          [&_svg:not([class*='size-'])]:block-4 [&_svg:not([class*='size-'])]:inline-4
         `,
         className,
       )}

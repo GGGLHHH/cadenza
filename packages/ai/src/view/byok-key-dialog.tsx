@@ -22,7 +22,7 @@ import {
 import { useControllableState } from '@gedatou/cadenza-utils'
 import type { ByokClient, ByokSnapshot } from '@tanstack/ai-client/byok'
 import { useByok } from '@tanstack/ai-react'
-import type { FormEvent, ReactElement, ReactNode, RefObject } from 'react'
+import type { SyntheticEvent, ReactElement, ReactNode, RefObject } from 'react'
 import {
   createContext,
   use,
@@ -87,10 +87,11 @@ if (process.env.NODE_ENV !== 'production') ByokKeyDialogContext.displayName = 'B
 
 function useByokKeyDialog(): ByokKeyDialogContextValue {
   const context = use(ByokKeyDialogContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ai: ByokKeyDialogContext is missing. ByokKeyDialog parts must be placed within <ByokKeyDialog>.',
     )
+  }
   return context
 }
 
@@ -156,11 +157,14 @@ export function ByokKeyDialog({
     if (!open || snapshot.prompt === null) return
     // Timers, not rAF: a background tab never paints, but the key should still be waiting in the right box.
     const timers = [0, 250].map(delay =>
+      // oxlint-disable-next-line react-extra/web-api-no-leaked-timeout -- cleared below, through `timers`
       setTimeout(() => {
         if (document.activeElement !== promptRef.current) promptRef.current?.focus()
       }, delay),
     )
-    return () => timers.forEach(clearTimeout)
+    return () => {
+      for (const timer of timers) clearTimeout(timer)
+    }
   }, [open, snapshot.prompt])
   const formId = useId()
   // Remounting the rows after a confirm is what clears their drafts.
@@ -170,11 +174,12 @@ export function ByokKeyDialog({
     [byok, catalog, coverage, labels, snapshot],
   )
   // Confirm: save every row that has a draft, then close. A refused save keeps the dialog open with the row's error.
-  const confirm = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
+  const confirm = async (event: SyntheticEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault()
     const entries = Array.from(new FormData(event.currentTarget).entries())
     try {
       for (const [id, value] of entries) {
+        // oxlint-disable-next-line no-await-in-loop -- one at a time: the first refused key stops the rest
         if (typeof value === 'string' && value.trim() !== '') await byok.update(id, value.trim())
       }
     } catch {
@@ -220,7 +225,9 @@ export function ByokKeyDialog({
                   const native = event.nativeEvent
                   void byok.unlock().then(
                     () => change(false, createChangeEventDetails('confirm', native)),
-                    () => {},
+                    () => {
+                      // Still locked: stays open.
+                    },
                   )
                 }}
               >
@@ -261,8 +268,9 @@ export function ByokKeyDialogProvider({
   const inputId = useId()
   const [draft, setDraft] = useState('')
   const provider = catalog.getProvider(id)
-  if (provider === undefined)
+  if (provider === undefined) {
     throw new Error(`cadenza-ai: ByokKeyDialogProvider: unknown provider "${id}".`)
+  }
   const status = snapshot.status[id] ?? { state: 'empty' as const }
   const serverKey = !provider.keyRequired || coverage?.[id] === true
   const key = draft.trim()
@@ -316,7 +324,9 @@ export function ByokKeyDialogProvider({
           onClick={() =>
             void byok.update(id, key).then(
               () => setDraft(''),
-              () => {},
+              () => {
+                // The row shows the error; the draft stays.
+              },
             )
           }
         >
@@ -329,7 +339,11 @@ export function ByokKeyDialogProvider({
           size="icon-sm"
           aria-label={labels.clear}
           disabled={status.state === 'empty'}
-          onClick={() => void byok.clear(id).catch(() => {})}
+          onClick={() =>
+            void byok.clear(id).catch(() => {
+              // The row shows the error.
+            })
+          }
         >
           <XIcon />
         </Button>

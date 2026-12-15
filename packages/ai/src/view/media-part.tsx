@@ -42,10 +42,12 @@ export function MediaPart({ part, className }: MediaPartProps): ReactElement {
       )
     case 'audio':
       return (
+        // oxlint-disable-next-line jsx-a11y/media-has-caption -- generated or attached media comes without captions
         <audio data-slot="media-part" data-type="audio" controls src={src} className={className} />
       )
     case 'video':
       return (
+        // oxlint-disable-next-line jsx-a11y/media-has-caption -- generated or attached media comes without captions
         <video data-slot="media-part" data-type="video" controls src={src} className={className} />
       )
     case 'document':

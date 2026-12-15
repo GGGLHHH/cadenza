@@ -15,11 +15,7 @@ const SIZES: AttachmentSize[] = ['default', 'sm', 'xs']
 // one for a composer strip, where the card is a chip rather than a card.
 export default function SizesDemo(): ReactElement {
   return (
-    <div
-      className="
-      mx-auto flex flex-col items-start gap-3 inline-full max-inline-sm
-    "
-    >
+    <div className="mx-auto flex flex-col items-start gap-3 inline-full max-inline-sm">
       {SIZES.map(size => (
         <Attachment key={size} size={size}>
           <AttachmentMedia>

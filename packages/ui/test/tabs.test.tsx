@@ -53,7 +53,7 @@ describe('tabs', () => {
         <TabsPanel value="b">B 面板</TabsPanel>
       </Tabs>,
     )
-    expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toEqual(['A', 'B'])
+    expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toStrictEqual(['A', 'B'])
     expect(screen.getByRole('tabpanel').textContent).toBe('A 面板')
   })
 
@@ -188,7 +188,7 @@ describe('tabs animation (animate-ui)', () => {
       </Tabs>,
     )
     const indicators = document.querySelectorAll('[data-slot="tabs-indicator"]')
-    expect(indicators.length).toBe(1)
+    expect(indicators).toHaveLength(1)
     expect(indicators[0]?.closest('[role="tablist"]')).not.toBeNull()
     expect(indicators[0]?.className).toContain('opacity-90')
   })

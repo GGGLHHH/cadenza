@@ -42,8 +42,8 @@ describe('threadList', () => {
   it('marks the active row and selects on press', async () => {
     const { onValueChange } = setup()
     const rows = screen.getAllByRole('listitem')
-    expect(rows[0].hasAttribute('data-active')).toBe(true)
-    expect(rows[0].getAttribute('aria-current')).toBe('page')
+    expect(rows[0]!.hasAttribute('data-active')).toBe(true)
+    expect(rows[0]!.getAttribute('aria-current')).toBe('page')
     await userEvent.click(screen.getByText('Beta'))
     expect(onValueChange).toHaveBeenCalledWith(
       'b',
@@ -52,19 +52,19 @@ describe('threadList', () => {
   })
   it('renames inline: Enter commits, Escape cancels', async () => {
     const { index, rerender, ui } = setup()
-    await userEvent.click(screen.getAllByLabelText('Rename')[0])
+    await userEvent.click(screen.getAllByLabelText('Rename')[0]!)
     const input = screen.getByDisplayValue('Alpha')
     await userEvent.clear(input)
     await userEvent.type(input, 'Gamma{Enter}')
     expect(index.get('a')?.title).toBe('Gamma')
     rerender(ui())
-    await userEvent.click(screen.getAllByLabelText('Rename')[0])
+    await userEvent.click(screen.getAllByLabelText('Rename')[0]!)
     await userEvent.type(screen.getByDisplayValue('Gamma'), 'X{Escape}')
     expect(index.get('a')?.title).toBe('Gamma')
   })
   it('deletes through the index and creates through New', async () => {
     const { index, onValueChange } = setup()
-    await userEvent.click(screen.getAllByLabelText('Delete')[1])
+    await userEvent.click(screen.getAllByLabelText('Delete')[1]!)
     expect(index.get('b')).toBeUndefined()
     await userEvent.click(screen.getByText('New'))
     expect(index.list()).toHaveLength(2)

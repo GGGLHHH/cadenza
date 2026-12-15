@@ -69,15 +69,17 @@ interface ColumnsSelectContextValue {
 }
 
 const ColumnsSelectContext = createContext<ColumnsSelectContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   ColumnsSelectContext.displayName = 'DataTableColumnsSelectContext'
+}
 
 function useColumnsSelectContext(): ColumnsSelectContextValue {
   const context = use(ColumnsSelectContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: DataTableColumnsSelectContext is missing. DataTableColumnsSelect parts must be placed within <DataTableColumnsSelect>.',
     )
+  }
   return context
 }
 
@@ -86,15 +88,17 @@ interface ColumnsSelectItemContextValue {
 }
 
 const ColumnsSelectItemContext = createContext<ColumnsSelectItemContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   ColumnsSelectItemContext.displayName = 'DataTableColumnsSelectItemContext'
+}
 
 function useColumnsSelectItemContext(): ColumnsSelectItemContextValue {
   const context = use(ColumnsSelectItemContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: DataTableColumnsSelectItemContext is missing. DataTableColumnsSelectGrip must be placed within <DataTableColumnsSelectItem>.',
     )
+  }
   return context
 }
 
@@ -205,6 +209,7 @@ export function DataTableColumnsSelect({
   //    flight, follow the `columns` prop". ──
   const [draftIds, setDraftIds] = useState<string[] | null>(null)
   const draftRef = useRef<string[] | null>(null)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   draftRef.current = draftIds
 
   const orderIds = useMemo(() => draftIds ?? allIds, [draftIds, allIds])
@@ -448,9 +453,9 @@ export function DataTableColumnsSelectGrip({
         aria-hidden
         data-slot="data-table-columns-select-grip"
         className={cn(`
-            -ms-0.5 cursor-grab text-muted-foreground
-            active:cursor-grabbing
-          `, className)}
+          -ms-0.5 cursor-grab text-muted-foreground
+          active:cursor-grabbing
+        `, className)}
         // Swallow the press so the option never sees it; never preventDefault —
         // starting the drag is the default here.
         onPointerDown={event => {

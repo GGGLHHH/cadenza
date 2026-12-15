@@ -9,9 +9,9 @@ describe('catalog', () => {
     const model = defaultCatalog.getModel('openai/gpt-5.2')
     expect(model?.provider).toBe('openai')
     expect(modelRef(model!)).toBe('openai/gpt-5.2')
-    expect(parseModelRef('openai/gpt-5.2')).toEqual({ provider: 'openai', id: 'gpt-5.2' })
+    expect(parseModelRef('openai/gpt-5.2')).toStrictEqual({ provider: 'openai', id: 'gpt-5.2' })
     // OpenRouter ids contain a slash themselves — only the first one is the provider
-    expect(parseModelRef('openrouter/anthropic/claude-sonnet-5')).toEqual({
+    expect(parseModelRef('openrouter/anthropic/claude-sonnet-5')).toStrictEqual({
       provider: 'openrouter',
       id: 'anthropic/claude-sonnet-5',
     })
@@ -30,13 +30,13 @@ describe('catalog', () => {
     expect(next.getProvider('local')).toBe(custom)
     expect(defaultCatalog.getProvider('local')).toBeUndefined()
     expect(next.withoutProvider('local').getProvider('local')).toBeUndefined()
-    expect(createCatalog([custom]).models).toEqual([])
+    expect(createCatalog([custom]).models).toStrictEqual([])
   })
 
   it('every provider id is a valid BYOK slug and keyRequired matches byok', () => {
     for (const p of Object.values(providers)) {
       expect(p.id).toMatch(/^[a-z][a-z0-9-]{0,63}$/)
-      if (p.byok) expect(p.byok.id).toBe(p.id)
+      expect(p.byok?.id ?? p.id, p.id).toBe(p.id)
       for (const m of p.models) expect(m.provider, `${p.id}/${m.id}`).toBe(p.id)
     }
     expect(Object.keys(providers)).toHaveLength(13)

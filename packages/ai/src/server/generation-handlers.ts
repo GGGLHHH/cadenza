@@ -49,8 +49,9 @@ async function resolve<TAdapter, TParams extends Envelope>(
   parse: (request: Request) => Promise<TParams>,
 ): Promise<{ params: TParams; adapter: TAdapter } | Response> {
   const length = Number(request.headers.get('content-length') ?? 0)
-  if (length > (options.maxBodyBytes ?? 8 * 1024 * 1024))
+  if (length > (options.maxBodyBytes ?? 8 * 1024 * 1024)) {
     return new Response('Payload too large', { status: 413 })
+  }
   let params: TParams
   try {
     params = await parse(request)
@@ -61,8 +62,9 @@ async function resolve<TAdapter, TParams extends Envelope>(
   const requested = params.forwardedProps.model
   let model = options.defaultModel
   if (requested !== undefined) {
-    if (typeof requested !== 'string' || !MODEL_ID.test(requested))
+    if (typeof requested !== 'string' || !MODEL_ID.test(requested)) {
       return bad('unknown model', 'unknown_model')
+    }
     model = requested
   }
   const key = options.byok ? getByokKey(request, options.byok) : null
@@ -81,8 +83,9 @@ export function createTranscriptionHandler(
       )
       if (resolved instanceof Response) return resolved
       const { input, threadId, runId } = resolved.params
-      if (typeof input.audio !== 'string')
+      if (typeof input.audio !== 'string') {
         return bad('Transcription audio must be a base64 or data-URL string.')
+      }
       const abortController = new AbortController()
       // Only the documented fields cross the wire; `modelOptions` stays server-side.
       const stream = generateTranscription({

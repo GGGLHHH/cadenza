@@ -58,11 +58,7 @@ function CatalogTable(): ReactElement {
     <div className="flex flex-col gap-3">
       <div className="overflow-auto rounded-xl border max-block-120">
         <table className="text-sm inline-full">
-          <thead
-            className="
-            sticky inset-bs-0 bg-background text-xs text-muted-foreground
-          "
-          >
+          <thead className="sticky inset-bs-0 bg-background text-xs text-muted-foreground">
             <tr>
               <th className="p-2 text-start font-medium">Model</th>
               <th className="p-2 text-start font-medium">Input</th>

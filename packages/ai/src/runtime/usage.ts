@@ -27,8 +27,9 @@ function addDetails<T extends object>(a: T | undefined, b: T | undefined): T | u
   const left = a as NumericDetails | undefined
   const right = b as NumericDetails | undefined
   const out: NumericDetails = {}
-  for (const key of new Set([...Object.keys(left ?? {}), ...Object.keys(right ?? {})]))
+  for (const key of new Set([...Object.keys(left ?? {}), ...Object.keys(right ?? {})])) {
     out[key] = add(left?.[key], right?.[key])
+  }
   return out as T
 }
 
@@ -103,8 +104,7 @@ export function useUsageTracker(): UsageTracker {
     if (!run) return
     const booked = run
     setState(s => {
-      const byMessage = new Map(s.byMessage)
-      byMessage.set(message.id, booked)
+      const byMessage = new Map([...s.byMessage, [message.id, booked]])
       return { total: addTokenUsage(s.total, booked), lastRun: booked, byMessage }
     })
   }, [])

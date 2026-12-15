@@ -324,6 +324,7 @@ export function useInfiniteSelectSelection<T>(
   if (isMultiple) {
     for (const item of items) {
       const id = getOption(item).id
+      // oxlint-disable-next-line react/refs -- render-time cache keyed by id; filling it twice changes nothing
       if (selectedIds.includes(id)) selectedItemsCacheRef.current.set(id, item)
     }
   }
@@ -368,6 +369,7 @@ export function useInfiniteSelectSelection<T>(
   }
 
   const selectedItems = selectedIds
+    // oxlint-disable-next-line react/refs -- render-time cache keyed by id; filling it twice changes nothing
     .map(id => selectedItemsCacheRef.current.get(id))
     .filter((entry): entry is T => entry !== undefined)
 
@@ -406,8 +408,9 @@ export interface InfiniteSelectContextValue<T = unknown> {
 }
 
 const InfiniteSelectContext = createContext<InfiniteSelectContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   InfiniteSelectContext.displayName = 'InfiniteSelectContext'
+}
 
 // The highlighted option's id, for the List's gliding highlight only. Private
 // on purpose: the public word for the highlight stays `data-highlighted`.
@@ -416,10 +419,11 @@ const HighlightedIdContext = createContext<string | null>(null)
 /** Read the panel wiring inside custom parts. Throws outside `InfiniteSelect`. */
 export function useInfiniteSelectContext<T = unknown>(): InfiniteSelectContextValue<T> {
   const ctx = use(InfiniteSelectContext)
-  if (ctx === null)
+  if (ctx === null) {
     throw new Error(
       'cadenza-ui: InfiniteSelectContext is missing. InfiniteSelect parts must be placed within <InfiniteSelect>.',
     )
+  }
   return ctx as InfiniteSelectContextValue<T>
 }
 
@@ -447,15 +451,17 @@ interface InfiniteSelectStateContextValue {
 }
 
 const InfiniteSelectStateContext = createContext<InfiniteSelectStateContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   InfiniteSelectStateContext.displayName = 'InfiniteSelectStateContext'
+}
 
 function useInfiniteSelectState(): InfiniteSelectStateContextValue {
   const ctx = use(InfiniteSelectStateContext)
-  if (ctx === null)
+  if (ctx === null) {
     throw new Error(
       'cadenza-ui: InfiniteSelectStateContext is missing. InfiniteSelect parts must be placed within <InfiniteSelect>.',
     )
+  }
   return ctx
 }
 
@@ -638,9 +644,9 @@ export function InfiniteSelect<T>(props: InfiniteSelectProps<T>): ReactElement {
 
   const panelProps = {
     className: cn(`
-        flex flex-col rounded-md border border-border bg-popover
-        text-popover-foreground shadow-md inline-full
-      `, className),
+      flex flex-col rounded-md border border-border bg-popover text-popover-foreground shadow-md
+      inline-full
+    `, className),
     'data-empty': dataAttr(isEmpty),
     'data-error': dataAttr(isError),
     'data-loading': dataAttr(isLoading),
@@ -737,8 +743,8 @@ export function InfiniteSelectInputGroup({
               aria-label={placeholder ?? 'Search'}
               autoFocus={autoFocus}
               className="
-                flex-1 bg-transparent py-2 text-sm/5 text-popover-foreground
-                outline-none min-inline-0
+                flex-1 bg-transparent py-2 text-sm/5 text-popover-foreground outline-none
+                min-inline-0
                 placeholder:text-muted-foreground
                 [&::-webkit-search-cancel-button]:appearance-none
               "
@@ -774,6 +780,7 @@ function LoadMoreSentinel({
   const ref = useRef<HTMLDivElement>(null)
   // Read at fire time so a re-render never has to re-arm the observer.
   const latestRef = useRef({ onLoadMore, isFetchingNextPage })
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   latestRef.current = { onLoadMore, isFetchingNextPage }
 
   useEffect(() => {
@@ -782,8 +789,9 @@ function LoadMoreSentinel({
     if (!node || !viewport) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting && !latestRef.current.isFetchingNextPage)
+        if (entry?.isIntersecting && !latestRef.current.isFetchingNextPage) {
           latestRef.current.onLoadMore?.()
+        }
       },
       { root: viewport, rootMargin: `0px 0px ${scrollOffset * 100}% 0px` },
     )
@@ -878,6 +886,7 @@ export function InfiniteSelectList<T = unknown>(
   const ariaLabel = ariaLabelProp ?? ctx['aria-label']
 
   const viewportRef = useRef<HTMLDivElement>(null)
+  // oxlint-disable-next-line react/incompatible-library -- not compiled by React Compiler, and the result is not memoised
   const virtualizer = useVirtualizer({
     count: virtualized ? items.length : 0,
     estimateSize: () => rowHeight,
@@ -948,10 +957,11 @@ export function InfiniteSelectList<T = unknown>(
   }
   useEffect(() => {
     if (arrivals.delays.size > 0)
-      // One extra render per page landed, and it has to come after the commit:
-      // the arriving rows read their delay while mounting in it.
-      // eslint-disable-next-line react/set-state-in-effect
+    // One extra render per page landed, and it has to come after the commit:
+    // the arriving rows read their delay while mounting in it.
+    {
       setArrivals(current => ({ ...current, delays: NO_ARRIVALS }))
+    }
   }, [arrivals.delays])
 
   const renderOption = (item: T, index: number): ReactElement => {
@@ -963,10 +973,11 @@ export function InfiniteSelectList<T = unknown>(
       // moment it lights, and a transition would turn that lift into a 150ms
       // fade — the row's own fill showing beside the gliding one.
       <AnimatedCombobox.Item className={cn(`
-            group/option relative flex cursor-default items-center gap-2
-            rounded-lg px-2 py-1.5 text-sm/5 text-popover-foreground
-            outline-none select-none
-          `, inPopup && 'data-highlighted:bg-muted', `data-selected:not-data-highlighted:bg-muted/50`, `data-disabled:cursor-not-allowed data-disabled:opacity-50`, itemClassName)} data-slot="infinite-select-item" disabled={option.disabled} value={option.id}>
+        group/option relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5
+        text-sm/5 text-popover-foreground outline-none select-none
+      `, inPopup && 'data-highlighted:bg-muted', `data-selected:not-data-highlighted:bg-muted/50`, `
+        data-disabled:cursor-not-allowed data-disabled:opacity-50
+      `, itemClassName)} data-slot="infinite-select-item" disabled={option.disabled} value={option.id}>
         {renderItem ? (
           renderItem({
             item,
@@ -987,13 +998,11 @@ export function InfiniteSelectList<T = unknown>(
                 aria-hidden
                 data-slot="infinite-select-checkbox"
                 className="
-                      flex shrink-0 items-center justify-center rounded-sm
-                      border border-input bg-background transition-colors
-                      block-4 inline-4
-                      group-data-selected/option:border-primary
-                      group-data-selected/option:bg-primary
-                      group-data-selected/option:text-primary-foreground
-                    "
+                  flex shrink-0 items-center justify-center rounded-sm border border-input
+                  bg-background transition-colors block-4 inline-4
+                  group-data-selected/option:border-primary group-data-selected/option:bg-primary
+                  group-data-selected/option:text-primary-foreground
+                "
               >
                 <AnimatedCombobox.ItemIndicator render={<span className="flex" />}>
                   <IndicatorCheck className="block-3 inline-3" />
@@ -1003,13 +1012,7 @@ export function InfiniteSelectList<T = unknown>(
             <span className="flex-1 truncate min-inline-0">{option.label}</span>
             {!isMultiple && (
               <AnimatedCombobox.ItemIndicator
-                render={
-                  <span
-                    className="
-                        flex shrink-0 text-primary block-4 inline-4
-                      "
-                  />
-                }
+                render={<span className="flex shrink-0 text-primary block-4 inline-4" />}
               >
                 <IndicatorCheck className="block-4 inline-4" />
               </AnimatedCombobox.ItemIndicator>
@@ -1073,19 +1076,23 @@ export function InfiniteSelectList<T = unknown>(
           {virtualized ? (
             <div className="relative inline-full" style={{ height: virtualizer.getTotalSize() }}>
               {glide(
-                virtualItems.map(virtualItem => (
+                virtualItems.map(virtualItem => {
+                  const item = items[virtualItem.index]
+                  if (item === undefined) return null
                   // Placed by offset, not `transform`: a transform gives
                   // every row a stacking context, and the popup's gliding
                   // highlight inside a row would then paint over the text of
                   // the rows before it.
-                  <div
-                    key={virtualItem.key}
-                    className="absolute inset-s-0 px-1 inline-full"
-                    style={{ height: virtualItem.size, insetBlockStart: virtualItem.start }}
-                  >
-                    {renderOption(items[virtualItem.index], virtualItem.index)}
-                  </div>
-                )),
+                  return (
+                    <div
+                      key={virtualItem.key}
+                      className="absolute inset-s-0 px-1 inline-full"
+                      style={{ height: virtualItem.size, insetBlockStart: virtualItem.start }}
+                    >
+                      {renderOption(item, virtualItem.index)}
+                    </div>
+                  )
+                }),
                 'block-full',
               )}
             </div>
@@ -1109,9 +1116,8 @@ export function InfiniteSelectList<T = unknown>(
             />
             {isFetchingNextPage && (
               <div data-slot="infinite-select-load-more" {...loadingMoreProps} className={cn(`
-                        flex items-center justify-center py-1.5 text-center
-                        text-xs text-muted-foreground
-                      `, loadingMoreProps?.className)}>
+                flex items-center justify-center py-1.5 text-center text-xs text-muted-foreground
+              `, loadingMoreProps?.className)}>
                 {/* A default, not an optional extra: without it the next
                         page would arrive with no feedback at all. A Spinner is
                         the copyless default, same rule as LoadingOverlay. */}
@@ -1124,13 +1130,12 @@ export function InfiniteSelectList<T = unknown>(
         ) : (
           // Every page is in: the list visibly ends instead of just stopping.
           <div data-slot="infinite-select-no-more" {...noMoreProps} className={cn(`
-                    flex items-center justify-center py-3 text-center text-xs
-                    text-muted-foreground
-                  `, noMoreProps?.className)}>
+            flex items-center justify-center py-3 text-center text-xs text-muted-foreground
+          `, noMoreProps?.className)}>
             {noMoreProps?.children ?? <span aria-hidden className={`
-                      bg-linear-to-r from-transparent via-muted-foreground/40
-                      to-transparent block-px inline-24
-                    `} data-slot="infinite-select-no-more-rule" />}
+              bg-linear-to-r from-transparent via-muted-foreground/40 to-transparent block-px
+              inline-24
+            `} data-slot="infinite-select-no-more-rule" />}
           </div>
         )}
       </ScrollArea>
@@ -1163,8 +1168,9 @@ export interface InfiniteSelectActions<T = unknown> {
 }
 
 const InfiniteSelectActionsContext = createContext<InfiniteSelectActions | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   InfiniteSelectActionsContext.displayName = 'InfiniteSelectActionsContext'
+}
 
 /**
  * Feeds the footer parts their actions. `InfiniteCombobox` fills it in for you
@@ -1186,10 +1192,11 @@ export function InfiniteSelectActionsProvider<T>({
 
 export function useInfiniteSelectActions<T = unknown>(): InfiniteSelectActions<T> {
   const ctx = use(InfiniteSelectActionsContext)
-  if (ctx === null)
+  if (ctx === null) {
     throw new Error(
       'cadenza-ui: InfiniteSelectActionsContext is missing. Footer action parts must be placed within <InfiniteCombobox>.',
     )
+  }
   return ctx as InfiniteSelectActions<T>
 }
 

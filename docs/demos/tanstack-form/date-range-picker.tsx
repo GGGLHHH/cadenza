@@ -44,9 +44,8 @@ export default function DateRangePickerDemo(): ReactElement {
         description: (
           <pre
             className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -82,9 +81,7 @@ export default function DateRangePickerDemo(): ReactElement {
                     <ArrowRightIcon
                       animateOnHover
                       aria-hidden
-                      className="
-                        shrink-0 text-muted-foreground block-4 inline-4
-                      "
+                      className="shrink-0 text-muted-foreground block-4 inline-4"
                     />
                     <DateRangePickerEndInput
                       aria-describedby={errorId}

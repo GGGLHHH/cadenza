@@ -76,9 +76,9 @@ export type AvatarGroupTooltipProps = ComponentProps<typeof AnimatedAvatarGroupT
 export function AvatarGroup({ children, className, ...props }: AvatarGroupProps): ReactElement {
   return (
     <AnimatedAvatarGroup className={cn(`
-        group/avatar-group -space-x-2
-        **:data-[slot=avatar]:ring-2 **:data-[slot=avatar]:ring-background
-      `, className)} {...props}>
+      group/avatar-group -space-x-2
+      **:data-[slot=avatar]:ring-2 **:data-[slot=avatar]:ring-background
+    `, className)} {...props}>
       {/* The narrower type is animate-ui's, not its runtime's (see the prop). */}
       {children as ReactElement[]}
     </AnimatedAvatarGroup>
@@ -97,15 +97,11 @@ export function AvatarGroupTooltip({
 }: AvatarGroupTooltipProps): ReactElement {
   return (
     <AnimatedAvatarGroupTooltip className={cn(`
-        rounded-md bg-foreground px-3 py-1.5 text-xs text-background
-      `, className)} {...props}>
+      rounded-md bg-foreground px-3 py-1.5 text-xs text-background
+    `, className)} {...props}>
       {/* One element: animate-ui's content takes a single child. */}
       <>
-        <AvatarGroupTooltipArrow
-          className="
-          fill-foreground block-2.5 inline-2.5
-        "
-        />
+        <AvatarGroupTooltipArrow className="fill-foreground block-2.5 inline-2.5" />
         <motion.span className="block whitespace-nowrap" layout="preserve-aspect">
           {children}
         </motion.span>

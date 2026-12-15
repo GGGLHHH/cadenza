@@ -36,6 +36,11 @@ type Verdict = 'up' | 'down'
 
 const noSubscribe = (): (() => void) => () => {}
 
+function speak(message: UIMessage): void {
+  speechSynthesis.cancel()
+  speechSynthesis.speak(new SpeechSynthesisUtterance(messageText(message)))
+}
+
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(rehearsalScript()))
   const chat = useChat({ threadId: 'docs-actions', fetcher, tools: [getTime] })
@@ -58,11 +63,6 @@ function Body(): ReactElement {
   const rate = (message: UIMessage, verdict: Verdict): void => {
     const { [message.id]: current, ...rest } = feedback
     setFeedback(current === verdict ? rest : { ...rest, [message.id]: verdict })
-  }
-
-  const speak = (message: UIMessage): void => {
-    speechSynthesis.cancel()
-    speechSynthesis.speak(new SpeechSynthesisUtterance(messageText(message)))
   }
 
   return (

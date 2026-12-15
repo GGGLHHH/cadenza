@@ -15,7 +15,7 @@ function defaultHost(): string {
 export async function discoverOllamaModels(host: string): Promise<Model[]> {
   const res = await fetch(`${host.replace(/\/$/, '')}/api/tags`)
   if (!res.ok) throw new Error(`Ollama ${host} answered ${res.status}`)
-  const json = (await res.json()) as { models?: Array<{ name: string }> }
+  const json = (await res.json()) as { models?: { name: string }[] }
   return (json.models ?? []).map(
     ({ name }) =>
       data.models.find(m => m.id === name) ?? {

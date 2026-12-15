@@ -28,7 +28,7 @@ export default function ColumnsSelectDemo(): ReactElement {
 
   // The order is a list of ids and the column defs follow it — the table
   // only ever renders the columns you hand it.
-  const ordered = order.map(id => allColumns.find(column => column.id === id)!)
+  const ordered = order.flatMap(id => allColumns.filter(column => column.id === id))
 
   return (
     <div className="flex flex-col gap-3 inline-full">

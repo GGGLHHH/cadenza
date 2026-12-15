@@ -187,9 +187,9 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
                 {item.title}{' '}
                 <ChevronRightIcon
                   className="
-                  ms-auto transition-transform
-                  group-data-open/collapsible:rotate-90
-                "
+                    ms-auto transition-transform
+                    group-data-open/collapsible:rotate-90
+                  "
                 />
               </SidebarGroupLabel>
               <CollapsiblePanel>

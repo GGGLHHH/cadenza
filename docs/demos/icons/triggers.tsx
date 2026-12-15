@@ -16,9 +16,9 @@ export default function TriggersDemo(): ReactElement {
   return (
     <div
       className="
-      grid grid-cols-2 gap-8
-      sm:grid-cols-4
-    "
+        grid grid-cols-2 gap-8
+        sm:grid-cols-4
+      "
     >
       <Cell label="animateOnHover">
         <BellIcon animateOnHover />

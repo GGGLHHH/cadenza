@@ -48,7 +48,7 @@ describe('byokKeyDialog confirm', () => {
     expect(document.activeElement).toBe(input)
     await userEvent.type(input, 'sk-deepseek{Enter}')
     expect(byok.getSnapshot().status.deepseek?.state).toBe('set')
-    expect(closes).toEqual(['confirm'])
+    expect(closes).toStrictEqual(['confirm'])
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 

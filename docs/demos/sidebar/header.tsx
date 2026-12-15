@@ -32,9 +32,9 @@ export default function SidebarHeaderDemo(): ReactElement {
                     render={
                       <SidebarMenuButton
                         className="
-                        data-popup-open:bg-sidebar-accent
-                        data-popup-open:text-sidebar-accent-foreground
-                      "
+                          data-popup-open:bg-sidebar-accent
+                          data-popup-open:text-sidebar-accent-foreground
+                        "
                       />
                     }
                   >

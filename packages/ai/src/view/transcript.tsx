@@ -82,10 +82,11 @@ export function TranscriptProvider({
 
 export function useTranscript(): TranscriptContextValue {
   const value = use(TranscriptContext)
-  if (value === null)
+  if (value === null) {
     throw new Error(
       'cadenza-ai: TranscriptContext is missing. Transcript parts must be placed within <TranscriptProvider>.',
     )
+  }
   return value
 }
 
@@ -130,8 +131,9 @@ const TranscriptFrameContext = createContext<TranscriptFrameContextValue>({
   anchorTurns: true,
   anchorId: null,
 })
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   TranscriptFrameContext.displayName = 'TranscriptFrameContext'
+}
 
 /** Ran on the provider's side (Anthropic's or DeepSeek's server search), by the convention adapters stamp on the call. */
 function providerExecuted(part: ToolCallPart): boolean {
@@ -158,10 +160,12 @@ export function Transcript({
   // oldest message, and the view jumped there the moment a reply arrived.
   const anchorId = useMemo(() => {
     let id: string | null = null
+    // oxlint-disable-next-line react-extra/no-children-to-array -- lift contract, see below
     for (const child of Children.toArray(children)) {
       // By props, not by type: TranscriptMessage is declared below, and a caller's row wrapper that takes `message` should count too.
-      if (isValidElement<{ message?: UIMessage }>(child) && child.props.message?.role === 'user')
+      if (isValidElement<{ message?: UIMessage }>(child) && child.props.message?.role === 'user') {
         id = child.props.message.id
+      }
     }
     return id
   }, [children])
@@ -236,7 +240,7 @@ function TranscriptMessageImpl({
   const anchor = anchorTurns && user && (anchorId === null || anchorId === message.id)
   const parts: ReactNode[] = []
   const actions: ReactNode[] = []
-  // eslint-disable-next-line react/no-children-for-each -- lift contract: a TranscriptActions child moves from the bubble to the footer
+  // oxlint-disable-next-line react-extra/no-children-for-each -- lift contract: a TranscriptActions child moves from the bubble to the footer
   Children.forEach(children, child => {
     if (isValidElement(child) && child.type === TranscriptActions) actions.push(child)
     else if (child !== null && child !== undefined && child !== false) parts.push(child)
@@ -339,8 +343,9 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
     const out: ReactNode[] = []
     for (let i = from; i < to; i += 1) {
       const part = message.parts[i]
-      if (part.type === 'tool-result')
+      if (part?.type === 'tool-result') {
         out.push(<div key={`tool-result-${i}`}>{render({ part })}</div>)
+      }
     }
     return out
   }
@@ -351,6 +356,7 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
   let index = 0
   while (index <= lastIndex) {
     const part = message.parts[index]
+    if (part === undefined) break
     if (part.type === 'tool-call') {
       // A provider-executed call is not ours to fold: nothing here ran it, so
       // "Ran N tools" would be untrue, and a fold would hide the only trace the
@@ -363,20 +369,21 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
       if (providerExecuted(part) || ownsCard(part)) {
         nodes.push(<div key={part.id}>{renderTool(part, index)}</div>)
         let next = index + 1
-        while (next <= lastIndex && message.parts[next].type === 'tool-result') next += 1
+        while (next <= lastIndex && message.parts[next]?.type === 'tool-result') next += 1
         nodes.push(...walkedResults(index + 1, next))
         index = next
         continue
       }
       // Consecutive tool calls (results interleaved) collapse into one group.
-      const run: Array<[ToolCallPart, number]> = []
+      const run: [ToolCallPart, number][] = []
       let cursor = index
       while (cursor <= lastIndex) {
         const next = message.parts[cursor]
-        if (next.type === 'tool-call') {
+        if (next?.type === 'tool-call') {
+          // oxlint-disable-next-line max-depth -- the walk over one run of calls
           if (providerExecuted(next) || ownsCard(next)) break
           run.push([next, cursor])
-        } else if (next.type !== 'tool-result') {
+        } else if (next?.type !== 'tool-result') {
           break
         }
         cursor += 1
@@ -391,8 +398,8 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
         ) : (
           cards[0]
         ),
+        ...walkedResults(index, cursor),
       )
-      nodes.push(...walkedResults(index, cursor))
       index = cursor
       continue
     }
@@ -577,8 +584,7 @@ export function TranscriptError({
       data-slot="transcript-error"
       data-code={typeof code === 'string' ? code : undefined}
       className={cn(`
-        rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2
-        text-sm text-destructive
+        rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive
       `, className)}
     >
       {children}

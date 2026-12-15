@@ -86,7 +86,7 @@ export function createThreadIndex(options: ThreadIndexOptions = {}): ThreadIndex
         // Quota or private mode: the in-memory copy still serves this page.
       }
     }
-    listeners.forEach(l => l())
+    for (const listener of listeners) listener()
   }
 
   function get(id: string): ThreadMeta | undefined {
@@ -168,7 +168,7 @@ function textOf(message: UIMessage | undefined): string {
 
 /** Title from the first user message; truncated with an ellipsis past `max` characters. */
 export function threadTitleFrom(messages: readonly UIMessage[], max = 40): string {
-  const text = textOf(messages.find(m => m.role === 'user')).replace(/\s+/g, ' ')
+  const text = textOf(messages.find(m => m.role === 'user')).replaceAll(/\s+/g, ' ')
   return text.length > max ? `${text.slice(0, max)}…` : text
 }
 
@@ -191,7 +191,7 @@ export function threadPersistence(
   base: ChatClientPersistence,
   options: ThreadPersistenceOptions = {},
 ): ChatClientPersistence {
-  const derive = options.title === undefined ? threadTitleFrom : options.title
+  const derive = options.title ?? threadTitleFrom
   return {
     getItem: id => (index.wasRemoved(id) ? null : base.getItem(id)),
     setItem: async (id, state: ChatPersistedState | UIMessage[]) => {

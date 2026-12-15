@@ -64,10 +64,11 @@ export function anthropicThinking(level: ThinkingLevel, model: Model): Fragment 
     const effort = effective === 'minimal' ? 'low' : effective
     return { thinking: { type: 'adaptive', display: 'summarized' }, output_config: { effort } }
   }
-  if (ANTHROPIC_ADAPTIVE_ONLY.has(model.id))
+  if (ANTHROPIC_ADAPTIVE_ONLY.has(model.id)) {
     return level === 'off'
       ? { thinking: { type: 'disabled' } }
       : { thinking: { type: 'adaptive', display: 'summarized' } }
+  }
   if (level === 'off') return { thinking: { type: 'disabled' } }
   return { thinking: { type: 'enabled', budget_tokens: ANTHROPIC_BUDGET[level] } }
 }

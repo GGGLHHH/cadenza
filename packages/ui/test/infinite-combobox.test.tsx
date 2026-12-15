@@ -174,6 +174,7 @@ describe('infiniteCombobox label channel', () => {
   it('closes on a second click of a wrapping label that carries no htmlFor', async () => {
     const user = userEvent.setup()
     render(
+      // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the control is inside Harness
       <label>
         作曲家
         <Harness />
@@ -197,7 +198,7 @@ describe('infiniteCombobox label channel', () => {
         <Harness triggerId="composer">选择器</Harness>
       </>,
     )
-    expect(document.getElementById('composer')).toBeNull()
+    expect(document.querySelector('#composer')).toBeNull()
     await user.click(screen.getByRole('button', { name: '选择器' }))
     expect(await screen.findByRole('option', { name: 'Alice' })).not.toBeNull()
 

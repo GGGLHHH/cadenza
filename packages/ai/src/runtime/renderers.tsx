@@ -82,7 +82,7 @@ export interface AnyToolApprovalInterrupt {
   readonly toolName: string
   readonly originalArgs: unknown
   readonly status: InterruptItemStatus
-  // eslint-disable-next-line ts/method-signature-style -- bivariance: see above
+  // oxlint-disable-next-line typescript/method-signature-style -- bivariance: see above
   resolveInterrupt(approved: boolean, options?: { editedArgs?: unknown }): void
 }
 

@@ -12,7 +12,7 @@ export type TimeGranularity = 'minute' | 'second'
  * Localized tokens (`p`, `pp`) are not decoded — spell the format out.
  */
 export function granularityOf(format: string): TimeGranularity {
-  return /s/.test(format.replace(/'[^']*'/g, '')) ? 'second' : 'minute'
+  return format.replaceAll(/'[^']*'/g, '').includes('s') ? 'second' : 'minute'
 }
 
 /**

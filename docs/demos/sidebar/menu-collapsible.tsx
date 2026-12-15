@@ -169,9 +169,9 @@ export default function SidebarMenuCollapsibleDemo(): ReactElement {
                           <span>{item.title}</span>
                           <ChevronRightIcon
                             className="
-                            ms-auto transition-transform
-                            group-data-open/collapsible:rotate-90
-                          "
+                              ms-auto transition-transform
+                              group-data-open/collapsible:rotate-90
+                            "
                           />
                         </CollapsibleTrigger>
                         <CollapsiblePanel>

@@ -58,15 +58,21 @@ export function createCatalogHandler(
         const id = url.searchParams.get('provider')
         const preset = presets.find(p => p.id === id)
         if (!preset) return json(400, { error: { type: 'unknown_provider' } })
-        if (!preset.discoverModels)
+        if (!preset.discoverModels) {
           return json(400, { error: { type: 'discover_unsupported', provider: preset.id } })
+        }
         const key = preset.byok ? getByokKey(request, preset.byok) : null
         // `x-byok-ollama` is a host URL this request is about to fetch, not a
         // key. Unchecked it is a server-side request forgery: any caller could
         // point `discoverModels` at the cloud metadata endpoint or an internal
         // service. The chat handler checks the same header for the same reason.
-        if (preset.id === 'ollama' && key !== null && !ollamaHostAllowed(key, options.ollamaHosts))
+        if (
+          preset.id === 'ollama' &&
+          key !== null &&
+          !ollamaHostAllowed(key, options.ollamaHosts)
+        ) {
           return json(400, { error: { type: 'host_not_allowed', provider: preset.id } })
+        }
         try {
           return Response.json({ provider: preset.id, models: await preset.discoverModels(key) })
         } catch {

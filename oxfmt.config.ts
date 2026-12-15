@@ -30,7 +30,7 @@ export default defineConfig({
     'skills-lock.json',
     'docs/skills-lock.json',
     // Deliberately broken classes, see the header of the file.
-    'eslint-fixtures/**',
+    'lint-fixtures/**',
     // Vendored shadcn source, byte-identical to upstream and pinned by a sha256 snapshot.
     'packages/*/src/primitives/**',
     'packages/*/src/hooks/**',

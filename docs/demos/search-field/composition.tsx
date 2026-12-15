@@ -23,10 +23,10 @@ export default function CompositionDemo(): ReactElement {
           <SearchFieldClear />
           <kbd
             className="
-            order-last me-2 hidden rounded-sm border bg-muted px-1.5 font-mono
-            text-[10px] text-muted-foreground
-            group-data-empty/search-field:inline
-          "
+              order-last me-2 hidden rounded-sm border bg-muted px-1.5 font-mono text-[10px]
+              text-muted-foreground
+              group-data-empty/search-field:inline
+            "
           >
             ⌘K
           </kbd>

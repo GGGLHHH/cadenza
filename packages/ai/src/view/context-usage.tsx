@@ -91,9 +91,8 @@ export function ContextUsage({
   return (
     <Tooltip>
       <TooltipTrigger data-slot="context-usage" data-ratio={ratio?.toFixed(2)} className={cn(`
-          inline-flex items-center gap-2 text-xs text-muted-foreground
-          tabular-nums
-        `, className)}>
+        inline-flex items-center gap-2 text-xs text-muted-foreground tabular-nums
+      `, className)}>
         {ratio !== undefined && (
           <Progress value={Math.min(ratio, 1) * 100} aria-labelledby={id} className="inline-16" />
         )}

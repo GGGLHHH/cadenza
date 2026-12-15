@@ -100,9 +100,9 @@ export function NavActions(): ReactElement {
     <div className="flex items-center gap-2 text-sm">
       <div
         className="
-        hidden font-medium text-muted-foreground
-        md:inline-block
-      "
+          hidden font-medium text-muted-foreground
+          md:inline-block
+        "
       >
         Edit Oct 08
       </div>
@@ -129,7 +129,6 @@ export function NavActions(): ReactElement {
             <SidebarContent>
               {data.map((group, index) => (
                 <SidebarGroup
-                  // eslint-disable-next-line react/no-array-index-key -- static groups, never reordered
                   key={index}
                   className="
                     border-be

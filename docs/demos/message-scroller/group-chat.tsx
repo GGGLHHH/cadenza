@@ -34,7 +34,9 @@ function GroupChatBody(): ReactElement {
         disabled={next === undefined}
         size="sm"
         variant="secondary"
-        onClick={() => next !== undefined && setJoined(people => [...people, next])}
+        onClick={() => {
+          if (next !== undefined) setJoined(people => [...people, next])
+        }}
       >
         {next === undefined ? 'Everyone has joined' : `Add ${next}`}
       </Button>

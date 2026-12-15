@@ -92,7 +92,9 @@ describe('searchField', () => {
       />,
     )
     await user.type(screen.getByRole('searchbox'), 'a')
-    await new Promise(resolve => setTimeout(resolve, SETTLES * 5))
+    await new Promise(resolve => {
+      setTimeout(resolve, SETTLES * 5)
+    })
     // Still the mount-time 10s interval: ahooks builds the debounce once.
     expect(onQueryValueChange).not.toHaveBeenCalled()
   })
@@ -293,7 +295,7 @@ describe('searchField', () => {
       'ravel',
       expect.objectContaining({ reason: 'keyboard' }),
     )
-    const details = onSubmit.mock.calls[0][1]
+    const details = onSubmit.mock.calls[0]![1]
     expect(details.event).toBeInstanceOf(KeyboardEvent)
     expect(details).not.toHaveProperty('cancel')
   })

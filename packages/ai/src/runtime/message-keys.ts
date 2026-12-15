@@ -23,7 +23,7 @@ export function nextMessageKeys(
 ): MessageKeys {
   const ids = new Set(messages.map(m => m.id))
   const keys = new Map<string, string>()
-  messages.forEach((message, index) => {
+  for (const [index, message] of messages.entries()) {
     const known = previous?.keys.get(message.id)
     const before = previous?.messages[index]
     const renamed =
@@ -31,7 +31,7 @@ export function nextMessageKeys(
         ? previous?.keys.get(before.id)
         : undefined
     keys.set(message.id, known ?? renamed ?? message.id)
-  })
+  }
   return { messages, keys }
 }
 

@@ -21,7 +21,7 @@ describe('cn', () => {
   })
 
   it('keeps the base classes when the function resolves to nothing', () => {
-    const resolve = cn('flex', () => undefined) as (values: unknown) => string
+    const resolve = cn('flex', () => {}) as (values: unknown) => string
     expect(resolve({})).toBe('flex')
   })
 

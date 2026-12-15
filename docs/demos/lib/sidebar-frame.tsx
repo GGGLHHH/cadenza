@@ -14,10 +14,9 @@ export function SidebarFrame({
   className?: string
 }): ReactElement {
   return <div className={`
-      transform-[translateZ(0)] overflow-hidden inline-full
-      **:data-[slot=sidebar-container]:block-full!
-      **:data-[slot=sidebar-wrapper]:block-full!
-      **:data-[slot=sidebar-wrapper]:min-block-0!
-      ${className}
-    `}>{children}</div>
+    transform-[translateZ(0)] overflow-hidden inline-full
+    **:data-[slot=sidebar-container]:block-full!
+    **:data-[slot=sidebar-wrapper]:block-full! **:data-[slot=sidebar-wrapper]:min-block-0!
+    ${className}
+  `}>{children}</div>
 }

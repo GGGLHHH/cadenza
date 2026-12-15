@@ -24,7 +24,7 @@ export default function ControlledDemo(): ReactElement {
         }}
       />
       <FieldDescription>
-        Current value: {value === null ? 'null (cleared)' : value}, last change reason: {reason}
+        Current value: {value ?? 'null (cleared)'}, last change reason: {reason}
       </FieldDescription>
     </Field>
   )

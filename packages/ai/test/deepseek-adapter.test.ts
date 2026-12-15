@@ -27,7 +27,7 @@ function request(tools?: AnyTool[]): Record<string, unknown> {
 
 describe('deepSeekResponsesAdapter', () => {
   it('sends the built-in search as a provider tool, not as a function the server would have to run', () => {
-    expect(request([deepseekWebSearch()]).tools).toEqual([{ type: 'web_search' }])
+    expect(request([deepseekWebSearch()]).tools).toStrictEqual([{ type: 'web_search' }])
   })
 
   it('still sends an ordinary tool as a function', () => {

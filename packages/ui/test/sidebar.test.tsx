@@ -59,11 +59,11 @@ it('keeps one highlight that rests on the active button and follows the hover', 
     [...document.querySelectorAll<HTMLElement>('[data-slot=sidebar-menu-highlight]')]
       .filter(surface => surface.style.opacity !== '0')
       .map(surface => surface.parentElement!.textContent)
-  expect(lit()).toEqual(['首页'])
+  expect(lit()).toStrictEqual(['首页'])
   await user.hover(screen.getByRole('button', { name: '收件箱' }))
-  await waitFor(() => expect(lit()).toEqual(['收件箱']))
+  await waitFor(() => expect(lit()).toStrictEqual(['收件箱']))
   await user.unhover(screen.getByRole('button', { name: '收件箱' }))
-  await waitFor(() => expect(lit()).toEqual(['首页']))
+  await waitFor(() => expect(lit()).toStrictEqual(['首页']))
 })
 
 // Expanded, a tooltip stays disabled — unless the object form says
@@ -91,7 +91,9 @@ it('shows an expanded tooltip only when the object form unhides it', async () =>
   await user.hover(screen.getByRole('button', { name: '收件箱' }))
   expect(await screen.findByText('收件箱提示')).toBeTruthy()
   await user.hover(screen.getByRole('button', { name: '首页' }))
-  await new Promise(resolve => setTimeout(resolve, 50))
+  await new Promise(resolve => {
+    setTimeout(resolve, 50)
+  })
   expect(screen.queryByText('首页提示')).toBeNull()
 })
 
@@ -117,8 +119,8 @@ it('nudges the sub-menu without making it a stacking context', () => {
     </SidebarProvider>,
   )
   const sub = document.querySelector('[data-slot=sidebar-menu-sub]')!
-  expect([...sub.classList]).toEqual(
+  expect([...sub.classList]).toStrictEqual(
     expect.arrayContaining(['relative', 'inset-s-px', 'translate-none']),
   )
-  expect([...sub.classList].filter(name => /^-?translate-(?!none$)/.test(name))).toEqual([])
+  expect([...sub.classList].filter(name => /^-?translate-(?!none$)/.test(name))).toStrictEqual([])
 })

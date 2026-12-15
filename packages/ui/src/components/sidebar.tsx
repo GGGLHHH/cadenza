@@ -137,8 +137,9 @@ interface MenuHighlight {
 }
 
 const MenuHighlightContext = createContext<MenuHighlight | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   MenuHighlightContext.displayName = 'SidebarMenuHighlightContext'
+}
 
 // Crossing the gap between two buttons leaves one a few ms before entering
 // the next; clearing the hover at once would send the surface home to the
@@ -156,8 +157,9 @@ function MenuHighlightScope({ children }: { children: ReactNode }): ReactElement
     previous: null as string | null,
     lit: target !== null,
   })
-  if (moves.target !== target)
+  if (moves.target !== target) {
     setMoves({ target, previous: moves.target, lit: moves.lit || moves.target !== null })
+  }
   const surfaceRef = useRef<HTMLElement | null>(null)
   const takeOver = useCallback((element: HTMLElement) => {
     const previous = surfaceRef.current
@@ -167,8 +169,9 @@ function MenuHighlightScope({ children }: { children: ReactNode }): ReactElement
       !previous?.isConnected ||
       previous === element ||
       Number(getComputedStyle(previous).opacity) < 0.01
-    )
+    ) {
       return null
+    }
     return previous.getBoundingClientRect()
   }, [])
   const leaveTimerRef = useRef(0)
@@ -212,8 +215,15 @@ interface Box {
   height: number
 }
 
-const sameBox = (a: Box | null, b: Box): boolean =>
-  a !== null && a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height
+function sameBox(a: Box | null, b: Box): boolean {
+  return (
+    a !== null &&
+    a.top === b.top &&
+    a.left === b.left &&
+    a.width === b.width &&
+    a.height === b.height
+  )
+}
 
 /**
  * A button's part in the highlight: what it merges onto itself, and the
@@ -261,7 +271,6 @@ function useMenuHighlight(isActive: boolean, joins: boolean): MenuHighlightItem 
       setBox(current => (sameBox(current, next) ? current : next))
     }
     // A measurement of the laid-out DOM, taken before paint.
-    // eslint-disable-next-line react/set-state-in-effect
     place()
     const observer = new ResizeObserver(place)
     observer.observe(node)
@@ -282,8 +291,11 @@ function useMenuHighlight(isActive: boolean, joins: boolean): MenuHighlightItem 
         scope.focus(event.currentTarget.matches(':focus-visible') ? id : null),
       onBlur: (event: FocusEvent<HTMLElement>) => {
         // Moving on to another button: its focus takes over, no detour home.
-        if (!(event.relatedTarget instanceof Element && event.relatedTarget.matches(MENU_BUTTONS)))
+        if (!(
+          event.relatedTarget instanceof Element && event.relatedTarget.matches(MENU_BUTTONS)
+        )) {
           scope.focus(null)
+        }
       },
     },
     surface: <MenuHighlightSurface box={box} id={id} scope={scope} />,
@@ -359,7 +371,7 @@ function GlidingSurface({
     )
     return () => controls.stop()
     // Once, at mount: a surface glides in only when it takes over.
-    // eslint-disable-next-line react/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps, react/exhaustive-effect-dependencies
   }, [])
 
   return (
@@ -369,10 +381,7 @@ function GlidingSurface({
       // Under every label: a surface gliding down from an earlier item comes
       // later in the DOM and would paint over the labels it crosses. The
       // panel's background element is `isolate`, so -z-1 stays above it.
-      className="
-        pointer-events-none absolute -z-1 origin-top-left rounded-md
-        bg-sidebar-accent
-      "
+      className="pointer-events-none absolute -z-1 origin-top-left rounded-md bg-sidebar-accent"
       data-slot="sidebar-menu-highlight"
       exit="hidden"
       // Handed over from another button, it glides (no entrance of its own);
@@ -408,9 +417,9 @@ export function SidebarProvider({
   return (
     <AnimateOnHoverContext value={animateOnHover}>
       <SidebarPrimitive.Provider animateOnHover={false} className={cn(`
-          group/sidebar-wrapper flex inline-full min-block-svh
-          has-data-[variant=inset]:bg-sidebar
-        `, className)} data-slot="sidebar-wrapper" style={{ '--sidebar-width': SIDEBAR_WIDTH, '--sidebar-width-icon': SIDEBAR_WIDTH_ICON, ...style } as CSSProperties} {...props} />
+        group/sidebar-wrapper flex inline-full min-block-svh
+        has-data-[variant=inset]:bg-sidebar
+      `, className)} data-slot="sidebar-wrapper" style={{ '--sidebar-width': SIDEBAR_WIDTH, '--sidebar-width-icon': SIDEBAR_WIDTH_ICON, ...style } as CSSProperties} {...props} />
     </AnimateOnHoverContext>
   )
 }
@@ -462,9 +471,8 @@ export function Sidebar({
   if (collapsible === 'none') {
     return (
       <SidebarPrimitive.Highlight className={cn(`
-          isolate flex flex-col bg-sidebar text-sidebar-foreground block-full
-          inline-(--sidebar-width)
-        `, className)} data-slot="sidebar" {...props}>
+        isolate flex flex-col bg-sidebar text-sidebar-foreground block-full inline-(--sidebar-width)
+      `, className)} data-slot="sidebar" {...props}>
         {content}
       </SidebarPrimitive.Highlight>
     )
@@ -488,11 +496,7 @@ export function Sidebar({
               <SheetPrimitive.Title>Sidebar</SheetPrimitive.Title>
               <SheetPrimitive.Description>Displays the mobile sidebar.</SheetPrimitive.Description>
             </div>
-            <SidebarPrimitive.Highlight
-              className="
-              isolate flex flex-col block-full inline-full
-            "
-            >
+            <SidebarPrimitive.Highlight className="isolate flex flex-col block-full inline-full">
               {content}
             </SidebarPrimitive.Highlight>
           </SheetPrimitive.Popup>
@@ -514,16 +518,16 @@ export function Sidebar({
       data-variant={variant}
     >
       <SidebarPrimitive.Gap className={cn(GAP_CLASSNAME, inset ? `
-              group-data-[collapsible=icon]:inline-[calc(var(--sidebar-width-icon)+(--spacing(4)))]
-            ` : 'group-data-[collapsible=icon]:inline-(--sidebar-width-icon)')} data-slot="sidebar-gap" />
+        group-data-[collapsible=icon]:inline-[calc(var(--sidebar-width-icon)+(--spacing(4)))]
+      ` : 'group-data-[collapsible=icon]:inline-(--sidebar-width-icon)')} data-slot="sidebar-gap" />
       <SidebarPrimitive.Container className={cn(CONTAINER_CLASSNAME, inset ? `
-              p-2
-              group-data-[collapsible=icon]:inline-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]
-            ` : `
-              group-data-[collapsible=icon]:inline-(--sidebar-width-icon)
-              group-data-[side=left]:border-e
-              group-data-[side=right]:border-s
-            `, className)} data-side={side} data-slot="sidebar-container" {...props}>
+        p-2
+        group-data-[collapsible=icon]:inline-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]
+      ` : `
+        group-data-[collapsible=icon]:inline-(--sidebar-width-icon)
+        group-data-[side=left]:border-e
+        group-data-[side=right]:border-s
+      `, className)} data-side={side} data-slot="sidebar-container" {...props}>
         <SidebarPrimitive.Highlight
           className={INNER_CLASSNAME}
           data-sidebar="sidebar"
@@ -595,40 +599,37 @@ export function SidebarRail({ className, ...props }: SidebarRailProps): ReactEle
 }
 
 const sidebarMenuButtonVariants = cva(`
-    peer/menu-button group/menu-button flex items-center gap-2 overflow-hidden
-    rounded-md p-2 text-start text-sm ring-sidebar-ring outline-hidden
-    transition-[width,height,padding] inline-full
-    group-has-data-[sidebar=menu-action]/menu-item:pe-8
-    group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:block-8!
-    group-data-[collapsible=icon]:inline-8!
-    hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
-    focus-visible:ring-2
-    active:bg-sidebar-accent active:text-sidebar-accent-foreground
-    disabled:pointer-events-none disabled:opacity-50
-    aria-disabled:pointer-events-none aria-disabled:opacity-50
-    data-open:hover:bg-sidebar-accent
-    data-open:hover:text-sidebar-accent-foreground
-    data-active:bg-sidebar-accent data-active:font-medium
-    data-active:text-sidebar-accent-foreground
-    [&_svg]:shrink-0 [&_svg]:block-4 [&_svg]:inline-4
-    [&>span:last-child]:truncate
-  `, {
+  peer/menu-button group/menu-button flex items-center gap-2 overflow-hidden rounded-md p-2
+  text-start text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] inline-full
+  group-has-data-[sidebar=menu-action]/menu-item:pe-8
+  group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:block-8!
+  group-data-[collapsible=icon]:inline-8!
+  hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
+  focus-visible:ring-2
+  active:bg-sidebar-accent active:text-sidebar-accent-foreground
+  disabled:pointer-events-none disabled:opacity-50
+  aria-disabled:pointer-events-none aria-disabled:opacity-50
+  data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground
+  data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground
+  [&_svg]:shrink-0 [&_svg]:block-4 [&_svg]:inline-4
+  [&>span:last-child]:truncate
+`, {
   variants: {
     variant: {
       default: 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
       outline: `
-          bg-background shadow-[0_0_0_1px_var(--sidebar-border)]
-          hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
-          hover:shadow-[0_0_0_1px_var(--sidebar-accent)]
-        `,
+        bg-background shadow-[0_0_0_1px_var(--sidebar-border)]
+        hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
+        hover:shadow-[0_0_0_1px_var(--sidebar-accent)]
+      `,
     },
     size: {
       default: 'text-sm block-8',
       sm: 'text-xs block-7',
       lg: `
-          text-sm block-12
-          group-data-[collapsible=icon]:p-0!
-        `,
+        text-sm block-12
+        group-data-[collapsible=icon]:p-0!
+      `,
     },
   },
   defaultVariants: {

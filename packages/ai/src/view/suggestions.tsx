@@ -23,10 +23,11 @@ if (process.env.NODE_ENV !== 'production') SuggestionsContext.displayName = 'Sug
 
 function useSuggestionsContext(): SuggestionsContextValue {
   const context = use(SuggestionsContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ai: SuggestionsContext is missing. Suggestions parts must be placed within <Suggestions>.',
     )
+  }
   return context
 }
 
@@ -64,8 +65,9 @@ export function SuggestionsItem({ onClick, value, ...props }: SuggestionsItemPro
       {...props}
       onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           onValueChange(value, createChangeEventDetails('item-press', event.nativeEvent))
+        }
       }}
     />
   )

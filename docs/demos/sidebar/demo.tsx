@@ -212,18 +212,16 @@ function TeamSwitcher({
               <SidebarMenuButton
                 size="lg"
                 className="
-                  data-popup-open:bg-sidebar-accent
-                  data-popup-open:text-sidebar-accent-foreground
+                  data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground
                 "
               />
             }
           >
             <div
               className="
-              flex aspect-square items-center justify-center rounded-lg
-              bg-sidebar-primary text-sidebar-primary-foreground block-8
-              inline-8
-            "
+                flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                text-sidebar-primary-foreground block-8 inline-8
+              "
             >
               <activeTeam.logo className="block-4 inline-4" animateOnHover />
             </div>
@@ -249,12 +247,7 @@ function TeamSwitcher({
                   onClick={() => setActiveTeam(team)}
                   className="gap-2 p-2"
                 >
-                  <div
-                    className="
-                    flex items-center justify-center rounded-md border block-6
-                    inline-6
-                  "
-                  >
+                  <div className="flex items-center justify-center rounded-md border block-6 inline-6">
                     <team.logo className="shrink-0 block-3.5 inline-3.5" />
                   </div>
                   {team.name}
@@ -267,9 +260,9 @@ function TeamSwitcher({
               <DropdownMenuItem className="gap-2 p-2">
                 <div
                   className="
-                  flex items-center justify-center rounded-md border
-                  bg-transparent block-6 inline-6
-                "
+                    flex items-center justify-center rounded-md border bg-transparent block-6
+                    inline-6
+                  "
                 >
                   <PlusIcon className="block-4 inline-4" />
                 </div>
@@ -309,9 +302,9 @@ function NavMain({
                 <span>{item.title}</span>
                 <ChevronRightIcon
                   className="
-                  ms-auto transition-transform duration-200
-                  group-data-open/collapsible:rotate-90
-                "
+                    ms-auto transition-transform duration-200
+                    group-data-open/collapsible:rotate-90
+                  "
                 />
               </CollapsibleTrigger>
               <CollapsiblePanel>
@@ -412,8 +405,7 @@ function NavUser({
               <SidebarMenuButton
                 size="lg"
                 className="
-                  data-popup-open:bg-sidebar-accent
-                  data-popup-open:text-sidebar-accent-foreground
+                  data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground
                 "
               />
             }
@@ -436,11 +428,7 @@ function NavUser({
           >
             <DropdownMenuGroup>
               <DropdownMenuGroupLabel className="p-0 font-normal">
-                <div
-                  className="
-                  flex items-center gap-2 px-1 py-1.5 text-start text-sm
-                "
-                >
+                <div className="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
                   <Avatar className="rounded-lg block-8 inline-8">
                     <AvatarImage src={user.avatar} alt={user.name} />
                     <AvatarFallback className="rounded-lg">CN</AvatarFallback>
@@ -511,10 +499,9 @@ export default function SidebarAppDemo({ ...props }: ComponentProps<typeof Sideb
         <SidebarInset>
           <header
             className="
-            flex shrink-0 items-center gap-2 transition-[width,height]
-            ease-linear block-16
-            group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
-          "
+              flex shrink-0 items-center gap-2 transition-[width,height] ease-linear block-16
+              group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
+            "
           >
             <div className="flex items-center gap-2 px-4">
               <SidebarTrigger className="-ms-1" />

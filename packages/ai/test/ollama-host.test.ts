@@ -13,8 +13,9 @@ describe('ollamaHostAllowed', () => {
       'http://192.168.1.7:11434',
       'http://172.16.0.1',
       'http://172.31.255.254',
-    ])
-      expect([host, ollamaHostAllowed(host)]).toEqual([host, true])
+    ]) {
+      expect([host, ollamaHostAllowed(host)]).toStrictEqual([host, true])
+    }
   })
 
   it('rejects a hostname that merely starts like a private address', () => {
@@ -25,8 +26,9 @@ describe('ollamaHostAllowed', () => {
       'http://192.168.evil.example',
       'http://172.16.attacker.test',
       'http://127.0.0.1.attacker.com',
-    ])
-      expect([host, ollamaHostAllowed(host)]).toEqual([host, false])
+    ]) {
+      expect([host, ollamaHostAllowed(host)]).toStrictEqual([host, false])
+    }
   })
 
   it('rejects public addresses, link-local metadata and non-http schemes', () => {
@@ -38,8 +40,9 @@ describe('ollamaHostAllowed', () => {
       'not a url',
       'http://172.32.0.1',
       'http://999.0.0.1',
-    ])
-      expect([host, ollamaHostAllowed(host)]).toEqual([host, false])
+    ]) {
+      expect([host, ollamaHostAllowed(host)]).toStrictEqual([host, false])
+    }
   })
 
   it('an explicit allowlist replaces the default and matches exactly', () => {

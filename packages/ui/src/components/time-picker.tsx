@@ -135,10 +135,11 @@ if (process.env.NODE_ENV !== 'production') TimePickerContext.displayName = 'Time
 
 function useTimePickerContext(): TimePickerContextValue {
   const context = use(TimePickerContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: TimePickerContext is missing. TimePicker parts must be placed within <TimePicker>.',
     )
+  }
   return context
 }
 
@@ -251,6 +252,7 @@ export function TimePickerInput({
       // Claimed, not taken: the caller's ref still gets the element. The
       // root's label-press and final-focus wiring need it.
       ref={(node: HTMLInputElement | null) => {
+        // oxlint-disable-next-line react/immutability -- callback ref: it runs at commit, not during render
         field.inputRef.current = node
         if (typeof ref === 'function') return ref(node)
         if (ref !== null && ref !== undefined) ref.current = node
@@ -270,8 +272,9 @@ export function TimePickerInput({
           return
         }
         field.commitDraft(event.nativeEvent)
-        if (field.open)
+        if (field.open) {
           field.setOpen(false, createChangeEventDetails('focus-out', event.nativeEvent))
+        }
       }}
       onChange={event => {
         const raw = event.target.value
@@ -291,8 +294,9 @@ export function TimePickerInput({
       onClick={event => {
         onClick?.(event)
         if (event.defaultPrevented) return
-        if (!field.open && !field.readOnly && !field.disabled)
+        if (!field.open && !field.readOnly && !field.disabled) {
           field.setOpen(true, createChangeEventDetails('input-press', event.nativeEvent))
+        }
       }}
       onKeyDown={event => {
         onKeyDown?.(event)
@@ -313,8 +317,9 @@ export function TimePickerInput({
             else field.setOpen(false, createChangeEventDetails('keyboard', event.nativeEvent))
           }
         }
-        if (event.key === 'ArrowDown' && !field.open && !field.readOnly)
+        if (event.key === 'ArrowDown' && !field.open && !field.readOnly) {
           field.setOpen(true, createChangeEventDetails('list-navigation', event.nativeEvent))
+        }
       }}
     />
   )
@@ -514,9 +519,13 @@ export function TimePickerFooter({ className, ...props }: TimePickerFooterProps)
     setFooterMounted(true)
     return () => setFooterMounted(false)
   }, [setFooterMounted])
-  return <div className={cn(`
-        flex items-center justify-end gap-2 border-bs border-border p-2
-      `, className)} data-slot="time-picker-footer" {...props} />
+  return (
+    <div
+      className={cn(`flex items-center justify-end gap-2 border-bs border-border p-2`, className)}
+      data-slot="time-picker-footer"
+      {...props}
+    />
+  )
 }
 
 /**
@@ -556,8 +565,9 @@ export function TimePickerCancel({ onClick, ...props }: TimePickerCancelProps): 
       {...props}
       onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           field.setOpen(false, createChangeEventDetails('close-press', event.nativeEvent))
+        }
       }}
     />
   )
@@ -778,30 +788,30 @@ export function TimePicker({
   // exception to the provider-value-must-memo rule.)
   const context: TimePickerContextValue = {
     ...state,
-    value: value,
-    preview: preview,
+    value,
+    preview,
     confirmMode: footerMounted,
-    draft: draft,
-    clearable: clearable,
-    format: format,
-    granularity: granularity,
-    locale: locale,
+    draft,
+    clearable,
+    format,
+    granularity,
+    locale,
     constraints: { max, min, minuteStep },
-    placeholder: placeholder,
-    id: id,
+    placeholder,
+    id,
     'aria-label': ariaLabel,
-    inputRef: inputRef,
-    rootRef: rootRef,
-    portalRef: portalRef,
-    setDraft: setDraft,
-    setValue: setValue,
-    commitDraft: commitDraft,
-    parseText: parseText,
-    setOpen: setOpen,
+    inputRef,
+    rootRef,
+    portalRef,
+    setDraft,
+    setValue,
+    commitDraft,
+    parseText,
+    setOpen,
     stage: setPending,
-    confirm: confirm,
-    setFooterMounted: setFooterMounted,
-    resolveReturnFocus: resolveReturnFocus,
+    confirm,
+    setFooterMounted,
+    resolveReturnFocus,
   }
 
   const defaultChildren = (
@@ -817,6 +827,7 @@ export function TimePicker({
   const resolvedChildren = resolveRenderChildren(children, state, defaultChildren)
   const hasComposedPopup = findComposedPart(resolvedChildren, TimePickerPopup) !== undefined
   return (
+    // oxlint-disable-next-line react/jsx-no-constructed-context-values -- most of it changes with every keystroke; memoising would buy nothing
     <TimePickerContext value={context}>
       <div
         className={cn('group/time-picker inline-full', className)}

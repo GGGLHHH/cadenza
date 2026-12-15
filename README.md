@@ -76,7 +76,7 @@ basereact 的入口闭包一个字节没变；`ai` 的子入口已经按 provide
 三层防护：
 
 - `pnpm test` 对每个文件做 sha256 快照（`test/vendored-sources.test.ts`），手改立即失败
-- eslint 忽略该目录，避免格式化破坏与上游的逐字节一致
+- oxlint 和 oxfmt 都忽略该目录，避免改写破坏与上游的逐字节一致
 - 合法更新走 `shadcn add -o` 后 `pnpm test -u` 显式接受新哈希
 
 `src/components` 相反——那是我们的代码，正常 lint、正常测试。
@@ -90,7 +90,9 @@ basereact 的入口闭包一个字节没变；`ai` 的子入口已经按 provide
 | `pnpm test`        | vitest（jsdom + Testing Library），含 primitives 哈希校验 |
 | `pnpm test -u`     | 接受新哈希，`shadcn add -o` 之后跑      |
 | `pnpm typecheck`   | 各包 tsc（ui / utils / form + docs） |
-| `pnpm lint`        | eslint                                  |
+| `pnpm lint`        | oxlint（规则和关掉的原因见 `oxlint.config.ts`）；先 `pnpm build`，类型感知规则要读各包的 dist |
+| `pnpm fmt` / `pnpm fmt:check` | oxfmt 格式化 / 只检查      |
+| `pnpm fix`         | oxlint 自动修复 + 格式化；修完跑 `pnpm typecheck` |
 | `pnpm size`        | 体积预算：各包 dist 的 JS 大小对比 `scripts/size-budget.json` |
 | `pnpm release`     | bumpp 打版本，GitHub Actions 负责发布   |
 

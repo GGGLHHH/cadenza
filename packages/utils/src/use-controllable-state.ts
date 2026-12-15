@@ -46,6 +46,7 @@ export function useControllableState<T>({
   fallback,
 }: ControllableStateOptions<T> & { fallback?: T }): [T, Dispatch<SetStateAction<T>>] {
   // Locked at first render, never re-judged (Base UI useControlled semantics).
+  // oxlint-disable-next-line react/refs -- written once, at mount
   const isControlled = useRef(value !== undefined).current
 
   const initialDefaultRef = useRef(defaultValue)

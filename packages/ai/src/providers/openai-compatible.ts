@@ -37,7 +37,7 @@ async function discoverCompatibleModels(
     headers: key !== null ? { authorization: `Bearer ${key}` } : {},
   })
   if (!res.ok) throw new Error(`${config.label} answered ${res.status}`)
-  const json = (await res.json()) as { data?: Array<{ id: string }> }
+  const json = (await res.json()) as { data?: { id: string }[] }
   return (json.data ?? []).map(
     ({ id }) =>
       config.models.find(m => m.id === id) ?? {

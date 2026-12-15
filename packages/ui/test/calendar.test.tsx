@@ -74,7 +74,7 @@ describe('calendar', () => {
       const user = userEvent.setup()
       await user.click(screen.getByRole('combobox', { name: /year/i }))
       const years = (await screen.findAllByRole('option')).map(option => option.textContent)
-      expect(years).toEqual(['2025', '2026', '2027'])
+      expect(years).toStrictEqual(['2025', '2026', '2027'])
     })
 
     it("speaks the calendar's language, not the browser's", async () => {

@@ -1,4 +1,5 @@
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config'
+// oxlint-disable-next-line import/no-named-as-default -- 默认导出和具名导出是同一个函数
 import rehypePrettyCode from 'rehype-pretty-code'
 
 import { transformers } from './lib/highlight-code'

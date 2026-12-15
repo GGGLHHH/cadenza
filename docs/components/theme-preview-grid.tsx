@@ -65,15 +65,11 @@ export function ThemePreviewGrid(): ReactElement {
     >
       {PREVIEWS.map(preview => (
         <section key={preview.name} className={`
-            flex flex-col overflow-hidden rounded-xl border
-            ${preview.wide === true ? 'sm:col-span-2' : ''}
-          `}>
+          flex flex-col overflow-hidden rounded-xl border
+          ${preview.wide === true ? 'sm:col-span-2' : ''}
+        `}>
           <div className="border-be px-4 py-2 text-sm font-medium">{preview.title}</div>
-          <div
-            className="
-            flex flex-1 items-center justify-center p-6 min-block-40
-          "
-          >
+          <div className="flex flex-1 items-center justify-center p-6 min-block-40">
             <DemoRenderer name={preview.name} />
           </div>
         </section>

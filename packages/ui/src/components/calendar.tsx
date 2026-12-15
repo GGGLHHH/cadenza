@@ -99,7 +99,7 @@ function CalendarNavDropdown({
       // A month is never "none": the calendar always shows one.
       clearable={false}
       disabled={disabled}
-      items={options?.map(({ label, value }) => ({ label, value }))}
+      items={options?.map(option => ({ label: option.label, value: option.value }))}
       value={Number(value)}
       onValueChange={next => {
         if (next === null) return
@@ -162,9 +162,9 @@ function CalendarNavDropdown({
           introduces. Closing it properly means forking the vendored calendar
           for a stable component map. */}
       <SelectPopup finalFocus={() => triggerRef.current}>
-        {options?.map(({ disabled, label, value }) => (
-          <SelectItem disabled={disabled} key={value} value={value}>
-            {label}
+        {options?.map(option => (
+          <SelectItem disabled={option.disabled} key={option.value} value={option.value}>
+            {option.label}
           </SelectItem>
         ))}
       </SelectPopup>
@@ -186,6 +186,7 @@ export function Calendar({
   // cap how far the arrows can walk.
   const yearDropdown = captionLayout === 'dropdown' || captionLayout === 'dropdown-years'
   const reach = useMemo(() => {
+    // oxlint-disable-next-line react/purity -- the year is fixed at mount on purpose
     const thisYear = new Date().getFullYear()
     return { end: new Date(thisYear + YEAR_REACH, 11), start: new Date(thisYear - YEAR_REACH, 0) }
   }, [])

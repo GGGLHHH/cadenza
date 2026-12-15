@@ -34,7 +34,8 @@ const MODEL = 'deepseek-v4-flash'
 function settle(client: ChatClient): Promise<void> {
   return new Promise(resolve => {
     const tick = (): void => {
-      client.getIsLoading() ? setTimeout(tick, 5) : resolve()
+      if (client.getIsLoading()) setTimeout(tick, 5)
+      else resolve()
     }
     tick()
   })
@@ -137,6 +138,7 @@ async function toModel(ui: unknown[]): Promise<unknown[]> {
     forwardedProps: {},
     messages: uiMessagesToWire(ui as never),
   }
+  // oxlint-disable-next-line unicorn/prefer-structured-clone -- what goes over the wire: undefined has to disappear
   const params = await chatParamsFromRequestBody(JSON.parse(JSON.stringify(body)) as never)
   return convertMessagesToModelMessages(params.messages)
 }
@@ -198,8 +200,9 @@ it('sends DeepSeek the requests it was verified with', async () => {
     tools: [],
     request: {},
     logger,
-  }))
+  })) {
     chunks.push(chunk)
+  }
   const c2 = new ChatClient({
     threadId: 'thread-1',
     fetcher: () =>
@@ -271,40 +274,44 @@ it('sends DeepSeek the requests it was verified with', async () => {
   const items: unknown[] = []
   for (const [i, body] of ['A.', 'B.', 'C.'].entries()) {
     const n = i + 1
-    rounds.push({
-      type: 'response.output_item.added',
-      item: { type: 'reasoning', id: `rs_${n}` },
-      output_index: i * 3,
-    })
-    rounds.push({ type: 'response.reasoning_text.delta', delta: `think${n}`, item_id: `rs_${n}` })
-    rounds.push({
-      type: 'response.output_item.done',
-      item: {
-        type: 'reasoning',
-        id: `rs_${n}`,
-        content: [{ type: 'reasoning_text', text: `think${n}` }],
+    rounds.push(
+      {
+        type: 'response.output_item.added',
+        item: { type: 'reasoning', id: `rs_${n}` },
+        output_index: i * 3,
       },
-      output_index: i * 3,
-    })
+      { type: 'response.reasoning_text.delta', delta: `think${n}`, item_id: `rs_${n}` },
+      {
+        type: 'response.output_item.done',
+        item: {
+          type: 'reasoning',
+          id: `rs_${n}`,
+          content: [{ type: 'reasoning_text', text: `think${n}` }],
+        },
+        output_index: i * 3,
+      },
+    )
     const message = {
       type: 'message',
       id: `msg_${n}`,
       role: 'assistant',
       content: [{ type: 'output_text', text: body, annotations: [] }],
     }
-    rounds.push({
-      type: 'response.output_item.added',
-      item: { type: 'message', id: `msg_${n}`, role: 'assistant', content: [] },
-      output_index: i * 3 + 1,
-    })
-    rounds.push({
-      type: 'response.output_text.delta',
-      delta: body,
-      item_id: `msg_${n}`,
-      output_index: i * 3 + 1,
-      content_index: 0,
-    })
-    rounds.push({ type: 'response.output_item.done', item: message, output_index: i * 3 + 1 })
+    rounds.push(
+      {
+        type: 'response.output_item.added',
+        item: { type: 'message', id: `msg_${n}`, role: 'assistant', content: [] },
+        output_index: i * 3 + 1,
+      },
+      {
+        type: 'response.output_text.delta',
+        delta: body,
+        item_id: `msg_${n}`,
+        output_index: i * 3 + 1,
+        content_index: 0,
+      },
+      { type: 'response.output_item.done', item: message, output_index: i * 3 + 1 },
+    )
     items.push({ type: 'reasoning', id: `rs_${n}` }, message)
     if (n < 3) {
       const search = {
@@ -313,8 +320,10 @@ it('sends DeepSeek the requests it was verified with', async () => {
         action: { type: 'search', query: `q${n}` },
         status: 'completed',
       }
-      rounds.push({ type: 'response.output_item.added', item: search, output_index: i * 3 + 2 })
-      rounds.push({ type: 'response.output_item.done', item: search, output_index: i * 3 + 2 })
+      rounds.push(
+        { type: 'response.output_item.added', item: search, output_index: i * 3 + 2 },
+        { type: 'response.output_item.done', item: search, output_index: i * 3 + 2 },
+      )
       items.push(search)
     }
   }
@@ -335,8 +344,9 @@ it('sends DeepSeek the requests it was verified with', async () => {
     tools: [],
     request: {},
     logger,
-  }))
+  })) {
     chunks5.push(chunk)
+  }
   const c5 = new ChatClient({
     threadId: 'thread-1',
     fetcher: () =>
@@ -397,5 +407,6 @@ it('sends DeepSeek the requests it was verified with', async () => {
   )
 
   // Through JSON, as the request goes: `undefined` fields never reach the wire.
-  expect(JSON.parse(JSON.stringify(out))).toEqual(BASELINE)
+  // oxlint-disable-next-line unicorn/prefer-structured-clone -- what goes over the wire: undefined has to disappear
+  expect(JSON.parse(JSON.stringify(out))).toStrictEqual(BASELINE)
 })

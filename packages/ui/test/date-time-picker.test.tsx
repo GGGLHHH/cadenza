@@ -31,7 +31,7 @@ async function openPopup(): Promise<void> {
 
 async function clickDay(day: string): Promise<void> {
   const user = userEvent.setup()
-  await user.click(within(queryCalendar() as HTMLElement).getByText(day))
+  await user.click(within(queryCalendar()!).getByText(day))
 }
 
 function option(columnName: string, label: string): HTMLElement {
@@ -46,9 +46,7 @@ async function pick(columnName: string, label: string): Promise<void> {
 }
 
 function dayButton(day: string): HTMLButtonElement {
-  return within(queryCalendar() as HTMLElement)
-    .getByText(day)
-    .closest('button') as HTMLButtonElement
+  return within(queryCalendar()!).getByText(day).closest('button')!
 }
 
 describe('date-time-picker', () => {
@@ -70,9 +68,9 @@ describe('date-time-picker', () => {
     const user = userEvent.setup()
     await user.type(getInput(), '2026-08-20 14:45')
     const [value, details] = onValueChange.mock.lastCall as [Date, { reason: string }]
-    expect([value.getMonth(), value.getDate(), value.getHours(), value.getMinutes()]).toEqual([
-      7, 20, 14, 45,
-    ])
+    expect([value.getMonth(), value.getDate(), value.getHours(), value.getMinutes()]).toStrictEqual(
+      [7, 20, 14, 45],
+    )
     expect(details.reason).toBe('input-change')
   })
 
@@ -122,18 +120,18 @@ describe('date-time-picker', () => {
     await openPopup()
     await clickDay('20')
     const [day] = onValueChange.mock.lastCall as [Date]
-    expect([day.getDate(), day.getHours(), day.getMinutes()]).toEqual([20, 0, 0])
+    expect([day.getDate(), day.getHours(), day.getMinutes()]).toStrictEqual([20, 0, 0])
     unmount()
     render(<DateTimePicker aria-label="时间" onValueChange={onValueChange} />)
     await openPopup()
     await pick('Hours', '08')
     const [time] = onValueChange.mock.lastCall as [Date]
-    expect([time.getDate(), time.getHours(), time.getMinutes()]).toEqual([10, 8, 0])
+    expect([time.getDate(), time.getHours(), time.getMinutes()]).toStrictEqual([10, 8, 0])
   })
 
   it('serializes as yyyy-MM-ddTHH:mm through an always-present hidden input', () => {
     const { rerender } = render(<DateTimePicker aria-label="时间" name="at" value={null} />)
-    const hidden = document.querySelector('input[name="at"]') as HTMLInputElement
+    const hidden = document.querySelector<HTMLInputElement>('input[name="at"]')!
     expect(hidden.value).toBe('')
     rerender(<DateTimePicker aria-label="时间" name="at" value={AUG_16_0930} />)
     expect(hidden.value).toBe('2026-08-16T09:30')
@@ -183,9 +181,12 @@ describe('date-time-picker', () => {
       const [value] = onValueChange.mock.lastCall as [Date]
       // 20:00 on the 20th is past max: it lands on 14:23 — max, floored onto
       // the minute grid the columns offer.
-      expect([value.getDate(), value.getHours(), value.getMinutes(), value.getSeconds()]).toEqual([
-        20, 14, 23, 0,
-      ])
+      expect([
+        value.getDate(),
+        value.getHours(),
+        value.getMinutes(),
+        value.getSeconds(),
+      ]).toStrictEqual([20, 14, 23, 0])
     })
 
     it('rejects typed values outside the bounds, on disabled days, or off the minute step', async () => {
@@ -212,7 +213,7 @@ describe('date-time-picker', () => {
       await user.clear(getInput())
       await user.type(getInput(), '2026-08-18 09:15')
       const [value] = onValueChange.mock.lastCall as [Date]
-      expect([value.getDate(), value.getHours(), value.getMinutes()]).toEqual([18, 9, 15])
+      expect([value.getDate(), value.getHours(), value.getMinutes()]).toStrictEqual([18, 9, 15])
     })
   })
 
@@ -241,7 +242,7 @@ describe('date-time-picker', () => {
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: '确定' }))
     const [value, details] = onValueChange.mock.lastCall as [Date, { reason: string }]
-    expect([value.getDate(), value.getHours(), value.getMinutes()]).toEqual([20, 18, 30])
+    expect([value.getDate(), value.getHours(), value.getMinutes()]).toStrictEqual([20, 18, 30])
     expect(details.reason).toBe('close-press')
     await waitFor(() => expect(queryCalendar()).toBeNull())
   })

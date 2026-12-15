@@ -115,7 +115,7 @@ interface Item {
  * `web_search`, which carries no such metadata. (`TranscriptParts` keys on the
  * metadata alone, because there the question is only "did we run it".)
  */
-function restorableSearches(messages: Array<ModelMessage>): Map<string, Item> {
+function restorableSearches(messages: ModelMessage[]): Map<string, Item> {
   const searches = new Map<string, Item>()
   for (const message of messages) {
     if (message.role !== 'assistant') continue
@@ -202,8 +202,9 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
         event.type !== EventType.TOOL_CALL_END ||
         event.toolCallId === undefined ||
         !searches.delete(event.toolCallId)
-      )
+      ) {
         continue
+      }
       // The search already ran on DeepSeek's side, so its own record of what it
       // did is the result. Without one the call would sit at `input-complete`
       // and the card would claim it is still running.
@@ -254,7 +255,7 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
    * pins the layout; it is the one the 0.x adapter produced.
    */
   protected override convertMessagesToInput(
-    messages: Array<ModelMessage>,
+    messages: ModelMessage[],
   ): ReturnType<OpenAICompatibleResponsesAdapter<string>['convertMessagesToInput']> {
     const searches = restorableSearches(messages)
     const output: Item[] = []
@@ -312,7 +313,7 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
     >
   }
 
-  // eslint-disable-next-line ts/explicit-function-return-type -- the wire type is the openai SDK's `ResponseCreateParams`, which this package cannot name; the base's signature is the contract.
+  // oxlint-disable-next-line typescript/explicit-function-return-type -- the wire type is the openai SDK's `ResponseCreateParams`, which this package cannot name; the base's signature is the contract.
   protected override mapOptionsToRequest(options: TextOptions) {
     const { tools: _dropped, ...request } = super.mapOptionsToRequest({
       ...options,

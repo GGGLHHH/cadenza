@@ -33,7 +33,11 @@ function toBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onerror = () => reject(reader.error ?? new Error('cadenza-ai: could not read the file'))
-    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '')
+    reader.onload = () => {
+      // readAsDataURL always leaves a string here.
+      const url = typeof reader.result === 'string' ? reader.result : ''
+      resolve(url.split(',')[1] ?? '')
+    }
     reader.readAsDataURL(file)
   })
 }
@@ -44,14 +48,16 @@ export async function fileToContentPart(
   options: { maxBytes?: number } = {},
 ): Promise<ContentPart> {
   const maxBytes = options.maxBytes ?? DEFAULT_MAX_ATTACHMENT_BYTES
-  if (file.size > maxBytes)
+  if (file.size > maxBytes) {
     throw new Error(`cadenza-ai: "${file.name}" exceeds the ${maxBytes} byte attachment limit.`)
+  }
   const mimeType = mimeOf(file)
   const kind = attachmentKindOf(mimeType)
-  if (!kind)
+  if (!kind) {
     throw new Error(
       `cadenza-ai: "${file.name}" (${mimeType || 'unknown type'}) is not an accepted attachment.`,
     )
+  }
   const value = await toBase64(file)
   return { type: kind, source: { type: 'data', value, mimeType } }
 }
@@ -80,7 +86,7 @@ export interface UseAttachmentDraftOptions {
 
 export interface AttachmentDraft {
   items: readonly DraftAttachment[]
-  add: (items: ReadonlyArray<File | ContentPart>) => void
+  add: (items: readonly (File | ContentPart)[]) => void
   remove: (id: string) => void
   clear: () => void
   /** Convert every item to content parts, in order; rejects if any file fails. */
@@ -106,6 +112,10 @@ function revoke(item: DraftAttachment): void {
   if (item.previewUrl !== undefined) URL.revokeObjectURL(item.previewUrl)
 }
 
+function revokeAll(items: readonly DraftAttachment[]): void {
+  for (const item of items) revoke(item)
+}
+
 /** The composer's pending attachments, before they become parts of a sent message. */
 const ALL_KINDS: readonly AttachmentKind[] = ['image', 'audio', 'video', 'document']
 
@@ -115,17 +125,19 @@ export function useAttachmentDraft(options: UseAttachmentDraftOptions = {}): Att
   const maxBytes = options.maxBytes ?? DEFAULT_MAX_ATTACHMENT_BYTES
   const [items, setItems] = useState<readonly DraftAttachment[]>([])
   const itemsRef = useRef(items)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   itemsRef.current = items
 
   const add = useCallback(
-    (incoming: ReadonlyArray<File | ContentPart>): void => {
+    (incoming: readonly (File | ContentPart)[]): void => {
       const next: DraftAttachment[] = incoming.map(entry => {
         if (entry instanceof File) {
           const mimeType = mimeOf(entry)
           const kind = attachmentKindOf(mimeType)
           const base = { id: nextId(), name: entry.name, mimeType, size: entry.size, file: entry }
-          if (!kind || !kinds.includes(kind))
+          if (!kind || !kinds.includes(kind)) {
             return { ...base, kind: kind ?? 'document', state: 'error', error: 'unsupported' }
+          }
           if (entry.size > maxBytes) return { ...base, kind, state: 'error', error: 'too-large' }
           return {
             ...base,
@@ -160,25 +172,31 @@ export function useAttachmentDraft(options: UseAttachmentDraftOptions = {}): Att
   // React may run an updater more than once or throw its result away, and a
   // replayed revoke would kill the preview of an item still on screen.
   const remove = useCallback((id: string): void => {
-    itemsRef.current.filter(i => i.id === id).forEach(revoke)
+    for (const item of itemsRef.current) {
+      if (item.id === id) revoke(item)
+    }
     setItems(current => current.filter(i => i.id !== id))
   }, [])
 
   const clear = useCallback((): void => {
-    itemsRef.current.forEach(revoke)
+    revokeAll(itemsRef.current)
     setItems([])
   }, [])
 
   // `remove` / `clear` cover the explicit paths; this covers the composer going
   // away with attachments still in it (thread switch, dialog close), which
   // otherwise leaks every preview blob for the lifetime of the document.
-  useEffect(() => () => itemsRef.current.forEach(revoke), [])
+  useEffect(() => () => revokeAll(itemsRef.current), [])
 
   const toParts = useCallback(async (): Promise<ContentPart[]> => {
     return Promise.all(
       itemsRef.current
         .filter(i => i.state !== 'error')
-        .map(i => (i.part ? Promise.resolve(i.part) : fileToContentPart(i.file!, { maxBytes }))),
+        .map(async i => {
+          if (i.part) return i.part
+          if (i.file) return fileToContentPart(i.file, { maxBytes })
+          throw new Error('cadenza-ai: an attachment has neither a part nor a file')
+        }),
     )
   }, [maxBytes])
 

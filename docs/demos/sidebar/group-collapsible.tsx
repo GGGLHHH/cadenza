@@ -37,9 +37,9 @@ export default function SidebarGroupCollapsibleDemo(): ReactElement {
                   Help
                   <ChevronDownIcon
                     className="
-                    ms-auto transition-transform
-                    group-data-open/collapsible:rotate-180
-                  "
+                      ms-auto transition-transform
+                      group-data-open/collapsible:rotate-180
+                    "
                   />
                 </SidebarGroupLabel>
                 <CollapsiblePanel>

@@ -39,28 +39,23 @@ export default async function Home(props: {
   return (
     <div
       className="
-      relative mx-auto flex flex-col gap-16 overflow-x-clip px-4 pbs-16 pbe-24
-      inline-full max-inline-275
-      lg:px-8
-    "
+        relative mx-auto flex flex-col gap-16 overflow-x-clip px-4 pbs-16 pbe-24 inline-full
+        max-inline-275
+        lg:px-8
+      "
     >
       <HomeBackdrop />
       <HomeCursor />
 
       <section className="flex flex-col items-center gap-5 text-center">
-        <span
-          className="
-          rounded-full border px-3 py-1 text-xs font-medium
-          text-muted-foreground
-        "
-        >
+        <span className="rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground">
           {t.eyebrow}
         </span>
         <h1
           className="
-          text-4xl font-semibold tracking-tight text-balance
-          sm:text-5xl
-        "
+            text-4xl font-semibold tracking-tight text-balance
+            sm:text-5xl
+          "
         >
           Cadenza
         </h1>
@@ -88,9 +83,9 @@ export default async function Home(props: {
         </div>
         <div
           className="
-          grid gap-4
-          sm:grid-cols-2
-        "
+            grid gap-4
+            sm:grid-cols-2
+          "
         >
           {SHOWCASE.map(item => (
             <HomeCard key={item.name} className="flex flex-col gap-4 p-6">
@@ -115,9 +110,9 @@ export default async function Home(props: {
         <h2 className="text-xl font-semibold tracking-tight">{t.features}</h2>
         <div
           className="
-          grid gap-4
-          sm:grid-cols-2
-        "
+            grid gap-4
+            sm:grid-cols-2
+          "
         >
           {t.featureList.map(feature => (
             <HomeCard key={feature.title} className="flex flex-col gap-2 p-6">

@@ -10,11 +10,7 @@ export default function BasicDemo(): ReactElement {
   const [loading, setLoading] = useState(true)
   return (
     <div className="flex flex-col items-start gap-3">
-      <div
-        className="
-        relative overflow-hidden rounded-xl border p-4 inline-full max-inline-sm
-      "
-      >
+      <div className="relative overflow-hidden rounded-xl border p-4 inline-full max-inline-sm">
         <p className="text-sm font-medium">Paris dates</p>
         <p className="mbs-1 text-sm text-muted-foreground">
           Ravel's Piano Concerto in G, Théâtre des Champs-Élysées, October 14.

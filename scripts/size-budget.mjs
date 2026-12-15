@@ -10,12 +10,11 @@
 // added), run `pnpm size --update` to rewrite the budget and commit the size-budget.json diff
 // with the change — that is how a size change gets reviewed.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import process from 'node:process'
-import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const root = join(import.meta.dirname, '..')
 const budgetPath = join(root, 'scripts', 'size-budget.json')
 const HEADROOM = 1.05
 
@@ -50,9 +49,9 @@ for (const entry of readdirSync(join(root, 'packages'), { withFileTypes: true })
   if (!entry.isDirectory() || !existsSync(join(dir, 'package.json'))) continue
   const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
   if (pkg.private) continue
-  if (!existsSync(join(dir, 'dist')))
+  if (!existsSync(join(dir, 'dist'))) {
     errors.push(`${pkg.name}: no dist — run \`pnpm --filter "@gedatou/*" run build\` first`)
-  else sizes[pkg.name] = measure(join(dir, 'dist'))
+  } else sizes[pkg.name] = measure(join(dir, 'dist'))
 }
 
 if (process.argv.includes('--update')) {
@@ -83,10 +82,11 @@ for (const name of Object.keys(sizes).sort()) {
     continue
   }
   for (const key of ['raw', 'gzip']) {
-    if (size[key] > limit[key])
+    if (size[key] > limit[key]) {
       errors.push(
         `${name}: ${key} ${format(size[key])} B is over the ${format(limit[key])} B budget by ${format(size[key] - limit[key])} B`,
       )
+    }
   }
   rows.push([
     name,
@@ -100,12 +100,13 @@ for (const name of Object.keys(sizes).sort()) {
 }
 // A budget entry for a package that no longer exists is a rule that can never fire
 for (const name of Object.keys(budget)) {
-  if (!(name in sizes) && !errors.some(error => error.startsWith(`${name}:`)))
+  if (!(name in sizes) && !errors.some(error => error.startsWith(`${name}:`))) {
     errors.push(`${name}: in scripts/size-budget.json but not a published package`)
+  }
 }
 
 const widths = rows[0].map((_, column) => Math.max(...rows.map(row => row[column].length)))
-for (const row of rows)
+for (const row of rows) {
   console.log(
     row
       .map((cell, column) =>
@@ -113,6 +114,7 @@ for (const row of rows)
       )
       .join('  '),
   )
+}
 
 if (errors.length > 0) {
   console.error(`\nsize budget failed:\n${errors.map(error => `  ${error}`).join('\n')}`)

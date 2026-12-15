@@ -1,7 +1,8 @@
-// What the pre-commit hook runs, through nano-staged (nano-staged.mjs): formatting
+// What the pre-commit hook runs, through nano-staged (nano-staged.mjs): lint fixes, then formatting,
 // for the staged files.
 //
-// A script rather than commands in the nano-staged config, for two reasons. It puts
+// A script rather than commands in the nano-staged config, for two reasons. nano-staged runs the commands
+// of one pattern in parallel, and two tools rewriting the same file overwrite each other. And it puts
 // every file name on one command line, which Windows cuts off at a few hundred files.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { join } from 'node:path'
@@ -46,6 +47,7 @@ function run(tool, args) {
 
 let ok = true
 for (const files of batches) {
+  ok = run('oxlint', ['--fix', '--no-error-on-unmatched-pattern', ...files]) && ok
   ok = run('oxfmt', ['--no-error-on-unmatched-pattern', ...files]) && ok
 }
 process.exitCode = ok ? 0 : 1

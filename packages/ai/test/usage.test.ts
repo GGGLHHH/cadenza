@@ -82,8 +82,12 @@ describe('useUsageTracker', () => {
         completionTokensDetails: { reasoningTokens: 2 },
       },
     )
-    expect(sum.promptTokensDetails).toEqual({ cachedTokens: 9, imageTokens: 7, textTokens: 4 })
-    expect(sum.completionTokensDetails).toEqual({ audioTokens: 1, reasoningTokens: 2 })
+    expect(sum.promptTokensDetails).toStrictEqual({
+      cachedTokens: 9,
+      imageTokens: 7,
+      textTokens: 4,
+    })
+    expect(sum.completionTokensDetails).toStrictEqual({ audioTokens: 1, reasoningTokens: 2 })
     // The provider's own figure is additive across runs too.
     expect(sum.cost).toBeCloseTo(0.75, 10)
   })

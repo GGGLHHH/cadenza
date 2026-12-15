@@ -21,7 +21,7 @@ describe('thread index', () => {
     index.touch('a', { messageCount: 3 })
     index.archive('b', true)
     expect(index.get('b')?.createdAt).toBeTypeOf('number')
-    expect(index.list().map(t => t.id)).toEqual(['a', 'b'])
+    expect(index.list().map(t => t.id)).toStrictEqual(['a', 'b'])
     expect(index.get('a')?.messageCount).toBe(3)
     expect(a.title).toBe('A')
   })
@@ -123,12 +123,12 @@ describe('thread index', () => {
       archived: false,
     })
     const threads = [meta('1', now - 1000), meta('2', now - day), meta('3', now - 5 * day)]
-    expect(groupThreadsByDay(threads, now).map(g => [g.label, g.threads.length])).toEqual([
+    expect(groupThreadsByDay(threads, now).map(g => [g.label, g.threads.length])).toStrictEqual([
       ['today', 1],
       ['yesterday', 1],
       ['earlier', 1],
     ])
-    expect(groupThreadsByDay([meta('1', now)], now).map(g => g.label)).toEqual(['today'])
+    expect(groupThreadsByDay([meta('1', now)], now).map(g => g.label)).toStrictEqual(['today'])
     expect(
       threadTitleFrom(
         [{ id: 'u', role: 'user', parts: [{ type: 'text', content: 'x'.repeat(100) }] }] as never,

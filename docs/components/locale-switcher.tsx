@@ -22,8 +22,8 @@ export function LocaleSwitcher(): ReactElement {
       href={target}
       aria-label={english ? dict.header.switchToChinese : dict.header.switchToEnglish}
       className="
-        inline-flex items-center justify-center rounded-md px-1.5 text-sm
-        font-medium text-foreground transition-colors block-8 min-inline-8
+        inline-flex items-center justify-center rounded-md px-1.5 text-sm font-medium
+        text-foreground transition-colors block-8 min-inline-8
         hover:bg-muted
       "
     >

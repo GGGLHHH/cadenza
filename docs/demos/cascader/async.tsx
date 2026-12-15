@@ -12,7 +12,9 @@ import type { ReactElement } from 'react'
 // InfiniteSelect); results are cached for the component's lifetime, so
 // closing and reopening does not refetch.
 async function sleep(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms))
+  return new Promise(resolve => {
+    setTimeout(resolve, ms)
+  })
 }
 
 export default function AsyncDemo(): ReactElement {

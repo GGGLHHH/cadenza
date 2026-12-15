@@ -13,7 +13,7 @@ export function createMemoryStorage(): Storage {
       map.delete(key)
     },
     setItem: (key, value) => {
-      map.set(key, String(value))
+      map.set(key, value)
     },
   }
 }

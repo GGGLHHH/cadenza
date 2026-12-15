@@ -35,10 +35,11 @@ if (process.env.NODE_ENV !== 'production') ThreadListContext.displayName = 'Thre
 
 function useThreadList(): ThreadListContextValue {
   const context = use(ThreadListContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ai: ThreadListContext is missing. ThreadList parts must be placed within <ThreadList>.',
     )
+  }
   return context
 }
 
@@ -50,15 +51,17 @@ interface ThreadListItemContextValue {
 }
 
 const ThreadListItemContext = createContext<ThreadListItemContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   ThreadListItemContext.displayName = 'ThreadListItemContext'
+}
 
 function useThreadListItemContext(): ThreadListItemContextValue {
   const context = use(ThreadListItemContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ai: ThreadListItemContext is missing. ThreadListItem parts must be placed within <ThreadListItem>.',
     )
+  }
   return context
 }
 
@@ -226,10 +229,7 @@ export function ThreadListItem({ thread, children, className }: ThreadListItemPr
           ) : (
             <button
               type="button"
-              className="
-                    flex flex-col items-start rounded-md text-start outline-none
-                    min-inline-0
-                  "
+              className="flex flex-col items-start rounded-md text-start outline-none min-inline-0"
               onClick={event =>
                 select(thread.id, createChangeEventDetails('item-press', event.nativeEvent))
               }

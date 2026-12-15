@@ -33,7 +33,7 @@ const items = PEOPLE.slice(0, 6)
 export default function ColumnsSelectComposedDemo(): ReactElement {
   const [order, setOrder] = useState<string[]>(defaultOrder)
   const [visible, setVisible] = useState<string[]>(defaultOrder)
-  const ordered = order.map(id => allColumns.find(column => column.id === id)!)
+  const ordered = order.flatMap(id => allColumns.filter(column => column.id === id))
 
   return (
     <div className="flex flex-col gap-3 inline-full">

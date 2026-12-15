@@ -23,11 +23,7 @@ export default function SidebarBlock05(): ReactElement {
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
-          <header
-            className="
-            flex shrink-0 items-center gap-2 border-be px-4 block-16
-          "
-          >
+          <header className="flex shrink-0 items-center gap-2 border-be px-4 block-16">
             <SidebarTrigger className="-ms-1" />
             <Separator
               orientation="vertical"
@@ -40,17 +36,17 @@ export default function SidebarBlock05(): ReactElement {
               <BreadcrumbList>
                 <BreadcrumbItem
                   className="
-                  hidden
-                  md:block
-                "
+                    hidden
+                    md:block
+                  "
                 >
                   <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator
                   className="
-                  hidden
-                  md:block
-                "
+                    hidden
+                    md:block
+                  "
                 />
                 <BreadcrumbItem>
                   <BreadcrumbPage>Data Fetching</BreadcrumbPage>
@@ -61,9 +57,9 @@ export default function SidebarBlock05(): ReactElement {
           <div className="flex flex-1 flex-col gap-4 p-4">
             <div
               className="
-              grid auto-rows-min gap-4
-              md:grid-cols-3
-            "
+                grid auto-rows-min gap-4
+                md:grid-cols-3
+              "
             >
               <div className="aspect-video rounded-xl bg-muted/50" />
               <div className="aspect-video rounded-xl bg-muted/50" />
@@ -71,9 +67,9 @@ export default function SidebarBlock05(): ReactElement {
             </div>
             <div
               className="
-              flex-1 rounded-xl bg-muted/50 min-block-screen
-              md:min-block-min
-            "
+                flex-1 rounded-xl bg-muted/50 min-block-screen
+                md:min-block-min
+              "
             />
           </div>
         </SidebarInset>

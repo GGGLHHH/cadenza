@@ -6,11 +6,7 @@ import type { ReactElement } from 'react'
 // text carry the semantics
 export default function CustomDemo(): ReactElement {
   return (
-    <div
-      className="
-      relative overflow-hidden rounded-xl border p-4 inline-full max-inline-sm
-    "
-    >
+    <div className="relative overflow-hidden rounded-xl border p-4 inline-full max-inline-sm">
       <p className="text-sm text-muted-foreground">This content is being refreshed.</p>
       <p className="mbs-1 text-sm text-muted-foreground">
         You can still glimpse it under the frosted layer.

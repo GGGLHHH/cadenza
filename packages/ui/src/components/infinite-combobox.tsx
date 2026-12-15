@@ -67,10 +67,9 @@ function PopoverContent({
         className="isolate z-50"
       >
         <AnimatedCombobox.Popup data-slot="popover-content" className={cn(`
-            z-50 flex flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm
-            text-popover-foreground shadow-md ring-1 ring-foreground/10
-            outline-hidden inline-72
-          `, className)} {...props} />
+          z-50 flex flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground
+          shadow-md ring-1 ring-foreground/10 outline-hidden inline-72
+        `, className)} {...props} />
       </AnimatedCombobox.Positioner>
     </AnimatedCombobox.Portal>
   )
@@ -380,6 +379,7 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
   const selectedValue = isValueControlled ? props.value : internalValue
   const externalMultiValue = (props as { value?: string[] }).value
   const externalValueRef = useRef(externalMultiValue)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   externalValueRef.current = externalMultiValue
 
   const [draftIds, setDraftIds] = useState<string[]>(
@@ -404,18 +404,20 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
 
   for (const item of list.items) {
     const id = getOption(item).id
+    // oxlint-disable-next-line react/refs -- render-time cache keyed by id; filling it twice changes nothing
     if (selectedIds.includes(id)) selectedItemsCacheRef.current.set(id, item)
   }
 
   const selectedItems = useMemo(
     () =>
       selectedIds
+        // oxlint-disable-next-line react/refs, react/memo-dependencies -- render-time cache keyed by id; filling it twice changes nothing; for the deps see below
         .map(id => selectedItemsCacheRef.current.get(id))
         .filter((entry): entry is T => entry !== undefined),
     // `list.items` is deliberate, not exhaustive-deps noise: the cache above
     // fills during render, and a new page landing is exactly when a selected id
     // may become resolvable — nothing else re-runs this memo for it.
-    // eslint-disable-next-line react/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
     [selectedIds, list.items],
   )
 
@@ -708,8 +710,8 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
             />
           ))}
         <PopoverContent {...popoverProps} className={cn(`
-            gap-0 overflow-hidden p-0 inline-(--anchor-width) min-inline-72
-          `, contentClassName)} data-slot="infinite-combobox-content">
+          gap-0 overflow-hidden p-0 inline-(--anchor-width) min-inline-72
+        `, contentClassName)} data-slot="infinite-combobox-content">
           {panel}
         </PopoverContent>
       </>

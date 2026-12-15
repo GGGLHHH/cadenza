@@ -45,6 +45,7 @@ export function useFakeInfiniteList(
   }, [failFirst, limit, pageSize, query])
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- a fake fetch; the loading flag belongs to it
     void loadFirstPage()
   }, [loadFirstPage])
 

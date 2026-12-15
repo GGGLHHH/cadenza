@@ -59,7 +59,9 @@ function AnimationBody(): ReactElement {
           value={preset}
           // Select's value is `string | null` — clearing is a real state in
           // this library, and clearable={false} narrows the behaviour, not the type
-          onValueChange={value => value !== null && setPreset(value)}
+          onValueChange={value => {
+            if (value !== null) setPreset(value)
+          }}
         />
         <Button size="sm" variant="secondary" onClick={sendNext}>
           Send

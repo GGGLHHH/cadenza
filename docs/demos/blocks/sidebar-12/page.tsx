@@ -23,9 +23,9 @@ export default function SidebarBlock12(): ReactElement {
         <SidebarInset>
           <header
             className="
-            sticky inset-bs-0 flex shrink-0 items-center gap-2 border-be
-            bg-background px-4 block-16
-          "
+              sticky inset-bs-0 flex shrink-0 items-center gap-2 border-be bg-background px-4
+              block-16
+            "
           >
             <SidebarTrigger className="-ms-1" />
             <Separator
@@ -46,9 +46,9 @@ export default function SidebarBlock12(): ReactElement {
           <div className="flex flex-1 flex-col gap-4 p-4">
             <div
               className="
-              grid auto-rows-min gap-4
-              md:grid-cols-5
-            "
+                grid auto-rows-min gap-4
+                md:grid-cols-5
+              "
             >
               {Array.from({ length: 20 }).map((_, i) => (
                 <div key={i} className="aspect-square rounded-xl bg-muted/50" />

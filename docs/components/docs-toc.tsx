@@ -22,7 +22,7 @@ function useActiveItem(itemIds: string[]): string | null {
     )
 
     for (const id of itemIds) {
-      const element = document.getElementById(id)
+      const element = document.querySelector(`#${id}`)
       if (element) observer.observe(element)
     }
 

@@ -171,9 +171,11 @@ export function TimeColumns({
   // at the bottom. Later (a typed time, a press) only an option that is out of
   // view moves: one the pointer just pressed stays under the pointer.
   useLayoutEffect(() => {
-    for (const column of [hoursRef.current, minutesRef.current, secondsRef.current])
+    for (const column of [hoursRef.current, minutesRef.current, secondsRef.current]) {
       revealChecked(column, !revealedRef.current)
+    }
     revealedRef.current = true
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- these three are the trigger, not inputs
   }, [checkedHour, checkedMinute, checkedSecond])
 
   const columnLabels = { ...DEFAULT_LABELS, ...labels }
@@ -251,8 +253,8 @@ function TimeColumn({
     <RadioGroupPrimitive<number | null>
       aria-label={ariaLabel}
       className="
-        relative flex scrollbar-none flex-col gap-0.5 overflow-y-auto p-1
-        outline-none block-full inline-14
+        relative flex scrollbar-none flex-col gap-0.5 overflow-y-auto p-1 outline-none block-full
+        inline-14
         not-first:border-s
       "
       data-slot="time-columns-column"
@@ -273,8 +275,8 @@ function TimeColumn({
         // under its dark text, and its digits vanished until the pointer left.
         <RadioPrimitive.Root
           className="
-            flex shrink-0 items-center justify-center rounded-md text-sm
-            tabular-nums outline-none select-none block-(--cell-size)
+            flex shrink-0 items-center justify-center rounded-md text-sm tabular-nums outline-none
+            select-none block-(--cell-size)
             focus-visible:ring-[3px] focus-visible:ring-ring/50
             data-checked:bg-primary data-checked:text-primary-foreground
             data-unchecked:hover:bg-muted data-unchecked:hover:text-foreground
@@ -300,6 +302,8 @@ function revealChecked(column: HTMLElement | null, always: boolean): void {
   const outOfView =
     item.offsetTop < column.scrollTop ||
     item.offsetTop + item.offsetHeight > column.scrollTop + column.clientHeight
-  if (always || outOfView)
+  if (always || outOfView) {
+    // oxlint-disable-next-line unicorn/prefer-number-coercion -- the value carries a unit ("4px"); Number() would give NaN
     column.scrollTop = item.offsetTop - Number.parseFloat(getComputedStyle(column).paddingTop)
+  }
 }

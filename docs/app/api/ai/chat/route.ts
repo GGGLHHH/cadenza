@@ -29,7 +29,7 @@ const getTime = toolDefinition({
   name: 'get_time',
   description: 'Current time in a timezone',
   inputSchema: z.object({ tz: z.string() }),
-}).server(async ({ tz }) => ({ iso: new Date().toLocaleString('en-US', { timeZone: tz }) }))
+}).server(({ tz }) => ({ iso: new Date().toLocaleString('en-US', { timeZone: tz }) }))
 
 /** What the route hands every server tool: the origin the visitor is on, so links can be absolute. */
 interface ChatContext {
@@ -50,14 +50,17 @@ const searchComponentsTool = toolDefinition({
       .enum(['zh', 'en'])
       .describe('Docs language to search: the language the user writes in'),
   }),
-}).server<ChatContext>(async ({ query, locale }, { context }) => ({
+}).server<ChatContext>(async ({ query, locale }, { context }) => {
+  const hits = await searchComponents(query, locale)
   // Absolute urls: handed a site-relative path, a model tends to invent a domain in front of it.
   // Source hits already carry their GitHub url. Plain concatenation keeps the CJK anchors readable.
-  results: (await searchComponents(query, locale)).map(hit => ({
-    ...hit,
-    url: hit.url.startsWith('/') ? `${context.origin}${hit.url}` : hit.url,
-  })),
-}))
+  return {
+    results: hits.map(hit => ({
+      ...hit,
+      url: hit.url.startsWith('/') ? `${context.origin}${hit.url}` : hit.url,
+    })),
+  }
+})
 
 const serverTools = componentIndexAvailable ? [getTime, searchComponentsTool] : [getTime]
 

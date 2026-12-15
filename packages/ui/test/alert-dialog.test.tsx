@@ -34,16 +34,16 @@ describe('alertDialogPopup structure', () => {
 
     expect(viewport).toBeDefined()
     expect(popup).toBeDefined()
-    expect(viewport.contains(popup)).toBe(true)
-    expect(viewport.className).toContain('overflow-y-auto')
+    expect(viewport!.contains(popup!)).toBe(true)
+    expect(viewport!.className).toContain('overflow-y-auto')
   })
 
   it('centres with auto margins rather than a fixed translate', () => {
     const [popup] = slot(openAlert(), 'alert-dialog-popup')
 
-    expect(popup.className).toContain('m-auto')
-    expect(popup.className).not.toContain('translate')
-    expect(popup.className).not.toContain('fixed')
+    expect(popup!.className).toContain('m-auto')
+    expect(popup!.className).not.toContain('translate')
+    expect(popup!.className).not.toContain('fixed')
   })
 
   it('stamps the backdrop with its Base UI part name', () => {
@@ -60,16 +60,16 @@ describe('alertDialogPopup structure', () => {
   it('keeps the vendored group name the header and footer style off', () => {
     const [popup] = slot(openAlert(), 'alert-dialog-popup')
 
-    expect(popup.className).toContain('group/alert-dialog-content')
+    expect(popup!.className).toContain('group/alert-dialog-content')
   })
 
   it('mirrors size as a data attribute for those selectors to read', () => {
-    expect(slot(openAlert(), 'alert-dialog-popup')[0].dataset.size).toBe('default')
+    expect(slot(openAlert(), 'alert-dialog-popup')[0]!.dataset.size).toBe('default')
     // Portals render into document.body, so without this the second render
     // stacks a second popup there and `[0]` still points at the first one.
     cleanup()
 
-    expect(slot(openAlert({ size: 'sm' }), 'alert-dialog-popup')[0].dataset.size).toBe('sm')
+    expect(slot(openAlert({ size: 'sm' }), 'alert-dialog-popup')[0]!.dataset.size).toBe('sm')
   })
 })
 
@@ -87,7 +87,7 @@ describe('alertDialog contract', () => {
   it('keeps the alertdialog role after the swap', () => {
     const [popup] = slot(openAlert(), 'alert-dialog-popup')
 
-    expect(popup.getAttribute('role')).toBe('alertdialog')
+    expect(popup!.getAttribute('role')).toBe('alertdialog')
   })
 
   it('closes through a composed AlertDialogClose, running its onClick too', () => {

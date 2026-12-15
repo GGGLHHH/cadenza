@@ -40,7 +40,6 @@ function Body(): ReactElement {
         </Badge>
         {works.map((work, index) => (
           // Partial rows arrive without their fields yet; the index is the only stable key.
-          // eslint-disable-next-line react/no-array-index-key
           <span key={index}>
             {work?.title ?? '…'}
             {work?.minutes !== undefined && ` ${work.minutes} min`}

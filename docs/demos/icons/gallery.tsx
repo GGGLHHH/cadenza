@@ -25,24 +25,20 @@ export default function GalleryDemo(): ReactElement {
       />
       <div
         className="
-        grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] content-start
-        gap-2 overflow-y-auto max-block-112
-      "
+          grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] content-start gap-2 overflow-y-auto
+          max-block-112
+        "
       >
         {shown.map(([name, Icon]) => (
           <icons.AnimateIcon key={name} animateOnHover>
             <div
               className="
-              flex flex-col items-center gap-2 rounded-lg border px-2 py-3
-              hover:bg-muted
-            "
+                flex flex-col items-center gap-2 rounded-lg border px-2 py-3
+                hover:bg-muted
+              "
             >
               <Icon size={24} />
-              <span
-                className="
-                truncate text-center text-xs text-muted-foreground inline-full
-              "
-              >
+              <span className="truncate text-center text-xs text-muted-foreground inline-full">
                 {name}
               </span>
             </div>

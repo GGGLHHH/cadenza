@@ -43,7 +43,7 @@ function seed<T>(key: string, raw: string | null, value: T): T {
 }
 
 function emit(key: string): void {
-  listeners.get(key)?.forEach(l => l())
+  for (const listener of listeners.get(key) ?? []) listener()
 }
 
 /**

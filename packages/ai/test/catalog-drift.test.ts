@@ -49,7 +49,7 @@ describe('catalog drift', () => {
     const set = new Set<string>(ids)
     for (const m of p.models) expect(set.has(m.id), `${id}/${m.id}`).toBe(true)
     expect(p.byok?.id).toBe(byok.id)
-    expect(p.byok?.env).toEqual(byok.env)
+    expect(p.byok?.env).toStrictEqual(byok.env)
   })
 
   // vertex 复用 gemini 的模型表（上面已断言）；ollama 的 id 是开放的 `name:tag`，只对 byok。

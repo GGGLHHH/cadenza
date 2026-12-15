@@ -16,9 +16,9 @@ export default function BasicDemo(): ReactElement {
           Can I use this in commercial projects?
           <ChevronDownIcon
             className="
-            transition-transform
-            group-data-panel-open/trigger:rotate-180
-          "
+              transition-transform
+              group-data-panel-open/trigger:rotate-180
+            "
           />
         </CollapsibleTrigger>
       </AnimateIcon>

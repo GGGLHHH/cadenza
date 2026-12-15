@@ -84,7 +84,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
 type TreeItem = string | TreeItem[]
 function Tree({ item }: { item: TreeItem }): ReactElement {
   const [name, ...items] = Array.isArray(item) ? item : [item]
-  if (!items.length) {
+  if (items.length === 0) {
     return (
       <SidebarMenuButton isActive={name === 'button.tsx'} className="data-active:bg-transparent">
         <FileIcon animateOnHover />

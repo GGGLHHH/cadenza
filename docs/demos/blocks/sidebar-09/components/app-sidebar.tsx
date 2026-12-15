@@ -177,10 +177,9 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
               <SidebarMenuButton size="lg" className="md:p-0 md:block-8" render={<a href="#" />}>
                 <div
                   className="
-                  flex aspect-square items-center justify-center rounded-lg
-                  bg-sidebar-primary text-sidebar-primary-foreground block-8
-                  inline-8
-                "
+                    flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                    text-sidebar-primary-foreground block-8 inline-8
+                  "
                 >
                   <TerminalIcon className="block-4 inline-4" />
                 </div>
@@ -196,9 +195,9 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
           <SidebarGroup>
             <SidebarGroupContent
               className="
-              px-1.5
-              md:px-0
-            "
+                px-1.5
+                md:px-0
+              "
             >
               <SidebarMenu>
                 {data.navMain.map(item => (
@@ -258,8 +257,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
                   href="#"
                   key={mail.email}
                   className="
-                    flex flex-col items-start gap-2 border-be p-4 text-sm/tight
-                    whitespace-nowrap
+                    flex flex-col items-start gap-2 border-be p-4 text-sm/tight whitespace-nowrap
                     last:border-be-0
                     hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
                   "
@@ -268,11 +266,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
                     <span>{mail.name}</span> <span className="ms-auto text-xs">{mail.date}</span>
                   </div>
                   <span className="font-medium">{mail.subject}</span>
-                  <span
-                    className="
-                    line-clamp-2 text-xs whitespace-break-spaces inline-65
-                  "
-                  >
+                  <span className="line-clamp-2 text-xs whitespace-break-spaces inline-65">
                     {mail.teaser}
                   </span>
                 </a>

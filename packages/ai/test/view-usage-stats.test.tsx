@@ -26,7 +26,7 @@ const usage: TokenUsage = {
   completionTokensDetails: { reasoningTokens: 800 },
 }
 
-function tiles(container: HTMLElement): Array<[string, string]> {
+function tiles(container: HTMLElement): [string, string][] {
   return [...container.querySelectorAll('[data-slot=usage-stat]')].map(tile => {
     const label = tile.querySelector('dt')!.textContent ?? ''
     // The value span, not the whole dd — the bar and any breakdown live there too.
@@ -37,7 +37,7 @@ function tiles(container: HTMLElement): Array<[string, string]> {
 describe('usageStats', () => {
   it('renders one tile per known metric, with a bar for the rates', () => {
     const { container } = render(<UsageStats usage={usage} model={model} />)
-    expect(tiles(container)).toEqual([
+    expect(tiles(container)).toStrictEqual([
       ['Cache hit', '60%'],
       ['Cache write', '10%'],
       ['Out per in', '0.20×'],
@@ -55,14 +55,14 @@ describe('usageStats', () => {
     const { container } = render(
       <UsageStats usage={{ promptTokens: 100, completionTokens: 50, totalTokens: 150 }} />,
     )
-    expect(tiles(container)).toEqual([['Out per in', '0.50×']])
+    expect(tiles(container)).toStrictEqual([['Out per in', '0.50×']])
   })
 
   it('takes label overrides one key at a time', () => {
     const { container } = render(
       <UsageStats usage={usage} model={model} labels={{ cacheHit: '缓存命中' }} />,
     )
-    expect(tiles(container)[0]).toEqual(['缓存命中', '60%'])
+    expect(tiles(container)[0]).toStrictEqual(['缓存命中', '60%'])
     // The keys not named keep their defaults.
     expect(tiles(container)[1]?.[0]).toBe('Cache write')
   })

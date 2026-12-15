@@ -38,9 +38,9 @@ export function Calendars({
                 {calendar.name}{' '}
                 <ChevronRightIcon
                   className="
-                  ms-auto transition-transform
-                  group-data-open/collapsible:rotate-90
-                "
+                    ms-auto transition-transform
+                    group-data-open/collapsible:rotate-90
+                  "
                 />
               </SidebarGroupLabel>
               <CollapsiblePanel>
@@ -52,9 +52,8 @@ export function Calendars({
                           <div
                             data-active={index < 2}
                             className="
-                              group/calendar-item flex aspect-square shrink-0
-                              items-center justify-center rounded-xs border
-                              border-sidebar-border
+                              group/calendar-item flex aspect-square shrink-0 items-center
+                              justify-center rounded-xs border border-sidebar-border
                               text-sidebar-primary-foreground block-4 inline-4
                               data-[active=true]:border-sidebar-primary
                               data-[active=true]:bg-sidebar-primary
@@ -62,9 +61,9 @@ export function Calendars({
                           >
                             <CheckIcon
                               className="
-                              hidden block-3 inline-3
-                              group-data-[active=true]/calendar-item:block
-                            "
+                                hidden block-3 inline-3
+                                group-data-[active=true]/calendar-item:block
+                              "
                             />
                           </div>
                           {item}

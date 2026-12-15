@@ -21,11 +21,13 @@ function p(id: string, extra: Partial<ProviderPreset>): ProviderPreset {
   })
 }
 
-const get = (
+function get(
   h: { GET: (r: Request) => Promise<Response> },
   qs = '',
   headers: Record<string, string> = {},
-): Promise<Response> => h.GET(new Request(`http://x/api/ai/catalog${qs}`, { headers }))
+): Promise<Response> {
+  return h.GET(new Request(`http://x/api/ai/catalog${qs}`, { headers }))
+}
 
 describe('createCatalogHandler', () => {
   afterEach(() => {
@@ -48,9 +50,9 @@ describe('createCatalogHandler', () => {
     ])
     const json = (await (await get(h)).json()) as {
       coverage: Record<string, boolean>
-      providers: Array<Record<string, unknown>>
+      providers: Record<string, unknown>[]
     }
-    expect(json.coverage).toEqual({ a: true, b: false, c: true, vertex: false })
+    expect(json.coverage).toStrictEqual({ a: true, b: false, c: true, vertex: false })
     expect(json.providers[0]).not.toHaveProperty('create')
     expect(json.providers[0]).not.toHaveProperty('thinking')
     expect(json.providers[0]).not.toHaveProperty('discoverModels')
@@ -64,12 +66,12 @@ describe('createCatalogHandler', () => {
     expect((await get(h, '?refresh=1&provider=zzz')).status).toBe(400)
     const noDiscover = await get(h, '?refresh=1&provider=a')
     expect(noDiscover.status).toBe(400)
-    expect(await noDiscover.json()).toEqual({
+    expect(await noDiscover.json()).toStrictEqual({
       error: { type: 'discover_unsupported', provider: 'a' },
     })
     const ok = await get(h, '?refresh=1&provider=d', { 'x-byok-d': 'sk-1' })
     expect(ok.status).toBe(200)
-    expect(await ok.json()).toEqual({
+    expect(await ok.json()).toStrictEqual({
       provider: 'd',
       models: [{ id: 'm-sk-1', name: 'm', provider: 'd', input: ['text'], reasoning: false }],
     })
@@ -82,7 +84,7 @@ describe('createCatalogHandler', () => {
     ])
     const res = await get(h, '?refresh=1&provider=d')
     expect(res.status).toBe(502)
-    expect(await res.json()).toEqual({ error: { type: 'discover_failed', provider: 'd' } })
+    expect(await res.json()).toStrictEqual({ error: { type: 'discover_failed', provider: 'd' } })
   })
 
   it('ollama discovers via GET {host}/api/tags and merges catalog metadata', async () => {
@@ -93,9 +95,9 @@ describe('createCatalogHandler', () => {
     const h = createCatalogHandler([ollama])
     const json = (await (
       await get(h, '?refresh=1&provider=ollama', { 'x-byok-ollama': 'http://127.0.0.1:11434/' })
-    ).json()) as { models: Array<{ id: string; reasoning: boolean }> }
+    ).json()) as { models: { id: string; reasoning: boolean }[] }
     expect(fetchMock).toHaveBeenCalledWith('http://127.0.0.1:11434/api/tags')
-    expect(json.models.map(m => [m.id, m.reasoning])).toEqual([
+    expect(json.models.map(m => [m.id, m.reasoning])).toStrictEqual([
       ['qwen3:latest', true],
       ['custom:7b', false],
     ])
@@ -117,7 +119,9 @@ describe('createCatalogHandler', () => {
       'x-byok-ollama': 'http://169.254.169.254/latest/meta-data',
     })
     expect(res.status).toBe(400)
-    expect(await res.json()).toEqual({ error: { type: 'host_not_allowed', provider: 'ollama' } })
+    expect(await res.json()).toStrictEqual({
+      error: { type: 'host_not_allowed', provider: 'ollama' },
+    })
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -162,11 +166,11 @@ describe('createCatalogHandler', () => {
     const h = createCatalogHandler([preset])
     const json = (await (
       await get(h, '?refresh=1&provider=deepseek', { 'x-byok-deepseek': 'sk-2' })
-    ).json()) as { models: Array<{ id: string; name: string; reasoning: boolean }> }
+    ).json()) as { models: { id: string; name: string; reasoning: boolean }[] }
     expect(fetchMock).toHaveBeenCalledWith('https://api.deepseek.com/v1/models', {
       headers: { authorization: 'Bearer sk-2' },
     })
-    expect(json.models).toEqual([
+    expect(json.models).toStrictEqual([
       {
         id: 'deepseek-chat',
         name: 'deepseek-chat',

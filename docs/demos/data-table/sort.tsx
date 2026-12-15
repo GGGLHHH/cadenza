@@ -15,7 +15,7 @@ export default function SortDemo(): ReactElement {
 
   const items = useMemo(() => {
     const column = sort.column as keyof Person
-    const sorted = [...PEOPLE.slice(0, 8)].sort((a, b) =>
+    const sorted = PEOPLE.slice(0, 8).sort((a, b) =>
       String(a[column]).localeCompare(String(b[column]), undefined, { numeric: true }),
     )
     return sort.direction === 'descending' ? sorted.reverse() : sorted

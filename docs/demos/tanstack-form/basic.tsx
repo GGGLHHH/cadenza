@@ -42,14 +42,15 @@ export default function BasicDemo(): ReactElement {
     defaultValues: DEFAULT_VALUES,
     validators: { onChange: schema },
     onSubmit: async ({ formApi, value }) => {
-      await new Promise(resolve => setTimeout(resolve, 800))
+      await new Promise(resolve => {
+        setTimeout(resolve, 800)
+      })
       toast('Submitted the following:', {
         description: (
           <pre
             className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>

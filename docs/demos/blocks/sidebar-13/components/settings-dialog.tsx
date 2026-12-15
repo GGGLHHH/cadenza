@@ -63,10 +63,10 @@ export function SettingsDialog(): ReactElement {
       <DialogTrigger render={<Button size="sm" />}>Open Dialog</DialogTrigger>
       <DialogPopup
         className="
-        overflow-hidden p-0
-        md:max-block-125 md:max-inline-175
-        lg:max-inline-200
-      "
+          overflow-hidden p-0
+          md:max-block-125 md:max-inline-175
+          lg:max-inline-200
+        "
       >
         <DialogTitle className="sr-only">Settings</DialogTitle>
         <DialogDescription className="sr-only">Customize your settings here.</DialogDescription>
@@ -101,27 +101,26 @@ export function SettingsDialog(): ReactElement {
           <main className="flex flex-1 flex-col overflow-hidden block-120">
             <header
               className="
-              flex shrink-0 items-center gap-2 transition-[width,height]
-              ease-linear block-16
-              group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
-            "
+                flex shrink-0 items-center gap-2 transition-[width,height] ease-linear block-16
+                group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
+              "
             >
               <div className="flex items-center gap-2 px-4">
                 <Breadcrumb>
                   <BreadcrumbList>
                     <BreadcrumbItem
                       className="
-                      hidden
-                      md:block
-                    "
+                        hidden
+                        md:block
+                      "
                     >
                       <BreadcrumbLink href="#">Settings</BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator
                       className="
-                      hidden
-                      md:block
-                    "
+                        hidden
+                        md:block
+                      "
                     />
                     <BreadcrumbItem>
                       <BreadcrumbPage>Messages & media</BreadcrumbPage>
@@ -130,11 +129,7 @@ export function SettingsDialog(): ReactElement {
                 </Breadcrumb>
               </div>
             </header>
-            <div
-              className="
-              flex flex-1 flex-col gap-4 overflow-y-auto p-4 pbs-0
-            "
-            >
+            <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4 pbs-0">
               {Array.from({
                 length: 10,
               }).map((_, i) => (

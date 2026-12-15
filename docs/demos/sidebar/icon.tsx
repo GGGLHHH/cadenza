@@ -209,7 +209,7 @@ export default function SidebarIconExample(): ReactElement {
                       className="block-8 inline-8"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-                        <rect width="256" height="256" fill="none"></rect>
+                        <rect width="256" height="256" fill="none" />
                         <line
                           x1="208"
                           y1="128"
@@ -220,7 +220,7 @@ export default function SidebarIconExample(): ReactElement {
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           strokeWidth="32"
-                        ></line>
+                        />
                         <line
                           x1="192"
                           y1="40"
@@ -231,7 +231,7 @@ export default function SidebarIconExample(): ReactElement {
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           strokeWidth="32"
-                        ></line>
+                        />
                       </svg>
                     </Button>
                     <div className="grid flex-1 text-start text-sm/tight">
@@ -272,9 +272,9 @@ export default function SidebarIconExample(): ReactElement {
                         <span>{item.title}</span>
                         <ChevronRightIcon
                           className="
-                          ms-auto transition-transform duration-100
-                          group-data-open/collapsible:rotate-90
-                        "
+                            ms-auto transition-transform duration-100
+                            group-data-open/collapsible:rotate-90
+                          "
                         />
                       </CollapsibleTrigger>
                       <CollapsiblePanel>
@@ -369,10 +369,10 @@ export default function SidebarIconExample(): ReactElement {
         <SidebarInset>
           <header
             className="
-            flex shrink-0 items-center gap-2 border-be transition-[width,height]
-            ease-linear block-16
-            group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
-          "
+              flex shrink-0 items-center gap-2 border-be transition-[width,height] ease-linear
+              block-16
+              group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
+            "
           >
             <div className="flex items-center gap-2 px-4">
               <SidebarTrigger className="-ms-1" />
@@ -381,9 +381,9 @@ export default function SidebarIconExample(): ReactElement {
           <div className="flex flex-1 flex-col gap-4 p-4 pbs-0">
             <div
               className="
-              grid auto-rows-min gap-4
-              md:grid-cols-3
-            "
+                grid auto-rows-min gap-4
+                md:grid-cols-3
+              "
             >
               <div className="aspect-video rounded-xl bg-muted/50" />
               <div className="aspect-video rounded-xl bg-muted/50" />
@@ -391,9 +391,9 @@ export default function SidebarIconExample(): ReactElement {
             </div>
             <div
               className="
-              flex-1 rounded-xl bg-muted/50 min-block-screen
-              md:min-block-min
-            "
+                flex-1 rounded-xl bg-muted/50 min-block-screen
+                md:min-block-min
+              "
             />
           </div>
         </SidebarInset>

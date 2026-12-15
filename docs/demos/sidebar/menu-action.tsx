@@ -70,9 +70,7 @@ export default function SidebarMenuActionDemo(): ReactElement {
                     <SidebarMenuItem key={project.name}>
                       <SidebarMenuButton
                         render={<a href={project.url} />}
-                        className="
-                          group-has-data-popup-open/menu-item:bg-sidebar-accent
-                        "
+                        className="group-has-data-popup-open/menu-item:bg-sidebar-accent"
                       >
                         <project.icon animateOnHover />
                         <span>{project.name}</span>

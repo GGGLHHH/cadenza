@@ -56,7 +56,9 @@ export const PEOPLE: Person[] = Array.from({ length: TOTAL }, (_, index) => ({
 }))
 
 export async function delay(): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, 300 + Math.random() * 200))
+  return new Promise(resolve => {
+    setTimeout(resolve, 300 + Math.random() * 200)
+  })
 }
 
 /**

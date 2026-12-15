@@ -191,10 +191,11 @@ if (process.env.NODE_ENV !== 'production') SearchFieldContext.displayName = 'Sea
 
 function useSearchFieldContext(): SearchFieldContextValue {
   const context = use(SearchFieldContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: SearchFieldContext is missing. SearchField parts must be placed within <SearchField>.',
     )
+  }
   return context
 }
 
@@ -275,10 +276,12 @@ export function SearchFieldInput({
       onKeyDown={event => {
         onKeyDown?.(event)
         if (event.defaultPrevented) return
-        if (event.key === 'Escape')
+        if (event.key === 'Escape') {
           field.clear(createChangeEventDetails('escape-key', event.nativeEvent))
-        if (event.key === 'Enter')
+        }
+        if (event.key === 'Enter') {
           field.submit(createGenericEventDetails('keyboard', event.nativeEvent))
+        }
       }}
     />
   )
@@ -324,8 +327,9 @@ export function SearchFieldClear({
           // After the spread for the same reason as the input's onKeyDown.
           onClick={event => {
             onClick?.(event)
-            if (!event.defaultPrevented)
+            if (!event.defaultPrevented) {
               field.clear(createChangeEventDetails('clear-press', event.nativeEvent))
+            }
           }}
         >
           {children ?? <XIcon aria-hidden />}
@@ -370,7 +374,7 @@ export function SearchField({
   const context: SearchFieldContextValue = {
     ...state,
     value: search.value,
-    clearable: clearable,
+    clearable,
     setValue: search.setValue,
     clear: search.resetSearch,
     submit: eventDetails => onSubmit?.(search.value, eventDetails),
@@ -392,6 +396,7 @@ export function SearchField({
   )
 
   return (
+    // oxlint-disable-next-line react/jsx-no-constructed-context-values -- see where context is built
     <SearchFieldContext value={context}>
       <div
         className={cn('group/search-field inline-full', className)}

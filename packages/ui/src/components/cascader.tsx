@@ -258,10 +258,11 @@ if (process.env.NODE_ENV !== 'production') CascaderContext.displayName = 'Cascad
 
 function useCascaderContext(): CascaderContextValue {
   const context = use(CascaderContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: CascaderContext is missing. Cascader parts must be placed within <Cascader>.',
     )
+  }
   return context
 }
 
@@ -338,12 +339,15 @@ export function Cascader({
   // The context's callbacks read through a ref so the memoised value does not
   // have to chase the per-render handler identity.
   const handleValueChangeRef = useRef(handleValueChange)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   handleValueChangeRef.current = handleValueChange
 
   const [panels, setPanels] = useState<ReadonlyMap<string, CascaderPanelState>>(() => new Map())
   const panelsRef = useRef(panels)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   panelsRef.current = panels
   const loadItemsRef = useRef(loadItems)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   loadItemsRef.current = loadItems
 
   const requestPage = useCallback((path: string[]): void => {
@@ -532,7 +536,7 @@ export function Cascader({
       {name !== undefined &&
         (value ?? []).map((segment, index) => (
           // Positional identity is the point — a path submits in order.
-          // eslint-disable-next-line react/no-array-index-key
+          // oxlint-disable-next-line react/no-array-index-key
           <input key={index} type="hidden" name={name} value={segment} disabled={disabled} />
         ))}
     </CascaderContext>
@@ -575,30 +579,22 @@ export function CascaderTrigger({
         data-slot="cascader-trigger"
         className={cn(
           `
-            flex items-center justify-between gap-1.5 rounded-lg border
-            border-input bg-transparent py-2 ps-2.5 pe-2 text-sm
-            whitespace-nowrap transition-colors outline-none select-none
+            flex items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent
+            py-2 ps-2.5 pe-2 text-sm whitespace-nowrap transition-colors outline-none select-none
             inline-fit
-            focus-visible:border-ring focus-visible:ring-3
-            focus-visible:ring-ring/50
+            focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50
             disabled:cursor-not-allowed disabled:opacity-50
-            aria-invalid:border-destructive aria-invalid:ring-3
-            aria-invalid:ring-destructive/20
+            aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20
             data-placeholder:text-muted-foreground
             data-[size=default]:block-8
-            data-[size=sm]:rounded-[min(var(--radius-md),10px)]
-            data-[size=sm]:block-7
-            *:data-[slot=cascader-value]:line-clamp-1
-            *:data-[slot=cascader-value]:flex
-            *:data-[slot=cascader-value]:items-center
-            *:data-[slot=cascader-value]:gap-1.5
+            data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[size=sm]:block-7
+            *:data-[slot=cascader-value]:line-clamp-1 *:data-[slot=cascader-value]:flex
+            *:data-[slot=cascader-value]:items-center *:data-[slot=cascader-value]:gap-1.5
             dark:bg-input/30
             dark:hover:bg-input/50
-            dark:aria-invalid:border-destructive/50
-            dark:aria-invalid:ring-destructive/40
+            dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40
             [&_svg]:pointer-events-none [&_svg]:shrink-0
-            [&_svg:not([class*='size-'])]:block-4
-            [&_svg:not([class*='size-'])]:inline-4
+            [&_svg:not([class*='size-'])]:block-4 [&_svg:not([class*='size-'])]:inline-4
           `,
           clearVisible && '[&>svg:last-child]:invisible',
           // Inside the clear container the trigger must follow the container's
@@ -667,7 +663,7 @@ export function CascaderValue({
         ? (children?.(labels, selectedPath) ??
           labels.map((label, index) => (
             // Positional identity again: labels are the path, in order.
-            // eslint-disable-next-line react/no-array-index-key
+            // oxlint-disable-next-line react/no-array-index-key
             <Fragment key={index}>
               {index > 0 && (
                 <span aria-hidden className="text-muted-foreground">
@@ -714,11 +710,11 @@ function CascaderClearOverlay({
         data-slot="cascader-clear"
         type="button"
         className={cn(`
-            absolute inset-e-2 inset-bs-1/2 flex -translate-y-1/2 items-center
-            justify-center rounded-sm text-muted-foreground outline-none
-            hover:text-foreground
-            focus-visible:ring-2 focus-visible:ring-ring/50
-          `, className)}
+          absolute inset-e-2 inset-bs-1/2 flex -translate-y-1/2 items-center justify-center
+          rounded-sm text-muted-foreground outline-none
+          hover:text-foreground
+          focus-visible:ring-2 focus-visible:ring-ring/50
+        `, className)}
         {...props}
         // After the spread: a caller listening for clicks must not silently
         // take clearing away.
@@ -842,10 +838,11 @@ function CascaderPanel({
   const entry = panels.get(key)
   const lazy = nodes === undefined && hasLoader
   useEffect(() => {
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- see below
     if (lazy && (entry === undefined || (entry.error && !entry.pending))) requestPage(path)
     // Mount-only per panel (deps exclude `entry`): a rejected load waits for
     // the next open instead of retrying in a loop.
-    // eslint-disable-next-line react/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [lazy, key])
 
   const effective = nodes ?? entry?.items ?? []
@@ -875,9 +872,10 @@ function CascaderPanel({
           viewportClassName="overscroll-contain"
           viewportStyle={{ maxHeight: maxListHeight }}
         >
-          <div className={cn('flex flex-col p-1', virtualized && `
-              relative block p-0
-            `)} data-slot="cascader-list">
+          <div
+            className={cn('flex flex-col p-1', virtualized && `relative block p-0`)}
+            data-slot="cascader-list"
+          >
             {virtualized ? (
               <CascaderVirtualRows nodes={effective} parentPath={path} />
             ) : (
@@ -890,9 +888,9 @@ function CascaderPanel({
               {loadingMore && (
                 <div
                   className="
-                        flex items-center justify-center py-1.5 text-center
-                        text-xs text-muted-foreground
-                      "
+                    flex items-center justify-center py-1.5 text-center text-xs
+                    text-muted-foreground
+                  "
                   data-slot="cascader-load-more"
                 >
                   {/* A default, not an optional extra: without it the next
@@ -907,16 +905,15 @@ function CascaderPanel({
               // Every page is in: the list visibly ends instead of just stopping.
               <div
                 className="
-                  flex items-center justify-center py-3 text-center text-xs
-                  text-muted-foreground
+                  flex items-center justify-center py-3 text-center text-xs text-muted-foreground
                 "
                 data-slot="cascader-no-more"
               >
                 <span
                   aria-hidden
                   className="
-                    bg-linear-to-r from-transparent via-muted-foreground/40
-                    to-transparent block-px inline-24
+                    bg-linear-to-r from-transparent via-muted-foreground/40 to-transparent block-px
+                    inline-24
                   "
                   data-slot="cascader-no-more-rule"
                 />
@@ -956,10 +953,7 @@ function CascaderRow({
         className={cn(itemClassName, 'py-1 ps-1.5 pe-8')}
       >
         <span
-          className="
-            pointer-events-none absolute inset-e-2 flex items-center
-            justify-center
-          "
+          className="pointer-events-none absolute inset-e-2 flex items-center justify-center"
           data-slot="cascader-item-indicator"
         >
           <MenuPrimitive.RadioItemIndicator>
@@ -982,10 +976,10 @@ function CascaderRow({
           data-slot="cascader-submenu-trigger"
           disabled={node.disabled}
           className={cn(itemClassName, `
-              px-1.5 py-1
-              data-popup-open:bg-accent data-popup-open:text-accent-foreground
-              data-selected:font-medium
-            `)}
+            px-1.5 py-1
+            data-popup-open:bg-accent data-popup-open:text-accent-foreground
+            data-selected:font-medium
+          `)}
         >
           {node.label ?? node.value}
           <ChevronRightIcon aria-hidden className="ms-auto text-muted-foreground" />
@@ -1034,6 +1028,7 @@ function CascaderVirtualRows({
 }): ReactElement {
   const { rowHeight, selectedPath, maxListHeight } = useCascaderContext()
   const containerRef = useRef<HTMLDivElement | null>(null)
+  // oxlint-disable-next-line react/incompatible-library -- not compiled by React Compiler, and the result is not memoised
   const virtualizer = useVirtualizer({
     count: nodes.length,
     estimateSize: () => rowHeight,
@@ -1049,10 +1044,10 @@ function CascaderVirtualRows({
     const segment = selectedPath?.[level]
     if (segment === undefined) return
     const index = nodes.findIndex(node => node.value === segment)
-    if (index >= 0) virtualizer.scrollToIndex(index, { align: 'center' })
+    if (index !== -1) virtualizer.scrollToIndex(index, { align: 'center' })
     // Mount-only: this restores the reopen position, it must not fight the
     // user's scrolling afterwards.
-    // eslint-disable-next-line react/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [])
   return (
     <div
@@ -1061,22 +1056,24 @@ function CascaderVirtualRows({
       ref={containerRef}
       style={{ blockSize: virtualizer.getTotalSize() }}
     >
-      {virtualizer.getVirtualItems().map(item => (
+      {virtualizer.getVirtualItems().map(item => {
+        const node = nodes[item.index]
+        if (node === undefined) return null
         // px-1 on the shell: the virtualized list drops its own padding
         // (p-0), absolute rows carry it instead (InfiniteSelect precedent).
         // Placed by offset, not `transform`: a transform gives every row a
         // stacking context, and the menu's gliding highlight inside a row would
         // then paint over the text of the rows before it.
-        <div
-          key={nodes[item.index].value}
-          className="
-            absolute inset-s-0 flex flex-col justify-center px-1 inline-full
-          "
-          style={{ blockSize: item.size, insetBlockStart: item.start }}
-        >
-          <CascaderRow node={nodes[item.index]} parentPath={parentPath} />
-        </div>
-      ))}
+        return (
+          <div
+            key={node.value}
+            className="absolute inset-s-0 flex flex-col justify-center px-1 inline-full"
+            style={{ blockSize: item.size, insetBlockStart: item.start }}
+          >
+            <CascaderRow node={node} parentPath={parentPath} />
+          </div>
+        )
+      })}
     </div>
   )
 }
@@ -1092,17 +1089,20 @@ function CascaderVirtualRows({
 function CascaderLoadMoreSentinel({ path }: { path: string[] }): ReactElement {
   const { panels, requestPage } = useCascaderContext()
   const latestRef = useRef({ panels, requestPage, path })
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   latestRef.current = { panels, requestPage, path }
   const nodeRef = useRef<HTMLDivElement | null>(null)
   useEffect(() => {
     const node = nodeRef.current
-    if (node === null) return undefined
+    if (node === null) return
     const observer = new IntersectionObserver(
       entries => {
         if (!entries.some(entry => entry.isIntersecting)) return
-        const { panels, requestPage, path } = latestRef.current
-        const entry = panels.get(JSON.stringify(path))
-        if (entry !== undefined && !entry.pending && entry.hasNextPage) requestPage(path)
+        const latest = latestRef.current
+        const entry = latest.panels.get(JSON.stringify(latest.path))
+        if (entry !== undefined && !entry.pending && entry.hasNextPage) {
+          latest.requestPage(latest.path)
+        }
       },
       { root: node.closest(viewportSelector), rootMargin: '0px 0px 100% 0px' },
     )

@@ -153,11 +153,7 @@ export function ModelPicker({
                             <ImageIcon aria-label="Vision" className="text-muted-foreground" />
                           )}
                           {model?.contextWindow !== undefined && (
-                            <span
-                              className="
-                              text-xs text-muted-foreground tabular-nums
-                            "
-                            >
+                            <span className="text-xs text-muted-foreground tabular-nums">
                               {formatContext(model.contextWindow)}
                             </span>
                           )}
@@ -276,8 +272,7 @@ export function ThinkingToggle({
         variant="outline"
         className={cn(`
           gap-1.5 rounded-full
-          data-pressed:border-primary/40 data-pressed:bg-primary/10
-          data-pressed:text-primary
+          data-pressed:border-primary/40 data-pressed:bg-primary/10 data-pressed:text-primary
           data-pressed:hover:bg-primary/15
         `, className)}
         onPressedChange={(pressed, details) => {
@@ -285,7 +280,7 @@ export function ThinkingToggle({
           const clamped = clampThinkingLevel(model, onLevel)
           const next: ThinkingLevel = pressed
             ? clamped === 'off'
-              ? levels[levels.length - 1]
+              ? (levels.at(-1) ?? 'off')
               : clamped
             : 'off'
           setLevel(next)
@@ -346,8 +341,7 @@ export function SearchToggle({
         variant="outline"
         className={cn(`
           gap-1.5 rounded-full
-          data-pressed:border-primary/40 data-pressed:bg-primary/10
-          data-pressed:text-primary
+          data-pressed:border-primary/40 data-pressed:bg-primary/10 data-pressed:text-primary
           data-pressed:hover:bg-primary/15
         `, className)}
         onPressedChange={(next, details) => {

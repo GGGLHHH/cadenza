@@ -3,7 +3,7 @@
  * 组件检索索引里的 `url#anchor` 共用这一份，两边才指向同一个位置。
  */
 export function headingId(text: string): string | undefined {
-  const id = text.trim().replace(/\s+/g, '-').replace(/['?]/g, '').toLowerCase()
+  const id = text.trim().replaceAll(/\s+/g, '-').replaceAll(/['?]/g, '').toLowerCase()
 
   return id === '' ? undefined : id
 }

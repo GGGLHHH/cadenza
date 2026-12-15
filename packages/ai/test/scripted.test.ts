@@ -53,7 +53,7 @@ describe('scripted transport', () => {
     expect(chunks.some(c => c.type === 'MESSAGES_SNAPSHOT')).toBe(false)
     const finished = chunks.find(c => c.type === 'RUN_FINISHED')!
     // ChatClient rebuilds the AG-UI `usage[]` into TokenUsage before `onChunk`
-    expect(finished.usage).toEqual({ promptTokens: 12, completionTokens: 3, totalTokens: 15 })
+    expect(finished.usage).toStrictEqual({ promptTokens: 12, completionTokens: 3, totalTokens: 15 })
   })
 
   it('carries the usage fields with no spec slot through the leftover channel', async () => {
@@ -77,7 +77,7 @@ describe('scripted transport', () => {
     await client.sendMessage('hi')
     await settle(client)
     const finished = chunks.find(c => c.type === 'RUN_FINISHED')!
-    expect(finished.usage).toEqual({
+    expect(finished.usage).toStrictEqual({
       promptTokens: 100,
       completionTokens: 20,
       totalTokens: 120,
@@ -122,7 +122,7 @@ describe('scripted transport', () => {
     const last = client.getMessages().at(-1)!
     const types = last.parts.map(p => p.type)
     // The SSE path keeps the `tool-result` part the iterable path folds away; order is what matters.
-    expect(types).toEqual(expect.arrayContaining(['thinking', 'tool-call', 'text']))
+    expect(types).toStrictEqual(expect.arrayContaining(['thinking', 'tool-call', 'text']))
     expect(types.indexOf('thinking')).toBeLessThan(types.indexOf('tool-call'))
     expect(types.indexOf('tool-call')).toBeLessThan(types.indexOf('text'))
     expect(last.parts.find(p => p.type === 'tool-call')?.state).toBe('complete')
@@ -141,7 +141,7 @@ describe('scripted transport', () => {
       .getMessages()
       .at(-1)!
       .parts.filter(p => p.type === 'thinking')
-    expect(thinking.map(p => p.content)).toEqual(['One.', 'Two.'])
+    expect(thinking.map(p => p.content)).toStrictEqual(['One.', 'Two.'])
     // ai-client's ThinkingPart type omits `signature`; the engine still forwards it
     expect((thinking[0] as { signature?: string }).signature).toBe('sig-1')
   })
@@ -171,8 +171,8 @@ describe('scripted transport', () => {
     await settle(client)
     const interrupts = client.getInterruptState().interrupts
     expect(interrupts).toHaveLength(1)
-    expect(interrupts[0].kind).toBe('tool-approval')
-    expect(interrupts[0].metadata?.kind).toBe('approval')
+    expect(interrupts[0]!.kind).toBe('tool-approval')
+    expect(interrupts[0]!.metadata?.kind).toBe('approval')
     const approval = interrupts[0] as Extract<
       (typeof interrupts)[number],
       { kind: 'tool-approval' }
@@ -189,7 +189,9 @@ describe('scripted transport', () => {
     const client = new ChatClient({ threadId: 'thread-1', fetcher })
     client.attach()
     const send = client.sendMessage('go')
-    await new Promise(r => setTimeout(r, 30))
+    await new Promise(r => {
+      setTimeout(r, 30)
+    })
     client.stop()
     await send
     expect(client.getStatus()).toBe('ready')

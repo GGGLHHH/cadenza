@@ -33,7 +33,7 @@ async function clickDay(day: string): Promise<void> {
   const calendar = queryCalendar()
   expect(calendar).not.toBeNull()
   const user = userEvent.setup()
-  await user.click(within(calendar as HTMLElement).getByText(day))
+  await user.click(within(calendar!).getByText(day))
 }
 
 describe('date-picker', () => {
@@ -153,7 +153,7 @@ describe('date-picker', () => {
   it('serializes into a form through an always-present hidden input', () => {
     // `null`, not `undefined`: controlled-ness is locked at first render.
     const { rerender } = render(<DatePicker aria-label="日期" name="birthday" value={null} />)
-    const hidden = document.querySelector('input[name="birthday"]') as HTMLInputElement
+    const hidden = document.querySelector<HTMLInputElement>('input[name="birthday"]')!
     // Always mounted so the key never flickers in and out of FormData.
     expect(hidden).not.toBeNull()
     expect(hidden.value).toBe('')
@@ -227,7 +227,7 @@ describe('date-picker', () => {
 
   it('mirrors disabled and readOnly onto the root as data attributes and onto the input', () => {
     const { rerender } = render(<DatePicker aria-label="日期" disabled />)
-    const root = document.querySelector('[data-slot="date-picker"]') as HTMLElement
+    const root = document.querySelector<HTMLElement>('[data-slot="date-picker"]')!
     expect(root.getAttribute('data-disabled')).toBe('')
     expect(getInput().disabled).toBe(true)
     rerender(<DatePicker aria-label="日期" readOnly />)
@@ -237,7 +237,7 @@ describe('date-picker', () => {
 
   it('keys data-empty off what the input shows: a half-typed draft already fills the field', async () => {
     render(<DatePicker aria-label="日期" />)
-    const root = document.querySelector('[data-slot="date-picker"]') as HTMLElement
+    const root = document.querySelector<HTMLElement>('[data-slot="date-picker"]')!
     expect(root.getAttribute('data-empty')).toBe('')
     const user = userEvent.setup()
     // Not a parseable date yet — but the input visibly holds text, so the
@@ -490,7 +490,7 @@ describe('date-picker', () => {
 
     it('a staged pick already fills the field: data-empty clears on the pick, not at confirm', async () => {
       renderWithFooter({ defaultValue: undefined })
-      const root = document.querySelector('[data-slot="date-picker"]') as HTMLElement
+      const root = document.querySelector<HTMLElement>('[data-slot="date-picker"]')!
       expect(root.getAttribute('data-empty')).toBe('')
       await openPopup()
       await clickDay('20')
@@ -505,7 +505,7 @@ describe('date-picker', () => {
 
     it('a dismissed stage restores data-empty along with the dropped preview', async () => {
       renderWithFooter({ defaultValue: undefined })
-      const root = document.querySelector('[data-slot="date-picker"]') as HTMLElement
+      const root = document.querySelector<HTMLElement>('[data-slot="date-picker"]')!
       await openPopup()
       await clickDay('20')
       expect(root.getAttribute('data-empty')).toBeNull()

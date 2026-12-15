@@ -223,9 +223,11 @@ export function focusFirstInvalidControl(form: HTMLFormElement): void {
   })
 }
 
-// eslint-disable-next-line ts/explicit-function-return-type
+// oxlint-disable-next-line typescript/explicit-function-return-type -- only TanStack can spell the inferred type
 export function createFormHook<
+  // oxlint-disable-next-line typescript/no-explicit-any -- props are contravariant: no other type accepts every component
   FieldComponents extends Record<string, ComponentType<any>> = Record<string, never>,
+  // oxlint-disable-next-line typescript/no-explicit-any -- same
   FormComponents extends Record<string, ComponentType<any>> = Record<string, never>,
 >(
   options: {

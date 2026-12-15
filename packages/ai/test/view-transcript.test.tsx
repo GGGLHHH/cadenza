@@ -41,8 +41,7 @@ const _move = toolDefinition({
   needsApproval: true,
 })
 const typed = [] as unknown as BoundInterrupts<[typeof _move]>
-const accepted: TranscriptProviderProps['interrupts'] = typed
-void accepted
+typed satisfies TranscriptProviderProps['interrupts']
 
 describe('transcript', () => {
   it('throws the branded error outside a provider', () => {
@@ -71,14 +70,14 @@ describe('transcript', () => {
     )
     const rows = container.querySelectorAll('[data-slot=transcript-message]')
     expect(rows).toHaveLength(2)
-    expect(rows[0].getAttribute('data-role')).toBe('user')
-    expect(rows[0].querySelector('[data-slot=bubble]')?.getAttribute('data-variant')).toBe('muted')
-    expect(rows[1].querySelector('[data-slot=bubble]')?.getAttribute('data-variant')).toBe('ghost')
+    expect(rows[0]!.getAttribute('data-role')).toBe('user')
+    expect(rows[0]!.querySelector('[data-slot=bubble]')?.getAttribute('data-variant')).toBe('muted')
+    expect(rows[1]!.querySelector('[data-slot=bubble]')?.getAttribute('data-variant')).toBe('ghost')
     expect(container.querySelector('[data-slot=reasoning]')).not.toBeNull()
     expect(container.querySelector('[data-slot=tool-call-card]')).not.toBeNull()
     expect(container.querySelector('[data-slot=markdown]')).not.toBeNull()
     // the toolbar is lifted out of the bubble into the message footer
-    expect(rows[1].querySelector('[data-slot=bubble] [data-slot=transcript-actions]')).toBeNull()
+    expect(rows[1]!.querySelector('[data-slot=bubble] [data-slot=transcript-actions]')).toBeNull()
     expect(
       container.querySelector('[data-slot=transcript-actions]')?.hasAttribute('data-hidden'),
     ).toBe(false)
@@ -158,8 +157,8 @@ describe('transcript', () => {
 })
 
 describe('transcript frame', () => {
-  const user: UIMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', content: 'hi' }] }
-  const assistant: UIMessage = {
+  const userTurn: UIMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', content: 'hi' }] }
+  const assistantTurn: UIMessage = {
     id: 'a1',
     role: 'assistant',
     parts: [{ type: 'text', content: 'hello' }],
@@ -175,15 +174,15 @@ describe('transcript frame', () => {
       <TranscriptProvider status="ready">
         <Transcript>
           <TranscriptMessage message={earlier} />
-          <TranscriptMessage message={assistant} />
-          <TranscriptMessage message={user} />
+          <TranscriptMessage message={assistantTurn} />
+          <TranscriptMessage message={userTurn} />
         </Transcript>
       </TranscriptProvider>,
     )
     const anchors = Array.from(document.querySelectorAll('[data-scroll-anchor=true]')).map(e =>
       e.getAttribute('data-message-id'),
     )
-    expect(anchors).toEqual(['u1'])
+    expect(anchors).toStrictEqual(['u1'])
     expect(
       document.querySelector('[data-role=assistant]')?.getAttribute('data-scroll-anchor'),
     ).toBe('false')
@@ -191,7 +190,7 @@ describe('transcript frame', () => {
     render(
       <TranscriptProvider status="ready">
         <Transcript anchorTurns={false}>
-          <TranscriptMessage message={user} />
+          <TranscriptMessage message={userTurn} />
         </Transcript>
       </TranscriptProvider>,
     )
@@ -204,7 +203,7 @@ describe('transcript frame', () => {
     render(
       <TranscriptProvider status="ready">
         <Transcript after={<button type="button">Jump</button>}>
-          <TranscriptMessage message={user} />
+          <TranscriptMessage message={userTurn} />
         </Transcript>
       </TranscriptProvider>,
     )
@@ -247,7 +246,7 @@ describe('transcript frame', () => {
     const { container } = render(
       <TranscriptProvider status="ready">
         <Transcript>
-          <TranscriptMessage message={user} />
+          <TranscriptMessage message={userTurn} />
         </Transcript>
       </TranscriptProvider>,
     )

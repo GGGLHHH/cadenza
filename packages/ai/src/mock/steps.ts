@@ -55,15 +55,19 @@ export type Step =
   | { kind: 'finish'; finishReason?: 'stop' | 'length' | 'content_filter' | 'tool_calls' }
 
 /** Assistant text. Several `text` steps in one run share a single assistant message. */
-export const text = (
+export function text(
   content: string,
   o: Omit<Extract<Step, { kind: 'text' }>, 'kind' | 'content'> = {},
-): Step => ({ kind: 'text', content, ...o })
+): Step {
+  return { kind: 'text', content, ...o }
+}
 /** A thinking block; `signature` follows it as a `REASONING_ENCRYPTED_VALUE` event, the way the adapters send it. */
-export const reasoning = (
+export function reasoning(
   content: string,
   o: Omit<Extract<Step, { kind: 'reasoning' }>, 'kind' | 'content'> = {},
-): Step => ({ kind: 'reasoning', content, ...o })
+): Step {
+  return { kind: 'reasoning', content, ...o }
+}
 /**
  * A tool call. Without `approval` / `client` the result follows immediately;
  * with either, the run finishes on an interrupt and `tool.result` continues it next turn.
@@ -84,18 +88,21 @@ export const tool = Object.assign(
   },
 )
 export const custom = (name: string, value: unknown): Step => ({ kind: 'custom', name, value })
-export const structured = (object: unknown, o: { chunk?: number } = {}): Step => ({
-  kind: 'structured',
-  object,
-  ...o,
-})
+export function structured(object: unknown, o: { chunk?: number } = {}): Step {
+  return {
+    kind: 'structured',
+    object,
+    ...o,
+  }
+}
 /** Token usage for the run. `details` carries the fields with no spec slot, through the same leftover channel the real transport uses. */
-export const usage = (
-  u: Extract<Step, { kind: 'usage' }>['usage'],
-  details?: UsageLeftover,
-): Step => ({ kind: 'usage', usage: u, ...(details ? { details } : {}) })
+export function usage(u: Extract<Step, { kind: 'usage' }>['usage'], details?: UsageLeftover): Step {
+  return { kind: 'usage', usage: u, ...(details ? { details } : {}) }
+}
 export const error = (message: string, code?: string): Step => ({ kind: 'error', message, code })
 export const sleep = (ms: number): Step => ({ kind: 'sleep', ms })
-export const finish = (
+export function finish(
   o: { finishReason?: Extract<Step, { kind: 'finish' }>['finishReason'] } = {},
-): Step => ({ kind: 'finish', ...o })
+): Step {
+  return { kind: 'finish', ...o }
+}

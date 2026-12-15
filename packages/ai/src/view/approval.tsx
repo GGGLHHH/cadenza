@@ -17,10 +17,11 @@ if (process.env.NODE_ENV !== 'production') ApprovalContext.displayName = 'Approv
 
 function useApprovalContext(): ApprovalContextValue {
   const context = use(ApprovalContext)
-  if (context === undefined)
+  if (context === undefined) {
     throw new Error(
       'cadenza-ai: ApprovalContext is missing. Approval parts must be placed within <ApprovalActions>.',
     )
+  }
   return context
 }
 

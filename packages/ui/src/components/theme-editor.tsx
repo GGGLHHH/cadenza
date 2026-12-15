@@ -188,7 +188,8 @@ function parseToSrgb(value: string): ParsedColor | null {
   sharedCtx.clearRect(0, 0, 1, 1)
   sharedCtx.fillStyle = value
   sharedCtx.fillRect(0, 0, 1, 1)
-  const [r, g, b, alpha] = sharedCtx.getImageData(0, 0, 1, 1).data
+  // One pixel: always four channels.
+  const [r = 0, g = 0, b = 0, alpha = 0] = sharedCtx.getImageData(0, 0, 1, 1).data
 
   return {
     hex: `#${[r, g, b].map(channel => channel.toString(16).padStart(2, '0')).join('')}`,
@@ -214,13 +215,13 @@ function parseThemeCss(text: string, tokens: Set<string>): ThemeOverrides {
   const dark: TokenMap = {}
   let radius: string | null = null
 
-  for (const [, selector, body] of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  for (const [, selector = '', body = ''] of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     // Strip :not(...) first or this editor's own guarded light arm would
     // read as dark.
-    const bare = selector.replace(/:not\([^)]*\)/g, '')
+    const bare = selector.replaceAll(/:not\([^)]*\)/g, '')
     const isDark = bare.includes('.dark') || bare.includes('data-theme')
 
-    for (const [, token, value] of body.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+)/g)) {
+    for (const [, token = '', value = ''] of body.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+)/g)) {
       const trimmed = value.trim()
 
       if (token === '--radius') {
@@ -249,7 +250,6 @@ function useDarkMode(): boolean {
     }
     // Synchronous on mount by design: SSR cannot know the html element's
     // dark markers, so the first client render corrects it here.
-    // eslint-disable-next-line react/set-state-in-effect
     read()
     const observer = new MutationObserver(read)
     observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] })
@@ -272,9 +272,12 @@ function TokenRow({
   // stylesheet values arrive as lab(), which parseColor does not accept.
   const lastValidRef = useRef<ParsedColor | null>(null)
   const parsed = parseToSrgb(value.trim())
+  // oxlint-disable-next-line react/refs -- holds the last valid colour; the same input always writes the same value
   if (parsed !== null) lastValidRef.current = parsed
+  // oxlint-disable-next-line react/refs -- see above
   const swatch = parsed ?? lastValidRef.current
   const pickerValue =
+    // oxlint-disable-next-line react/refs -- see above
     swatch === null
       ? '#000000'
       : swatch.alpha < 255
@@ -302,10 +305,9 @@ function TokenRow({
         value={value}
         onChange={event => onChange(event.target.value)}
         className="
-          flex-1 rounded-md border border-input bg-transparent px-2 font-mono
-          text-xs block-7 min-inline-0
-          focus-visible:ring-2 focus-visible:ring-ring
-          focus-visible:outline-none
+          flex-1 rounded-md border border-input bg-transparent px-2 font-mono text-xs block-7
+          min-inline-0
+          focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none
         "
       />
     </div>
@@ -408,16 +410,15 @@ export function ThemeEditor({
   useEffect(() => {
     // CSSOM and localStorage are client-only; SSR renders the null state and
     // mount fills it in, the previous session's edits included.
-    // eslint-disable-next-line react/set-state-in-effect
+    // oxlint-disable-next-line react/set-state-in-effect -- see above
     setDefaults(readStylesheetDefaults(managedTokens))
     if (storageKey === null) return
     const stored = readStoredOverrides(storageKey, tokenSet)
     if (stored !== null) {
       // The restore is history's blank baseline, not an undoable step.
-      // eslint-disable-next-line react/set-state-in-effect
       setHistory(prev => ({ ...prev, present: stored }))
     }
-    // eslint-disable-next-line react/exhaustive-deps -- mount-only by design: a groups/storageKey swap mid-session is not a supported flow
+    // oxlint-disable-next-line react/exhaustive-deps, react/exhaustive-effect-dependencies -- mount-only by design: a groups/storageKey swap mid-session is not a supported flow
   }, [])
 
   useEffect(() => {
@@ -454,8 +455,8 @@ export function ThemeEditor({
     const light = declarations(overrides.light)
     if (light !== '') parts.push(`:root:not(.dark):not([data-theme=dark]) {\n${light}\n}`)
 
-    const dark = declarations(overrides.dark)
-    if (dark !== '') parts.push(`.dark,\n[data-theme=dark] {\n${dark}\n}`)
+    const darkRules = declarations(overrides.dark)
+    if (darkRules !== '') parts.push(`.dark,\n[data-theme=dark] {\n${darkRules}\n}`)
 
     return parts.join('\n\n')
   }, [overrides])
@@ -470,9 +471,9 @@ export function ThemeEditor({
       ...defaults.light,
       ...overrides.light,
     }
-    const dark: TokenMap = { ...defaults.dark, ...overrides.dark }
+    const darkTokens: TokenMap = { ...defaults.dark, ...overrides.dark }
 
-    return `:root {\n${declarations(light)}\n}\n\n.dark,\n[data-theme='dark'] {\n${declarations(dark)}\n}\n`
+    return `:root {\n${declarations(light)}\n}\n\n.dark,\n[data-theme='dark'] {\n${declarations(darkTokens)}\n}\n`
   }, [defaults, overrides])
 
   const setOpen = (next: boolean, eventDetails: ThemeEditorOpenChangeEventDetails): void => {
@@ -537,6 +538,7 @@ export function ThemeEditor({
       // Emptying the field revokes the override and falls back to the
       // stylesheet default — a stored '' would inject `--token: ;`, a legal
       // empty custom property that silently blanks the colour.
+      // oxlint-disable-next-line typescript/no-dynamic-delete -- a fresh copy, keyed by token name
       if (value.trim() === '') delete next[token]
       else next[token] = value
 
@@ -574,22 +576,24 @@ export function ThemeEditor({
 
   return (
     <div data-slot="theme-editor" data-open={dataAttr(open)} className={cn(`
-        fixed inset-e-4 inset-be-4 z-40 flex flex-col items-end gap-3
-      `, className)}>
+      fixed inset-e-4 inset-be-4 z-40 flex flex-col items-end gap-3
+    `, className)}>
       {injectedCss !== '' && <style>{injectedCss}</style>}
 
       {open && (
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape bubbles up from the controls inside
         <div
           role="dialog"
           aria-label={titleLabel}
           data-slot="theme-editor-panel"
           onKeyDown={event => {
-            if (event.key === 'Escape')
+            if (event.key === 'Escape') {
               setOpen(false, createChangeEventDetails('escape-key', event.nativeEvent))
+            }
           }}
           className="
-            flex flex-col rounded-xl border bg-card text-card-foreground
-            shadow-xl inline-[min(23rem,calc(100vw-2rem))]
+            flex flex-col rounded-xl border bg-card text-card-foreground shadow-xl
+            inline-[min(23rem,calc(100vw-2rem))]
           "
         >
           {/* Padding lives on each row, not on the panel: the scroll area
@@ -597,11 +601,7 @@ export function ThemeEditor({
               border and the fade spans the full width. */}
           <div className="flex items-center gap-2 p-4 pbe-0">
             <span className="text-sm font-medium">{titleLabel}</span>
-            <span
-              className="
-              rounded-full border px-2 py-0.5 text-xs text-muted-foreground
-            "
-            >
+            <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
               {mode === 'dark' ? editingDarkLabel : editingLightLabel}
             </span>
             <AnimateIcon animateOnHover asChild>
@@ -633,11 +633,10 @@ export function ThemeEditor({
                     ':root {\n  --primary: oklch(0.6 0.2 260);\n}\n\n.dark {\n  --primary: …;\n}'
                   }
                   className="
-                      resize-y rounded-md border border-input bg-transparent p-2
-                      font-mono text-xs min-block-40
-                      focus-visible:ring-2 focus-visible:ring-ring
-                      focus-visible:outline-none
-                    "
+                    resize-y rounded-md border border-input bg-transparent p-2 font-mono text-xs
+                    min-block-40
+                    focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none
+                  "
                 />
                 {importError && <p className="text-xs text-destructive">{importErrorLabel}</p>}
                 <div className="flex justify-end gap-2">
@@ -740,6 +739,7 @@ export function ThemeEditor({
                         min={0}
                         max={1.5}
                         step={0.025}
+                        // oxlint-disable-next-line unicorn/prefer-number-coercion -- the value carries a unit ("0.625rem"); Number() would give NaN
                         value={Number.parseFloat(radiusValue)}
                         onValueChange={next => {
                           // Drag callbacks can carry float32 noise
@@ -749,21 +749,11 @@ export function ThemeEditor({
                         }}
                         className="flex-1"
                       />
-                      <span
-                        className="
-                          shrink-0 font-mono text-xs tabular-nums
-                        "
-                      >
-                        {radiusValue}
-                      </span>
+                      <span className="shrink-0 font-mono text-xs tabular-nums">{radiusValue}</span>
                     </div>
                     {groups.map(group => (
                       <div key={group.label} className="flex flex-col gap-1.5">
-                        <div
-                          className="
-                            text-xs font-medium text-muted-foreground
-                          "
-                        >
+                        <div className="text-xs font-medium text-muted-foreground">
                           {group.label}
                         </div>
                         {group.tokens.map(token => (

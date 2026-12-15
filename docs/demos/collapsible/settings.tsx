@@ -30,9 +30,9 @@ export default function SettingsDemo(): ReactElement {
             Advanced options
             <ChevronDownIcon
               className="
-              transition-transform
-              group-data-panel-open/trigger:rotate-180
-            "
+                transition-transform
+                group-data-panel-open/trigger:rotate-180
+              "
             />
           </CollapsibleTrigger>
         </AnimateIcon>

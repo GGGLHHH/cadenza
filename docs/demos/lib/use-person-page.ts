@@ -31,6 +31,7 @@ export function usePersonPage(
   }, [page, limit])
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- a fake fetch; the loading flag belongs to it
     void load()
   }, [load])
 

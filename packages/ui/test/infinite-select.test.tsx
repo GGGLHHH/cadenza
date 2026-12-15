@@ -111,6 +111,7 @@ describe('infiniteSelect state slots', () => {
     render(
       <InfiniteSelect getOption={getOption} isLoading items={[{ id: '1', label: 'Alice' }]}>
         <InfiniteSelectList />
+        {/* oxlint-disable-next-line react/jsx-no-useless-fragment -- the fragment is what is being tested */}
         <>
           <InfiniteSelectLoadingOverlay className="backdrop-blur-lg">
             <span data-testid="brand">品牌加载</span>
@@ -188,8 +189,9 @@ describe('infiniteSelect selection', () => {
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    for (const option of screen.getAllByRole('option'))
+    for (const option of screen.getAllByRole('option')) {
       expect(option.className).not.toMatch(/\btransition/)
+    }
   })
 
   it('single: reports the picked item, and re-clicking it keeps it picked', async () => {
@@ -235,9 +237,9 @@ describe('infiniteSelect selection', () => {
     await userEvent.click(screen.getByRole('option', { name: 'Alice' }))
     expect(onChange).toHaveBeenCalledTimes(1)
     const [loadedItems, ids] = onChange.mock.calls[0] as [unknown[], string[]]
-    expect([...ids].sort()).toEqual(['a', 'x'])
+    expect([...ids].sort()).toStrictEqual(['a', 'x'])
     // Only the loaded object echoes back.
-    expect(loadedItems).toEqual([items[0]])
+    expect(loadedItems).toStrictEqual([items[0]])
   })
 
   it('single: a controlled value clears with null — undefined belongs to "uncontrolled"', () => {
@@ -368,21 +370,21 @@ describe('infiniteSelect selection', () => {
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    expect(arriving()).toEqual([])
+    expect(arriving()).toStrictEqual([])
 
     rerender(
       <InfiniteSelect getOption={getOption} items={page(0, 4)}>
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    expect(arriving()).toEqual(['Item 2', 'Item 3'])
+    expect(arriving()).toStrictEqual(['Item 2', 'Item 3'])
 
     rerender(
       <InfiniteSelect getOption={getOption} items={page(10, 12)}>
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    expect(arriving()).toEqual([])
+    expect(arriving()).toStrictEqual([])
   })
 
   it('infiniteSelectNoMore replaces the default end-of-list mark, and only then', () => {
@@ -424,7 +426,7 @@ describe('infiniteSelect selection', () => {
     }: {
       option: InfiniteSelectOption
       index: number
-    }): string => `#${index} ${String(option.label)}`
+    }): string => `#${index} ${option.label as string}`
 
     render(
       <InfiniteSelect getOption={getOption} items={many}>
@@ -530,7 +532,7 @@ describe('infiniteSelect selection', () => {
       ...document.querySelectorAll<HTMLInputElement>('input[type="hidden"][name="composer"]'),
     ]
     // Every selected id serializes — the unloaded 'x' included, ids are authoritative.
-    expect(hidden.map(input => input.value)).toEqual(['a', 'x'])
+    expect(hidden.map(input => input.value)).toStrictEqual(['a', 'x'])
 
     rerender(
       <InfiniteSelect getOption={getOption} items={items} selectionMode="multiple" value={['a']}>

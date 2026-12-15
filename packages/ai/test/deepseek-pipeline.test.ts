@@ -54,7 +54,7 @@ describe('deepseek pipeline', () => {
     const options = {
       model: 'deepseek-v4-flash',
       messages: [{ role: 'user', content: 'capital of France?' }],
-      modelOptions: deepseekResponsesThinking('high', model),
+      modelOptions: deepseekResponsesThinking('high', model!),
       threadId: 't',
       runId: 'r',
       tools: [deepseekWebSearch()],
@@ -81,7 +81,7 @@ describe('deepseek pipeline', () => {
   })
 
   it('off asks for effort none rather than dropping the key', () => {
-    expect(deepseekResponsesThinking('off', data.models[0])).toEqual({
+    expect(deepseekResponsesThinking('off', data.models[0]!)).toStrictEqual({
       reasoning: { effort: 'none' },
     })
   })

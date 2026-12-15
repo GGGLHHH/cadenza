@@ -37,9 +37,8 @@ export default function RadioGroupDemo(): ReactElement {
         description: (
           <pre
             className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -64,7 +63,7 @@ export default function RadioGroupDemo(): ReactElement {
                   aria-required
                   name={field.name}
                   value={field.state.value}
-                  onValueChange={value => field.handleChange(String(value))}
+                  onValueChange={value => field.handleChange(value)}
                 >
                   {PLANS.map(plan => (
                     <Field key={plan.id} orientation="horizontal">

@@ -44,9 +44,9 @@ export function NavMain({
               <span>{item.title}</span>
               <ChevronRightIcon
                 className="
-                ms-auto transition-transform duration-200
-                group-data-open/collapsible:rotate-90
-              "
+                  ms-auto transition-transform duration-200
+                  group-data-open/collapsible:rotate-90
+                "
               />
             </CollapsibleTrigger>
             <CollapsiblePanel>

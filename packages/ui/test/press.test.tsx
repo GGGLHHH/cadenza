@@ -11,11 +11,13 @@ let replays: { target: EventTarget | null; type: string }[] = []
 beforeEach(() => {
   // jsdom's window dispatches through its own method, not EventTarget's.
   for (const host of [EventTarget.prototype, window]) {
-    // eslint-disable-next-line ts/unbound-method -- re-bound with `call` below
+    // oxlint-disable-next-line typescript/unbound-method -- re-bound with `call` below
     const original = host.dispatchEvent
+    // oxlint-disable-next-line no-loop-func -- one spy per host; replays is reset between tests
     vi.spyOn(host, 'dispatchEvent').mockImplementation(function (this: EventTarget, event) {
-      if (event instanceof PointerEvent && event.pointerId === -1)
+      if (event instanceof PointerEvent && event.pointerId === -1) {
         replays.push({ target: this, type: event.type })
+      }
       return original.call(this, event)
     })
   }
@@ -25,7 +27,11 @@ afterEach(() => {
   replays = []
 })
 
-const sleep = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms))
+function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => {
+    setTimeout(resolve, ms)
+  })
+}
 
 // Real timers: Motion hands tap callbacks to its next animation frame, and a
 // fake clock swapped out between tests strands that frame.
@@ -51,21 +57,21 @@ it("replays a tap too short for animate-ui's spring as a full-length press", asy
   render(<Button>tap</Button>)
   const button = screen.getByRole('button', { name: 'tap' })
   await press(button, 0)
-  await waitFor(() => expect(replays).toEqual(replayed(button)))
+  await waitFor(() => expect(replays).toStrictEqual(replayed(button)))
 })
 
 it('leaves a held press to animate-ui alone', async () => {
   render(<Button>hold</Button>)
   await press(screen.getByRole('button', { name: 'hold' }), 150)
   await sleep(150)
-  expect(replays).toEqual([])
+  expect(replays).toStrictEqual([])
 })
 
 it('does not press while disabled', async () => {
   render(<Button disabled>off</Button>)
   await press(screen.getByRole('button', { name: 'off' }), 0)
   await sleep(150)
-  expect(replays).toEqual([])
+  expect(replays).toStrictEqual([])
 })
 
 it('replays on the other animate-ui presses too: toggle and radio', async () => {
@@ -80,24 +86,24 @@ it('replays on the other animate-ui presses too: toggle and radio', async () => 
   const toggle = screen.getByRole('button', { name: 'bold' })
   const radio = screen.getByRole('radio', { name: 'alto' })
   await press(toggle, 0)
-  await waitFor(() => expect(replays).toEqual(replayed(toggle)))
+  await waitFor(() => expect(replays).toStrictEqual(replayed(toggle)))
   replays = []
   await press(radio, 0)
-  await waitFor(() => expect(replays).toEqual(replayed(radio)))
+  await waitFor(() => expect(replays).toStrictEqual(replayed(radio)))
 })
 
 it('replays a tapped switch, so animate-ui stretches its thumb as when held', async () => {
   render(<Switch aria-label="reminders" />)
   const root = screen.getByRole('switch', { name: 'reminders' })
   await press(root, 0)
-  await waitFor(() => expect(replays).toEqual(replayed(root)))
+  await waitFor(() => expect(replays).toStrictEqual(replayed(root)))
 })
 
 it('leaves a read-only switch still', async () => {
   render(<Switch aria-label="locked" readOnly />)
   await press(screen.getByRole('switch', { name: 'locked' }), 0)
   await sleep(150)
-  expect(replays).toEqual([])
+  expect(replays).toStrictEqual([])
 })
 
 it('releases a replay after the environment has dropped its globals', async () => {
@@ -116,5 +122,5 @@ it('releases a replay after the environment has dropped its globals', async () =
   } finally {
     globalThis.PointerEvent = saved
   }
-  expect(released).toEqual([true])
+  expect(released).toStrictEqual([true])
 })

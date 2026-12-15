@@ -22,7 +22,7 @@ describe('useModelSelection', () => {
         initial: { provider: 'openai', model: 'gpt-5.2', thinking: 'high', search: false },
       }),
     )
-    expect(result.current.forwardedProps).toEqual({
+    expect(result.current.forwardedProps).toStrictEqual({
       provider: 'openai',
       model: 'gpt-5.2',
       thinking: 'high',
@@ -167,6 +167,7 @@ describe('useModelSelection', () => {
       throw new Error('QuotaExceededError')
     }
     vi.stubGlobal('localStorage', {
+      // oxlint-disable-next-line typescript/no-misused-spread -- the stub is a plain object, not a Storage instance
       ...store,
       getItem: (k: string) => store.getItem(k),
       setItem: refuse,

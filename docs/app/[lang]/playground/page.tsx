@@ -21,11 +21,7 @@ export async function generateMetadata(props: {
 // transcript scrolls inside its own frame and the composer stays at the bottom.
 export default function PlaygroundPage(): ReactElement {
   return (
-    <div
-      className="
-      flex flex-col block-[calc(100svh-var(--header-height))] min-block-0
-    "
-    >
+    <div className="flex flex-col block-[calc(100svh-var(--header-height))] min-block-0">
       <PlaygroundApp />
     </div>
   )

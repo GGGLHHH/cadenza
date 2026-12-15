@@ -41,8 +41,8 @@ describe('time-columns', () => {
     const user = userEvent.setup()
     await user.click(option('Hours', '14'))
     const [value, details] = onValueChange.mock.lastCall as [Date, { reason: string }]
-    expect([value.getFullYear(), value.getMonth(), value.getDate()]).toEqual([2026, 7, 16])
-    expect([value.getHours(), value.getMinutes()]).toEqual([14, 30])
+    expect([value.getFullYear(), value.getMonth(), value.getDate()]).toStrictEqual([2026, 7, 16])
+    expect([value.getHours(), value.getMinutes()]).toStrictEqual([14, 30])
     expect(details.reason).toBe('item-press')
     expect(option('Hours', '14').getAttribute('aria-checked')).toBe('true')
   })
@@ -56,7 +56,7 @@ describe('time-columns', () => {
     await user.click(option('Minutes', '45'))
     const [value] = onValueChange.mock.lastCall as [Date]
     expect(value.getDate()).toBe(5)
-    expect([value.getHours(), value.getMinutes(), value.getSeconds()]).toEqual([0, 45, 0])
+    expect([value.getHours(), value.getMinutes(), value.getSeconds()]).toStrictEqual([0, 45, 0])
   })
 
   it('arrow keys move the selection with the focus, the radio-group way', async () => {
@@ -76,7 +76,7 @@ describe('time-columns', () => {
     const labels = within(column('Minutes'))
       .getAllByRole('radio')
       .map(radio => radio.textContent)
-    expect(labels).toEqual(['00', '15', '30', '45'])
+    expect(labels).toStrictEqual(['00', '15', '30', '45'])
   })
 
   it('disables the options outside min/max, comparing times of day only', () => {
@@ -108,7 +108,7 @@ describe('time-columns', () => {
     // value the minutes column itself shows as disabled.
     await user.click(option('Hours', '08'))
     const [value] = onValueChange.mock.lastCall as [Date]
-    expect([value.getHours(), value.getMinutes()]).toEqual([8, 30])
+    expect([value.getHours(), value.getMinutes()]).toStrictEqual([8, 30])
   })
 
   it('honours cancel(): a cancelled pick never reaches the state', async () => {

@@ -57,10 +57,9 @@ export default function SidebarDemo(): ReactElement {
                 <SidebarMenuButton size="lg">
                   <div
                     className="
-                    flex aspect-square items-center justify-center rounded-md
-                    bg-sidebar-primary text-sidebar-primary-foreground block-8
-                    inline-8
-                  "
+                      flex aspect-square items-center justify-center rounded-md bg-sidebar-primary
+                      text-sidebar-primary-foreground block-8 inline-8
+                    "
                   >
                     <SparklesIcon animateOnHover />
                   </div>
@@ -103,10 +102,10 @@ export default function SidebarDemo(): ReactElement {
                     <span>Settings</span>
                     <ChevronRightIcon
                       className="
-                      ms-auto transition-transform duration-350
-                      ease-[cubic-bezier(0.215,0.61,0.355,1)]
-                      group-data-open/collapsible:rotate-90
-                    "
+                        ms-auto transition-transform duration-350
+                        ease-[cubic-bezier(0.215,0.61,0.355,1)]
+                        group-data-open/collapsible:rotate-90
+                      "
                     />
                   </CollapsibleTrigger>
                   <CollapsiblePanel>

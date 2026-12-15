@@ -79,21 +79,21 @@ export function Slider<Value extends number | readonly number[] = number>({
 
   return (
     <SliderPrimitive.Root className={cn(`
-        data-horizontal:inline-full
-        data-vertical:block-full
-      `, className)} data-slot="slider" defaultValue={defaultValue} max={max} min={min} thumbAlignment="edge" value={value} {...props}>
+      data-horizontal:inline-full
+      data-vertical:block-full
+    `, className)} data-slot="slider" defaultValue={defaultValue} max={max} min={min} thumbAlignment="edge" value={value} {...props}>
       <SliderPrimitive.Control data-slot="slider-control" className={`
-          relative flex touch-none items-center select-none inline-full
-          data-dragging:cursor-grabbing
-          data-disabled:opacity-50
-          data-vertical:flex-col data-vertical:block-full
-          data-vertical:inline-auto data-vertical:min-block-40
-        `}>
+        relative flex touch-none items-center select-none inline-full
+        data-dragging:cursor-grabbing
+        data-disabled:opacity-50
+        data-vertical:flex-col data-vertical:block-full data-vertical:inline-auto
+        data-vertical:min-block-40
+      `}>
         <SliderPrimitive.Track className={`
-            relative grow overflow-hidden rounded-full bg-muted select-none
-            data-horizontal:block-1 data-horizontal:inline-full
-            data-vertical:block-full data-vertical:inline-1
-          `} data-slot="slider-track">
+          relative grow overflow-hidden rounded-full bg-muted select-none
+          data-horizontal:block-1 data-horizontal:inline-full
+          data-vertical:block-full data-vertical:inline-1
+        `} data-slot="slider-track">
           <SliderPrimitive.Indicator
             className="
               bg-primary select-none
@@ -116,15 +116,14 @@ export function Slider<Value extends number | readonly number[] = number>({
           // and the blocked cursor from the library-wide disabled rule in
           // `styles.css` — which is unlayered, so it outranks `cursor-grab`.
           <SliderPrimitive.Thumb className={`
-              relative block shrink-0 cursor-grab rounded-full border
-              border-ring bg-white ring-ring/50 transition-[color,box-shadow]
-              select-none block-3 inline-3
-              after:absolute after:-inset-2
-              hover:ring-3
-              focus-visible:ring-3 focus-visible:outline-hidden
-              active:ring-3
-              data-dragging:cursor-grabbing
-            `} data-slot="slider-thumb" key={index} />
+            relative block shrink-0 cursor-grab rounded-full border border-ring bg-white
+            ring-ring/50 transition-[color,box-shadow] select-none block-3 inline-3
+            after:absolute after:-inset-2
+            hover:ring-3
+            focus-visible:ring-3 focus-visible:outline-hidden
+            active:ring-3
+            data-dragging:cursor-grabbing
+          `} data-slot="slider-thumb" key={index} />
         ))}
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>

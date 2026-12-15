@@ -11,16 +11,24 @@ const base: Model = { id: 'm', name: 'm', provider: 'p', input: ['text'], reason
 
 describe('thinking levels', () => {
   it('lists seven levels in strength order', () => {
-    expect(THINKING_LEVELS).toEqual(['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'])
+    expect(THINKING_LEVELS).toStrictEqual([
+      'off',
+      'minimal',
+      'low',
+      'medium',
+      'high',
+      'xhigh',
+      'max',
+    ])
   })
 
   it('offers only off for a model without reasoning', () => {
-    expect(supportedThinkingLevels({ ...base, reasoning: false })).toEqual(['off'])
-    expect(supportedThinkingLevels(undefined)).toEqual(['off'])
+    expect(supportedThinkingLevels({ ...base, reasoning: false })).toStrictEqual(['off'])
+    expect(supportedThinkingLevels(undefined)).toStrictEqual(['off'])
   })
 
   it('offers every level for a reasoning model without an explicit list', () => {
-    expect(supportedThinkingLevels(base)).toEqual(THINKING_LEVELS)
+    expect(supportedThinkingLevels(base)).toStrictEqual(THINKING_LEVELS)
   })
 
   it('clamps down to the nearest supported level, and never above off', () => {

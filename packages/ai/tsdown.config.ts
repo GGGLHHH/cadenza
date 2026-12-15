@@ -28,5 +28,6 @@ export default defineConfig({
   },
   // dependencies / peerDependencies are externalised by default; this only
   // covers the optional-peer adapters by pattern so a stray import never bundles an SDK.
+  // oxlint-disable-next-line typescript/no-deprecated -- the replacement (deps.neverBundle) is a change to the build of its own
   external: [/^@tanstack\/ai-/, /^@gedatou\//],
 })

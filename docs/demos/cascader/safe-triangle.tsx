@@ -202,10 +202,12 @@ export default function SafeTriangleDemo(): ReactElement {
         '[data-slot="cascader-popup"][data-open], [data-slot="cascader-submenu-popup"][data-open]',
       )) {
         const labelId = popup.getAttribute('aria-labelledby')
-        const label = labelId === null ? null : document.getElementById(labelId)
+        const label = labelId === null ? null : document.querySelector(`#${labelId}`)
         if (label === null) continue
-        if (chain.length === 0 ? label === trigger : chain[chain.length - 1].contains(label))
+        const last = chain.at(-1)
+        if (last === undefined ? label === trigger : last.contains(label)) {
           chain.push(popup)
+        }
       }
       const rects = chain.map(popup => popup.getBoundingClientRect())
       // The deepest panel the cursor actually sits in: drilling moves
@@ -287,9 +289,7 @@ export default function SafeTriangleDemo(): ReactElement {
         createPortal(
           <svg
             aria-hidden
-            className="
-            pointer-events-none fixed inset-0 z-50 block-full inline-full
-          "
+            className="pointer-events-none fixed inset-0 z-50 block-full inline-full"
           >
             <polygon
               className="fill-primary/10 stroke-primary/50"

@@ -26,6 +26,7 @@ function Probe(): ReactElement {
         streaming: true,
       })
     : 'none'
+  // oxlint-disable-next-line typescript/no-base-to-string -- the fixture renderer returns a string
   return <div data-hit={String(hit)}>{labels.approve}</div>
 }
 

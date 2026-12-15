@@ -42,9 +42,8 @@ export default function ArrayDemo(): ReactElement {
         description: (
           <pre
             className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -68,7 +67,6 @@ export default function ArrayDemo(): ReactElement {
                   {field.state.value.map((_, index) => (
                     // Array fields are addressed by position; the index IS
                     // the identity — using it as the key here is correct
-                    // eslint-disable-next-line react/no-array-index-key
                     <form.Field key={index} name={`emails[${index}].address`}>
                       {subField => {
                         const sub = fieldInvalidState(subField)
@@ -92,7 +90,7 @@ export default function ArrayDemo(): ReactElement {
                                       variant="ghost"
                                       size="icon-xs"
                                       aria-label={`Remove email ${index + 1}`}
-                                      onClick={() => void field.removeValue(index)}
+                                      onClick={() => field.removeValue(index)}
                                     >
                                       <XIcon aria-hidden />
                                     </InputGroupButton>
@@ -114,7 +112,7 @@ export default function ArrayDemo(): ReactElement {
                     variant="outline"
                     size="sm"
                     disabled={field.state.value.length >= 5}
-                    onClick={() => void field.pushValue({ address: '' })}
+                    onClick={() => field.pushValue({ address: '' })}
                   >
                     Add email
                   </Button>

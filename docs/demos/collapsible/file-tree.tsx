@@ -55,11 +55,7 @@ export default function FileTreeDemo(): ReactElement {
 function TreeNode({ node }: { node: Node }): ReactElement {
   if (node.children === undefined) {
     return (
-      <div
-        className="
-        flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground
-      "
-      >
+      <div className="flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground">
         <FileIcon animateOnHover className="shrink-0 block-4 inline-4" />
         {node.name}
       </div>
@@ -71,28 +67,27 @@ function TreeNode({ node }: { node: Node }): ReactElement {
       <AnimateIcon animateOnHover asChild>
         <CollapsibleTrigger
           className="
-          group/trigger flex items-center gap-2 rounded-md px-2 py-1 text-start
-          inline-full
-          hover:bg-accent
-        "
+            group/trigger flex items-center gap-2 rounded-md px-2 py-1 text-start inline-full
+            hover:bg-accent
+          "
         >
           <ChevronRightIcon
             className="
-            shrink-0 text-muted-foreground transition-transform block-4 inline-4
-            group-data-panel-open/trigger:rotate-90
-          "
+              shrink-0 text-muted-foreground transition-transform block-4 inline-4
+              group-data-panel-open/trigger:rotate-90
+            "
           />
           <FolderIcon
             className="
-            shrink-0 block-4 inline-4
-            group-data-panel-open/trigger:hidden
-          "
+              shrink-0 block-4 inline-4
+              group-data-panel-open/trigger:hidden
+            "
           />
           <FolderOpenIcon
             className="
-            hidden shrink-0 block-4 inline-4
-            group-data-panel-open/trigger:block
-          "
+              hidden shrink-0 block-4 inline-4
+              group-data-panel-open/trigger:block
+            "
           />
           {node.name}
         </CollapsibleTrigger>

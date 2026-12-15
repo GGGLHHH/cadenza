@@ -46,15 +46,15 @@ const TRAILING = /[.。!！?？:：;；,，、]+$/
 export function cleanTitle(raw: string, maxLength = 80): string {
   const line =
     raw
-      .replace(/```[a-z]*/gi, ' ')
+      .replaceAll(/```[a-z]*/gi, ' ')
       .split('\n')
       .map(l => l.trim())
       .find(l => l !== '') ?? ''
   const title = line
     .replace(/^title\s*[:：]\s*/i, '')
-    .replace(WRAPPING, '')
+    .replaceAll(WRAPPING, '')
     .replace(TRAILING, '')
-    .replace(/\s+/g, ' ')
+    .replaceAll(/\s+/g, ' ')
     .trim()
   return title.length > maxLength ? `${title.slice(0, maxLength)}…` : title
 }
@@ -69,7 +69,7 @@ function titleAdapter(
   return {
     kind: 'summarize',
     name: adapter.name,
-    model: model,
+    model,
     '~types': { providerOptions: {} },
     summarize: async ({
       text,
@@ -108,8 +108,9 @@ export function createTitleHandler(options: TitleHandlerOptions): GenerationHand
   return {
     POST: async request => {
       const length = Number(request.headers.get('content-length') ?? 0)
-      if (length > (options.maxBodyBytes ?? 1024 * 1024))
+      if (length > (options.maxBodyBytes ?? 1024 * 1024)) {
         return new Response('Payload too large', { status: 413 })
+      }
       let params: Awaited<ReturnType<typeof summarizeParamsFromRequest>>
       try {
         params = await summarizeParamsFromRequest(request)

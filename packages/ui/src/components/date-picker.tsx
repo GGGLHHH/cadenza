@@ -135,10 +135,11 @@ if (process.env.NODE_ENV !== 'production') DatePickerContext.displayName = 'Date
 
 function useDatePickerContext(): DatePickerContextValue {
   const context = use(DatePickerContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: DatePickerContext is missing. DatePicker parts must be placed within <DatePicker>.',
     )
+  }
   return context
 }
 
@@ -259,6 +260,7 @@ export function DatePickerInput({
       // Claimed, not taken: the caller's ref still gets the element. The
       // root's label-press and final-focus wiring need it.
       ref={(node: HTMLInputElement | null) => {
+        // oxlint-disable-next-line react/immutability -- callback ref: it runs at commit, not during render
         field.inputRef.current = node
         if (typeof ref === 'function') return ref(node)
         if (ref !== null && ref !== undefined) ref.current = node
@@ -285,8 +287,9 @@ export function DatePickerInput({
           return
         }
         field.commitDraft(event.nativeEvent)
-        if (field.open)
+        if (field.open) {
           field.setOpen(false, createChangeEventDetails('focus-out', event.nativeEvent))
+        }
       }}
       onChange={event => {
         const raw = event.target.value
@@ -307,8 +310,9 @@ export function DatePickerInput({
       onClick={event => {
         onClick?.(event)
         if (event.defaultPrevented) return
-        if (!field.open && !field.readOnly && !field.disabled)
+        if (!field.open && !field.readOnly && !field.disabled) {
           field.setOpen(true, createChangeEventDetails('input-press', event.nativeEvent))
+        }
       }}
       onKeyDown={event => {
         onKeyDown?.(event)
@@ -329,8 +333,9 @@ export function DatePickerInput({
             else field.setOpen(false, createChangeEventDetails('keyboard', event.nativeEvent))
           }
         }
-        if (event.key === 'ArrowDown' && !field.open && !field.readOnly)
+        if (event.key === 'ArrowDown' && !field.open && !field.readOnly) {
           field.setOpen(true, createChangeEventDetails('list-navigation', event.nativeEvent))
+        }
       }}
     />
   )
@@ -566,9 +571,13 @@ export function DatePickerFooter({ className, ...props }: DatePickerFooterProps)
     setFooterMounted(true)
     return () => setFooterMounted(false)
   }, [setFooterMounted])
-  return <div className={cn(`
-        flex items-center justify-end gap-2 border-bs border-border p-2
-      `, className)} data-slot="date-picker-footer" {...props} />
+  return (
+    <div
+      className={cn(`flex items-center justify-end gap-2 border-bs border-border p-2`, className)}
+      data-slot="date-picker-footer"
+      {...props}
+    />
+  )
 }
 
 /**
@@ -610,8 +619,9 @@ export function DatePickerCancel({ onClick, ...props }: DatePickerCancelProps): 
       // After the spread for the same reason as the clear's onClick.
       onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           field.setOpen(false, createChangeEventDetails('close-press', event.nativeEvent))
+        }
       }}
     />
   )
@@ -862,32 +872,32 @@ export function DatePicker({
   // exception to the provider-value-must-memo rule.)
   const context: DatePickerContextValue = {
     ...state,
-    value: value,
-    preview: preview,
+    value,
+    preview,
     confirmMode: footerMounted,
-    draft: draft,
-    clearable: clearable,
-    format: format,
-    locale: locale,
-    disabledDates: disabledDates,
-    placeholder: placeholder,
-    id: id,
+    draft,
+    clearable,
+    format,
+    locale,
+    disabledDates,
+    placeholder,
+    id,
     'aria-label': ariaLabel,
-    inputRef: inputRef,
-    rootRef: rootRef,
-    portalRef: portalRef,
-    setDraft: setDraft,
-    setValue: setValue,
-    commitDraft: commitDraft,
-    parseText: parseText,
-    setOpen: setOpen,
-    month: month,
-    setMonth: setMonth,
+    inputRef,
+    rootRef,
+    portalRef,
+    setDraft,
+    setValue,
+    commitDraft,
+    parseText,
+    setOpen,
+    month,
+    setMonth,
     stage: setPending,
-    confirm: confirm,
-    setFooterMounted: setFooterMounted,
+    confirm,
+    setFooterMounted,
     markSubmitClose: () => setSubmittedClose(true),
-    resolveReturnFocus: resolveReturnFocus,
+    resolveReturnFocus,
   }
 
   const defaultChildren = (
@@ -904,6 +914,7 @@ export function DatePicker({
   const resolvedChildren = resolveRenderChildren(children, state, defaultChildren)
   const hasComposedPopup = findComposedPart(resolvedChildren, DatePickerPopup) !== undefined
   return (
+    // oxlint-disable-next-line react/jsx-no-constructed-context-values -- most of it changes with every keystroke; memoising would buy nothing
     <DatePickerContext value={context}>
       <div
         className={cn('group/date-picker inline-full', className)}

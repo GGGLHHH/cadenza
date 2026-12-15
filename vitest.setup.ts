@@ -91,9 +91,11 @@ if (typeof window !== 'undefined') {
     configurable: true,
     // Getters, not fields: the polyfill checks the prototype.
     value: class {
+      // oxlint-disable-next-line typescript/class-literal-property-style -- see above
       get intersectionRatio(): number {
         return 0
       }
+      // oxlint-disable-next-line typescript/class-literal-property-style -- see above
       get isIntersecting(): boolean {
         return false
       }

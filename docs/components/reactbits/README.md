@@ -2,8 +2,8 @@
 
 首页的视觉效果来自 [React Bits](https://reactbits.dev)。它跟 shadcn 一样是
 copy-paste 分发，不是 npm 包 —— 所以这里放的是**原样拉下来的源码**，和
-`packages/ui/src/primitives` 同一个待遇：eslint 忽略本目录（见
-`eslint.config.js` 的 ignores），好让上游更新还能干净地 diff。
+`packages/ui/src/primitives` 同一个待遇：oxlint 和 oxfmt 忽略本目录（见
+`oxlint.config.ts`、`oxfmt.config.ts` 的 ignorePatterns），好让上游更新还能干净地 diff。
 
 **别手改这里的文件。** 需要改行为、配色、降级策略，写在 `docs/components/`
 的包装层里（`home-backdrop.tsx` / `home-cursor.tsx` / `home-card.tsx`），

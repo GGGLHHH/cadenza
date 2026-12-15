@@ -61,8 +61,8 @@ describe('cascader', () => {
     await user.keyboard('{Enter}')
 
     expect(onValueChange).toHaveBeenCalledTimes(1)
-    const [value, eventDetails] = onValueChange.mock.calls[0]
-    expect(value).toEqual(['zhejiang', 'hangzhou', 'xihu'])
+    const [value, eventDetails] = onValueChange.mock.calls[0]!
+    expect(value).toStrictEqual(['zhejiang', 'hangzhou', 'xihu'])
     expect(eventDetails.reason).toBe('item-press')
     // The trigger shows the resolved labels, and the popup is gone.
     const trigger = screen.getByRole('button', { name: /浙江/ })
@@ -116,7 +116,7 @@ describe('cascader', () => {
     const inputs = [
       ...container.querySelectorAll<HTMLInputElement>('input[type=hidden][name=region]'),
     ]
-    expect(inputs.map(input => input.value)).toEqual(['zhejiang', 'hangzhou', 'xihu'])
+    expect(inputs.map(input => input.value)).toStrictEqual(['zhejiang', 'hangzhou', 'xihu'])
     rerender(<Cascader items={REGIONS} name="region" value={null} />)
     expect(container.querySelector('input[type=hidden]')).toBeNull()
   })
@@ -134,7 +134,7 @@ describe('cascader', () => {
     )
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Clear selection' }))
-    const [value, eventDetails] = onValueChange.mock.calls[0]
+    const [value, eventDetails] = onValueChange.mock.calls[0]!
     expect(value).toBeNull()
     expect(eventDetails.reason).toBe('clear-press')
     expect(screen.getByRole('button', { name: '选择地区' }).textContent).toContain('选择地区')
@@ -182,7 +182,7 @@ describe('cascader', () => {
     // the mousedown default (Base UI's own clear does the same), so focus never
     // moves and there is no honest `focus-out` behind the phantom one.
     expect(dismissals.some(details => details.reason === 'outside-press')).toBe(true)
-    expect(dismissals.filter(details => !details.isCanceled)).toEqual([])
+    expect(dismissals.filter(details => !details.isCanceled)).toStrictEqual([])
     // Pressing a control's own part is not leaving it: the menu stays up.
     expect(screen.queryByRole('menu')).not.toBeNull()
   })
@@ -272,12 +272,12 @@ describe('cascader', () => {
     const panel = await waitFor(() => {
       const found = document.querySelector('[data-slot="cascader-panel"]')
       expect(found).not.toBeNull()
-      return found as HTMLElement
+      return found!
     })
     // The house loading visual: a frosted LoadingOverlay over the shell, not
     // a spinner row (InfiniteSelect pattern).
     expect(panel.hasAttribute('data-loading')).toBe(true)
-    const overlay = panel.querySelector('[data-slot="loading-overlay"]') as HTMLElement
+    const overlay = panel.querySelector<HTMLElement>('[data-slot="loading-overlay"]')!
     expect(overlay.hasAttribute('data-loading')).toBe(true)
     resolve([{ value: 'x', label: '叶', leaf: true }])
     expect(await screen.findByRole('menuitemradio', { name: '叶' })).not.toBeNull()
@@ -293,7 +293,7 @@ describe('cascader', () => {
         : [{ value: 'a1', label: '甲一', leaf: true }],
     )
     render(<Cascader defaultValue={['a', 'a1']} loadItems={loadItems} />)
-    const trigger = document.querySelector('[data-slot="cascader-trigger"]') as HTMLElement
+    const trigger = document.querySelector<HTMLElement>('[data-slot="cascader-trigger"]')!
     // No interaction at all: the walk fills the cache and the labels swap in.
     await waitFor(() => expect(trigger.textContent).toContain('甲一'))
     expect(trigger.textContent).toContain('甲')
@@ -306,7 +306,7 @@ describe('cascader', () => {
     const loadItems = vi.fn(async () => [{ value: 'x', label: '某', leaf: true }])
     render(<Cascader defaultValue={['ghost', 'deep']} loadItems={loadItems} />)
     await waitFor(() => expect(loadItems).toHaveBeenCalledTimes(1))
-    const trigger = document.querySelector('[data-slot="cascader-trigger"]') as HTMLElement
+    const trigger = document.querySelector<HTMLElement>('[data-slot="cascader-trigger"]')!
     // Level 0 loaded but has no 'ghost': raw fallback, no further requests.
     expect(trigger.textContent).toContain('ghost')
     expect(loadItems).toHaveBeenCalledTimes(1)
@@ -319,7 +319,7 @@ describe('cascader', () => {
         : [{ value: 'a1', label: '甲一', leaf: true }],
     )
     render(<Cascader defaultValue={['a', 'a1']} loadItems={loadItems} />)
-    const trigger = document.querySelector('[data-slot="cascader-trigger"]') as HTMLElement
+    const trigger = document.querySelector<HTMLElement>('[data-slot="cascader-trigger"]')!
     // Nothing is cached yet — the segments print their raw values.
     expect(trigger.textContent).toContain('a1')
     const user = userEvent.setup()
@@ -386,7 +386,7 @@ describe('cascader', () => {
     const list = await waitFor(() => {
       const found = document.querySelector<HTMLElement>('[data-slot="cascader-virtual-list"]')
       expect(found).not.toBeNull()
-      return found as HTMLElement
+      return found!
     })
     // 1000 rows × 32px estimate — the spacer holds the full scroll height.
     // jsdom measures every rect as zero so no window mounts here; the mounted

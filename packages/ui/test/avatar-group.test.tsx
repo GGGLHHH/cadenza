@@ -31,7 +31,7 @@ it('wraps every child in its own rising container, later ones on top', () => {
   const group = document.querySelector<HTMLElement>('[data-slot="avatar-group"]')
   const containers = [...(group?.children ?? [])] as HTMLElement[]
   expect(containers).toHaveLength(3)
-  expect(containers.map(container => container.style.zIndex)).toEqual(['0', '1', '2'])
+  expect(containers.map(container => container.style.zIndex)).toStrictEqual(['0', '1', '2'])
   // The vendored look reaches the avatars through the containers.
   expect(group?.className).toContain('**:data-[slot=avatar]:ring-2')
 })

@@ -15,9 +15,8 @@ export default function KbdDemo(): ReactElement {
         <InputGroupAddon align="inline-end">
           <kbd
             className="
-            rounded-sm border bg-muted px-1.5 font-mono text-[10px]
-            text-muted-foreground
-          "
+              rounded-sm border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground
+            "
           >
             ⌘K
           </kbd>

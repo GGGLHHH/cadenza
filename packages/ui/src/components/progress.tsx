@@ -80,8 +80,7 @@ export function ProgressIndicator({ className, ...props }: ProgressIndicatorProp
         // leaves the indeterminate state alone, so that sweep stays ours.
         `
           bg-primary block-full
-          data-indeterminate:animate-progress-indeterminate
-          data-indeterminate:inline-1/3
+          data-indeterminate:animate-progress-indeterminate data-indeterminate:inline-1/3
         `,
         className,
       )}

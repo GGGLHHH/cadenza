@@ -57,7 +57,9 @@ const projects = [
 
 // Dummy fetch function.
 async function fetchProjects(): Promise<typeof projects> {
-  return new Promise(resolve => setTimeout(resolve, 3000, projects))
+  return new Promise(resolve => {
+    setTimeout(resolve, 3000, projects)
+  })
 }
 
 // shadcn's sidebar-rsc example, made client-side: the menu suspends on a

@@ -242,7 +242,7 @@ export function ToolCallGroup({
   className,
 }: ToolCallGroupProps): ReactElement {
   const [open, setOpen] = useOpen({ open: openProp, defaultOpen, onOpenChange })
-  // eslint-disable-next-line react/no-children-to-array -- position contract (DialogTrigger style): the first child is the trigger
+  // oxlint-disable-next-line react-extra/no-children-to-array -- position contract (DialogTrigger style): the first child is the trigger
   const [trigger, ...body] = Children.toArray(children)
   return (
     <Collapsible

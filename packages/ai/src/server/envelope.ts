@@ -37,8 +37,9 @@ export async function summarizeParamsFromRequest(request: Request): Promise<Summ
     body.threadId === '' ||
     typeof body.runId !== 'string' ||
     body.runId === ''
-  )
+  ) {
     throw new Error('Summarize request body must include threadId and runId.')
+  }
   const input = isRecord(body.forwardedProps) ? body.forwardedProps : {}
   if (typeof input.text !== 'string') throw new TypeError('Summarize input must include text.')
   const style = SUMMARY_STYLES.find(s => s === input.style)

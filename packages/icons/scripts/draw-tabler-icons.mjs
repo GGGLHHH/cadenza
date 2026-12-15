@@ -4,8 +4,7 @@
 // icons take every trigger and prop the others do.
 // Re-run after changing the list:  pnpm --filter @gedatou/cadenza-icons draw:icons
 import { writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 
 import * as tabler from '@tabler/icons-react'
 import { Children } from 'react'
@@ -37,7 +36,7 @@ const DRAWN = {
 }
 const TAGS = new Set(['circle', 'ellipse', 'line', 'path', 'polygon', 'polyline', 'rect'])
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const root = join(import.meta.dirname, '..')
 const lines = [
   "'use client'",
   '',
@@ -55,7 +54,9 @@ const lines = [
 for (const [name, source] of Object.entries(DRAWN)) {
   // A Tabler icon is a forwardRef component; its render gives the <svg> and
   // its shapes without mounting anything.
+  // oxlint-disable-next-line import/namespace -- the names are the DRAWN table above
   const svg = tabler[source].render({}, null)
+  // oxlint-disable-next-line react-extra/no-children-to-array -- reading a static element, not rendering
   const shapes = Children.toArray(svg.props.children)
   const nodes = shapes.map((shape, i) => {
     if (!TAGS.has(shape.type)) throw new Error(`${source}: unsupported <${shape.type}>`)

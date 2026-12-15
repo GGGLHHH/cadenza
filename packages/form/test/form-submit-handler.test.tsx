@@ -42,7 +42,9 @@ it('focusFirstError: false 时不聚焦', async () => {
   fireEvent.submit(screen.getByTestId('form'))
   await waitFor(() => expect(handleSubmit).toHaveBeenCalledOnce())
   // 给 rAF 一个机会跑完，确认没有聚焦发生
-  await new Promise(resolve => requestAnimationFrame(() => resolve(undefined)))
+  await new Promise(resolve => {
+    requestAnimationFrame(resolve)
+  })
   expect(document.activeElement).not.toBe(screen.getByTestId('bad'))
 })
 
@@ -103,9 +105,9 @@ function ArrayProbe(): ReactElement {
     validators: {
       onChange: ({ value }) => {
         const fields: Record<string, { message: string }> = {}
-        value.items.forEach((item, index) => {
+        for (const [index, item] of value.items.entries()) {
           if (item === '') fields[`items[${index}]`] = { message: '必填' }
-        })
+        }
         return Object.keys(fields).length > 0 ? { fields } : undefined
       },
     },
@@ -119,7 +121,7 @@ function ArrayProbe(): ReactElement {
           <>
             {field.state.value.map((_, index) => (
               // 数组字段按位置寻址,index 就是身份
-              // eslint-disable-next-line react/no-array-index-key
+              // oxlint-disable-next-line react/no-array-index-key
               <form.Field key={index} name={`items[${index}]`}>
                 {subField => (
                   <span data-testid={`error-${index}`}>
@@ -130,7 +132,7 @@ function ArrayProbe(): ReactElement {
                 )}
               </form.Field>
             ))}
-            <button type="button" onClick={() => void field.pushValue('', { dontValidate: true })}>
+            <button type="button" onClick={() => field.pushValue('', { dontValidate: true })}>
               添加
             </button>
           </>

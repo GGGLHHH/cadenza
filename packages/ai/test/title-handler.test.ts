@@ -21,7 +21,7 @@ function fakeAdapter(reply: string, seen: Seen): unknown {
     async *chatStream(options: {
       modelOptions?: unknown
       systemPrompts?: unknown
-      messages: Array<{ role: string; content: unknown }>
+      messages: { role: string; content: unknown }[]
       threadId?: string
       runId?: string
     }): AsyncGenerator<StreamChunk> {
@@ -59,14 +59,14 @@ function preset(reply: string, seen: Seen): ProviderPreset {
 
 function post(
   h: { POST: (r: Request) => Promise<Response> },
-  body: unknown,
+  payload: unknown,
   headers: Record<string, string> = {},
 ): Promise<Response> {
   return h.POST(
     new Request('http://x/api/ai/title', {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...headers },
-      body: JSON.stringify(body),
+      body: JSON.stringify(payload),
     }),
   )
 }
@@ -106,7 +106,7 @@ describe('createTitleHandler', () => {
     const sse = await res.text()
     expect(sse).toContain('Rehearsal plan')
     expect(sse).not.toContain('Rehearsal plan.')
-    expect(seen.modelOptions).toEqual({ effort: 'off' })
+    expect(seen.modelOptions).toStrictEqual({ effort: 'off' })
     expect(JSON.stringify(seen.system)).toContain('at most 6 words')
     expect(seen.user).toBe('user: hi\nassistant: hello')
   })
@@ -116,7 +116,7 @@ describe('createTitleHandler', () => {
     // No forwardedProps and no defaultModel: never fall back to a provider the user did not pick (that would prompt for its key).
     const unnamed = await post(h, body({ text: 'x' }), { 'x-byok-fake': 'sk' })
     expect(unnamed.status).toBe(400)
-    expect(await unnamed.json()).toEqual({ error: { type: 'unknown_model' } })
+    expect(await unnamed.json()).toStrictEqual({ error: { type: 'unknown_model' } })
     expect((await post(h, body({ text: 'x' }, { provider: 'fake', model: 'm1' }))).status).toBe(401)
     expect(
       (await post(h, body({}, { provider: 'fake', model: 'm1' }), { 'x-byok-fake': 'sk' })).status,

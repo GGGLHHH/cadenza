@@ -239,7 +239,7 @@ describe('select', () => {
     // the mousedown default (Base UI's own clear does the same), so focus never
     // moves and there is no honest `focus-out` behind the phantom one.
     expect(dismissals.some(details => details.reason === 'outside-press')).toBe(true)
-    expect(dismissals.filter(details => !details.isCanceled)).toEqual([])
+    expect(dismissals.filter(details => !details.isCanceled)).toStrictEqual([])
     // Pressing a control's own part is not leaving it: the list stays up.
     expect(screen.queryByRole('option', { name: '苹果' })).not.toBeNull()
   })
@@ -325,7 +325,7 @@ describe('select', () => {
     await screen.findByRole('option', { name: '长笛' })
     expect(screen.getByRole('option', { name: '圆号' })).not.toBeNull()
     // One implicit group only — no headings, and the dev warning points at composition.
-    expect(document.querySelectorAll('[data-slot="select-group"]').length).toBe(1)
+    expect(document.querySelectorAll('[data-slot="select-group"]')).toHaveLength(1)
     expect(screen.queryByText('木管')).toBeNull()
     expect(error).toHaveBeenCalledWith(expect.stringContaining('composition'))
     error.mockRestore()
@@ -371,7 +371,7 @@ describe('select', () => {
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: '苹果' })
     const groups = document.querySelectorAll('[data-slot="select-group"]')
-    expect(groups.length).toBe(1)
+    expect(groups).toHaveLength(1)
     // The options landed inside it.
     expect(groups[0]?.querySelectorAll('[role="option"]').length).toBe(2)
   })
@@ -381,7 +381,7 @@ describe('select', () => {
     const user = userEvent.setup()
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: '苹果' })
-    expect(document.querySelectorAll('[data-slot="select-group"]').length).toBe(1)
+    expect(document.querySelectorAll('[data-slot="select-group"]')).toHaveLength(1)
   })
 
   it('selectEmpty: an :only-child slot — present among options it stays CSS-hidden', async () => {

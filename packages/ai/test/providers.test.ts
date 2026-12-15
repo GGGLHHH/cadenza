@@ -40,18 +40,18 @@ describe('provider presets', () => {
     expect(p.models).toBe(data.models)
     expect(p.byok?.id).toBe(data.byok?.id)
     expect(p.keyRequired).toBe(true)
-    const adapter = p.create(p.models[0].id, 'sk-test')
+    const adapter = p.create(p.models[0]!.id, 'sk-test')
     expect(adapter.kind).toBe('text')
-    expect(adapter.model).toBe(p.models[0].id)
+    expect(adapter.model).toBe(p.models[0]!.id)
   })
 
   it('vertex reuses the gemini thinking map; a null key means project + location env (ADC)', () => {
     expect(vertex.keyRequired).toBe(false)
     expect(vertex.thinking).toBe(geminiThinking)
-    expect(vertex.create(vertex.models[0].id, 'AIza-test').model).toBe(vertex.models[0].id)
+    expect(vertex.create(vertex.models[0]!.id, 'AIza-test').model).toBe(vertex.models[0]!.id)
     vi.stubEnv('GOOGLE_CLOUD_PROJECT', 'proj')
     vi.stubEnv('GOOGLE_CLOUD_LOCATION', 'us-central1')
-    expect(vertex.create(vertex.models[0].id, null).model).toBe(vertex.models[0].id)
+    expect(vertex.create(vertex.models[0]!.id, null).model).toBe(vertex.models[0]!.id)
     vi.unstubAllEnvs()
   })
 
@@ -93,14 +93,14 @@ describe('provider presets', () => {
       models: [],
       thinking: () => ({ custom: 1 }),
     })
-    expect(custom.thinking('high', preset.models[0])).toEqual({ custom: 1 })
+    expect(custom.thinking('high', preset.models[0]!)).toStrictEqual({ custom: 1 })
     expect(() =>
       openaiCompatiblePreset({ id: 'Bad Id', label: 'X', baseURL: 'http://x', models: [] }),
-    ).toThrow()
+    ).toThrow('Bad Id')
   })
 
   it('byteplus is a placeholder: catalogue slug only, create() throws', () => {
-    expect(byteplus.models).toEqual([])
+    expect(byteplus.models).toStrictEqual([])
     expect(byteplus.byok).toMatchObject({
       id: 'byteplus',
       env: ['ARK_API_KEY', 'BYTEPLUS_API_KEY'],

@@ -5,7 +5,7 @@ import { localizedHref } from './i18n'
 /** What the index stores next to each vector; the search tool hands it back verbatim. */
 // A type alias on purpose: `Index<T>` constrains T to `Record<string, unknown>`, which only a
 // type literal satisfies through its implicit index signature — an interface does not.
-// eslint-disable-next-line ts/consistent-type-definitions
+// oxlint-disable-next-line typescript/consistent-type-definitions
 export type ChunkMetadata = {
   slug: string
   title: string
@@ -66,8 +66,9 @@ export function chunkComponentPage(source: string, slug: string, locale: Locale)
     })
   }
 
-  for (const part of splitLong([description, '', ...intro.lines].join('\n'), budget('')))
+  for (const part of splitLong([description, '', ...intro.lines].join('\n'), budget(''))) {
     push('', undefined, part)
+  }
 
   for (const section of sections) {
     const anchor = headingId(section.heading)
@@ -77,12 +78,14 @@ export function chunkComponentPage(source: string, slug: string, locale: Locale)
       continue
     }
     const [lead, ...subs] = splitSections(section.lines, '### ')
-    for (const part of splitLong(lead.lines.join('\n'), budget(section.heading)))
+    for (const part of splitLong(lead.lines.join('\n'), budget(section.heading))) {
       push(section.heading, anchor, part)
+    }
     for (const sub of subs) {
       const heading = `${section.heading} › ${sub.heading}`
-      for (const part of splitLong(sub.lines.join('\n'), budget(heading)))
+      for (const part of splitLong(sub.lines.join('\n'), budget(heading))) {
         push(heading, headingId(sub.heading), part)
+      }
     }
   }
 
@@ -117,22 +120,24 @@ function stripJsx(lines: string[]): string[] {
 
 /** Cut at headings of one level (`## ` or `### `), fence-aware; index 0 is whatever precedes the first heading. */
 function splitSections(lines: string[], marker: string): [Section, ...Section[]] {
-  const sections: [Section, ...Section[]] = [{ heading: '', lines: [] }]
+  let current: Section = { heading: '', lines: [] }
+  const sections: [Section, ...Section[]] = [current]
   let fenced = false
   for (const line of lines) {
     if (/^\s*```/.test(line)) fenced = !fenced
     if (!fenced && line.startsWith(marker)) {
-      sections.push({ heading: line.slice(marker.length).trim(), lines: [] })
+      current = { heading: line.slice(marker.length).trim(), lines: [] }
+      sections.push(current)
       continue
     }
-    sections[sections.length - 1].lines.push(line)
+    current.lines.push(line)
   }
   return sections
 }
 
 /** Paragraph-wise packing under `limit`; a single oversized paragraph is sliced hard. */
 function splitLong(text: string, limit: number): string[] {
-  const trimmed = text.replace(/\n{3,}/g, '\n\n').trim()
+  const trimmed = text.replaceAll(/\n{3,}/g, '\n\n').trim()
   if (trimmed.length <= limit) return trimmed === '' ? [] : [trimmed]
   const parts: string[] = []
   let current = ''
@@ -260,7 +265,7 @@ export function chunkSourceFile(
     block = []
     blockStart = endLine + 1
   }
-  lines.forEach((line, i) => {
+  for (const [i, line] of lines.entries()) {
     const lineNo = i + 1
     if (line.trim() === '') {
       if (block.length > 0) takeBlock(lineNo - 1)
@@ -269,11 +274,11 @@ export function chunkSourceFile(
         buffer.push('')
         length += 1
       }
-      return
+      continue
     }
     if (block.length === 0) blockStart = lineNo
     block.push(line)
-  })
+  }
   if (block.length > 0) takeBlock(lines.length)
   flush(lines.length)
   return chunks

@@ -61,9 +61,9 @@ export function BreadcrumbSeparator({
 export function BreadcrumbEllipsis({ className, ...props }: BreadcrumbEllipsisProps): ReactElement {
   return (
     <span aria-hidden="true" className={cn(`
-        flex items-center justify-center block-5 inline-5
-        [&>svg]:block-4 [&>svg]:inline-4
-      `, className)} data-slot="breadcrumb-ellipsis" role="presentation" {...props}>
+      flex items-center justify-center block-5 inline-5
+      [&>svg]:block-4 [&>svg]:inline-4
+    `, className)} data-slot="breadcrumb-ellipsis" role="presentation" {...props}>
       <EllipsisIcon />
       <span className="sr-only">More</span>
     </span>

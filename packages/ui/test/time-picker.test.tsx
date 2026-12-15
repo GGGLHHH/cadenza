@@ -63,8 +63,8 @@ describe('time-picker', () => {
     await user.clear(getInput())
     await user.type(getInput(), '14:45')
     const [value, details] = onValueChange.mock.lastCall as [Date, { reason: string }]
-    expect([value.getFullYear(), value.getMonth(), value.getDate()]).toEqual([2026, 7, 16])
-    expect([value.getHours(), value.getMinutes(), value.getSeconds()]).toEqual([14, 45, 0])
+    expect([value.getFullYear(), value.getMonth(), value.getDate()]).toStrictEqual([2026, 7, 16])
+    expect([value.getHours(), value.getMinutes(), value.getSeconds()]).toStrictEqual([14, 45, 0])
     expect(details.reason).toBe('input-change')
   })
 
@@ -76,8 +76,8 @@ describe('time-picker', () => {
     const user = userEvent.setup()
     await user.type(getInput(), '08:15')
     const [value] = onValueChange.mock.lastCall as [Date]
-    expect([value.getMonth(), value.getDate()]).toEqual([9, 5])
-    expect([value.getHours(), value.getMinutes(), value.getSeconds()]).toEqual([8, 15, 0])
+    expect([value.getMonth(), value.getDate()]).toStrictEqual([9, 5])
+    expect([value.getHours(), value.getMinutes(), value.getSeconds()]).toStrictEqual([8, 15, 0])
   })
 
   it('reverts unparseable text to the last committed value when the field is left', async () => {
@@ -120,7 +120,7 @@ describe('time-picker', () => {
     expect(queryColumns()).not.toBeNull()
     await pick('Minutes', '05')
     const [value, details] = onValueChange.mock.lastCall as [Date, { reason: string }]
-    expect([value.getDate(), value.getHours(), value.getMinutes()]).toEqual([16, 14, 5])
+    expect([value.getDate(), value.getHours(), value.getMinutes()]).toStrictEqual([16, 14, 5])
     expect(details.reason).toBe('item-press')
     // Not even the minutes close it — picking order is the user's.
     expect(queryColumns()).not.toBeNull()
@@ -165,7 +165,7 @@ describe('time-picker', () => {
 
   it('serializes as HH:mm through an always-present hidden input, HH:mm:ss when seconds show', () => {
     const { rerender } = render(<TimePicker aria-label="时间" name="at" value={null} />)
-    const hidden = document.querySelector('input[name="at"]') as HTMLInputElement
+    const hidden = document.querySelector<HTMLInputElement>('input[name="at"]')!
     expect(hidden.value).toBe('')
     rerender(<TimePicker aria-label="时间" name="at" value={AUG_16_0930} />)
     expect(hidden.value).toBe('09:30')
@@ -219,12 +219,12 @@ describe('time-picker', () => {
     await user.clear(getInput())
     await user.type(getInput(), '09:45')
     const [value] = onValueChange.mock.lastCall as [Date]
-    expect([value.getHours(), value.getMinutes()]).toEqual([9, 45])
+    expect([value.getHours(), value.getMinutes()]).toStrictEqual([9, 45])
   })
 
   it('mirrors disabled and readOnly onto the root as data attributes and onto the input', () => {
     const { rerender } = render(<TimePicker aria-label="时间" disabled />)
-    const root = document.querySelector('[data-slot="time-picker"]') as HTMLElement
+    const root = document.querySelector<HTMLElement>('[data-slot="time-picker"]')!
     expect(root.getAttribute('data-disabled')).toBe('')
     expect(getInput().disabled).toBe(true)
     rerender(<TimePicker aria-label="时间" readOnly />)
@@ -267,9 +267,12 @@ describe('time-picker', () => {
     await user.type(getInput(), '1415')
     const [value] = onValueChange.mock.lastCall as [Date]
     // The custom parser's date (2000-01-01) is not taken: only its time is.
-    expect([value.getFullYear(), value.getDate(), value.getHours(), value.getMinutes()]).toEqual([
-      2026, 16, 14, 15,
-    ])
+    expect([
+      value.getFullYear(),
+      value.getDate(),
+      value.getHours(),
+      value.getMinutes(),
+    ]).toStrictEqual([2026, 16, 14, 15])
     await user.keyboard('{Escape}')
     await user.tab()
     expect(getInput().value).toBe('14:15')
@@ -336,7 +339,7 @@ describe('time-picker', () => {
       const user = userEvent.setup()
       await user.click(screen.getByRole('button', { name: '确定' }))
       const [value, details] = onValueChange.mock.lastCall as [Date, { reason: string }]
-      expect([value.getDate(), value.getHours(), value.getMinutes()]).toEqual([16, 14, 45])
+      expect([value.getDate(), value.getHours(), value.getMinutes()]).toStrictEqual([16, 14, 45])
       expect(details.reason).toBe('close-press')
       await waitFor(() => expect(queryColumns()).toBeNull())
     })

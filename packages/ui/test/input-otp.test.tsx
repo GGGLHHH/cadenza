@@ -60,5 +60,5 @@ it('fills slots by index across groups and reports the whole string', async () =
   expect(onChange).toHaveBeenLastCalledWith('2468')
   expect(onComplete).toHaveBeenCalledWith('2468')
   const slots = document.querySelectorAll('[data-slot="input-otp-slot"]')
-  expect([...slots].map(slot => slot.textContent)).toEqual(['2', '4', '6', '8'])
+  expect([...slots].map(slot => slot.textContent)).toStrictEqual(['2', '4', '6', '8'])
 })

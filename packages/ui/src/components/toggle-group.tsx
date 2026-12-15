@@ -98,11 +98,11 @@ export function ToggleGroup<Value extends string = string>({
 
   return (
     <ToggleGroupPrimitiveRoot className={cn(`
-          group/toggle-group flex flex-row items-center
-          gap-[--spacing(var(--gap))] rounded-lg inline-fit
-          data-[size=sm]:rounded-[min(var(--radius-md),10px)]
-          data-vertical:flex-col data-vertical:items-stretch
-        `, className)} data-size={size} data-slot="toggle-group" data-spacing={spacing} data-variant={variant} orientation={orientation} style={mergedStyle} {...props}>
+      group/toggle-group flex flex-row items-center gap-[--spacing(var(--gap))] rounded-lg
+      inline-fit
+      data-[size=sm]:rounded-[min(var(--radius-md),10px)]
+      data-vertical:flex-col data-vertical:items-stretch
+    `, className)} data-size={size} data-slot="toggle-group" data-spacing={spacing} data-variant={variant} orientation={orientation} style={mergedStyle} {...props}>
       <ToggleGroupContext value={contextValue}>{children}</ToggleGroupContext>
     </ToggleGroupPrimitiveRoot>
   )
@@ -137,8 +137,7 @@ export function ToggleGroupItem<Value extends string = string>({
       className={cn(
         `
           shrink-0
-          group-data-[spacing=0]/toggle-group:rounded-none
-          group-data-[spacing=0]/toggle-group:px-2
+          group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2
           focus:z-10
           focus-visible:z-10
           group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pe-1.5

@@ -49,8 +49,8 @@ describe('composer', () => {
     expect(onValueCommitted).not.toHaveBeenCalled()
     await userEvent.keyboard('{Enter}')
     expect(onValueCommitted).toHaveBeenCalledTimes(1)
-    expect(onValueCommitted.mock.calls[0][0]).toBe('hello\n')
-    expect(onValueCommitted.mock.calls[0][1].reason).toBe('keyboard')
+    expect(onValueCommitted.mock.calls[0]![0]).toBe('hello\n')
+    expect(onValueCommitted.mock.calls[0]![1].reason).toBe('keyboard')
   })
 
   it('renders a stop control while streaming and calls onStop; Escape stops too', async () => {
@@ -82,12 +82,12 @@ describe('composer', () => {
         dataTransfer: { files: [file], types: ['Files'] },
       }),
     )
-    expect(onFiles.mock.calls[0][1].reason).toBe('drag')
+    expect(onFiles.mock.calls[0]![1].reason).toBe('drag')
     // user-event pastes into the active element; a paste lands on the textarea only once it has focus.
     textarea.focus()
     await userEvent.paste({ files: [file], getData: () => '' } as never)
     expect(onFiles).toHaveBeenCalledTimes(2)
-    expect(onFiles.mock.calls[1][1].reason).toBe('input-paste')
+    expect(onFiles.mock.calls[1]![1].reason).toBe('input-paste')
   })
 
   it('disables submit on empty input', () => {

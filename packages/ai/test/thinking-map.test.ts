@@ -18,14 +18,16 @@ import {
   vercelGatewayThinking,
 } from '../src/server/thinking'
 
-const m = (id: string, provider: string, extra: Partial<Model> = {}): Model => ({
-  id,
-  name: id,
-  provider,
-  input: ['text'],
-  reasoning: true,
-  ...extra,
-})
+function m(id: string, provider: string, extra: Partial<Model> = {}): Model {
+  return {
+    id,
+    name: id,
+    provider,
+    input: ['text'],
+    reasoning: true,
+    ...extra,
+  }
+}
 function table(
   fn: (level: ThinkingLevel, model: Model) => unknown,
   model: Model,
@@ -38,27 +40,27 @@ describe('thinking → modelOptions', () => {
     const flash = m('deepseek-v4-flash', 'deepseek', {
       thinkingLevels: ['off', 'low', 'high', 'max'],
     })
-    expect(deepseekThinking('off', flash)).toEqual({ thinking: { type: 'disabled' } })
-    expect(deepseekThinking('medium', flash)).toEqual({
+    expect(deepseekThinking('off', flash)).toStrictEqual({ thinking: { type: 'disabled' } })
+    expect(deepseekThinking('medium', flash)).toStrictEqual({
       thinking: { type: 'enabled' },
       reasoning_effort: 'low',
     })
-    expect(deepseekThinking('xhigh', flash)).toEqual({
+    expect(deepseekThinking('xhigh', flash)).toStrictEqual({
       thinking: { type: 'enabled' },
       reasoning_effort: 'high',
     })
-    expect(deepseekThinking('max', flash)).toEqual({
+    expect(deepseekThinking('max', flash)).toStrictEqual({
       thinking: { type: 'enabled' },
       reasoning_effort: 'max',
     })
-    expect(deepseekThinking('high', m('x', 'deepseek', { reasoning: false }))).toEqual({})
+    expect(deepseekThinking('high', m('x', 'deepseek', { reasoning: false }))).toStrictEqual({})
   })
 
   it('deepseek on the responses endpoint: one reasoning.effort, the seven levels verbatim, off is none', () => {
     const flash = m('deepseek-v4-flash', 'deepseek', {
       thinkingLevels: ['off', 'low', 'high', 'max'],
     })
-    expect(table(deepseekResponsesThinking, flash)).toEqual({
+    expect(table(deepseekResponsesThinking, flash)).toStrictEqual({
       off: { reasoning: { effort: 'none' } },
       minimal: { reasoning: { effort: 'minimal' } },
       low: { reasoning: { effort: 'low' } },
@@ -67,7 +69,9 @@ describe('thinking → modelOptions', () => {
       xhigh: { reasoning: { effort: 'xhigh' } },
       max: { reasoning: { effort: 'max' } },
     })
-    expect(deepseekResponsesThinking('high', m('x', 'deepseek', { reasoning: false }))).toEqual({})
+    expect(
+      deepseekResponsesThinking('high', m('x', 'deepseek', { reasoning: false })),
+    ).toStrictEqual({})
   })
 
   it('openai', () => {
@@ -116,7 +120,7 @@ describe('thinking → modelOptions', () => {
         },
       }
     `)
-    expect(openaiThinking('high', m('gpt-4.1', 'openai', { reasoning: false }))).toEqual({})
+    expect(openaiThinking('high', m('gpt-4.1', 'openai', { reasoning: false }))).toStrictEqual({})
   })
   it('anthropic budget generation', () => {
     expect(table(anthropicThinking, m('claude-sonnet-4-5', 'anthropic'))).toMatchInlineSnapshot(`
@@ -164,7 +168,7 @@ describe('thinking → modelOptions', () => {
         },
       }
     `)
-    expect(anthropicThinking('high', m('claude-opus-5', 'anthropic'))).toEqual({
+    expect(anthropicThinking('high', m('claude-opus-5', 'anthropic'))).toStrictEqual({
       thinking: { type: 'enabled', budget_tokens: 32000 },
     })
   })
@@ -284,7 +288,7 @@ describe('thinking → modelOptions', () => {
         },
       }
     `)
-    expect(anthropicThinking('off', m('claude-sonnet-5', 'anthropic'))).toEqual({
+    expect(anthropicThinking('off', m('claude-sonnet-5', 'anthropic'))).toStrictEqual({
       thinking: { type: 'disabled' },
     })
   })
@@ -296,7 +300,7 @@ describe('thinking → modelOptions', () => {
           thinkingLevels: ['low', 'medium', 'high', 'xhigh', 'max'],
         }),
       ),
-    ).toEqual({
+    ).toStrictEqual({
       thinking: { type: 'adaptive', display: 'summarized' },
       output_config: { effort: 'low' },
     })
@@ -390,10 +394,12 @@ describe('thinking → modelOptions', () => {
     `)
   })
   it('openrouter passes the effort through and disables with enabled:false', () => {
-    expect(openrouterThinking('xhigh', m('anthropic/claude-sonnet-5', 'openrouter'))).toEqual({
-      reasoning: { effort: 'xhigh' },
-    })
-    expect(openrouterThinking('off', m('anthropic/claude-sonnet-5', 'openrouter'))).toEqual({
+    expect(openrouterThinking('xhigh', m('anthropic/claude-sonnet-5', 'openrouter'))).toStrictEqual(
+      {
+        reasoning: { effort: 'xhigh' },
+      },
+    )
+    expect(openrouterThinking('off', m('anthropic/claude-sonnet-5', 'openrouter'))).toStrictEqual({
       reasoning: { enabled: false },
     })
   })
@@ -438,8 +444,10 @@ describe('thinking → modelOptions', () => {
         },
       }
     `)
-    expect(grokThinking('high', m('grok-build-0.1', 'grok', { reasoning: false }))).toEqual({})
-    expect(grokThinking('off', m('grok-build-0.1', 'grok', { reasoning: false }))).toEqual({})
+    expect(grokThinking('high', m('grok-build-0.1', 'grok', { reasoning: false }))).toStrictEqual(
+      {},
+    )
+    expect(grokThinking('off', m('grok-build-0.1', 'grok', { reasoning: false }))).toStrictEqual({})
   })
   // 附录 A：groq `{ reasoning_effort, reasoning_format:'parsed' }`；off → `{ reasoning_effort:'none' }`；
   // 不发 include_reasoning（与 reasoning_format 互斥）；只对 reasoning:true 的模型发
@@ -477,10 +485,10 @@ describe('thinking → modelOptions', () => {
     `)
     expect(
       groqThinking('high', m('llama-3.3-70b-versatile', 'groq', { reasoning: false })),
-    ).toEqual({})
-    expect(groqThinking('off', m('llama-3.3-70b-versatile', 'groq', { reasoning: false }))).toEqual(
-      {},
-    )
+    ).toStrictEqual({})
+    expect(
+      groqThinking('off', m('llama-3.3-70b-versatile', 'groq', { reasoning: false })),
+    ).toStrictEqual({})
   })
   // 附录 A：vercel-gateway `{ reasoning: { effort }, include_reasoning: true }`，三档折叠；off → {}
   it('vercel-gateway folds to three efforts and asks for include_reasoning', () => {
@@ -634,11 +642,11 @@ describe('thinking → modelOptions', () => {
     `)
     expect(
       openaiCompatibleThinking('high', m('deepseek-chat', 'deepseek', { reasoning: false })),
-    ).toEqual({})
+    ).toStrictEqual({})
   })
   // 附录 A：mistral / bedrock（Converse）没有推理参数 → 永远 {}
   it('mistral and bedrock send nothing at any level', () => {
-    expect(table(noThinking, m('magistral-medium-latest', 'mistral'))).toEqual({
+    expect(table(noThinking, m('magistral-medium-latest', 'mistral'))).toStrictEqual({
       off: {},
       minimal: {},
       low: {},

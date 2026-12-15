@@ -4,8 +4,9 @@ import { describe, expect, it } from 'vitest'
 
 import { nextMessageKeys, useMessageKeys } from '../src/runtime/message-keys'
 
-const m = (id: string, role: 'user' | 'assistant' = 'assistant'): UIMessage =>
-  ({ id, role, parts: [] }) as UIMessage
+function m(id: string, role: 'user' | 'assistant' = 'assistant'): UIMessage {
+  return { id, role, parts: [] } as UIMessage
+}
 
 describe('message keys', () => {
   it('keeps the key of a message TanStack renames in place', () => {

@@ -28,18 +28,16 @@ export function VersionSwitcher({
               <SidebarMenuButton
                 size="lg"
                 className="
-                  data-popup-open:bg-sidebar-accent
-                  data-popup-open:text-sidebar-accent-foreground
+                  data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground
                 "
               />
             }
           >
             <div
               className="
-              flex aspect-square items-center justify-center rounded-lg
-              bg-sidebar-primary text-sidebar-primary-foreground block-8
-              inline-8
-            "
+                flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                text-sidebar-primary-foreground block-8 inline-8
+              "
             >
               <GalleryVerticalEndIcon animateOnHover className="block-4 inline-4" />
             </div>

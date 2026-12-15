@@ -74,11 +74,12 @@ export function useServerCoverage(byok: ByokClient, url = '/api/ai/catalog'): Se
         setState({ coverage: json.coverage, providers: json.providers, error: undefined })
       })
       .catch((error: unknown) => {
-        if (!cancelled)
+        if (!cancelled) {
           setState(s => ({
             ...s,
             error: error instanceof Error ? error : new Error(String(error)),
           }))
+        }
       })
     return () => {
       cancelled = true

@@ -120,7 +120,7 @@ describe('message helpers', () => {
         output: [{ url: 'https://c' }],
       },
     ])
-    expect(sourcesOf(m).map(s => s.url)).toEqual(['https://a', 'https://b'])
+    expect(sourcesOf(m).map(s => s.url)).toStrictEqual(['https://a', 'https://b'])
   })
 
   it('toolInput reads the complete input, the partial JSON while streaming, and drops nulls', () => {
@@ -132,14 +132,16 @@ describe('message helpers', () => {
       state: 'input-streaming',
       ...fields,
     })
-    expect(toolInput(call({ input: { city: 'Paris', unit: null } }))).toEqual({ city: 'Paris' })
-    expect(toolInput(call({ arguments: '{"city":"Par' }))).toEqual({ city: 'Par' })
-    expect(toolInput(call({}))).toEqual({})
-    expect(toolInput(call({ arguments: '"not an object"' }))).toEqual({})
+    expect(toolInput(call({ input: { city: 'Paris', unit: null } }))).toStrictEqual({
+      city: 'Paris',
+    })
+    expect(toolInput(call({ arguments: '{"city":"Par' }))).toStrictEqual({ city: 'Par' })
+    expect(toolInput(call({}))).toStrictEqual({})
+    expect(toolInput(call({ arguments: '"not an object"' }))).toStrictEqual({})
     // typed for the caller's schema; a default in the destructuring now applies to the dropped null
     const { city, unit = 'C' } = toolInput<{ city: string; unit: string }>(
       call({ input: { city: 'Oslo', unit: null } }),
     )
-    expect([city, unit]).toEqual(['Oslo', 'C'])
+    expect([city, unit]).toStrictEqual(['Oslo', 'C'])
   })
 })

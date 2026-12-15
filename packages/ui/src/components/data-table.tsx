@@ -251,15 +251,17 @@ interface DataTableStateContextValue {
 }
 
 const DataTableStateContext = createContext<DataTableStateContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   DataTableStateContext.displayName = 'DataTableStateContext'
+}
 
 function useDataTableState(): DataTableStateContextValue {
   const ctx = use(DataTableStateContext)
-  if (ctx === null)
+  if (ctx === null) {
     throw new Error(
       'cadenza-ui: DataTableStateContext is missing. DataTable parts must be placed within <DataTable>.',
     )
+  }
   return ctx
 }
 
@@ -360,8 +362,13 @@ function defaultGetRowId(item: unknown): string {
 }
 
 function columnSizeStyle<T>(column: DataTableColumn<T>): CSSProperties | undefined {
-  if (column.width === undefined && column.minWidth === undefined && column.maxWidth === undefined)
+  if (
+    column.width === undefined &&
+    column.minWidth === undefined &&
+    column.maxWidth === undefined
+  ) {
     return undefined
+  }
   // `width` alone is only a suggestion to table auto layout — the table would
   // squeeze sized columns to fit its container instead of overflowing into a
   // horizontal scroll. Pin min/max to it (unless given) so a sized column is a
@@ -467,6 +474,7 @@ function LoadMoreRow({
   const ref = useRef<HTMLTableRowElement>(null)
   // Read at fire time so a re-render never has to re-arm the observer.
   const latestRef = useRef({ onLoadMore, isFetchingNextPage })
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   latestRef.current = { onLoadMore, isFetchingNextPage }
 
   useEffect(() => {
@@ -475,8 +483,9 @@ function LoadMoreRow({
     if (!node || !viewport) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting && !latestRef.current.isFetchingNextPage)
+        if (entry?.isIntersecting && !latestRef.current.isFetchingNextPage) {
           latestRef.current.onLoadMore?.()
+        }
       },
       { root: viewport, rootMargin: `0px 0px ${scrollOffset * 100}% 0px` },
     )
@@ -505,6 +514,11 @@ function LoadMoreRow({
       </td>
     </tr>
   )
+}
+
+function normalizeIds(value: string | string[] | null | undefined): string[] {
+  if (value === undefined || value === null) return []
+  return Array.isArray(value) ? value : [value]
 }
 
 export function DataTable<T>(props: DataTableProps<T>): ReactElement {
@@ -610,11 +624,6 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     props.defaultValue !== undefined ||
     props.onValueChange !== undefined
 
-  const normalizeIds = (value: string | string[] | null | undefined): string[] => {
-    if (value === undefined || value === null) return []
-    return Array.isArray(value) ? value : [value]
-  }
-
   const [selectedIds, setSelectedIds] = useControllableState<string[]>({
     value: props.value !== undefined ? normalizeIds(props.value) : undefined,
     defaultValue: props.defaultValue !== undefined ? normalizeIds(props.defaultValue) : undefined,
@@ -673,7 +682,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     }
     if (eventDetails.isCanceled) return
 
-    for (const id of [...cache.keys()]) {
+    for (const id of cache.keys()) {
       if (!ids.includes(id)) cache.delete(id)
     }
     // Controlled mode makes this a no-op (the hook only mirrors props there).
@@ -701,11 +710,12 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // must run unconditionally (rules of hooks); count 0 keeps it inert when
   // virtualization is off.
   const scrollRef = useRef<HTMLDivElement | null>(null)
+  // oxlint-disable-next-line react/incompatible-library -- not compiled by React Compiler, and the result is not memoised
   const virtualizer = useVirtualizer({
     count: virtualized ? displayRows.length : 0,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => rowHeight,
-    getItemKey: index => displayRows[index].id,
+    getItemKey: index => displayRows[index]?.id ?? index,
     overscan: 12,
     initialRect: { width: 800, height: effectiveMaxHeight ?? DEFAULT_MAX_HEIGHT },
   })
@@ -734,13 +744,12 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     if (scrollRef.current !== null) scrollRef.current.scrollTop = 0
   }, [firstRowId])
   const windowRows = virtualized
-    ? virtualItems.map(virtualItem => displayRows[virtualItem.index])
+    ? virtualItems.flatMap(virtualItem => displayRows[virtualItem.index] ?? [])
     : displayRows
-  const padStart = virtualized && virtualItems.length > 0 ? virtualItems[0].start : 0
+  const padStart = virtualized ? (virtualItems[0]?.start ?? 0) : 0
+  const lastVirtualItem = virtualized ? virtualItems.at(-1) : undefined
   const padEnd =
-    virtualized && virtualItems.length > 0
-      ? virtualizer.getTotalSize() - virtualItems.at(-1)!.end
-      : 0
+    lastVirtualItem === undefined ? 0 : virtualizer.getTotalSize() - lastVirtualItem.end
 
   // The filler rows holding the scrolled-away height. Empty and hover-inert —
   // they only exist so the native <table> keeps its full scroll height.
@@ -893,9 +902,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
       // border model declared explicitly: without Tailwind preflight the UA
       // default is border-separate + 2px border-spacing, which opens gaps
       // between the header cell backgrounds and the card's rounded corners.
-      className="
-        caption-bottom border-separate border-spacing-0 text-sm inline-full
-      "
+      className="caption-bottom border-separate border-spacing-0 text-sm inline-full"
     >
       <TableHeader>
         {/* No columns, no header row: a tr with zero th collapses to junk. */}
@@ -1045,8 +1052,8 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     <div
       className={cn(
         `
-          relative overflow-hidden rounded-lg border border-border bg-card
-          text-card-foreground shadow-xs
+          relative overflow-hidden rounded-lg border border-border bg-card text-card-foreground
+          shadow-xs
         `,
         // First page still coming: nothing is sizing the card yet, and a
         // frosted overlay over a zero-height area is invisible.

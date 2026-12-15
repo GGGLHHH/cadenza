@@ -86,16 +86,15 @@ export function ScrollArea({
         ref={(node: HTMLDivElement | null) => {
           fadeRef.current = node
           if (typeof viewportRef === 'function') return viewportRef(node)
+          // oxlint-disable-next-line react/immutability -- callback ref: it runs at commit, not during render
           if (viewportRef !== null && viewportRef !== undefined) viewportRef.current = node
         }}
         render={viewportRender}
         style={viewportStyle}
         className={cn(`
-            rounded-[inherit] transition-[color,box-shadow] outline-none
-            block-full inline-full
-            focus-visible:ring-3 focus-visible:ring-ring/50
-            focus-visible:outline-1
-          `, viewportClassName)}
+          rounded-[inherit] transition-[color,box-shadow] outline-none block-full inline-full
+          focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1
+        `, viewportClassName)}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -143,12 +142,12 @@ export function ScrollAreaScrollbar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(`
-          flex touch-none p-px transition-colors select-none
-          data-horizontal:flex-col data-horizontal:border-bs
-          data-horizontal:border-bs-transparent data-horizontal:block-2.5
-          data-vertical:border-s data-vertical:border-s-transparent
-          data-vertical:block-full data-vertical:inline-2.5
-        `, className)}
+        flex touch-none p-px transition-colors select-none
+        data-horizontal:flex-col data-horizontal:border-bs data-horizontal:border-bs-transparent
+        data-horizontal:block-2.5
+        data-vertical:border-s data-vertical:border-s-transparent data-vertical:block-full
+        data-vertical:inline-2.5
+      `, className)}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb

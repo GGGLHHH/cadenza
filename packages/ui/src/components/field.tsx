@@ -83,9 +83,9 @@ export interface FieldLabelProps extends ComponentProps<typeof FieldLabelPrimiti
 function RequiredMark({ className }: { className?: string }): ReactElement {
   return (
     <span aria-hidden data-slot="field-required-mark" className={`
-        text-destructive select-none
-        ${className}
-      `}>
+      text-destructive select-none
+      ${className}
+    `}>
       *
     </span>
   )
@@ -99,9 +99,9 @@ export function FieldLabel({
 }: FieldLabelProps): ReactElement {
   return (
     <FieldLabelPrimitive className={cn(`
-        in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
-        in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
-      `, className)} {...props}>
+      in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
+      in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
+    `, className)} {...props}>
       {children}
       {required === true && <RequiredMark />}
     </FieldLabelPrimitive>
@@ -116,10 +116,10 @@ export function FieldLegend({
 }: FieldLegendProps): ReactElement {
   return (
     <FieldLegendPrimitive className={cn(`
-        in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:ms-2
-        in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
-        in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
-      `, className)} {...props}>
+      in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:ms-2
+      in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
+      in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
+    `, className)} {...props}>
       {children}
       {required === true && <RequiredMark className="ms-2" />}
     </FieldLegendPrimitive>
@@ -134,9 +134,9 @@ export function FieldTitle({
 }: FieldTitleProps): ReactElement {
   return (
     <FieldTitlePrimitive className={cn(`
-        in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
-        in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
-      `, className)} {...props}>
+      in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
+      in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
+    `, className)} {...props}>
       {children}
       {required === true && <RequiredMark />}
     </FieldTitlePrimitive>

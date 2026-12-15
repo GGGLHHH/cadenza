@@ -32,9 +32,9 @@ function HeadingAnchor({ id, children }: { id?: string; children: ReactNode }): 
     <a className="group no-underline" href={`#${id}`}>
       <span
         className="
-        underline-offset-4
-        group-hover:underline
-      "
+          underline-offset-4
+          group-hover:underline
+        "
       >
         {children}
       </span>
@@ -74,16 +74,15 @@ export const mdxComponents: MDXComponents = {
     </div>
   ),
   pre: ({ className, ...props }: ComponentProps<'pre'>) => <pre data-not-typeset="" className={cn(`
-          no-scrollbar overflow-auto px-4 py-3.5 outline-none min-inline-0
-          has-data-line-numbers:px-0
-        `, className)} {...props} />,
+    no-scrollbar overflow-auto px-4 py-3.5 outline-none min-inline-0
+    has-data-line-numbers:px-0
+  `, className)} {...props} />,
   code: ({ className, __raw__, ...props }: ComponentProps<'code'> & { __raw__?: string }) => {
     // 行内代码(children 是纯文本)
     if (typeof props.children === 'string') {
       return <code className={cn(`
-              rounded-md bg-muted px-[0.3rem] py-[0.15rem] font-mono
-              text-[0.8em] wrap-break-word
-            `, className)} {...props} />
+        rounded-md bg-muted px-[0.3rem] py-[0.15rem] font-mono text-[0.8em] wrap-break-word
+      `, className)} {...props} />
     }
 
     // 围栏代码块:rehype-pretty-code 的 transformer 把原文挂在 __raw__ 上

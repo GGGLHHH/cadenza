@@ -65,8 +65,9 @@ async function demoKeys(): Promise<Map<string, string>> {
   const keys = new Map<string, string>()
   for (const match of registry.matchAll(
     /^\s+'([^']+)': lazy\(async \(\) => import\('\.\/([^']+)'\)\),$/gm,
-  ))
+  )) {
     keys.set(match[1], path.join(demos, `${match[2]}.tsx`))
+  }
   return keys
 }
 
@@ -120,8 +121,9 @@ async function collectSources(): Promise<Chunks> {
     .sort()) {
     const relPath = `${librarySource}/${file}`
     const source = await readFile(path.join(dir, file), 'utf8')
-    for (const locale of i18n.languages)
+    for (const locale of i18n.languages) {
       out[locale].push(...chunkSourceFile(source, relPath, locale, `${sourceUrl}${relPath}`))
+    }
   }
   return out
 }
@@ -129,11 +131,13 @@ async function collectSources(): Promise<Chunks> {
 function check(chunks: Chunks): void {
   for (const locale of i18n.languages) {
     const list = chunks[locale]
-    if (list.length === 0)
+    if (list.length === 0) {
       throw new Error(`${locale}: no chunks — is ${pages} still where the component pages live?`)
+    }
     const longest = Math.max(...list.map(chunk => chunk.text.length))
-    if (longest > MAX_CHUNK_CHARS)
+    if (longest > MAX_CHUNK_CHARS) {
       throw new Error(`${locale}: a chunk is ${longest} chars, over the ${MAX_CHUNK_CHARS} cap`)
+    }
     const ids = new Set(list.map(chunk => chunk.id))
     if (ids.size !== list.length) throw new Error(`${locale}: duplicate chunk ids`)
     const demoCount = list.filter(chunk => chunk.id.includes(':demo/')).length
@@ -199,10 +203,11 @@ async function main(): Promise<void> {
     zh: [...docs.zh, ...demoResult.chunks.zh, ...sources.zh],
     en: [...docs.en, ...demoResult.chunks.en, ...sources.en],
   }
-  if (demoResult.unplaced.length > 0)
+  if (demoResult.unplaced.length > 0) {
     console.warn(
       `skipped ${demoResult.unplaced.length} demos no page shows: ${demoResult.unplaced.join(', ')}`,
     )
+  }
   check(chunks)
   if (process.argv.includes('--dry-run')) return
   if (process.env.VERCEL !== undefined && process.env.VERCEL_ENV !== 'production') {
@@ -223,7 +228,9 @@ async function main(): Promise<void> {
   await upload(chunks)
 }
 
-main().catch((error: unknown) => {
+try {
+  await main()
+} catch (error) {
   console.error(error)
   process.exitCode = 1
-})
+}

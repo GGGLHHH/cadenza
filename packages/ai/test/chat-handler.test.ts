@@ -8,7 +8,7 @@ import { definePreset } from '../src/server/preset'
 
 interface Seen {
   modelOptions?: unknown
-  tools?: Array<{ name: string }>
+  tools?: { name: string }[]
 }
 
 // A fake adapter that yields one text message: enough to prove the handler wires chat() to SSE.
@@ -21,7 +21,7 @@ function fakeAdapter(seen: Seen): unknown {
       modelOptions?: unknown
       threadId?: string
       runId?: string
-      tools?: Array<{ name: string }>
+      tools?: { name: string }[]
     }): AsyncGenerator<StreamChunk> {
       seen.modelOptions = options.modelOptions
       seen.tools = options.tools
@@ -67,7 +67,7 @@ function body(forwardedProps: Record<string, unknown>): string {
 
 function post(
   handler: { POST: (r: Request) => Promise<Response> },
-  init: RequestInit & { headers?: Record<string, string> },
+  init: Omit<RequestInit, 'headers'> & { headers?: Record<string, string> },
 ): Promise<Response> {
   return handler.POST(
     new Request('http://x/api/ai/chat', {
@@ -118,7 +118,7 @@ describe('createChatHandler', () => {
     const sse = await res.text()
     expect(sse).toContain('TEXT_MESSAGE_CONTENT')
     expect(sse).toContain('hello')
-    expect(seen.modelOptions).toEqual({ effort: 'high' })
+    expect(seen.modelOptions).toStrictEqual({ effort: 'high' })
   })
   it('resolves the function form of tools against the selection', async () => {
     const perProvider = createChatHandler({
@@ -132,7 +132,7 @@ describe('createChatHandler', () => {
     })
     expect(res.status).toBe(200)
     await res.text()
-    expect(seen.tools?.map(t => t.name)).toEqual(['only_for_fake'])
+    expect(seen.tools?.map(t => t.name)).toStrictEqual(['only_for_fake'])
   })
   it('onSelect can short-circuit with a Response', async () => {
     const gated = createChatHandler({

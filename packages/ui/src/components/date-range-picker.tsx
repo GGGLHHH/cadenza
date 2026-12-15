@@ -178,15 +178,17 @@ interface DateRangePickerContextValue extends DateRangePickerState {
 }
 
 const DateRangePickerContext = createContext<DateRangePickerContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   DateRangePickerContext.displayName = 'DateRangePickerContext'
+}
 
 function useDateRangePickerContext(): DateRangePickerContextValue {
   const context = use(DateRangePickerContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: DateRangePickerContext is missing. DateRangePicker parts must be placed within <DateRangePicker>.',
     )
+  }
   return context
 }
 
@@ -304,6 +306,7 @@ function RangeInput({
       // Claimed, not taken: the caller's ref still gets the element. The
       // root's label-press, end-hop and final-focus wiring need it.
       ref={(node: HTMLInputElement | null) => {
+        // oxlint-disable-next-line react/immutability -- callback ref: it runs at commit, not during render
         field.inputRefs[end].current = node
         if (typeof ref === 'function') return ref(node)
         if (ref !== null && ref !== undefined) ref.current = node
@@ -344,8 +347,9 @@ function RangeInput({
         }
         field.commitDraft('from', event.nativeEvent)
         field.commitDraft('to', event.nativeEvent)
-        if (field.open)
+        if (field.open) {
           field.setOpen(false, createChangeEventDetails('focus-out', event.nativeEvent))
+        }
       }}
       onChange={event => {
         const raw = event.target.value
@@ -388,8 +392,9 @@ function RangeInput({
       onClick={event => {
         onClick?.(event)
         if (event.defaultPrevented) return
-        if (!field.open && !field.readOnly && !field.disabled)
+        if (!field.open && !field.readOnly && !field.disabled) {
           field.setOpen(true, createChangeEventDetails('input-press', event.nativeEvent))
+        }
       }}
       onKeyDown={event => {
         onKeyDown?.(event)
@@ -410,8 +415,9 @@ function RangeInput({
             else field.setOpen(false, createChangeEventDetails('keyboard', event.nativeEvent))
           }
         }
-        if (event.key === 'ArrowDown' && !field.open && !field.readOnly)
+        if (event.key === 'ArrowDown' && !field.open && !field.readOnly) {
           field.setOpen(true, createChangeEventDetails('list-navigation', event.nativeEvent))
+        }
       }}
     />
   )
@@ -683,9 +689,13 @@ export function DateRangePickerFooter({
     setFooterMounted(true)
     return () => setFooterMounted(false)
   }, [setFooterMounted])
-  return <div className={cn(`
-        flex items-center justify-end gap-2 border-bs border-border p-2
-      `, className)} data-slot="date-range-picker-footer" {...props} />
+  return (
+    <div
+      className={cn(`flex items-center justify-end gap-2 border-bs border-border p-2`, className)}
+      data-slot="date-range-picker-footer"
+      {...props}
+    />
+  )
 }
 
 /**
@@ -729,8 +739,9 @@ export function DateRangePickerCancel({
       // After the spread for the same reason as the clear's onClick.
       onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           field.setOpen(false, createChangeEventDetails('close-press', event.nativeEvent))
+        }
       }}
     />
   )
@@ -934,8 +945,9 @@ export function DateRangePicker({
         )
         if (input === undefined || input === null) return
         const end = input.value.length
-        if (input.selectionStart !== end || input.selectionEnd !== end)
+        if (input.selectionStart !== end || input.selectionEnd !== end) {
           input.setSelectionRange(end, end)
+        }
       })
     }
     onOpenChangeComplete?.(nextOpen)
@@ -962,8 +974,9 @@ export function DateRangePicker({
     // other end (see the typing guard). Leaving the field is the moment the
     // intent is complete, so it settles under the full rule now.
     const day = parseText(draft, new Date())
-    if (day === null || (disabledDates !== undefined && dateMatchModifiers(day, disabledDates)))
+    if (day === null || (disabledDates !== undefined && dateMatchModifiers(day, disabledDates))) {
       return
+    }
     settle(placeEnd(current, end, day), 'input-change')
   }
 
@@ -1088,6 +1101,7 @@ export function DateRangePicker({
   const resolvedChildren = resolveRenderChildren(children, state, defaultChildren)
   const hasComposedPopup = findComposedPart(resolvedChildren, DateRangePickerPopup) !== undefined
   return (
+    // oxlint-disable-next-line react/jsx-no-constructed-context-values -- most of it changes with every keystroke; memoising would buy nothing
     <DateRangePickerContext value={context}>
       <div
         aria-label={ariaLabel}

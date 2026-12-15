@@ -86,8 +86,10 @@ export function useDataPaginationState(
   // Refs let the updater form resolve against the latest value even in a
   // same-tick chain of calls, where render-captured state would be stale.
   const pageRef = useRef(page)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   pageRef.current = page
   const limitRef = useRef(limit)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   limitRef.current = limit
 
   const setPage = useCallback(
@@ -221,8 +223,9 @@ export function DataPagination(props: DataPaginationProps): ReactElement {
             <Select
               value={limit}
               onValueChange={(value, details) => {
-                if (value !== null)
-                  setLimit(Number(value), createChangeEventDetails('item-press', details.event))
+                if (value !== null) {
+                  setLimit(value, createChangeEventDetails('item-press', details.event))
+                }
               }}
             >
               <SelectTrigger
@@ -281,15 +284,15 @@ export function DataPagination(props: DataPaginationProps): ReactElement {
                 their numbers change, so the outline slides from where it was
                 drawn. */}
             {pageSlots(page, totalPages).map((slot, index) => (
-              // eslint-disable-next-line react/no-array-index-key
+              // oxlint-disable-next-line react/no-array-index-key
               <PaginationItem key={index}>
                 {slot === 'ellipsis' ? (
                   <span
                     aria-hidden
                     className="
-                          flex items-center justify-center block-8 inline-8
-                          [&>svg]:block-4 [&>svg]:inline-4
-                        "
+                      flex items-center justify-center block-8 inline-8
+                      [&>svg]:block-4 [&>svg]:inline-4
+                    "
                     data-slot="pagination-ellipsis"
                   >
                     <EllipsisIcon />
@@ -300,10 +303,11 @@ export function DataPagination(props: DataPaginationProps): ReactElement {
                     className="tabular-nums"
                     data-slot="pagination-link"
                     // The current page again is no change (Base UI's Tabs on the active tab).
-                    onClick={event =>
-                      slot !== page &&
-                      setPage(slot, createChangeEventDetails('item-press', event.nativeEvent))
-                    }
+                    onClick={event => {
+                      if (slot !== page) {
+                        setPage(slot, createChangeEventDetails('item-press', event.nativeEvent))
+                      }
+                    }}
                     size="icon"
                     variant={slot === page ? 'outline' : 'ghost'}
                   >

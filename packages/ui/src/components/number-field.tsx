@@ -86,29 +86,27 @@ export function NumberField({
 /** 一行式的组框:边框、圆角、焦点环与 invalid 环都画在这里。 */
 export function NumberFieldGroup({ className, ...props }: NumberFieldGroupProps): ReactElement {
   return <NumberFieldPrimitive.Group data-slot="number-field-group" className={cn(`
-          flex items-center overflow-hidden rounded-lg border border-input
-          transition-colors outline-none block-8 inline-full min-inline-0
-          has-aria-invalid:border-destructive has-aria-invalid:ring-3
-          has-aria-invalid:ring-destructive/20
-          has-[input:focus-visible]:ring-3
-          has-[input:focus-visible]:not-has-aria-invalid:border-ring
-          has-[input:focus-visible]:not-has-aria-invalid:ring-ring/50
-          dark:bg-input/30
-          dark:has-aria-invalid:border-destructive/50
-          dark:has-aria-invalid:ring-destructive/40
-          data-disabled:bg-input/50 data-disabled:opacity-50
-          dark:data-disabled:bg-input/80
-        `, className)} {...props} />
+    flex items-center overflow-hidden rounded-lg border border-input transition-colors outline-none
+    block-8 inline-full min-inline-0
+    has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20
+    has-[input:focus-visible]:ring-3
+    has-[input:focus-visible]:not-has-aria-invalid:border-ring
+    has-[input:focus-visible]:not-has-aria-invalid:ring-ring/50
+    dark:bg-input/30
+    dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40
+    data-disabled:bg-input/50 data-disabled:opacity-50
+    dark:data-disabled:bg-input/80
+  `, className)} {...props} />
 }
 
 /** 中间的真输入框:无自有边框,环由组框统一画。 */
 export function NumberFieldInput({ className, ...props }: NumberFieldInputProps): ReactElement {
   return <NumberFieldPrimitive.Input data-slot="number-field-input" className={cn(`
-          flex-1 bg-transparent px-2.5 py-1 text-center text-base
-          transition-colors outline-none block-full inline-full min-inline-0
-          placeholder:text-muted-foreground
-          md:text-sm
-        `, className)} {...props} />
+    flex-1 bg-transparent px-2.5 py-1 text-center text-base transition-colors outline-none
+    block-full inline-full min-inline-0
+    placeholder:text-muted-foreground
+    md:text-sm
+  `, className)} {...props} />
 }
 
 const stepperClassName = `

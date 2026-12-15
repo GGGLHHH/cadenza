@@ -8,25 +8,25 @@ export default function ColorsDemo(): ReactElement {
     <div className="flex flex-wrap items-center gap-2">
       <Badge
         className="
-        bg-green-50 text-green-700
-        dark:bg-green-900 dark:text-green-200
-      "
+          bg-green-50 text-green-700
+          dark:bg-green-900 dark:text-green-200
+        "
       >
         Passing
       </Badge>
       <Badge
         className="
-        bg-amber-50 text-amber-700
-        dark:bg-amber-900 dark:text-amber-200
-      "
+          bg-amber-50 text-amber-700
+          dark:bg-amber-900 dark:text-amber-200
+        "
       >
         Pending
       </Badge>
       <Badge
         className="
-        bg-sky-50 text-sky-700
-        dark:bg-sky-900 dark:text-sky-200
-      "
+          bg-sky-50 text-sky-700
+          dark:bg-sky-900 dark:text-sky-200
+        "
       >
         Info
       </Badge>

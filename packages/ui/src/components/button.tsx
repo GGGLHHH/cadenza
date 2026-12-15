@@ -84,9 +84,11 @@ export function Button({
         // box — the same clip that shapes the background, so they coincide to
         // the pixel. Focus ring and outline are box-shadow/outline, which
         // clipping never touches.
-        className={cn(PRESS_TRANSITION, pending !== undefined && `
-          relative overflow-hidden
-        `, className)}
+        className={cn(
+          PRESS_TRANSITION,
+          pending !== undefined && `relative overflow-hidden`,
+          className,
+        )}
         disabled={disabled || pending}
         focusableWhenDisabled={pending === true && disabled !== true}
         // Spread, not `type={…}`: passing an explicit undefined wins the merge
@@ -117,11 +119,10 @@ export function Button({
             <span
               data-slot="button-label"
               className="
-                    inline-flex items-center gap-[inherit] transition-[filter]
-                    duration-150
-                    group-data-pending/button:blur-[2px]
-                    motion-reduce:transition-none
-                  "
+                inline-flex items-center gap-[inherit] transition-[filter] duration-150
+                group-data-pending/button:blur-[2px]
+                motion-reduce:transition-none
+              "
             >
               {children}
             </span>
@@ -176,6 +177,7 @@ export function LinkButton({
   variant,
   ...props
 }: LinkButtonProps): ReactElement {
+  // oxlint-disable-next-line jsx-a11y/anchor-is-valid -- a template for cloneElement; href is added below
   const anchor = disabled === true || render === undefined ? <a /> : render
   return (
     <Press fallback="button" inert={disabled === true}>

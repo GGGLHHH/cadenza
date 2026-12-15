@@ -100,9 +100,9 @@ export function RadioGroupItem<Value = string>({
       >
         <span
           className="
-          absolute inset-s-1/2 inset-bs-1/2 -translate-1/2 rounded-full
-          bg-primary-foreground block-2 inline-2
-        "
+            absolute inset-s-1/2 inset-bs-1/2 -translate-1/2 rounded-full bg-primary-foreground
+            block-2 inline-2
+          "
         />
       </AnimatedRadio.Indicator>
     </AnimatedRadio.Root>

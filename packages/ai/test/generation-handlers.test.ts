@@ -144,7 +144,7 @@ describe.each([
     expect(sse).toContain('generation:result')
     expect(sse).toContain('hello')
     expect(sse).toContain('RUN_FINISHED')
-    expect(seen).toEqual({ model: 'm2', key: 'k' })
+    expect(seen).toStrictEqual({ model: 'm2', key: 'k' })
   })
   it('falls back to defaultModel when forwardedProps names none', async () => {
     const seen: Seen = {}
@@ -163,5 +163,5 @@ it('keyless handlers pass null to the adapter', async () => {
   const handler = createSummarizeHandler({ adapter: summarizeAdapter(seen), defaultModel: 'local' })
   const res = await post(handler, envelope({ text: 'x' }))
   expect(res.status).toBe(200)
-  expect(seen).toEqual({ model: 'local', key: null })
+  expect(seen).toStrictEqual({ model: 'local', key: null })
 })

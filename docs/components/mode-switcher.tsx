@@ -10,7 +10,11 @@ import { useSyncExternalStore } from 'react'
 import { getDictionary } from '@/lib/dictionary'
 
 // 空订阅:服务端快照恒 false、客户端快照恒 true,水合完成后自动翻转一次。
-const emptySubscribe = (): (() => void) => () => {}
+function emptySubscribe(): () => void {
+  return () => {
+    // 没有订阅,也就没有要取消的。
+  }
+}
 
 export function ModeSwitcher(): ReactElement | null {
   const { lang } = useParams<{ lang: string }>()
@@ -40,12 +44,12 @@ export function ModeSwitcher(): ReactElement | null {
           <button
             type="button"
             className="
-              inline-flex items-center justify-center rounded-md text-foreground
-              transition-colors block-8 inline-8
+              inline-flex items-center justify-center rounded-md text-foreground transition-colors
+              block-8 inline-8
               hover:bg-muted
               [&_svg]:block-4.5 [&_svg]:inline-4.5
             "
-            onClick={() => void toggleTheme(shown === 'dark' ? 'light' : 'dark')}
+            onClick={() => toggleTheme(shown === 'dark' ? 'light' : 'dark')}
           >
             <span className="sr-only">{getDictionary(lang).themeToggle}</span>
             {mounted && (shown === 'dark' ? <MoonIcon /> : <SunIcon />)}

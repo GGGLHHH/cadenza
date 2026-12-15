@@ -31,11 +31,7 @@ export default function CollapsibleDemo(): ReactElement {
                 on time.
               </p>
             </CollapsiblePanel>
-            <CollapsibleTrigger
-              className="
-              mbs-2 text-xs font-medium underline underline-offset-2
-            "
-            >
+            <CollapsibleTrigger className="mbs-2 text-xs font-medium underline underline-offset-2">
               {open ? 'Show less' : 'Show more'}
             </CollapsibleTrigger>
           </Collapsible>

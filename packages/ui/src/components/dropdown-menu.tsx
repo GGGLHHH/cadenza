@@ -106,12 +106,11 @@ function DropdownMenuPopupPart({
         sideOffset={sideOffset}
       >
         <AnimatedMenu.Popup data-slot="dropdown-menu-content" className={cn(`
-            z-50 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1
-            text-popover-foreground shadow-md ring-1 ring-foreground/10
-            outline-none inline-(--anchor-width) max-block-(--available-height)
-            min-inline-32
-            data-closed:overflow-hidden
-          `, className)} {...props}>
+          z-50 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground
+          shadow-md ring-1 ring-foreground/10 outline-none inline-(--anchor-width)
+          max-block-(--available-height) min-inline-32
+          data-closed:overflow-hidden
+        `, className)} {...props}>
           {/* A submenu shares its parent's highlight: going into it, the parent's
               surface glides out toward the submenu's row, past this popup's
               edge. Clipped only by the popup itself, that surface still counts
@@ -140,9 +139,9 @@ function DropdownMenuSubmenuPopupPart({
   ...props
 }: MenuPopupPartProps): ReactElement {
   return <DropdownMenuPopupPart data-slot="dropdown-menu-sub-content" className={cn(`
-        rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1
-        ring-foreground/10 inline-auto min-inline-24
-      `, className)} align={align} alignOffset={alignOffset} side={side} sideOffset={sideOffset} {...props} />
+    rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10
+    inline-auto min-inline-24
+  `, className)} align={align} alignOffset={alignOffset} side={side} sideOffset={sideOffset} {...props} />
 }
 
 export type DropdownMenuProps = MenuPrimitive.Root.Props
@@ -235,14 +234,14 @@ export function DropdownMenuItem({
   ...props
 }: DropdownMenuItemProps): ReactElement {
   return <AnimatedMenu.Item className={cn(ROW, `
-          group/dropdown-menu-item px-1.5
-          not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
-          data-[variant=destructive]:text-destructive
-          data-[variant=destructive]:data-highlighted:bg-destructive/10
-          data-[variant=destructive]:data-highlighted:text-destructive
-          dark:data-[variant=destructive]:data-highlighted:bg-destructive/20
-          data-[variant=destructive]:*:[svg]:text-destructive
-        `, className)} data-inset={inset} data-slot="dropdown-menu-item" data-variant={variant} {...props} />
+    group/dropdown-menu-item px-1.5
+    not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
+    data-[variant=destructive]:text-destructive
+    data-[variant=destructive]:data-highlighted:bg-destructive/10
+    data-[variant=destructive]:data-highlighted:text-destructive
+    dark:data-[variant=destructive]:data-highlighted:bg-destructive/20
+    data-[variant=destructive]:*:[svg]:text-destructive
+  `, className)} data-inset={inset} data-slot="dropdown-menu-item" data-variant={variant} {...props} />
 }
 
 export function DropdownMenuCheckboxItem({
@@ -312,11 +311,11 @@ export function DropdownMenuSubmenuTrigger({
     // Hovering the row plays the chevron (animate-ui's icon) as the submenu opens.
     <AnimateIcon animateOnHover asChild>
       <AnimatedMenu.SubmenuTrigger className={cn(ROW, `
-            px-1.5
-            not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
-            data-popup-open:bg-accent data-popup-open:text-accent-foreground
-            data-open:bg-accent data-open:text-accent-foreground
-          `, className)} data-inset={inset} data-slot="dropdown-menu-sub-trigger" {...props}>
+        px-1.5
+        not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
+        data-popup-open:bg-accent data-popup-open:text-accent-foreground
+        data-open:bg-accent data-open:text-accent-foreground
+      `, className)} data-inset={inset} data-slot="dropdown-menu-sub-trigger" {...props}>
         {children}
         <ChevronRightIcon className="ms-auto" />
       </AnimatedMenu.SubmenuTrigger>

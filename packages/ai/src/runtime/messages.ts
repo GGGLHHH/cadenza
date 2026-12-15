@@ -28,8 +28,9 @@ export function messagesToMarkdown(
     out.push(`**${message.role === 'user' ? 'User' : 'Assistant'}**`, '')
     for (const part of message.parts) {
       if (part.type === 'text') out.push(part.content, '')
-      else if (part.type === 'thinking' && options.includeThinking)
+      else if (part.type === 'thinking' && options.includeThinking) {
         out.push(...part.content.split('\n').map(line => `> ${line}`), '')
+      }
     }
   }
   return `${out.join('\n').trimEnd()}\n`
@@ -54,8 +55,9 @@ export async function editAndResend(
   content: string | MultimodalContent,
 ): Promise<void> {
   const index = chat.messages.findIndex(m => m.id === messageId)
-  if (index === -1 || chat.messages[index]?.role !== 'user')
+  if (index === -1 || chat.messages[index]?.role !== 'user') {
     throw new Error('cadenza-ai: editAndResend needs the id of a user message.')
+  }
   if (chat.status !== 'ready') chat.stop()
   chat.setMessages(chat.messages.slice(0, index))
   await chat.sendMessage(content)

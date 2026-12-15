@@ -149,7 +149,9 @@ export default function ComplexDemo(): ReactElement {
     defaultValues: DEFAULT_VALUES,
     validators: { onChange: schema },
     onSubmit: async ({ formApi, value }) => {
-      await new Promise(resolve => setTimeout(resolve, 800))
+      await new Promise(resolve => {
+        setTimeout(resolve, 800)
+      })
       // validators only validate, never transform: transform output (age
       // as a number) must be obtained by parsing at submit time
       const data = schema.parse(value)
@@ -157,9 +159,8 @@ export default function ComplexDemo(): ReactElement {
         description: (
           <pre
             className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(data, null, 2)}</code>
           </pre>
@@ -444,7 +445,7 @@ export default function ComplexDemo(): ReactElement {
                       aria-required
                       name={field.name}
                       value={field.state.value}
-                      onValueChange={value => field.handleChange(String(value))}
+                      onValueChange={value => field.handleChange(value)}
                     >
                       {EXPERIENCE_LEVELS.map(level => (
                         <Field key={level.id} orientation="horizontal">
@@ -492,7 +493,7 @@ export default function ComplexDemo(): ReactElement {
                                 return
                               }
                               const index = field.state.value.indexOf(day.id)
-                              if (index > -1) void field.removeValue(index)
+                              if (index !== -1) field.removeValue(index)
                             }}
                           />
                           <FieldLabel htmlFor={`weekdays-${day.id}`}>{day.label}</FieldLabel>

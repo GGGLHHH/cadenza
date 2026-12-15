@@ -16,7 +16,7 @@ import { vertex } from './providers/vertex'
 export * from './catalog'
 export * from './cost'
 export * from './thinking'
-export * from './types'
+export type * from './types'
 export * from './usage-metrics'
 
 export const providers = {

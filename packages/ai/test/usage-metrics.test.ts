@@ -60,13 +60,13 @@ describe('usageMetrics', () => {
 
   it('lists only the modalities present, largest first', () => {
     const m = usageMetrics(usage, model)
-    expect(m.promptModalities.map(s => [s.kind, s.tokens])).toEqual([
+    expect(m.promptModalities.map(s => [s.kind, s.tokens])).toStrictEqual([
       ['text', 8_000],
       ['image', 2_000],
     ])
     expect(m.promptModalities[0]?.share).toBeCloseTo(0.8, 10)
     // No completion modalities were reported, so there is nothing to slice.
-    expect(m.completionModalities).toEqual([])
+    expect(m.completionModalities).toStrictEqual([])
   })
 
   it('needs no model at all for the four ratios that do not depend on one', () => {

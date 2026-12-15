@@ -134,7 +134,7 @@ it('keeps the list open when the documented leading addon is pressed', async () 
   // the input focused. Only the callback sequence separates them, and the
   // close/reopen is real churn the user can see (unmount, exit animation,
   // highlight reset). So: not one dismissal, cancelled or otherwise.
-  expect(onOpenChange.mock.calls.filter(([nextOpen]) => nextOpen === false)).toEqual([])
+  expect(onOpenChange.mock.calls.filter(([nextOpen]) => nextOpen === false)).toStrictEqual([])
 })
 
 it('registers the row as the popup anchor, not the bare input', async () => {

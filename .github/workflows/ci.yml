@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Format
+        run: pnpm fmt:check
+
       # Before linting, not after: the packages resolve each other through their
       # `exports`, so `@gedatou/cadenza-utils` has no types until it is built —
       # and type-aware lint reports every value that flows from it as `error`

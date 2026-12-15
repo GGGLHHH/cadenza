@@ -21,7 +21,7 @@ const TODAY = new Date(2026, 7, 3, 12)
 function getInputs(): [HTMLInputElement, HTMLInputElement] {
   const inputs = screen.getAllByRole<HTMLInputElement>('textbox')
   expect(inputs).toHaveLength(2)
-  return [inputs[0], inputs[1]]
+  return [inputs[0]!, inputs[1]!]
 }
 
 function queryCalendar(): HTMLElement | null {
@@ -33,8 +33,8 @@ async function clickDay(day: string): Promise<void> {
   expect(calendar).not.toBeNull()
   const user = userEvent.setup()
   // Two months are up; pick the day in the first (August) grid.
-  const grid = within(calendar as HTMLElement).getAllByRole('grid')[0]
-  await user.click(within(grid).getByText(day))
+  const grid = within(calendar!).getAllByRole('grid')[0]
+  await user.click(within(grid!).getByText(day))
 }
 
 describe('date-range-picker', () => {
@@ -281,7 +281,7 @@ describe('date-range-picker', () => {
       await clickDay('20')
       expect(start.value).toBe('2026-08-20')
       await clickDay('10')
-      expect([start.value, end.value]).toEqual(['2026-08-10', '2026-08-20'])
+      expect([start.value, end.value]).toStrictEqual(['2026-08-10', '2026-08-20'])
     })
 
     it('swaps rather than clearing when a press inverts a complete range', async () => {
@@ -301,7 +301,7 @@ describe('date-range-picker', () => {
     it('serializes an end-only range with an empty start input', () => {
       render(<DateRangePicker aria-label="日期范围" name="stay" value={{ to: AUG_20 }} />)
       const hidden = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="stay"]'))
-      expect(hidden.map(input => input.value)).toEqual(['', '2026-08-20'])
+      expect(hidden.map(input => input.value)).toStrictEqual(['', '2026-08-20'])
     })
   })
 
@@ -392,7 +392,7 @@ describe('date-range-picker', () => {
       <DateRangePicker aria-label="日期范围" name="stay" value={{ from: AUG_10, to: AUG_20 }} />,
     )
     const hidden = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="stay"]'))
-    expect(hidden.map(input => input.value)).toEqual(['2026-08-10', '2026-08-20'])
+    expect(hidden.map(input => input.value)).toStrictEqual(['2026-08-10', '2026-08-20'])
   })
 
   describe('caption dropdowns', () => {
@@ -409,7 +409,7 @@ describe('date-range-picker', () => {
       // opening it moves focus onto the selected option; read as a plain blur
       // that closes the panel the press was aimed at.
       await clickDay('10')
-      await user.click(screen.getAllByRole('combobox', { name: /year/i })[0])
+      await user.click(screen.getAllByRole('combobox', { name: /year/i })[0]!)
       await user.click(await screen.findByRole('option', { name: '2030' }))
       expect(queryCalendar()).not.toBeNull()
       // Navigating is not choosing: the half-range is untouched.
@@ -470,7 +470,7 @@ describe('date-range-picker', () => {
 
     it('a staged first pick already fills the field: data-empty clears on the pick, not at confirm', async () => {
       renderWithFooter()
-      const root = document.querySelector('[data-slot="date-range-picker"]') as HTMLElement
+      const root = document.querySelector<HTMLElement>('[data-slot="date-range-picker"]')!
       expect(root.getAttribute('data-empty')).toBe('')
       await openPopup()
       await clickDay('10')
@@ -492,7 +492,7 @@ describe('date-range-picker', () => {
       const user = userEvent.setup()
       await user.click(screen.getByRole('button', { name: 'Clear dates' }))
       expect(start.value).toBe('')
-      const root = document.querySelector('[data-slot="date-range-picker"]') as HTMLElement
+      const root = document.querySelector<HTMLElement>('[data-slot="date-range-picker"]')!
       expect(root.getAttribute('data-empty')).toBe('')
       // Confirming must not resurrect the cleared pick.
       await user.click(screen.getByRole('button', { name: '确定' }))
@@ -566,7 +566,7 @@ describe('date-range-picker', () => {
 
   it('mirrors disabled onto the root and both inputs', () => {
     render(<DateRangePicker aria-label="日期范围" disabled />)
-    const root = document.querySelector('[data-slot="date-range-picker"]') as HTMLElement
+    const root = document.querySelector<HTMLElement>('[data-slot="date-range-picker"]')!
     expect(root.getAttribute('data-disabled')).toBe('')
     const [start, end] = getInputs()
     expect(start.disabled).toBe(true)

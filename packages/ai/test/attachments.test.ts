@@ -50,7 +50,7 @@ describe('attachments', () => {
         new File(['x'], 'a.zip', { type: 'application/zip' }),
       ]),
     )
-    expect(result.current.items.map(i => [i.kind, i.state])).toEqual([
+    expect(result.current.items.map(i => [i.kind, i.state])).toStrictEqual([
       ['image', 'idle'],
       ['audio', 'done'],
       ['image', 'error'],
@@ -59,8 +59,8 @@ describe('attachments', () => {
     expect(result.current.items[2]?.error).toBe('too-large')
     expect(result.current.items[3]?.error).toBe('unsupported')
     const parts = await result.current.toParts()
-    expect(parts.map(p => p.type)).toEqual(['image', 'audio'])
-    act(() => result.current.remove(result.current.items[0].id))
+    expect(parts.map(p => p.type)).toStrictEqual(['image', 'audio'])
+    act(() => result.current.remove(result.current.items[0]!.id))
     expect(result.current.items).toHaveLength(3)
     act(() => result.current.clear())
     expect(result.current.items).toHaveLength(0)
@@ -79,7 +79,7 @@ describe('attachments', () => {
         new File([new Uint8Array([1])], 'a.webm', { type: 'audio/webm' }),
       ]),
     )
-    expect(result.current.items.map(i => [i.kind, i.state])).toEqual([
+    expect(result.current.items.map(i => [i.kind, i.state])).toStrictEqual([
       ['audio', 'error'],
       ['image', 'done'],
       ['audio', 'error'],

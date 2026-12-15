@@ -9,7 +9,7 @@ import { RadioGroup, RadioGroupItem } from '../src/components/radio-group'
 
 // Written out rather than `Parameters<typeof RadioGroup>[0]`: that instantiates
 // the generic away, which is the very degradation the seam exists to prevent.
-function renderPlans(props: Partial<RadioGroupProps<string>> = {}): void {
+function renderPlans(props: Partial<RadioGroupProps> = {}): void {
   render(
     <FieldSet>
       <FieldLegend id="plan">套餐</FieldLegend>

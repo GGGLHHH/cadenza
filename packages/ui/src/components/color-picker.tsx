@@ -71,10 +71,11 @@ if (process.env.NODE_ENV !== 'production') ColorPickerContext.displayName = 'Col
 
 function useColorPickerContext(): ColorPickerContextValue {
   const context = use(ColorPickerContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ui: ColorPickerContext is missing. ColorPicker parts must be placed within <ColorPicker>.',
     )
+  }
   return context
 }
 
@@ -169,7 +170,7 @@ export function ColorPicker({
   }
 
   const context = useMemo<ColorPickerContextValue>(
-    () => ({ disabled, id: id, 'aria-label': ariaLabel }),
+    () => ({ disabled, id, 'aria-label': ariaLabel }),
     [disabled, id, ariaLabel],
   )
 
@@ -236,11 +237,9 @@ export function ColorPickerTrigger({
       disabled={picker.disabled}
       id={picker.id}
       className={cn(`
-        inline-flex items-center justify-center gap-2 rounded-md border
-        border-input bg-transparent p-1 shadow-xs transition-[color,box-shadow]
-        outline-none
-        focus-visible:border-ring focus-visible:ring-[3px]
-        focus-visible:ring-ring/50
+        inline-flex items-center justify-center gap-2 rounded-md border border-input bg-transparent
+        p-1 shadow-xs transition-[color,box-shadow] outline-none
+        focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50
         data-disabled:opacity-50
       `, className)}
       {...props}
@@ -374,7 +373,7 @@ export function ColorPickerSlider({
       colorSpace="hsb"
       // English aria-only fallback; React Aria localises nothing here because
       // the channel name is the accessible name a caller most likely replaces.
-      aria-label={String(channel)}
+      aria-label={channel}
       data-slot="color-picker-slider"
       className={cn('inline-full', className)}
       {...props}
@@ -403,12 +402,11 @@ export function ColorPickerInput({ className, ...props }: ColorPickerInputProps)
   return (
     <RACColorField aria-label="Hex color" data-slot="color-picker-input" {...props}>
       <RACInput className={cn(`
-          rounded-md border border-input bg-transparent px-2 font-mono text-xs
-          outline-none block-7 inline-full
-          focus-visible:border-ring focus-visible:ring-[3px]
-          focus-visible:ring-ring/50
-          data-disabled:opacity-50
-        `, className)} />
+        rounded-md border border-input bg-transparent px-2 font-mono text-xs outline-none block-7
+        inline-full
+        focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50
+        data-disabled:opacity-50
+      `, className)} />
     </RACColorField>
   )
 }

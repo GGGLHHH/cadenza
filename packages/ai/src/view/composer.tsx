@@ -101,10 +101,11 @@ if (process.env.NODE_ENV !== 'production') ComposerContext.displayName = 'Compos
 
 export function useComposer(): ComposerContextValue {
   const context = use(ComposerContext)
-  if (context === null)
+  if (context === null) {
     throw new Error(
       'cadenza-ai: ComposerContext is missing. Composer parts must be placed within <Composer>.',
     )
+  }
   return context
 }
 
@@ -156,6 +157,7 @@ export function Composer({
     onStop,
     onEditCancel,
   })
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   latestRef.current = {
     value,
     disabled,
@@ -187,8 +189,9 @@ export function Composer({
       committable,
       submit: details => {
         const text = latestRef.current.value
-        if (latestRef.current.disabled || (!latestRef.current.allowEmpty && text.trim() === ''))
+        if (latestRef.current.disabled || (!latestRef.current.allowEmpty && text.trim() === '')) {
           return
+        }
         latestRef.current.onValueCommitted(text, details)
         setValue('')
       },
@@ -201,6 +204,7 @@ export function Composer({
 
   return (
     <ComposerContext value={context}>
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- files can be dropped anywhere on it */}
       <form
         className={cn('flex flex-col gap-2', className)}
         data-slot="composer"
@@ -271,13 +275,15 @@ export function ComposerTextarea({
       value={value}
       onChange={event => {
         onChange?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           setValue(event.target.value, createChangeEventDetails('input-change', event.nativeEvent))
+        }
       }}
       onKeyDown={event => {
         onKeyDown?.(event)
-        if (event.defaultPrevented || event.nativeEvent.isComposing || event.key === 'Process')
+        if (event.defaultPrevented || event.nativeEvent.isComposing || event.key === 'Process') {
           return
+        }
         if (event.key === 'Enter' && !event.shiftKey) {
           event.preventDefault()
           submit(createGenericEventDetails('keyboard', event.nativeEvent))
@@ -412,8 +418,9 @@ export function ComposerAttach({
         onChange={event => {
           const files = Array.from(event.target.files ?? [])
           event.target.value = ''
-          if (files.length > 0)
+          if (files.length > 0) {
             onFiles(files, createGenericEventDetails('input-change', event.nativeEvent))
+          }
         }}
       />
       <AnimateIcon animateOnHover asChild>
@@ -439,7 +446,11 @@ export type ComposerDictateProps = InputGroupButtonProps & {
   onRecording: (part: AudioPart, details: GenericEventDetails<'imperative-action'>) => void
 }
 
-const noSubscribe = (): (() => void) => () => {}
+function noSubscribe(): () => void {
+  return () => {
+    // Nothing was subscribed to.
+  }
+}
 
 /** Press to record, press again to stop; the finished recording's audio part goes to `onRecording`. */
 export function ComposerDictate({
@@ -474,16 +485,22 @@ export function ComposerDictate({
           // A denied microphone prompt rejects. Swallowed here rather than left to
           // `void`, which turns it into an unhandled rejection — the recorder's own
           // state is what the UI reads, and it stays not-recording either way.
-          if (recorder.isRecording)
+          if (recorder.isRecording) {
             recorder.stop().then(
               recording =>
                 onRecording(
                   recording.part,
                   createGenericEventDetails('imperative-action', event.nativeEvent),
                 ),
-              () => {},
+              () => {
+                // See above.
+              },
             )
-          else recorder.start().catch(() => {})
+          } else {
+            recorder.start().catch(() => {
+              // See above.
+            })
+          }
         }}
       >
         {children ?? <MicIcon />}

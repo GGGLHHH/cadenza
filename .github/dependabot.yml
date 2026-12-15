@@ -17,6 +17,13 @@ updates:
         patterns:
           - '@tanstack/ai'
           - '@tanstack/ai-*'
+      # Lint and format get a PR of their own: a new version may report more or lay code out
+      # differently, and the repository-wide fix has to be committed with it.
+      oxc:
+        patterns:
+          - oxlint
+          - oxlint-tsgolint
+          - oxfmt
       minor-and-patch:
         update-types:
           - minor
@@ -24,6 +31,9 @@ updates:
         exclude-patterns:
           - '@tanstack/ai'
           - '@tanstack/ai-*'
+          - oxlint
+          - oxlint-tsgolint
+          - oxfmt
     ignore:
       # motion has to stay inside the peer range of @animate-ui/react, the animation layer under ui
       # and icons: ^14 as of 2.4.6. motion 15 changes behaviour that layer relies on (SVG values
