@@ -1,6 +1,6 @@
 import type { CascaderNode } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Cascader } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // One-liner: with no children it renders the full default composition --
 // the Select-style trigger, path echo, clear ✕, popup, and per-level
@@ -26,7 +26,9 @@ const REGIONS: CascaderNode[] = [
   {
     value: 'canada',
     label: 'Canada',
-    items: [{ value: 'ontario', label: 'Ontario', items: [{ value: 'toronto', label: 'Toronto' }] }],
+    items: [
+      { value: 'ontario', label: 'Ontario', items: [{ value: 'toronto', label: 'Toronto' }] },
+    ],
   },
   { value: 'australia', label: 'Australia', disabled: true },
 ]

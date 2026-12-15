@@ -1,6 +1,8 @@
-import type { ReactElement } from 'react'
 import { Checkbox as CheckboxPrimitive } from '@animate-ui/react/primitives/base-ui/checkbox'
+import type { ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
+
 import { IndicatorCheck } from '../icons/indicator-check'
 
 /**

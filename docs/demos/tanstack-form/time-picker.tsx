@@ -1,10 +1,4 @@
-import type { ReactElement } from 'react'
-import {
-  fieldErrors,
-  fieldInvalidState,
-  formProps,
-  useForm,
-} from '@gedatou/cadenza-form'
+import { fieldErrors, fieldInvalidState, formProps, useForm } from '@gedatou/cadenza-form'
 import {
   Button,
   Field,
@@ -18,6 +12,7 @@ import {
   TimePickerInput,
   TimePickerTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -39,10 +34,10 @@ export default function TimePickerDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+          <pre
+            className="
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -53,13 +48,10 @@ export default function TimePickerDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="startsAt">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field data-invalid={invalid || undefined}>
@@ -83,7 +75,9 @@ export default function TimePickerDemo(): ReactElement {
                     <TimePickerTrigger />
                   </InputGroup>
                 </TimePicker>
-                <FieldDescription>Quarter hours only — type it in or pick from the columns.</FieldDescription>
+                <FieldDescription>
+                  Quarter hours only — type it in or pick from the columns.
+                </FieldDescription>
                 <FieldError id={errorId} errors={fieldErrors(field)} />
               </Field>
             )

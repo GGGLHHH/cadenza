@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'vitest'
+
 // @vitest-environment node
 import type { Model, TokenUsage } from '../src/catalog/types'
-import { describe, expect, it } from 'vitest'
 import { usageMetrics } from '../src/catalog/usage-metrics'
 
 const model: Model = {
@@ -17,7 +18,12 @@ const usage: TokenUsage = {
   promptTokens: 10_000,
   completionTokens: 2_000,
   totalTokens: 12_000,
-  promptTokensDetails: { cachedTokens: 6_000, cacheWriteTokens: 1_000, textTokens: 8_000, imageTokens: 2_000 },
+  promptTokensDetails: {
+    cachedTokens: 6_000,
+    cacheWriteTokens: 1_000,
+    textTokens: 8_000,
+    imageTokens: 2_000,
+  },
   completionTokensDetails: { reasoningTokens: 800 },
 }
 
@@ -47,15 +53,20 @@ describe('usageMetrics', () => {
     expect(noPrice.contextRatio).toBeCloseTo(0.1, 10)
     expect(noPrice.cacheSavings).toBeUndefined()
     // Priced, but the vendor does not discount cache reads: unknown, not zero.
-    expect(usageMetrics(usage, { ...model, cost: { input: 1, output: 2 } }).cacheSavings).toBeUndefined()
+    expect(
+      usageMetrics(usage, { ...model, cost: { input: 1, output: 2 } }).cacheSavings,
+    ).toBeUndefined()
   })
 
   it('lists only the modalities present, largest first', () => {
     const m = usageMetrics(usage, model)
-    expect(m.promptModalities.map(s => [s.kind, s.tokens])).toEqual([['text', 8_000], ['image', 2_000]])
+    expect(m.promptModalities.map(s => [s.kind, s.tokens])).toStrictEqual([
+      ['text', 8_000],
+      ['image', 2_000],
+    ])
     expect(m.promptModalities[0]?.share).toBeCloseTo(0.8, 10)
     // No completion modalities were reported, so there is nothing to slice.
-    expect(m.completionModalities).toEqual([])
+    expect(m.completionModalities).toStrictEqual([])
   })
 
   it('needs no model at all for the four ratios that do not depend on one', () => {

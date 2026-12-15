@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Badge } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The four everyday variants side by side; the pill height and text size stay
 // fixed so badges line up in a row

@@ -1,7 +1,8 @@
+import { Toggle as AnimatedToggle } from '@animate-ui/react/primitives/base-ui/toggle'
 import type { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
 import type { VariantProps } from 'class-variance-authority'
 import type { ReactElement } from 'react'
-import { Toggle as AnimatedToggle } from '@animate-ui/react/primitives/base-ui/toggle'
+
 import { PRESS_TRANSITION, usePressEcho } from '#lib/press'
 import { cn } from '#lib/utils'
 import { toggleVariants } from '#primitives/toggle'
@@ -33,10 +34,11 @@ export type ToggleState = TogglePrimitive.State
 /** `onPressedChange`'s second argument. */
 export type ToggleChangeEventDetails = TogglePrimitive.ChangeEventDetails
 
-export type ToggleProps<Value extends string = string>
-  = Omit<TogglePrimitive.Props<Value>, 'className'>
-    & VariantProps<typeof toggleVariants>
-    & {
+export type ToggleProps<Value extends string = string> = Omit<
+  TogglePrimitive.Props<Value>,
+  'className'
+> &
+  VariantProps<typeof toggleVariants> & {
     /**
      * The vendored toggle passes this *into* `cva`, whose `cx` is clsx — which
      * drops a function silently. The variant classes still come out; yours is
@@ -46,8 +48,8 @@ export type ToggleProps<Value extends string = string>
      * narrowing, as `Button`. `ToggleGroupItem` routes through `cn` instead and
      * so keeps the function form.)
      */
-      className?: string
-    }
+    className?: string
+  }
 
 /**
  * The published Toggle — a button that stays pressed.

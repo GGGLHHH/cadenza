@@ -1,5 +1,3 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   Field,
   FieldDescription,
@@ -8,9 +6,12 @@ import {
   InfiniteSelectLoadingMore,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { selectSlots } from '../infinite-select/slots'
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption } from '../lib/people'
 import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 
@@ -38,7 +39,9 @@ export default function FieldInfiniteComboboxDemo(): ReactElement {
         {selectSlots}
         <InfiniteSelectLoadingMore>Loading more…</InfiniteSelectLoadingMore>
       </InfiniteCombobox>
-      <FieldDescription>Search across ten thousand rows; scrolling to the bottom loads the next page.</FieldDescription>
+      <FieldDescription>
+        Search across ten thousand rows; scrolling to the bottom loads the next page.
+      </FieldDescription>
     </Field>
   )
 }

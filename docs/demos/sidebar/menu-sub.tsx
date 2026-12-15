@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Sidebar,
   SidebarContent,
@@ -12,6 +11,8 @@ import {
   SidebarMenuSubItem,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 const items = [
@@ -161,9 +162,7 @@ export default function SidebarMenuSubDemo(): ReactElement {
                       <SidebarMenuSub>
                         {item.items.map(subItem => (
                           <SidebarMenuSubItem key={subItem.title}>
-                            <SidebarMenuSubButton
-                              render={<a href={subItem.url} />}
-                            >
+                            <SidebarMenuSubButton render={<a href={subItem.url} />}>
                               <span>{subItem.title}</span>
                             </SidebarMenuSubButton>
                           </SidebarMenuSubItem>

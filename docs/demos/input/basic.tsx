@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldLabel, Input } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The plain label channel: the id lands on the real <input> and FieldLabel
 // htmlFor points at it; the accessible name and "click the label to focus"

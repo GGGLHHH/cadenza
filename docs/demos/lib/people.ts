@@ -56,7 +56,9 @@ export const PEOPLE: Person[] = Array.from({ length: TOTAL }, (_, index) => ({
 }))
 
 export async function delay(): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, 300 + Math.random() * 200))
+  return new Promise(resolve => {
+    setTimeout(resolve, 300 + Math.random() * 200)
+  })
 }
 
 /**
@@ -68,12 +70,13 @@ export async function fetchPeople(options: {
   query?: string
   pageSize?: number
   limit?: number
-}): Promise<{ items: Person[], nextCursor?: number }> {
+}): Promise<{ items: Person[]; nextCursor?: number }> {
   await delay()
   const { cursor = 0, query, pageSize = 20, limit } = options
-  const matched = query === undefined || query === ''
-    ? PEOPLE
-    : PEOPLE.filter(person => person.name.toLowerCase().includes(query.toLowerCase()))
+  const matched =
+    query === undefined || query === ''
+      ? PEOPLE
+      : PEOPLE.filter(person => person.name.toLowerCase().includes(query.toLowerCase()))
   const filtered = limit === undefined ? matched : matched.slice(0, limit)
   const items = filtered.slice(cursor, cursor + pageSize)
   const next = cursor + pageSize
@@ -84,7 +87,7 @@ export async function fetchPeople(options: {
 export async function fetchPeoplePage(options: {
   page: number
   limit: number
-}): Promise<{ items: Person[], total: number }> {
+}): Promise<{ items: Person[]; total: number }> {
   await delay()
   const start = (options.page - 1) * options.limit
   return { items: PEOPLE.slice(start, start + options.limit), total: TOTAL }

@@ -1,11 +1,5 @@
+import { Field, FieldContent, FieldDescription, FieldLabel, Switch } from '@gedatou/cadenza-ui'
 import type { ReactElement } from 'react'
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-  Switch,
-} from '@gedatou/cadenza-ui'
 
 // Box-only: the root element is the track itself; text goes through a
 // sibling FieldLabel. The id lands on the hidden <input>, so one htmlFor

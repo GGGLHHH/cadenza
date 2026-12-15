@@ -1,10 +1,11 @@
 'use client'
 
-import type { ComponentProps, ReactElement } from 'react'
 import { Dialog as BaseDialog } from '@animate-ui/react/primitives/base-ui/dialog'
 // The handle is Base UI's own object — animate-ui re-exports it unchanged —
 // and taken from there so the emitted declaration can name its type.
 import { Dialog as BaseUIDialog } from '@base-ui/react/dialog'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
 import {
   AlertDialogDescription as AlertDialogDescriptionPrimitive,

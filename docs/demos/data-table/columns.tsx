@@ -1,4 +1,5 @@
 import type { DataTableColumn } from '@gedatou/cadenza-ui'
+
 import type { Person } from '../lib/people'
 
 // Base column definitions shared by several demos.

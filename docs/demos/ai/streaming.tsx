@@ -1,7 +1,8 @@
-import type { ReactElement } from 'react'
 import { useChat } from '@gedatou/cadenza-ai'
 import { text } from '@gedatou/cadenza-ai/mock'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -16,9 +17,7 @@ function Body(): ReactElement {
   return (
     <div className="flex flex-col gap-2">
       <p aria-live="polite" className="text-xs text-muted-foreground">
-        status:
-        {' '}
-        {chat.status}
+        status: {chat.status}
       </p>
       <ChatShell chat={chat} empty="Send anything — the reply is long enough to stop." />
     </div>

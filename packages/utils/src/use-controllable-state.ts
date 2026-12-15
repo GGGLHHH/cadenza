@@ -1,5 +1,5 @@
-import type { Dispatch, SetStateAction } from 'react'
 import { useControllableValue } from 'ahooks'
+import type { Dispatch, SetStateAction } from 'react'
 import { useEffect, useRef } from 'react'
 
 export interface ControllableStateOptions<T> {
@@ -46,6 +46,7 @@ export function useControllableState<T>({
   fallback,
 }: ControllableStateOptions<T> & { fallback?: T }): [T, Dispatch<SetStateAction<T>>] {
   // Locked at first render, never re-judged (Base UI useControlled semantics).
+  // oxlint-disable-next-line react/refs -- written once, at mount
   const isControlled = useRef(value !== undefined).current
 
   const initialDefaultRef = useRef(defaultValue)
@@ -53,15 +54,15 @@ export function useControllableState<T>({
     if (process.env.NODE_ENV !== 'production') {
       if (isControlled !== (value !== undefined)) {
         console.error(
-          `cadenza-ui: a component is changing from ${isControlled ? 'controlled' : 'uncontrolled'} to ${isControlled ? 'uncontrolled' : 'controlled'}. `
-          + 'Controlled-ness is decided at first render by `value !== undefined` and cannot change; '
-          + 'use `null` (not `undefined`) as the controlled empty value.',
+          `cadenza-ui: a component is changing from ${isControlled ? 'controlled' : 'uncontrolled'} to ${isControlled ? 'uncontrolled' : 'controlled'}. ` +
+            'Controlled-ness is decided at first render by `value !== undefined` and cannot change; ' +
+            'use `null` (not `undefined`) as the controlled empty value.',
         )
       }
       if (!isControlled && initialDefaultRef.current !== defaultValue) {
         console.error(
-          'cadenza-ui: a component is changing the defaultValue of an uncontrolled state after mount. '
-          + 'It never takes effect — switch to a controlled `value` instead.',
+          'cadenza-ui: a component is changing the defaultValue of an uncontrolled state after mount. ' +
+            'It never takes effect — switch to a controlled `value` instead.',
         )
       }
     }
@@ -72,12 +73,9 @@ export function useControllableState<T>({
   // `value` key even when the prop momentarily turns undefined, and a
   // locked-uncontrolled one never gains it.
   const props: ControllableStateOptions<T> = {}
-  if (isControlled)
-    props.value = value
-  if (defaultValue !== undefined)
-    props.defaultValue = defaultValue
-  if (onChange)
-    props.onChange = onChange
+  if (isControlled) props.value = value
+  if (defaultValue !== undefined) props.defaultValue = defaultValue
+  if (onChange) props.onChange = onChange
 
   return useControllableValue<T>(props, fallback === undefined ? {} : { defaultValue: fallback })
 }

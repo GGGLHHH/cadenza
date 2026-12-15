@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Marker, MarkerContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Labelled dividers: date breaks, section breaks, an unread line. The rules on
 // either side are CSS pseudo-elements, so they never reach the accessibility

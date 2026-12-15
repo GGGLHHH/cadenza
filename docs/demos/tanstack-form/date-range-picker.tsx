@@ -1,12 +1,6 @@
-import type { DateRange } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import {
-  fieldErrors,
-  fieldInvalidState,
-  formProps,
-  useForm,
-} from '@gedatou/cadenza-form'
+import { fieldErrors, fieldInvalidState, formProps, useForm } from '@gedatou/cadenza-form'
 import { ArrowRightIcon } from '@gedatou/cadenza-icons'
+import type { DateRange } from '@gedatou/cadenza-ui'
 import {
   Button,
   DateRangePicker,
@@ -21,6 +15,7 @@ import {
   FieldLabel,
   InputGroup,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -47,10 +42,10 @@ export default function DateRangePickerDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+          <pre
+            className="
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -61,13 +56,10 @@ export default function DateRangePickerDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="stay">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field data-invalid={invalid || undefined}>
@@ -89,9 +81,7 @@ export default function DateRangePickerDemo(): ReactElement {
                     <ArrowRightIcon
                       animateOnHover
                       aria-hidden
-                      className="
-                        shrink-0 text-muted-foreground block-4 inline-4
-                      "
+                      className="shrink-0 text-muted-foreground block-4 inline-4"
                     />
                     <DateRangePickerEndInput
                       aria-describedby={errorId}
@@ -104,7 +94,9 @@ export default function DateRangePickerDemo(): ReactElement {
                     <DateRangePickerTrigger />
                   </InputGroup>
                 </DateRangePicker>
-                <FieldDescription>In the calendar, the first click sets the start, the second closes the range.</FieldDescription>
+                <FieldDescription>
+                  In the calendar, the first click sets the start, the second closes the range.
+                </FieldDescription>
                 <FieldError id={errorId} errors={fieldErrors(field)} />
               </Field>
             )

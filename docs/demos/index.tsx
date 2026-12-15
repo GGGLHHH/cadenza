@@ -44,7 +44,9 @@ const registry: Record<string, ComponentType> = {
   'data-table/virtualized': lazy(async () => import('./data-table/virtualized')),
   'data-table/dynamic-row-height': lazy(async () => import('./data-table/dynamic-row-height')),
   'data-table/columns-select': lazy(async () => import('./data-table/columns-select')),
-  'data-table/columns-select-composed': lazy(async () => import('./data-table/columns-select-composed')),
+  'data-table/columns-select-composed': lazy(
+    async () => import('./data-table/columns-select-composed'),
+  ),
   'data-table/columns-empty': lazy(async () => import('./data-table/columns-empty')),
   'date-picker/basic': lazy(async () => import('./date-picker/basic')),
   'date-picker/controlled': lazy(async () => import('./date-picker/controlled')),
@@ -146,9 +148,13 @@ const registry: Record<string, ComponentType> = {
   'message-scroller/basic': lazy(async () => import('./message-scroller/basic')),
   'message-scroller/anchoring': lazy(async () => import('./message-scroller/anchoring')),
   'message-scroller/group-chat': lazy(async () => import('./message-scroller/group-chat')),
-  'message-scroller/previous-context': lazy(async () => import('./message-scroller/previous-context')),
+  'message-scroller/previous-context': lazy(
+    async () => import('./message-scroller/previous-context'),
+  ),
   'message-scroller/streaming': lazy(async () => import('./message-scroller/streaming')),
-  'message-scroller/opening-position': lazy(async () => import('./message-scroller/opening-position')),
+  'message-scroller/opening-position': lazy(
+    async () => import('./message-scroller/opening-position'),
+  ),
   'message-scroller/load-history': lazy(async () => import('./message-scroller/load-history')),
   'message-scroller/animation': lazy(async () => import('./message-scroller/animation')),
   'message-scroller/commands': lazy(async () => import('./message-scroller/commands')),
@@ -363,9 +369,7 @@ export function DemoRenderer({ name }: { name: string }): ReactElement {
   if (Demo === undefined) {
     return (
       <p className="text-sm text-muted-foreground">
-        Demo not found:
-        {' '}
-        <code>{name}</code>
+        Demo not found: <code>{name}</code>
       </p>
     )
   }

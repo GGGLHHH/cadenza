@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+
 import {
   ColorPicker,
   ColorPickerArea,
@@ -69,12 +70,16 @@ describe('colorPicker', () => {
 
   it('serialises for the form only when given a name, hexa while translucent', () => {
     const translucent = render(<ColorPicker defaultValue="#11223344" name="tone" />)
-    expect(translucent.container.querySelector<HTMLInputElement>('input[type=hidden][name=tone]')?.value.toLowerCase())
-      .toBe('#11223344')
+    expect(
+      translucent.container
+        .querySelector<HTMLInputElement>('input[type=hidden][name=tone]')
+        ?.value.toLowerCase(),
+    ).toBe('#11223344')
     translucent.unmount()
     const opaque = render(<ColorPicker defaultValue="#112233" name="tone" />)
-    expect(opaque.container.querySelector<HTMLInputElement>('input[name=tone]')?.value.toLowerCase())
-      .toBe('#112233')
+    expect(
+      opaque.container.querySelector<HTMLInputElement>('input[name=tone]')?.value.toLowerCase(),
+    ).toBe('#112233')
     opaque.unmount()
     const bare = render(<ColorPicker defaultValue="#112233" />)
     expect(bare.container.querySelector('input[type=hidden]')).toBeNull()
@@ -90,8 +95,9 @@ describe('colorPicker', () => {
     await user.tab()
     await waitFor(() => expect(onValueChange).toHaveBeenCalled())
     // Controlled and un-updated: the serialised value must not move.
-    expect(document.querySelector<HTMLInputElement>('input[name=tone]')?.value.toLowerCase())
-      .toBe('#123456')
+    expect(document.querySelector<HTMLInputElement>('input[name=tone]')?.value.toLowerCase()).toBe(
+      '#123456',
+    )
   })
 
   it('disabled reaches the trigger', () => {

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldTitle, Slider } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // The two callbacks each mind their own business: onValueChange keeps
@@ -18,7 +18,7 @@ export default function CommitDemo(): ReactElement {
       <Slider
         aria-labelledby="slider-commit-quality"
         onValueChange={next => setLive(next)}
-        onValueCommitted={(next) => {
+        onValueCommitted={next => {
           setCommitted(next)
           // This is where the request belongs
           setSaves(count => count + 1)
@@ -36,11 +36,7 @@ export default function CommitDemo(): ReactElement {
         </div>
       </div>
       <FieldDescription>
-        Committed
-        {' '}
-        {saves}
-        {' '}
-        times -- a whole drag counts once, each key press counts once.
+        Committed {saves} times -- a whole drag counts once, each key press counts once.
       </FieldDescription>
     </Field>
   )

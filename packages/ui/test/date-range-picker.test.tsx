@@ -1,6 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
 import {
   DateRangePicker,
   DateRangePickerCancel,
@@ -20,7 +21,7 @@ const TODAY = new Date(2026, 7, 3, 12)
 function getInputs(): [HTMLInputElement, HTMLInputElement] {
   const inputs = screen.getAllByRole<HTMLInputElement>('textbox')
   expect(inputs).toHaveLength(2)
-  return [inputs[0], inputs[1]]
+  return [inputs[0]!, inputs[1]!]
 }
 
 function queryCalendar(): HTMLElement | null {
@@ -32,8 +33,8 @@ async function clickDay(day: string): Promise<void> {
   expect(calendar).not.toBeNull()
   const user = userEvent.setup()
   // Two months are up; pick the day in the first (August) grid.
-  const grid = within(calendar as HTMLElement).getAllByRole('grid')[0]
-  await user.click(within(grid).getByText(day))
+  const grid = within(calendar!).getAllByRole('grid')[0]
+  await user.click(within(grid!).getByText(day))
 }
 
 describe('date-range-picker', () => {
@@ -60,7 +61,10 @@ describe('date-range-picker', () => {
     render(<DateRangePicker aria-label="日期范围" onValueChange={onValueChange} />)
     const user = userEvent.setup()
     await user.type(getInputs()[0], '2026-08-10')
-    const [value, details] = onValueChange.mock.lastCall as [{ from: Date, to?: Date }, { reason: string }]
+    const [value, details] = onValueChange.mock.lastCall as [
+      { from: Date; to?: Date },
+      { reason: string },
+    ]
     expect(value.from.getDate()).toBe(10)
     expect(value.to).toBeUndefined()
     expect(details.reason).toBe('input-change')
@@ -77,7 +81,7 @@ describe('date-range-picker', () => {
     )
     const user = userEvent.setup()
     await user.type(getInputs()[1], '2026-08-20')
-    const [value] = onValueChange.mock.lastCall as [{ from: Date, to?: Date }]
+    const [value] = onValueChange.mock.lastCall as [{ from: Date; to?: Date }]
     expect(value.from.getDate()).toBe(10)
     expect(value.to?.getDate()).toBe(20)
   })
@@ -96,7 +100,7 @@ describe('date-range-picker', () => {
     await user.type(end, '2026-08-10')
     // No need to leave the field: the last keystroke makes it a whole date,
     // and two days sort into a range exactly as two presses would.
-    const [value] = onValueChange.mock.lastCall as [{ from?: Date, to?: Date }]
+    const [value] = onValueChange.mock.lastCall as [{ from?: Date; to?: Date }]
     expect(value.from?.getDate()).toBe(10)
     expect(value.to?.getDate()).toBe(20)
     expect(start.value).toBe('2026-08-10')
@@ -135,7 +139,7 @@ describe('date-range-picker', () => {
     await user.type(start, '2026-08-25')
     // Same rule as a press, on the keystroke that completes the date: the
     // two days swap roles, neither is thrown away.
-    const [value] = onValueChange.mock.lastCall as [{ from?: Date, to?: Date }]
+    const [value] = onValueChange.mock.lastCall as [{ from?: Date; to?: Date }]
     expect(value.from?.getDate()).toBe(20)
     expect(value.to?.getDate()).toBe(25)
     expect(end.value).toBe('2026-08-25')
@@ -152,7 +156,10 @@ describe('date-range-picker', () => {
     expect(queryCalendar()).not.toBeNull()
     await clickDay('20')
     await waitFor(() => expect(queryCalendar()).toBeNull())
-    const [value, details] = onValueChange.mock.lastCall as [{ from: Date, to?: Date }, { reason: string }]
+    const [value, details] = onValueChange.mock.lastCall as [
+      { from: Date; to?: Date },
+      { reason: string },
+    ]
     expect(value.from.getDate()).toBe(10)
     expect(value.to?.getDate()).toBe(20)
     expect(details.reason).toBe('item-press')
@@ -172,7 +179,7 @@ describe('date-range-picker', () => {
       await clickDay('20')
       expect(end.value).toBe('2026-08-20')
       expect(start.value).toBe('')
-      const [value] = onValueChange.mock.lastCall as [{ from?: Date, to?: Date }]
+      const [value] = onValueChange.mock.lastCall as [{ from?: Date; to?: Date }]
       expect(value.from).toBeUndefined()
       expect(value.to?.getDate()).toBe(20)
       // Half a range, so the popup stays up for the other end.
@@ -191,15 +198,13 @@ describe('date-range-picker', () => {
       await clickDay('10')
       expect(start.value).toBe('2026-08-10')
       expect(end.value).toBe('2026-08-20')
-      const [value] = onValueChange.mock.lastCall as [{ from?: Date, to?: Date }]
+      const [value] = onValueChange.mock.lastCall as [{ from?: Date; to?: Date }]
       expect(value.from?.getDate()).toBe(10)
       expect(value.to?.getDate()).toBe(20)
     })
 
     it('pressing the start input re-aims the calendar at the start', async () => {
-      render(
-        <DateRangePicker aria-label="日期范围" defaultValue={{ from: AUG_10, to: AUG_20 }} />,
-      )
+      render(<DateRangePicker aria-label="日期范围" defaultValue={{ from: AUG_10, to: AUG_20 }} />)
       const [start, end] = getInputs()
       const user = userEvent.setup()
       await user.click(start)
@@ -276,13 +281,11 @@ describe('date-range-picker', () => {
       await clickDay('20')
       expect(start.value).toBe('2026-08-20')
       await clickDay('10')
-      expect([start.value, end.value]).toEqual(['2026-08-10', '2026-08-20'])
+      expect([start.value, end.value]).toStrictEqual(['2026-08-10', '2026-08-20'])
     })
 
     it('swaps rather than clearing when a press inverts a complete range', async () => {
-      render(
-        <DateRangePicker aria-label="日期范围" defaultValue={{ from: AUG_10, to: AUG_20 }} />,
-      )
+      render(<DateRangePicker aria-label="日期范围" defaultValue={{ from: AUG_10, to: AUG_20 }} />)
       const [start, end] = getInputs()
       const user = userEvent.setup()
       await user.click(start)
@@ -298,7 +301,7 @@ describe('date-range-picker', () => {
     it('serializes an end-only range with an empty start input', () => {
       render(<DateRangePicker aria-label="日期范围" name="stay" value={{ to: AUG_20 }} />)
       const hidden = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="stay"]'))
-      expect(hidden.map(input => input.value)).toEqual(['', '2026-08-20'])
+      expect(hidden.map(input => input.value)).toStrictEqual(['', '2026-08-20'])
     })
   })
 
@@ -339,7 +342,7 @@ describe('date-range-picker', () => {
     await user.clear(start)
     await user.click(outside)
     // The start is not an anchor the rest hangs off — the end stands alone.
-    let [value] = onValueChange.mock.lastCall as [{ from?: Date, to?: Date } | null]
+    let [value] = onValueChange.mock.lastCall as [{ from?: Date; to?: Date } | null]
     expect(value?.from).toBeUndefined()
     expect(value?.to?.getDate()).toBe(20)
     await user.clear(end)
@@ -366,7 +369,9 @@ describe('date-range-picker', () => {
     const onValueChange = vi.fn()
     const inputToValue = (text: string): Date | null => {
       const match = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(text.trim())
-      return match === null ? null : new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+      return match === null
+        ? null
+        : new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
     }
     render(
       <DateRangePicker
@@ -378,14 +383,16 @@ describe('date-range-picker', () => {
     )
     const user = userEvent.setup()
     await user.type(getInputs()[1], '2026/8/20')
-    const [value] = onValueChange.mock.lastCall as [{ from: Date, to?: Date }]
+    const [value] = onValueChange.mock.lastCall as [{ from: Date; to?: Date }]
     expect(value.to?.getDate()).toBe(20)
   })
 
   it('serializes both ends through always-present hidden inputs', () => {
-    render(<DateRangePicker aria-label="日期范围" name="stay" value={{ from: AUG_10, to: AUG_20 }} />)
+    render(
+      <DateRangePicker aria-label="日期范围" name="stay" value={{ from: AUG_10, to: AUG_20 }} />,
+    )
     const hidden = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="stay"]'))
-    expect(hidden.map(input => input.value)).toEqual(['2026-08-10', '2026-08-20'])
+    expect(hidden.map(input => input.value)).toStrictEqual(['2026-08-10', '2026-08-20'])
   })
 
   describe('caption dropdowns', () => {
@@ -402,7 +409,7 @@ describe('date-range-picker', () => {
       // opening it moves focus onto the selected option; read as a plain blur
       // that closes the panel the press was aimed at.
       await clickDay('10')
-      await user.click(screen.getAllByRole('combobox', { name: /year/i })[0])
+      await user.click(screen.getAllByRole('combobox', { name: /year/i })[0]!)
       await user.click(await screen.findByRole('option', { name: '2030' }))
       expect(queryCalendar()).not.toBeNull()
       // Navigating is not choosing: the half-range is untouched.
@@ -451,7 +458,10 @@ describe('date-range-picker', () => {
       expect(end.value).toBe('2026-08-20')
       const user = userEvent.setup()
       await user.click(screen.getByRole('button', { name: '确定' }))
-      const [value, details] = onValueChange.mock.lastCall as [{ from: Date, to?: Date }, { reason: string }]
+      const [value, details] = onValueChange.mock.lastCall as [
+        { from: Date; to?: Date },
+        { reason: string },
+      ]
       expect(value.from.getDate()).toBe(10)
       expect(value.to?.getDate()).toBe(20)
       expect(details.reason).toBe('close-press')
@@ -460,7 +470,7 @@ describe('date-range-picker', () => {
 
     it('a staged first pick already fills the field: data-empty clears on the pick, not at confirm', async () => {
       renderWithFooter()
-      const root = document.querySelector('[data-slot="date-range-picker"]') as HTMLElement
+      const root = document.querySelector<HTMLElement>('[data-slot="date-range-picker"]')!
       expect(root.getAttribute('data-empty')).toBe('')
       await openPopup()
       await clickDay('10')
@@ -482,11 +492,13 @@ describe('date-range-picker', () => {
       const user = userEvent.setup()
       await user.click(screen.getByRole('button', { name: 'Clear dates' }))
       expect(start.value).toBe('')
-      const root = document.querySelector('[data-slot="date-range-picker"]') as HTMLElement
+      const root = document.querySelector<HTMLElement>('[data-slot="date-range-picker"]')!
       expect(root.getAttribute('data-empty')).toBe('')
       // Confirming must not resurrect the cleared pick.
       await user.click(screen.getByRole('button', { name: '确定' }))
-      const reasons = onValueChange.mock.calls.map(([, details]) => (details as { reason: string }).reason)
+      const reasons = onValueChange.mock.calls.map(
+        ([, details]) => (details as { reason: string }).reason,
+      )
       expect(reasons).not.toContain('close-press')
     })
 
@@ -546,7 +558,7 @@ describe('date-range-picker', () => {
     // what makes the ring and caret blink off and back on.
     start.blur()
     await waitFor(() => expect(queryCalendar()).toBeNull())
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       setTimeout(resolve, 20)
     })
     expect(document.activeElement).not.toBe(start)
@@ -554,7 +566,7 @@ describe('date-range-picker', () => {
 
   it('mirrors disabled onto the root and both inputs', () => {
     render(<DateRangePicker aria-label="日期范围" disabled />)
-    const root = document.querySelector('[data-slot="date-range-picker"]') as HTMLElement
+    const root = document.querySelector<HTMLElement>('[data-slot="date-range-picker"]')!
     expect(root.getAttribute('data-disabled')).toBe('')
     const [start, end] = getInputs()
     expect(start.disabled).toBe(true)

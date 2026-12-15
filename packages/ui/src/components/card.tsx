@@ -1,5 +1,14 @@
 import type { ComponentProps } from 'react'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#primitives/card'
+
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '#primitives/card'
 
 /**
  * The published Card family — shadcn's base-nova card, re-exported as is.

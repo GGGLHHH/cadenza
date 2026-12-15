@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { ReactElement } from 'react'
 import { expect, it } from 'vitest'
+
 import { fieldErrors, useForm } from '../src'
 
 function GateProbe() {
@@ -16,7 +17,7 @@ function GateProbe() {
   return (
     <form
       data-testid="form"
-      onSubmit={(event) => {
+      onSubmit={event => {
         event.preventDefault()
         void form.handleSubmit()
       }}
@@ -30,7 +31,9 @@ function GateProbe() {
               onChange={event => field.handleChange(event.target.value)}
             />
             <span data-testid="errors">
-              {fieldErrors(field).map(error => error.message).join(',')}
+              {fieldErrors(field)
+                .map(error => error.message)
+                .join(',')}
             </span>
           </>
         )}
@@ -68,10 +71,8 @@ function TwoFieldProbe(): ReactElement {
     validators: {
       onChange: ({ value }) => {
         const fields: Record<string, { message: string }> = {}
-        if (value.name.length < 2)
-          fields.name = { message: '太短' }
-        if (value.title.length < 2)
-          fields.title = { message: '太短' }
+        if (value.name.length < 2) fields.name = { message: '太短' }
+        if (value.title.length < 2) fields.title = { message: '太短' }
         return Object.keys(fields).length > 0 ? { fields } : undefined
       },
     },
@@ -81,7 +82,7 @@ function TwoFieldProbe(): ReactElement {
   return (
     <form
       data-testid="form"
-      onSubmit={(event) => {
+      onSubmit={event => {
         event.preventDefault()
         void form.handleSubmit()
       }}
@@ -97,7 +98,9 @@ function TwoFieldProbe(): ReactElement {
                 onChange={event => field.handleChange(event.target.value)}
               />
               <span data-testid={`${fieldName}-errors`}>
-                {fieldErrors(field).map(error => error.message).join(',')}
+                {fieldErrors(field)
+                  .map(error => error.message)
+                  .join(',')}
               </span>
             </>
           )}

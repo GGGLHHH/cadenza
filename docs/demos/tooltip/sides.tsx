@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Button, Tooltip, TooltipPopup, TooltipTrigger } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const SIDES = ['top', 'right', 'bottom', 'left'] as const
 
@@ -9,13 +9,7 @@ export default function SidesDemo(): ReactElement {
     <div className="flex flex-wrap gap-2">
       {SIDES.map(side => (
         <Tooltip key={side}>
-          <TooltipTrigger render={(
-            <Button
-              variant="outline"
-              className="capitalize"
-            />
-          )}
-          >
+          <TooltipTrigger render={<Button variant="outline" className="capitalize" />}>
             {side}
           </TooltipTrigger>
           <TooltipPopup side={side}>Add to library</TooltipPopup>

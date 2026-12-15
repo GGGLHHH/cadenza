@@ -17,17 +17,21 @@ export interface MessageKeys {
  * had a message of the same role whose id is now gone, is that rename and
  * keeps the old key.
  */
-export function nextMessageKeys(previous: MessageKeys | undefined, messages: readonly UIMessage[]): MessageKeys {
+export function nextMessageKeys(
+  previous: MessageKeys | undefined,
+  messages: readonly UIMessage[],
+): MessageKeys {
   const ids = new Set(messages.map(m => m.id))
   const keys = new Map<string, string>()
-  messages.forEach((message, index) => {
+  for (const [index, message] of messages.entries()) {
     const known = previous?.keys.get(message.id)
     const before = previous?.messages[index]
-    const renamed = before !== undefined && before.role === message.role && !ids.has(before.id)
-      ? previous?.keys.get(before.id)
-      : undefined
+    const renamed =
+      before !== undefined && before.role === message.role && !ids.has(before.id)
+        ? previous?.keys.get(before.id)
+        : undefined
     keys.set(message.id, known ?? renamed ?? message.id)
-  })
+  }
   return { messages, keys }
 }
 

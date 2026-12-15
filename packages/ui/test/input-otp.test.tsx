@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeAll, expect, it, vi } from 'vitest'
+
 import {
   InputOTP,
   InputOTPGroup,
@@ -12,11 +13,14 @@ beforeAll(() => {
   // `input-otp` measures the invisible input to line the caret up with the
   // boxes; jsdom has no ResizeObserver. A no-op is enough — nothing here
   // depends on the measurement.
-  vi.stubGlobal('ResizeObserver', class {
-    observe(): void {}
-    unobserve(): void {}
-    disconnect(): void {}
-  })
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe(): void {}
+      unobserve(): void {}
+      disconnect(): void {}
+    },
+  )
   // Its hover tracking hit-tests on a timer, after the test has finished —
   // absent in jsdom, and an unhandled rejection if left to fire.
   document.elementFromPoint = (): null => null
@@ -56,5 +60,5 @@ it('fills slots by index across groups and reports the whole string', async () =
   expect(onChange).toHaveBeenLastCalledWith('2468')
   expect(onComplete).toHaveBeenCalledWith('2468')
   const slots = document.querySelectorAll('[data-slot="input-otp-slot"]')
-  expect([...slots].map(slot => slot.textContent)).toEqual(['2', '4', '6', '8'])
+  expect([...slots].map(slot => slot.textContent)).toStrictEqual(['2', '4', '6', '8'])
 })

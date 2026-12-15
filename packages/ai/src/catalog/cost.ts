@@ -10,12 +10,17 @@ import type { Model, TokenUsage } from './types'
  */
 export function estimateCost(model: Model, usage: TokenUsage): number | undefined {
   const cost = model.cost
-  if (!cost)
-    return undefined
+  if (!cost) return undefined
   const cached = usage.promptTokensDetails?.cachedTokens ?? 0
   const written = usage.promptTokensDetails?.cacheWriteTokens ?? 0
   const fresh = Math.max(usage.promptTokens - cached - written, 0)
   const cacheRead = cost.cacheRead ?? cost.input
   const cacheWrite = cost.cacheWrite ?? cost.input
-  return (fresh * cost.input + cached * cacheRead + written * cacheWrite + usage.completionTokens * cost.output) / 1_000_000
+  return (
+    (fresh * cost.input +
+      cached * cacheRead +
+      written * cacheWrite +
+      usage.completionTokens * cost.output) /
+    1_000_000
+  )
 }

@@ -1,4 +1,5 @@
 import { readdirSync } from 'node:fs'
+
 import { defineConfig } from 'tsdown'
 
 // One entry per provider preset: each file only imports its own @tanstack/ai-<id>
@@ -11,7 +12,7 @@ const providers = Object.fromEntries(
 
 export default defineConfig({
   entry: {
-    'index': 'src/index.ts',
+    index: 'src/index.ts',
     'server/index': 'src/server/index.ts',
     'mock/index': 'src/mock/index.ts',
     ...providers,
@@ -23,9 +24,10 @@ export default defineConfig({
   // 'use client' banner there would make React treat them as client modules.
   // ChunkAddonFunction's ctx is `{ format, fileName }`; there is no `name`.
   outputOptions: {
-    banner: ({ fileName }) => (/^(?:index|mock\/index)\.mjs$/.test(fileName) ? '\'use client\'' : ''),
+    banner: ({ fileName }) => (/^(?:index|mock\/index)\.mjs$/.test(fileName) ? "'use client'" : ''),
   },
   // dependencies / peerDependencies are externalised by default; this only
   // covers the optional-peer adapters by pattern so a stray import never bundles an SDK.
+  // oxlint-disable-next-line typescript/no-deprecated -- the replacement (deps.neverBundle) is a change to the build of its own
   external: [/^@tanstack\/ai-/, /^@gedatou\//],
 })

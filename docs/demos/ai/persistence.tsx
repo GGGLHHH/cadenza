@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { indexedDBPersistence, useChat } from '@gedatou/cadenza-ai'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'

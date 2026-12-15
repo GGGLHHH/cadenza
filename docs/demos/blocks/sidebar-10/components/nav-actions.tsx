@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -29,6 +28,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const data = [
   [
@@ -98,10 +98,11 @@ const data = [
 export function NavActions(): ReactElement {
   return (
     <div className="flex items-center gap-2 text-sm">
-      <div className="
-        hidden font-medium text-muted-foreground
-        md:inline-block
-      "
+      <div
+        className="
+          hidden font-medium text-muted-foreground
+          md:inline-block
+        "
       >
         Edit Oct 08
       </div>
@@ -110,7 +111,7 @@ export function NavActions(): ReactElement {
       </Button>
       <Popover>
         <PopoverTrigger
-          render={(
+          render={
             <Button
               variant="ghost"
               size="icon"
@@ -119,19 +120,15 @@ export function NavActions(): ReactElement {
                 data-popup-open:bg-accent
               "
             />
-          )}
+          }
         >
           <EllipsisIcon />
         </PopoverTrigger>
-        <PopoverPopup
-          className="overflow-hidden rounded-lg p-0 inline-56"
-          align="end"
-        >
+        <PopoverPopup className="overflow-hidden rounded-lg p-0 inline-56" align="end">
           <Sidebar collapsible="none" className="bg-transparent">
             <SidebarContent>
               {data.map((group, index) => (
                 <SidebarGroup
-                  // eslint-disable-next-line react/no-array-index-key -- static groups, never reordered
                   key={index}
                   className="
                     border-be
@@ -143,9 +140,7 @@ export function NavActions(): ReactElement {
                       {group.map(item => (
                         <SidebarMenuItem key={item.label}>
                           <SidebarMenuButton>
-                            {item.icon}
-                            {' '}
-                            <span>{item.label}</span>
+                            {item.icon} <span>{item.label}</span>
                           </SidebarMenuButton>
                         </SidebarMenuItem>
                       ))}

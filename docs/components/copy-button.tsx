@@ -1,9 +1,13 @@
 'use client'
 
-import type { ReactElement } from 'react'
-import { CopyButton as AnimatedCopyButton, CopyButtonIcon } from '@animate-ui/react/primitives/buttons/copy'
+import {
+  CopyButton as AnimatedCopyButton,
+  CopyButtonIcon,
+} from '@animate-ui/react/primitives/buttons/copy'
 import { AnimateIcon, CheckIcon, CopyIcon } from '@gedatou/cadenza-icons'
 import { useParams } from 'next/navigation'
+import type { ReactElement } from 'react'
+
 import { getDictionary } from '@/lib/dictionary'
 import { cn } from '@/lib/utils'
 
@@ -23,20 +27,12 @@ export function CopyButton({
 
   return (
     <AnimateIcon animateOnHover asChild>
-      <AnimatedCopyButton
-        content={value}
-        delay={2000}
-        className={cn(
-          `
-            absolute inset-e-2 inset-bs-3 z-10 inline-flex items-center
-            justify-center rounded-md bg-code text-code-foreground opacity-70
-            transition-opacity block-7 inline-7
-            hover:opacity-100
-            [&_svg]:block-3.5 [&_svg]:inline-3.5
-          `,
-          className,
-        )}
-      >
+      <AnimatedCopyButton content={value} delay={2000} className={cn(`
+        absolute inset-e-2 inset-bs-3 z-10 inline-flex items-center justify-center rounded-md
+        bg-code text-code-foreground opacity-70 transition-opacity block-7 inline-7
+        hover:opacity-100
+        [&_svg]:block-3.5 [&_svg]:inline-3.5
+      `, className)}>
         <span className="sr-only">{getDictionary(lang).copy}</span>
         <CopyButtonIcon copiedIcon={<CheckIcon />} icon={<CopyIcon />} />
       </AnimatedCopyButton>

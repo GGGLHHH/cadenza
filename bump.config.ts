@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import process from 'node:process'
+
 import { defineConfig } from 'bumpp'
 import { generateMarkDown, getGitDiff, loadChangelogConfig, parseCommits } from 'changelogen'
 
@@ -38,7 +39,11 @@ export default defineConfig({
       types: { chore: false, ci: false, style: false, test: false },
     })
     const commits = parseCommits(await getGitDiff(config.from, config.to), config)
-      .filter(commit => Boolean(config.types[commit.type]) && !(commit.type === 'chore' && commit.scope === 'deps' && !commit.isBreaking))
+      .filter(
+        commit =>
+          Boolean(config.types[commit.type]) &&
+          !(commit.type === 'chore' && commit.scope === 'deps' && !commit.isBreaking),
+      )
       // No authors: changelogen looks every author's email up on ungh.cc even
       // with `noAuthors`, and a release has no business sending them out.
       .map(commit => ({ ...commit, author: { name: '', email: '' } }))
@@ -46,16 +51,20 @@ export default defineConfig({
     const notes = existsSync(NEXT_NOTES) ? readFileSync(NEXT_NOTES, 'utf8').trim() : ''
     // Under the heading and its compare link, before the first group.
     const groups = generated.search(/^### /m)
-    const section = notes === '' || groups === -1
-      ? `${generated}${notes === '' ? '' : `\n\n${notes}`}`
-      : `${generated.slice(0, groups)}${notes}\n\n${generated.slice(groups)}`
+    const section =
+      notes === '' || groups === -1
+        ? `${generated}${notes === '' ? '' : `\n\n${notes}`}`
+        : `${generated.slice(0, groups)}${notes}\n\n${generated.slice(groups)}`
 
     const existing = existsSync(CHANGELOG) ? readFileSync(CHANGELOG, 'utf8') : '# Changelog\n\n'
     // Newest first: before the previous release's heading, as changelogen does.
     const previous = existing.search(/^##\s/m)
-    writeFileSync(CHANGELOG, previous === -1
-      ? `${existing.trimEnd()}\n\n${section}\n`
-      : `${existing.slice(0, previous)}${section}\n\n${existing.slice(previous)}`)
+    writeFileSync(
+      CHANGELOG,
+      previous === -1
+        ? `${existing.trimEnd()}\n\n${section}\n`
+        : `${existing.slice(0, previous)}${section}\n\n${existing.slice(previous)}`,
+    )
 
     const updatedFiles = [...operation.state.updatedFiles, CHANGELOG]
     if (notes !== '') {

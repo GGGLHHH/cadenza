@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { ChevronUpIcon } from '@gedatou/cadenza-icons'
 import {
   DropdownMenu,
@@ -16,6 +15,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 // shadcn's sidebar-footer example: an account menu pinned to the footer — a
@@ -32,21 +33,19 @@ export default function SidebarFooterDemo(): ReactElement {
               <SidebarMenuItem>
                 <DropdownMenu>
                   <DropdownMenuTrigger
-                    render={(
-                      <SidebarMenuButton className="
-                        data-popup-open:bg-sidebar-accent
-                        data-popup-open:text-sidebar-accent-foreground
-                      "
+                    render={
+                      <SidebarMenuButton
+                        className="
+                          data-popup-open:bg-sidebar-accent
+                          data-popup-open:text-sidebar-accent-foreground
+                        "
                       />
-                    )}
+                    }
                   >
                     Username
                     <ChevronUpIcon className="ms-auto" />
                   </DropdownMenuTrigger>
-                  <DropdownMenuPopup
-                    side="top"
-                    className="inline-(--anchor-width)"
-                  >
+                  <DropdownMenuPopup side="top" className="inline-(--anchor-width)">
                     <DropdownMenuItem>
                       <span>Account</span>
                     </DropdownMenuItem>

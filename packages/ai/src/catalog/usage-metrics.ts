@@ -39,19 +39,20 @@ const MODALITIES = ['text', 'image', 'audio', 'video', 'document'] as const
 
 /** 分母为零或缺失时返回 undefined，不返回 0。 */
 function ratio(part: number | undefined, whole: number | undefined): number | undefined {
-  if (part === undefined || whole === undefined || whole <= 0)
-    return undefined
+  if (part === undefined || whole === undefined || whole <= 0) return undefined
   return part / whole
 }
 
 function slices(details: object | undefined, whole: number): readonly ModalitySlice[] {
-  if (!details || whole <= 0)
-    return []
+  if (!details || whole <= 0) return []
   // The detail interfaces are all-optional numbers but declare no index
   // signature, so reading them by a computed key needs the wider view.
   const by = details as Record<string, number | undefined>
-  return MODALITIES
-    .map((kind): ModalitySlice => ({ kind, tokens: by[`${kind}Tokens`] ?? 0, share: (by[`${kind}Tokens`] ?? 0) / whole }))
+  return MODALITIES.map((kind): ModalitySlice => ({
+    kind,
+    tokens: by[`${kind}Tokens`] ?? 0,
+    share: (by[`${kind}Tokens`] ?? 0) / whole,
+  }))
     .filter(s => s.tokens > 0)
     .sort((a, b) => b.tokens - a.tokens)
 }
@@ -71,9 +72,10 @@ export function usageMetrics(usage: TokenUsage, model?: Model): UsageMetrics {
   const cached = prompt?.cachedTokens
   const cost = model?.cost
   // `cacheRead ?? input` 的写法在这里是错的：缺 cacheRead 时省下的不是 0，是未知。
-  const savings = cached !== undefined && cost?.cacheRead !== undefined
-    ? (cached * (cost.input - cost.cacheRead)) / 1_000_000
-    : undefined
+  const savings =
+    cached !== undefined && cost?.cacheRead !== undefined
+      ? (cached * (cost.input - cost.cacheRead)) / 1_000_000
+      : undefined
   return {
     outputRatio: ratio(usage.completionTokens, usage.promptTokens),
     cacheHitRate: ratio(cached, usage.promptTokens),

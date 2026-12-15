@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Two modes to compare; focus a tab and try the arrow keys:
 //   Default (manual) -- arrows only move focus; Enter/Space switches the
@@ -24,7 +24,8 @@ export default function KeyboardActivationDemo(): ReactElement {
         </TabsPanel>
         <TabsPanel value="analytics">
           <p className="text-sm text-muted-foreground">
-            The analytics panel fetches tracking data once; it loads only after Enter / Space confirms.
+            The analytics panel fetches tracking data once; it loads only after Enter / Space
+            confirms.
           </p>
         </TabsPanel>
         <TabsPanel value="reports">
@@ -41,7 +42,9 @@ export default function KeyboardActivationDemo(): ReactElement {
           <TabsTab value="reports">Reports</TabsTab>
         </TabsList>
         <TabsPanel value="overview">
-          <p className="text-sm text-muted-foreground">In this group the panel switches wherever focus goes.</p>
+          <p className="text-sm text-muted-foreground">
+            In this group the panel switches wherever focus goes.
+          </p>
         </TabsPanel>
         <TabsPanel value="analytics">
           <p className="text-sm text-muted-foreground">Smoother when panel content is cheap.</p>

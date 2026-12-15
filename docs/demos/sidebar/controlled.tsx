@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   ChartColumnIcon,
   FrameIcon,
@@ -21,7 +20,9 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 const projects = [
@@ -81,17 +82,9 @@ export default function SidebarControlledDemo(): ReactElement {
         </Sidebar>
         <SidebarInset>
           <header className="flex items-center justify-between px-4 block-12">
-            <Button
-              onClick={() => setOpen(open => !open)}
-              size="sm"
-              variant="ghost"
-            >
+            <Button onClick={() => setOpen(open => !open)} size="sm" variant="ghost">
               {open ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
-              <span>
-                {open ? 'Close' : 'Open'}
-                {' '}
-                Sidebar
-              </span>
+              <span>{open ? 'Close' : 'Open'} Sidebar</span>
             </Button>
           </header>
         </SidebarInset>

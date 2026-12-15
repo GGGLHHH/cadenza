@@ -10,18 +10,18 @@
 // added), run `pnpm size --update` to rewrite the budget and commit the size-budget.json diff
 // with the change — that is how a size change gets reviewed.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import process from 'node:process'
-import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const root = join(import.meta.dirname, '..')
 const budgetPath = join(root, 'scripts', 'size-budget.json')
 const HEADROOM = 1.05
 
 function walk(dir) {
-  return readdirSync(dir, { withFileTypes: true })
-    .flatMap(entry => entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)])
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
+    entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)],
+  )
 }
 
 function measure(dist) {
@@ -30,8 +30,7 @@ function measure(dist) {
     const bytes = readFileSync(path)
     if (path.endsWith('.d.mts')) {
       size.types += bytes.length
-    }
-    else if (path.endsWith('.mjs')) {
+    } else if (path.endsWith('.mjs')) {
       size.files += 1
       size.raw += bytes.length
       size.gzip += gzipSync(bytes, { level: 9 }).length
@@ -40,22 +39,19 @@ function measure(dist) {
   return size
 }
 
-const withHeadroom = bytes => Math.ceil(bytes * HEADROOM / 100) * 100
+const withHeadroom = bytes => Math.ceil((bytes * HEADROOM) / 100) * 100
 const format = bytes => bytes.toLocaleString('en-US')
 
 const errors = []
 const sizes = {}
 for (const entry of readdirSync(join(root, 'packages'), { withFileTypes: true })) {
   const dir = join(root, 'packages', entry.name)
-  if (!entry.isDirectory() || !existsSync(join(dir, 'package.json')))
-    continue
+  if (!entry.isDirectory() || !existsSync(join(dir, 'package.json'))) continue
   const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
-  if (pkg.private)
-    continue
-  if (!existsSync(join(dir, 'dist')))
+  if (pkg.private) continue
+  if (!existsSync(join(dir, 'dist'))) {
     errors.push(`${pkg.name}: no dist — run \`pnpm --filter "@gedatou/*" run build\` first`)
-  else
-    sizes[pkg.name] = measure(join(dir, 'dist'))
+  } else sizes[pkg.name] = measure(join(dir, 'dist'))
 }
 
 if (process.argv.includes('--update')) {
@@ -63,10 +59,14 @@ if (process.argv.includes('--update')) {
     console.error(errors.join('\n'))
     process.exit(1)
   }
-  const next = Object.fromEntries(Object.keys(sizes).sort().map(name => [
-    name,
-    { raw: withHeadroom(sizes[name].raw), gzip: withHeadroom(sizes[name].gzip) },
-  ]))
+  const next = Object.fromEntries(
+    Object.keys(sizes)
+      .sort()
+      .map(name => [
+        name,
+        { raw: withHeadroom(sizes[name].raw), gzip: withHeadroom(sizes[name].gzip) },
+      ]),
+  )
   writeFileSync(budgetPath, `${JSON.stringify(next, null, 2)}\n`)
   console.log('wrote scripts/size-budget.json')
   process.exit(0)
@@ -82,20 +82,39 @@ for (const name of Object.keys(sizes).sort()) {
     continue
   }
   for (const key of ['raw', 'gzip']) {
-    if (size[key] > limit[key])
-      errors.push(`${name}: ${key} ${format(size[key])} B is over the ${format(limit[key])} B budget by ${format(size[key] - limit[key])} B`)
+    if (size[key] > limit[key]) {
+      errors.push(
+        `${name}: ${key} ${format(size[key])} B is over the ${format(limit[key])} B budget by ${format(size[key] - limit[key])} B`,
+      )
+    }
   }
-  rows.push([name, String(size.files), format(size.raw), format(limit.raw), format(size.gzip), format(limit.gzip), format(size.types)])
+  rows.push([
+    name,
+    String(size.files),
+    format(size.raw),
+    format(limit.raw),
+    format(size.gzip),
+    format(limit.gzip),
+    format(size.types),
+  ])
 }
 // A budget entry for a package that no longer exists is a rule that can never fire
 for (const name of Object.keys(budget)) {
-  if (!(name in sizes) && !errors.some(error => error.startsWith(`${name}:`)))
+  if (!(name in sizes) && !errors.some(error => error.startsWith(`${name}:`))) {
     errors.push(`${name}: in scripts/size-budget.json but not a published package`)
+  }
 }
 
 const widths = rows[0].map((_, column) => Math.max(...rows.map(row => row[column].length)))
-for (const row of rows)
-  console.log(row.map((cell, column) => column === 0 ? cell.padEnd(widths[column]) : cell.padStart(widths[column])).join('  '))
+for (const row of rows) {
+  console.log(
+    row
+      .map((cell, column) =>
+        column === 0 ? cell.padEnd(widths[column]) : cell.padStart(widths[column]),
+      )
+      .join('  '),
+  )
+}
 
 if (errors.length > 0) {
   console.error(`\nsize budget failed:\n${errors.map(error => `  ${error}`).join('\n')}`)

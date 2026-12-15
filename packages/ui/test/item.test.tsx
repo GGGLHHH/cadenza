@@ -1,6 +1,15 @@
 import { render } from '@testing-library/react'
 import { expect, it } from 'vitest'
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '../src/components/item'
+
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from '../src/components/item'
 
 it('mirrors variant and size on the item and lists the group', () => {
   const { container } = render(
@@ -20,7 +29,9 @@ it('mirrors variant and size on the item and lists the group', () => {
   const item = container.querySelector<HTMLElement>('[data-slot=item]')!
   expect(item.dataset.variant).toBe('outline')
   expect(item.dataset.size).toBe('sm')
-  expect(container.querySelector<HTMLElement>('[data-slot=item-media]')?.dataset.variant).toBe('icon')
+  expect(container.querySelector<HTMLElement>('[data-slot=item-media]')?.dataset.variant).toBe(
+    'icon',
+  )
   expect(container.querySelector('[data-slot=item-description]')?.tagName).toBe('P')
 })
 

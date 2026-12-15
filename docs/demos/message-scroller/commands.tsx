@@ -1,5 +1,3 @@
-import type { ReactElement } from 'react'
-import type { ChatMessage } from './transcript'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -10,8 +8,11 @@ import {
   useMessageScroller,
   useMessageScrollerVisibility,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { MessageRow } from './message-row'
+import type { ChatMessage } from './transcript'
 import { TRANSCRIPT } from './transcript'
 
 const TURNS = TRANSCRIPT.filter(message => message.role === 'user')
@@ -50,27 +51,22 @@ function Outline(): ReactElement {
   const { currentAnchorId } = useMessageScrollerVisibility()
 
   return (
-    <nav
-      aria-label="Turns"
-      className="flex shrink-0 flex-col gap-1 overflow-y-auto inline-56"
-    >
+    <nav aria-label="Turns" className="flex shrink-0 flex-col gap-1 overflow-y-auto inline-56">
       {TURNS.map((turn: ChatMessage, index) => (
         <button
           aria-current={turn.id === currentAnchorId}
           className="
-            truncate rounded-md px-2 py-1 text-start text-xs
-            text-muted-foreground
+            truncate rounded-md px-2 py-1 text-start text-xs text-muted-foreground
             hover:bg-muted
             aria-current:bg-muted aria-current:text-foreground
           "
           key={turn.id}
           type="button"
-          onClick={() => scrollToMessage(turn.id, { align: 'start' })}
+          onClick={() => {
+            scrollToMessage(turn.id, { align: 'start' })
+          }}
         >
-          {index + 1}
-          .
-          {' '}
-          {turn.content}
+          {index + 1}. {turn.content}
         </button>
       ))}
     </nav>

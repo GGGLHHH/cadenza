@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldLabel, Textarea } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A plain <textarea>: the label goes through FieldLabel htmlFor -> id as
 // usual. Type a few lines and it grows with the content

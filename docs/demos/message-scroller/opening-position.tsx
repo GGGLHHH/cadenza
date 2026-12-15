@@ -1,5 +1,4 @@
 import type { MessageScrollerDefaultScrollPosition } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import {
   Button,
   MessageScroller,
@@ -9,7 +8,9 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { MessageRow } from './message-row'
 import { TRANSCRIPT } from './transcript'

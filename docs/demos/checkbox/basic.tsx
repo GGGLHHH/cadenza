@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Checkbox,
   Field,
@@ -7,6 +6,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Box-only: the root element is the 16px box itself; text goes through a
 // sibling FieldLabel htmlFor -> Checkbox id. The id lands on the hidden

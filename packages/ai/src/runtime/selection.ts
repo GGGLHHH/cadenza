@@ -1,9 +1,10 @@
 'use client'
-import type { Catalog, Model, Provider, ThinkingLevel } from '../catalog/types'
 import { useCallback, useMemo } from 'react'
+
 import { modelRef, parseModelRef } from '../catalog/catalog'
 import { defaultCatalog } from '../catalog/index'
 import { clampThinkingLevel } from '../catalog/thinking'
+import type { Catalog, Model, Provider, ThinkingLevel } from '../catalog/types'
 import { useStoredState } from './stored-state'
 
 export interface ModelSelection {
@@ -72,28 +73,51 @@ function normalize(model: Model | undefined, stored: StoredSelection): ModelSele
     thinking: stored.thinking ?? 'off',
     search: stored.search === true,
   }
-  if (model === undefined)
-    return base
-  return { ...base, thinking: clampThinkingLevel(model, base.thinking), search: clampSearch(model, base.search) }
+  if (model === undefined) return base
+  return {
+    ...base,
+    thinking: clampThinkingLevel(model, base.thinking),
+    search: clampSearch(model, base.search),
+  }
 }
 
 /** The user's model + thinking choice, persisted, always valid for the chosen model. */
 export function useModelSelection(options: UseModelSelectionOptions = {}): UseModelSelectionReturn {
   const catalog = options.catalog ?? defaultCatalog
-  const [stored, setStored] = useStoredState<StoredSelection>(options.key ?? 'cadenza-ai:selection', options.initial ?? firstSelection(catalog))
-  const model = catalog.getModel(modelRef({ provider: stored.provider ?? '', id: stored.model ?? '' }))
+  const [stored, setStored] = useStoredState<StoredSelection>(
+    options.key ?? 'cadenza-ai:selection',
+    options.initial ?? firstSelection(catalog),
+  )
+  const model = catalog.getModel(
+    modelRef({ provider: stored.provider ?? '', id: stored.model ?? '' }),
+  )
   const provider = catalog.getProvider(stored.provider ?? '')
   const selection = useMemo(() => normalize(model, stored), [model, stored])
-  const setModel = useCallback((ref: string): void => {
-    const { provider: nextProvider, id } = parseModelRef(ref)
-    const next = catalog.getModel(ref)
-    setStored({ ...stored, provider: nextProvider, model: id, thinking: clampThinkingLevel(next, stored.thinking ?? 'off'), search: clampSearch(next, stored.search) })
-  }, [catalog, stored, setStored])
-  const setThinking = useCallback((level: ThinkingLevel): void => {
-    setStored({ ...stored, thinking: clampThinkingLevel(model, level) })
-  }, [model, stored, setStored])
-  const setSearch = useCallback((on: boolean): void => {
-    setStored({ ...stored, search: clampSearch(model, on) })
-  }, [model, stored, setStored])
+  const setModel = useCallback(
+    (ref: string): void => {
+      const { provider: nextProvider, id } = parseModelRef(ref)
+      const next = catalog.getModel(ref)
+      setStored({
+        ...stored,
+        provider: nextProvider,
+        model: id,
+        thinking: clampThinkingLevel(next, stored.thinking ?? 'off'),
+        search: clampSearch(next, stored.search),
+      })
+    },
+    [catalog, stored, setStored],
+  )
+  const setThinking = useCallback(
+    (level: ThinkingLevel): void => {
+      setStored({ ...stored, thinking: clampThinkingLevel(model, level) })
+    },
+    [model, stored, setStored],
+  )
+  const setSearch = useCallback(
+    (on: boolean): void => {
+      setStored({ ...stored, search: clampSearch(model, on) })
+    },
+    [model, stored, setStored],
+  )
   return { selection, model, provider, setModel, setThinking, setSearch, forwardedProps: selection }
 }

@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { GalleryVerticalEndIcon } from '@gedatou/cadenza-icons'
 import {
   Sidebar,
@@ -13,6 +12,7 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
 
 // This is sample data.
 const data = {
@@ -161,16 +161,13 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<a href="#" />}>
-              <div className="
-                flex aspect-square items-center justify-center rounded-lg
-                bg-sidebar-primary text-sidebar-primary-foreground block-8
-                inline-8
-              "
+              <div
+                className="
+                  flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                  text-sidebar-primary-foreground block-8 inline-8
+                "
               >
-                <GalleryVerticalEndIcon
-                  animateOnHover
-                  className="block-4 inline-4"
-                />
+                <GalleryVerticalEndIcon animateOnHover className="block-4 inline-4" />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
                 <span className="font-medium">Documentation</span>
@@ -185,27 +182,23 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
           <SidebarMenu>
             {data.navMain.map(item => (
               <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  render={<a href={item.url} className="font-medium" />}
-                >
+                <SidebarMenuButton render={<a href={item.url} className="font-medium" />}>
                   {item.title}
                 </SidebarMenuButton>
-                {item.items?.length
-                  ? (
-                      <SidebarMenuSub>
-                        {item.items.map(item => (
-                          <SidebarMenuSubItem key={item.title}>
-                            <SidebarMenuSubButton
-                              isActive={item.isActive}
-                              render={<a href={item.url} />}
-                            >
-                              {item.title}
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        ))}
-                      </SidebarMenuSub>
-                    )
-                  : null}
+                {item.items?.length ? (
+                  <SidebarMenuSub>
+                    {item.items.map(item => (
+                      <SidebarMenuSubItem key={item.title}>
+                        <SidebarMenuSubButton
+                          isActive={item.isActive}
+                          render={<a href={item.url} />}
+                        >
+                          {item.title}
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                ) : null}
               </SidebarMenuItem>
             ))}
           </SidebarMenu>

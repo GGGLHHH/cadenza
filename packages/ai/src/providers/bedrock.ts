@@ -1,5 +1,6 @@
 import type { BedrockConverseModels } from '@tanstack/ai-bedrock'
 import { createBedrockConverse } from '@tanstack/ai-bedrock'
+
 import { bedrock as data } from '../catalog/providers/bedrock'
 import { definePreset } from '../server/preset'
 import { noThinking } from '../server/thinking'

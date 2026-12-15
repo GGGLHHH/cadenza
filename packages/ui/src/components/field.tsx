@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
 import {
   Field,
@@ -81,71 +82,65 @@ export interface FieldLabelProps extends ComponentProps<typeof FieldLabelPrimiti
 // 星号作为 flex 项吃原生 gap;FieldLegend 是行内流,用 ms-2 补齐
 function RequiredMark({ className }: { className?: string }): ReactElement {
   return (
-    <span
-      aria-hidden
-      data-slot="field-required-mark"
-      className={`
-        text-destructive select-none
-        ${className}
-      `}
-    >
+    <span aria-hidden data-slot="field-required-mark" className={`
+      text-destructive select-none
+      ${className}
+    `}>
       *
     </span>
   )
 }
 
-export function FieldLabel({ children, className, required, ...props }: FieldLabelProps): ReactElement {
+export function FieldLabel({
+  children,
+  className,
+  required,
+  ...props
+}: FieldLabelProps): ReactElement {
   return (
-    <FieldLabelPrimitive
-      className={cn(`
-        in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
-        in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
-      `, className)}
-      {...props}
-    >
+    <FieldLabelPrimitive className={cn(`
+      in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
+      in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
+    `, className)} {...props}>
       {children}
       {required === true && <RequiredMark />}
     </FieldLabelPrimitive>
   )
 }
 
-export function FieldLegend({ children, className, required, ...props }: FieldLegendProps): ReactElement {
+export function FieldLegend({
+  children,
+  className,
+  required,
+  ...props
+}: FieldLegendProps): ReactElement {
   return (
-    <FieldLegendPrimitive
-      className={cn(`
-        in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:ms-2
-        in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
-        in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
-      `, className)}
-      {...props}
-    >
+    <FieldLegendPrimitive className={cn(`
+      in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:ms-2
+      in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
+      in-[[data-slot=field-set]:has(>[aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
+    `, className)} {...props}>
       {children}
       {required === true && <RequiredMark className="ms-2" />}
     </FieldLegendPrimitive>
   )
 }
 
-export function FieldTitle({ children, className, required, ...props }: FieldTitleProps): ReactElement {
+export function FieldTitle({
+  children,
+  className,
+  required,
+  ...props
+}: FieldTitleProps): ReactElement {
   return (
-    <FieldTitlePrimitive
-      className={cn(`
-        in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
-        in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
-      `, className)}
-      {...props}
-    >
+    <FieldTitlePrimitive className={cn(`
+      in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:text-destructive
+      in-[[data-slot=field]:has([aria-required=true])]:not-has-data-[slot=field-required-mark]:after:content-["*"/""]
+    `, className)} {...props}>
       {children}
       {required === true && <RequiredMark />}
     </FieldTitlePrimitive>
   )
 }
 
-export {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldSeparator,
-  FieldSet,
-}
+export { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldSeparator, FieldSet }

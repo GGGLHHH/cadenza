@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Badge } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // All six variants; ghost and link have no surface until hovered, which is
 // what makes them usable as inline tags

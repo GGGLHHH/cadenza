@@ -1,11 +1,5 @@
+import { Field, FieldDescription, FieldGroup, FieldTitle, Slider } from '@gedatou/cadenza-ui'
 import type { ReactElement } from 'react'
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldTitle,
-  Slider,
-} from '@gedatou/cadenza-ui'
 
 // One value, one thumb: defaultValue is a number, so exactly one thumb
 // renders. The root is a <div role="group">, not a labelable element --

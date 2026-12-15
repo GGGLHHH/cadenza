@@ -1,7 +1,8 @@
 'use client'
 
-import type { ReactElement, ReactNode } from 'react'
 import { ThemeProvider as NextThemeProvider } from 'next-themes'
+import type { ReactElement, ReactNode } from 'react'
+
 import { useIsHome } from '@/lib/use-is-home'
 
 /**

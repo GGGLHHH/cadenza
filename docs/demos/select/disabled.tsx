@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Select,
   SelectGroup,
@@ -7,6 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Two granularities: disabled on Select disables the whole control (the popup
 // won't open); on SelectItem it disables just that row (keyboard navigation
@@ -32,7 +32,9 @@ export default function DisabledDemo(): ReactElement {
           <SelectGroup>
             <SelectItem value="violin">Violin</SelectItem>
             <SelectItem value="viola">Viola</SelectItem>
-            <SelectItem disabled value="cello">Cello</SelectItem>
+            <SelectItem disabled value="cello">
+              Cello
+            </SelectItem>
           </SelectGroup>
         </SelectPopup>
       </Select>

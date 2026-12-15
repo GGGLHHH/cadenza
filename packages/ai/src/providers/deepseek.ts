@@ -1,7 +1,11 @@
 import type { AdapterYieldChunk, AnyTool, ModelMessage, TextOptions } from '@tanstack/ai'
 import { EventType } from '@tanstack/ai'
-import { OpenAICompatibleResponsesAdapter, openaiCompatibleText } from '@tanstack/ai-openai/compatible'
+import {
+  OpenAICompatibleResponsesAdapter,
+  openaiCompatibleText,
+} from '@tanstack/ai-openai/compatible'
 import { convertToolsToProviderFormat, webSearchTool } from '@tanstack/ai-openai/tools'
+
 import { deepseek as data } from '../catalog/providers/deepseek'
 import { definePreset } from '../server/preset'
 import { deepseekResponsesThinking } from '../server/thinking'
@@ -14,7 +18,11 @@ type Client = ConstructorParameters<typeof OpenAICompatibleResponsesAdapter>[0]
 /** What the built-in search reports as. `sourcesOf` keys on a provider-executed call whose name matches `/search/i`. */
 const SEARCH_TOOL = 'web_search'
 
-interface SearchCallItem { type?: string, id?: string, action?: unknown }
+interface SearchCallItem {
+  type?: string
+  id?: string
+  action?: unknown
+}
 
 /**
  * A `web_search_call` output item wearing the `function_call` shape.
@@ -35,10 +43,18 @@ interface SearchCallItem { type?: string, id?: string, action?: unknown }
  */
 function asFunctionCall(event: Record<string, unknown>): Record<string, unknown> {
   const item = event.item as SearchCallItem | undefined
-  if (item?.type !== 'web_search_call' || item.id === undefined)
-    return event
+  if (item?.type !== 'web_search_call' || item.id === undefined) return event
   // `action` describes what the server did (search / open_page / find_in_page); it rides along as the call's input.
-  return { ...event, item: { type: 'function_call', id: item.id, call_id: item.id, name: SEARCH_TOOL, arguments: JSON.stringify(item.action ?? {}) } }
+  return {
+    ...event,
+    item: {
+      type: 'function_call',
+      id: item.id,
+      call_id: item.id,
+      name: SEARCH_TOOL,
+      arguments: JSON.stringify(item.action ?? {}),
+    },
+  }
 }
 
 /**
@@ -49,8 +65,7 @@ function asFunctionCall(event: Record<string, unknown>): Record<string, unknown>
  */
 function withRewrittenOutput(event: Record<string, unknown>): Record<string, unknown> {
   const response = event.response as { output?: unknown } | undefined
-  if (!Array.isArray(response?.output))
-    return event
+  if (!Array.isArray(response?.output)) return event
   const output = response.output.map((item: unknown) => asFunctionCall({ item }).item)
   return { ...event, response: { ...response, output } }
 }
@@ -58,7 +73,9 @@ function withRewrittenOutput(event: Record<string, unknown>): Record<string, unk
 async function* rewriteSearchCalls(stream: AsyncIterable<unknown>): AsyncIterable<unknown> {
   for await (const event of stream) {
     const raw = event as Record<string, unknown>
-    yield raw.type === 'response.output_item.added' || raw.type === 'response.output_item.done' ? asFunctionCall(raw) : withRewrittenOutput(raw)
+    yield raw.type === 'response.output_item.added' || raw.type === 'response.output_item.done'
+      ? asFunctionCall(raw)
+      : withRewrittenOutput(raw)
   }
 }
 
@@ -81,7 +98,12 @@ function withSearchCalls(client: Client): Client {
   return Object.create(client, { responses: { value: responses } }) as Client
 }
 
-interface Item { type?: string, role?: string, call_id?: unknown, [key: string]: unknown }
+interface Item {
+  type?: string
+  role?: string
+  call_id?: unknown
+  [key: string]: unknown
+}
 
 /**
  * The built-in searches in a history, keyed by the call id they were rewritten
@@ -93,26 +115,29 @@ interface Item { type?: string, role?: string, call_id?: unknown, [key: string]:
  * `web_search`, which carries no such metadata. (`TranscriptParts` keys on the
  * metadata alone, because there the question is only "did we run it".)
  */
-function restorableSearches(messages: Array<ModelMessage>): Map<string, Item> {
+function restorableSearches(messages: ModelMessage[]): Map<string, Item> {
   const searches = new Map<string, Item>()
   for (const message of messages) {
-    if (message.role !== 'assistant')
-      continue
+    if (message.role !== 'assistant') continue
     for (const toolCall of message.toolCalls ?? []) {
-      const metadata = toolCall.metadata as { providerExecuted?: boolean, itemId?: string } | undefined
-      if (metadata?.providerExecuted !== true || toolCall.function.name !== SEARCH_TOOL)
-        continue
+      const metadata = toolCall.metadata as
+        | { providerExecuted?: boolean; itemId?: string }
+        | undefined
+      if (metadata?.providerExecuted !== true || toolCall.function.name !== SEARCH_TOOL) continue
       const raw = toolCall.function.arguments
       let action: unknown
       try {
         action = typeof raw === 'string' ? JSON.parse(raw) : raw
-      }
-      catch {
+      } catch {
         continue
       }
-      if (typeof action !== 'object' || action === null)
-        continue
-      searches.set(toolCall.id, { type: 'web_search_call', id: metadata.itemId ?? toolCall.id, action, status: 'completed' })
+      if (typeof action !== 'object' || action === null) continue
+      searches.set(toolCall.id, {
+        type: 'web_search_call',
+        id: metadata.itemId ?? toolCall.id,
+        action,
+        status: 'completed',
+      })
     }
   }
   return searches
@@ -141,7 +166,9 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
     Object.defineProperty(this, 'client', {
       configurable: true,
       get: () => wrapped,
-      set: (next: Client) => { wrapped = withSearchCalls(next) },
+      set: (next: Client) => {
+        wrapped = withSearchCalls(next)
+      },
     })
   }
 
@@ -151,18 +178,33 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
    * gates that in `@tanstack/ai`), and the tool card would spin: the processor
    * treats a provider-executed call as already complete.
    */
-  override async* chatStream(options: TextOptions): AsyncGenerator<AdapterYieldChunk> {
+  override async *chatStream(options: TextOptions): AsyncGenerator<AdapterYieldChunk> {
     const searches = new Set<string>()
     for await (const chunk of super.chatStream(options)) {
-      const event = chunk as { type: string, toolCallName?: string, toolCallId?: string, input?: unknown, metadata?: Record<string, unknown> }
-      if (event.type === EventType.TOOL_CALL_START && event.toolCallName === SEARCH_TOOL && event.toolCallId !== undefined) {
+      const event = chunk as {
+        type: string
+        toolCallName?: string
+        toolCallId?: string
+        input?: unknown
+        metadata?: Record<string, unknown>
+      }
+      if (
+        event.type === EventType.TOOL_CALL_START &&
+        event.toolCallName === SEARCH_TOOL &&
+        event.toolCallId !== undefined
+      ) {
         searches.add(event.toolCallId)
         yield { ...chunk, metadata: { ...event.metadata, providerExecuted: true } }
         continue
       }
       yield chunk
-      if (event.type !== EventType.TOOL_CALL_END || event.toolCallId === undefined || !searches.delete(event.toolCallId))
+      if (
+        event.type !== EventType.TOOL_CALL_END ||
+        event.toolCallId === undefined ||
+        !searches.delete(event.toolCallId)
+      ) {
         continue
+      }
       // The search already ran on DeepSeek's side, so its own record of what it
       // did is the result. Without one the call would sit at `input-complete`
       // and the card would claim it is still running.
@@ -212,15 +254,15 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
    * output — each a shape DeepSeek was never sent. `deepseek-replay.test.ts`
    * pins the layout; it is the one the 0.x adapter produced.
    */
-  protected override convertMessagesToInput(messages: Array<ModelMessage>): ReturnType<OpenAICompatibleResponsesAdapter<string>['convertMessagesToInput']> {
+  protected override convertMessagesToInput(
+    messages: ModelMessage[],
+  ): ReturnType<OpenAICompatibleResponsesAdapter<string>['convertMessagesToInput']> {
     const searches = restorableSearches(messages)
     const output: Item[] = []
-    let turn: { text: string, calls: Item[], outputs: Item[], restored: Item[] } | undefined
+    let turn: { text: string; calls: Item[]; outputs: Item[]; restored: Item[] } | undefined
     const flush = (): void => {
-      if (turn === undefined)
-        return
-      if (turn.text !== '')
-        output.push({ type: 'message', role: 'assistant', content: turn.text })
+      if (turn === undefined) return
+      if (turn.text !== '') output.push({ type: 'message', role: 'assistant', content: turn.text })
       output.push(...turn.calls, ...turn.outputs, ...turn.restored)
       turn = undefined
     }
@@ -247,8 +289,7 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
         continue
       }
       if (message.role === 'tool') {
-        if (message.toolCallId !== undefined && searches.has(message.toolCallId))
-          continue
+        if (message.toolCallId !== undefined && searches.has(message.toolCallId)) continue
         const content: unknown = message.content
         turn ??= { text: '', calls: [], outputs: [], restored: [] }
         turn.outputs.push({
@@ -256,21 +297,28 @@ class DeepSeekResponsesAdapter extends OpenAICompatibleResponsesAdapter<string> 
           call_id: message.toolCallId ?? '',
           output: Array.isArray(message.content)
             ? message.content.map(part => this.convertContentPartToInput(part))
-            : typeof content === 'string' ? content : JSON.stringify(content),
+            : typeof content === 'string'
+              ? content
+              : JSON.stringify(content),
         })
         continue
       }
       flush()
       // A user message has nothing DeepSeek-specific in it: the base converts its parts.
-      output.push(...super.convertMessagesToInput([message]) as unknown as Item[])
+      output.push(...(super.convertMessagesToInput([message]) as unknown as Item[]))
     }
     flush()
-    return output as unknown as ReturnType<OpenAICompatibleResponsesAdapter<string>['convertMessagesToInput']>
+    return output as unknown as ReturnType<
+      OpenAICompatibleResponsesAdapter<string>['convertMessagesToInput']
+    >
   }
 
-  // eslint-disable-next-line ts/explicit-function-return-type -- the wire type is the openai SDK's `ResponseCreateParams`, which this package cannot name; the base's signature is the contract.
+  // oxlint-disable-next-line typescript/explicit-function-return-type -- the wire type is the openai SDK's `ResponseCreateParams`, which this package cannot name; the base's signature is the contract.
   protected override mapOptionsToRequest(options: TextOptions) {
-    const { tools: _dropped, ...request } = super.mapOptionsToRequest({ ...options, tools: undefined })
+    const { tools: _dropped, ...request } = super.mapOptionsToRequest({
+      ...options,
+      tools: undefined,
+    })
     const tools = options.tools ? convertToolsToProviderFormat(options.tools) : undefined
     return tools !== undefined && tools.length > 0 ? { ...request, tools } : request
   }
@@ -320,7 +368,12 @@ const compatible = openaiCompatiblePreset({
 export const deepseek = definePreset({
   ...compatible,
   create: (model, key) => {
-    const base = openaiCompatibleText(model, { baseURL: BASE_URL, apiKey: key ?? '', name: 'deepseek', api: 'responses' })
+    const base = openaiCompatibleText(model, {
+      baseURL: BASE_URL,
+      apiKey: key ?? '',
+      name: 'deepseek',
+      api: 'responses',
+    })
     return new DeepSeekResponsesAdapter((base as unknown as { client: Client }).client, model)
   },
 })

@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
 import {
   DatePicker,
   DatePickerCancel,
@@ -32,7 +33,7 @@ async function clickDay(day: string): Promise<void> {
   const calendar = queryCalendar()
   expect(calendar).not.toBeNull()
   const user = userEvent.setup()
-  await user.click(within(calendar as HTMLElement).getByText(day))
+  await user.click(within(calendar!).getByText(day))
 }
 
 describe('date-picker', () => {
@@ -152,7 +153,7 @@ describe('date-picker', () => {
   it('serializes into a form through an always-present hidden input', () => {
     // `null`, not `undefined`: controlled-ness is locked at first render.
     const { rerender } = render(<DatePicker aria-label="日期" name="birthday" value={null} />)
-    const hidden = document.querySelector('input[name="birthday"]') as HTMLInputElement
+    const hidden = document.querySelector<HTMLInputElement>('input[name="birthday"]')!
     // Always mounted so the key never flickers in and out of FormData.
     expect(hidden).not.toBeNull()
     expect(hidden.value).toBe('')
@@ -185,7 +186,9 @@ describe('date-picker', () => {
     )
     const user = userEvent.setup()
     await user.type(getInput(), '2026-09-15')
-    const reasons = onValueChange.mock.calls.map(([, details]) => (details as { reason: string }).reason)
+    const reasons = onValueChange.mock.calls.map(
+      ([, details]) => (details as { reason: string }).reason,
+    )
     expect(reasons).not.toContain('input-change')
   })
 
@@ -201,7 +204,7 @@ describe('date-picker', () => {
     input.blur()
     await waitFor(() => expect(queryCalendar()).toBeNull())
     // The focus manager's return attempt runs in a microtask after unmount.
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       setTimeout(resolve, 20)
     })
     expect(document.activeElement).not.toBe(input)
@@ -224,7 +227,7 @@ describe('date-picker', () => {
 
   it('mirrors disabled and readOnly onto the root as data attributes and onto the input', () => {
     const { rerender } = render(<DatePicker aria-label="日期" disabled />)
-    const root = document.querySelector('[data-slot="date-picker"]') as HTMLElement
+    const root = document.querySelector<HTMLElement>('[data-slot="date-picker"]')!
     expect(root.getAttribute('data-disabled')).toBe('')
     expect(getInput().disabled).toBe(true)
     rerender(<DatePicker aria-label="日期" readOnly />)
@@ -234,7 +237,7 @@ describe('date-picker', () => {
 
   it('keys data-empty off what the input shows: a half-typed draft already fills the field', async () => {
     render(<DatePicker aria-label="日期" />)
-    const root = document.querySelector('[data-slot="date-picker"]') as HTMLElement
+    const root = document.querySelector<HTMLElement>('[data-slot="date-picker"]')!
     expect(root.getAttribute('data-empty')).toBe('')
     const user = userEvent.setup()
     // Not a parseable date yet — but the input visibly holds text, so the
@@ -276,9 +279,13 @@ describe('date-picker', () => {
     // A lenient parser: slashes or dashes, one-digit parts allowed.
     const inputToValue = (text: string): Date | null => {
       const match = /^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/.exec(text.trim())
-      return match === null ? null : new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+      return match === null
+        ? null
+        : new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
     }
-    render(<DatePicker aria-label="日期" inputToValue={inputToValue} onValueChange={onValueChange} />)
+    render(
+      <DatePicker aria-label="日期" inputToValue={inputToValue} onValueChange={onValueChange} />,
+    )
     const user = userEvent.setup()
     await user.type(getInput(), '2026/8/1')
     const [value] = onValueChange.mock.lastCall as [Date]
@@ -297,7 +304,15 @@ describe('date-picker', () => {
       return (
         <DatePicker
           aria-label="日期"
-          inputToValue={text => (/^\d{8}$/.test(text) ? new Date(Number(text.slice(0, 4)), Number(text.slice(4, 6)) - 1, Number(text.slice(6))) : null)}
+          inputToValue={text =>
+            /^\d{8}$/.test(text)
+              ? new Date(
+                  Number(text.slice(0, 4)),
+                  Number(text.slice(4, 6)) - 1,
+                  Number(text.slice(6)),
+                )
+              : null
+          }
           value={value}
           onValueChange={setValue}
         />
@@ -334,7 +349,9 @@ describe('date-picker', () => {
       await waitFor(() => expect(queryCalendar()).not.toBeNull())
       await user.click(screen.getByRole('combobox', { name: /year/i }))
       await user.click(await screen.findByRole('option', { name: '2030' }))
-      await waitFor(() => expect(screen.getByRole('combobox', { name: /year/i }).textContent).toContain('2030'))
+      await waitFor(() =>
+        expect(screen.getByRole('combobox', { name: /year/i }).textContent).toContain('2030'),
+      )
       // Navigating is not choosing: the field still holds August 2026.
       expect(queryCalendar()).not.toBeNull()
       expect(onValueChange).not.toHaveBeenCalled()
@@ -343,16 +360,25 @@ describe('date-picker', () => {
   })
 
   describe('footer / confirm mode', () => {
-    function renderWithFooter(props: Partial<Parameters<typeof DatePicker>[0]> = {}): ReturnType<typeof vi.fn> {
+    function renderWithFooter(
+      props: Partial<Parameters<typeof DatePicker>[0]> = {},
+    ): ReturnType<typeof vi.fn> {
       const onValueChange = vi.fn()
       render(
-        <DatePicker aria-label="日期" defaultValue={AUG_16} onValueChange={onValueChange} {...props}>
+        <DatePicker
+          aria-label="日期"
+          defaultValue={AUG_16}
+          onValueChange={onValueChange}
+          {...props}
+        >
           {({ defaultChildren }) => (
             <>
               {defaultChildren}
               <DatePickerPopup>
                 <DatePickerFooter>
-                  <DatePickerFooterClear className="me-auto" variant="ghost">清除</DatePickerFooterClear>
+                  <DatePickerFooterClear className="me-auto" variant="ghost">
+                    清除
+                  </DatePickerFooterClear>
                   <DatePickerCancel variant="outline">取消</DatePickerCancel>
                   <DatePickerClose>确定</DatePickerClose>
                 </DatePickerFooter>
@@ -370,7 +396,7 @@ describe('date-picker', () => {
       await waitFor(() => expect(queryCalendar()).not.toBeNull())
     }
 
-    it('renders the composed action parts with the caller\'s wording', async () => {
+    it("renders the composed action parts with the caller's wording", async () => {
       renderWithFooter()
       await openPopup()
       expect(screen.getByRole('button', { name: '清除' })).not.toBeNull()
@@ -464,7 +490,7 @@ describe('date-picker', () => {
 
     it('a staged pick already fills the field: data-empty clears on the pick, not at confirm', async () => {
       renderWithFooter({ defaultValue: undefined })
-      const root = document.querySelector('[data-slot="date-picker"]') as HTMLElement
+      const root = document.querySelector<HTMLElement>('[data-slot="date-picker"]')!
       expect(root.getAttribute('data-empty')).toBe('')
       await openPopup()
       await clickDay('20')
@@ -479,7 +505,7 @@ describe('date-picker', () => {
 
     it('a dismissed stage restores data-empty along with the dropped preview', async () => {
       renderWithFooter({ defaultValue: undefined })
-      const root = document.querySelector('[data-slot="date-picker"]') as HTMLElement
+      const root = document.querySelector<HTMLElement>('[data-slot="date-picker"]')!
       await openPopup()
       await clickDay('20')
       expect(root.getAttribute('data-empty')).toBeNull()
@@ -500,7 +526,9 @@ describe('date-picker', () => {
       expect(getInput().value).toBe('')
       // Confirming must not resurrect the cleared pick.
       await user.click(screen.getByRole('button', { name: '确定' }))
-      const reasons = onValueChange.mock.calls.map(([, details]) => (details as { reason: string }).reason)
+      const reasons = onValueChange.mock.calls.map(
+        ([, details]) => (details as { reason: string }).reason,
+      )
       expect(reasons).not.toContain('close-press')
       expect(getInput().value).toBe('')
     })

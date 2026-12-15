@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   MessageScroller,
@@ -9,7 +8,9 @@ import {
   MessageScrollerViewport,
   Slider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { MessageRow } from './message-row'
 import { SHORT_REPLIES, useFakeChat } from './transcript'
@@ -27,9 +28,7 @@ function PreviousContextBody(): ReactElement {
     <div className="flex flex-col gap-3 block-96">
       <div className="flex items-center gap-3">
         <span className="shrink-0 text-xs text-muted-foreground">
-          peek
-          {' '}
-          {peek}
+          peek {peek}
           px
         </span>
         <Slider
@@ -40,11 +39,7 @@ function PreviousContextBody(): ReactElement {
           value={peek}
           onValueChange={setPeek}
         />
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={sendNext}
-        >
+        <Button size="sm" variant="secondary" onClick={sendNext}>
           Send
         </Button>
       </div>

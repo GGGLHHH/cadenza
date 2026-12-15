@@ -1,5 +1,6 @@
-import type { AnyFieldApi, AnyFormApi } from '../src'
 import { describe, expect, it } from 'vitest'
+
+import type { AnyFieldApi, AnyFormApi } from '../src'
 import { fieldControlProps, requiredFields } from '../src'
 
 // 协议级测试:不引 zod,手写最小 Standard Schema —— 对 emptyValues 出 issue
@@ -16,7 +17,7 @@ describe('requiredFields', () => {
       schemaWithIssues([{ path: ['name'] }, { path: ['voicePart'] }]),
       {},
     )
-    expect(required).toEqual(new Set(['name', 'voicePart']))
+    expect(required).toStrictEqual(new Set(['name', 'voicePart']))
   })
 
   it('数字段用方括号、后续字符串段用点号:emails[0].address', () => {
@@ -60,7 +61,7 @@ describe('fieldControlProps 的 aria-required', () => {
 
   it('validators 是纯函数/异步 schema 时静默无 aria-required,不抛', () => {
     const fnForm = {
-      options: { defaultValues: {}, validators: { onChange: () => undefined } },
+      options: { defaultValues: {}, validators: { onChange: () => {} } },
       state: { submissionAttempts: 0 },
     } as unknown as AnyFormApi
     expect('aria-required' in fieldControlProps(richField(fnForm, 'x'))).toBe(false)
@@ -80,10 +81,16 @@ describe('fieldControlProps 的 aria-required', () => {
     const form = {
       options: {
         defaultValues: {},
-        validators: { onChange: { '~standard': { validate: () => {
-          calls += 1
-          return { issues: [{ path: ['a'] }] }
-        } } } },
+        validators: {
+          onChange: {
+            '~standard': {
+              validate: () => {
+                calls += 1
+                return { issues: [{ path: ['a'] }] }
+              },
+            },
+          },
+        },
       },
       state: { submissionAttempts: 0 },
     } as unknown as AnyFormApi
@@ -97,7 +104,9 @@ describe('fieldControlProps 的 aria-required', () => {
     const form = {
       options: {
         defaultValues: { name: '', bio: '' },
-        validators: { onChange: { '~standard': { validate: () => ({ issues: [{ path: ['name'] }] }) } } },
+        validators: {
+          onChange: { '~standard': { validate: () => ({ issues: [{ path: ['name'] }] }) } },
+        },
       },
       state: { submissionAttempts: 0 },
     } as unknown as AnyFormApi

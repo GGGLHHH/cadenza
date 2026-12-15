@@ -1,9 +1,16 @@
-import type { AnyTextAdapter, DebugOption, SummarizationOptions, SummarizationResult, SummarizeAdapter } from '@tanstack/ai'
-import type { GenerationHandler } from './generation-handlers'
-import type { ProviderPreset } from './preset'
+import type {
+  AnyTextAdapter,
+  DebugOption,
+  SummarizationOptions,
+  SummarizationResult,
+  SummarizeAdapter,
+} from '@tanstack/ai'
 import { chat, summarize, toServerSentEventsResponse } from '@tanstack/ai'
 import { byokMissing, getByokKey } from '@tanstack/ai/byok/server'
+
 import { summarizeParamsFromRequest } from './envelope'
+import type { GenerationHandler } from './generation-handlers'
+import type { ProviderPreset } from './preset'
 import { pickSelection } from './selection'
 import { resolveThinking } from './thinking'
 
@@ -37,20 +44,38 @@ const TRAILING = /[.。!！?？:：;；,，、]+$/
 
 /** Strip what models add anyway — fences, a `Title:` label, quotes, trailing punctuation — and keep one line. */
 export function cleanTitle(raw: string, maxLength = 80): string {
-  const line = raw.replace(/```[a-z]*/gi, ' ').split('\n').map(l => l.trim()).find(l => l !== '') ?? ''
-  const title = line.replace(/^title\s*[:：]\s*/i, '').replace(WRAPPING, '').replace(TRAILING, '').replace(/\s+/g, ' ').trim()
+  const line =
+    raw
+      .replaceAll(/```[a-z]*/gi, ' ')
+      .split('\n')
+      .map(l => l.trim())
+      .find(l => l !== '') ?? ''
+  const title = line
+    .replace(/^title\s*[:：]\s*/i, '')
+    .replaceAll(WRAPPING, '')
+    .replace(TRAILING, '')
+    .replaceAll(/\s+/g, ' ')
+    .trim()
   return title.length > maxLength ? `${title.slice(0, maxLength)}…` : title
 }
 
 /** A summarize adapter over a text adapter: the summary is the title, so `useSummarize` on the client needs no new protocol. */
-function titleAdapter(adapter: AnyTextAdapter, systemPrompt: string, modelOptions: Record<string, unknown>): SummarizeAdapter<string, object> {
+function titleAdapter(
+  adapter: AnyTextAdapter,
+  systemPrompt: string,
+  modelOptions: Record<string, unknown>,
+): SummarizeAdapter<string, object> {
   const model = adapter.model as string
   return {
-    'kind': 'summarize',
-    'name': adapter.name,
-    'model': model,
+    kind: 'summarize',
+    name: adapter.name,
+    model,
     '~types': { providerOptions: {} },
-    'summarize': async ({ text, threadId, abortSignal }: SummarizationOptions<object>): Promise<SummarizationResult> => {
+    summarize: async ({
+      text,
+      threadId,
+      abortSignal,
+    }: SummarizationOptions<object>): Promise<SummarizationResult> => {
       const abortController = new AbortController()
       abortSignal?.addEventListener('abort', () => abortController.abort(), { once: true })
       const reply = await chat<AnyTextAdapter, undefined, false>({
@@ -62,7 +87,12 @@ function titleAdapter(adapter: AnyTextAdapter, systemPrompt: string, modelOption
         stream: false,
         abortController,
       })
-      return { id: crypto.randomUUID(), model, summary: cleanTitle(reply.text), usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 } }
+      return {
+        id: crypto.randomUUID(),
+        model,
+        summary: cleanTitle(reply.text),
+        usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
+      }
     },
   }
 }
@@ -76,25 +106,31 @@ function titleAdapter(adapter: AnyTextAdapter, systemPrompt: string, modelOption
 export function createTitleHandler(options: TitleHandlerOptions): GenerationHandler {
   const systemPrompt = (options.prompt ?? defaultTitlePrompt)(options.maxWords ?? 6)
   return {
-    POST: async (request) => {
+    POST: async request => {
       const length = Number(request.headers.get('content-length') ?? 0)
-      if (length > (options.maxBodyBytes ?? 1024 * 1024))
+      if (length > (options.maxBodyBytes ?? 1024 * 1024)) {
         return new Response('Payload too large', { status: 413 })
+      }
       let params: Awaited<ReturnType<typeof summarizeParamsFromRequest>>
       try {
         params = await summarizeParamsFromRequest(request)
+      } catch (error) {
+        return new Response(error instanceof Error ? error.message : 'Invalid request body', {
+          status: 400,
+        })
       }
-      catch (error) {
-        return new Response(error instanceof Error ? error.message : 'Invalid request body', { status: 400 })
-      }
-      const picked = pickSelection(params.forwardedProps, options.providers, { defaultModel: options.defaultModel })
-      if (picked instanceof Response)
-        return picked
+      const picked = pickSelection(params.forwardedProps, options.providers, {
+        defaultModel: options.defaultModel,
+      })
+      if (picked instanceof Response) return picked
       const { preset, model } = picked
       const key = preset.byok ? getByokKey(request, preset.byok) : null
-      if (preset.keyRequired && key === null && preset.byok)
-        return byokMissing(preset.byok)
-      const adapter = titleAdapter(preset.create(model.id, key), systemPrompt, resolveThinking(preset, model, 'off'))
+      if (preset.keyRequired && key === null && preset.byok) return byokMissing(preset.byok)
+      const adapter = titleAdapter(
+        preset.create(model.id, key),
+        systemPrompt,
+        resolveThinking(preset, model, 'off'),
+      )
       const abortController = new AbortController()
       const stream = summarize({
         adapter,

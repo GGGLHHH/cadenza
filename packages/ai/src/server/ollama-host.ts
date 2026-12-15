@@ -16,14 +16,11 @@
  * so a string test hands the allowlist to the attacker.
  */
 function isPrivateHost(hostname: string): boolean {
-  if (hostname === 'localhost' || hostname === '[::1]')
-    return true
+  if (hostname === 'localhost' || hostname === '[::1]') return true
   const parts = hostname.split('.')
-  if (parts.length !== 4 || parts.some(p => !/^\d{1,3}$/.test(p)))
-    return false
+  if (parts.length !== 4 || parts.some(p => !/^\d{1,3}$/.test(p))) return false
   const [a = -1, b = -1] = parts.map(Number)
-  if (a > 255 || b > 255)
-    return false
+  if (a > 255 || b > 255) return false
   return a === 127 || a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31)
 }
 
@@ -37,11 +34,9 @@ export function ollamaHostAllowed(host: string, allow?: readonly string[]): bool
   let url: URL
   try {
     url = new URL(host)
-  }
-  catch {
+  } catch {
     return false
   }
-  if (url.protocol !== 'http:' && url.protocol !== 'https:')
-    return false
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return false
   return allow ? allow.some(a => url.host === a || url.hostname === a) : isPrivateHost(url.hostname)
 }

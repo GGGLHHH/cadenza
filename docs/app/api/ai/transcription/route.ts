@@ -1,6 +1,6 @@
-import type { OpenAITranscriptionModel } from '@tanstack/ai-openai'
 import { openai } from '@gedatou/cadenza-ai/providers/openai'
 import { createTranscriptionHandler } from '@gedatou/cadenza-ai/server'
+import type { OpenAITranscriptionModel } from '@tanstack/ai-openai'
 import { createOpenaiTranscription } from '@tanstack/ai-openai'
 
 // Playground dictation: BYOK like `/api/ai/chat`, OpenAI only. `key ?? ''`:

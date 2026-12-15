@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { ChevronRightIcon, FileIcon, FolderIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
@@ -16,6 +15,7 @@ import {
   SidebarMenuSub,
   SidebarRail,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
 
 // This is sample data.
 const data = {
@@ -34,22 +34,8 @@ const data = {
     },
   ],
   tree: [
-    [
-      'app',
-      [
-        'api',
-        ['hello', ['route.ts']],
-        'page.tsx',
-        'layout.tsx',
-        ['blog', ['page.tsx']],
-      ],
-    ],
-    [
-      'components',
-      ['ui', 'button.tsx', 'card.tsx'],
-      'header.tsx',
-      'footer.tsx',
-    ],
+    ['app', ['api', ['hello', ['route.ts']], 'page.tsx', 'layout.tsx', ['blog', ['page.tsx']]]],
+    ['components', ['ui', 'button.tsx', 'card.tsx'], 'header.tsx', 'footer.tsx'],
     ['lib', ['util.ts']],
     ['public', 'favicon.ico', 'vercel.svg'],
     '.eslintrc.json',
@@ -98,12 +84,9 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
 type TreeItem = string | TreeItem[]
 function Tree({ item }: { item: TreeItem }): ReactElement {
   const [name, ...items] = Array.isArray(item) ? item : [item]
-  if (!items.length) {
+  if (items.length === 0) {
     return (
-      <SidebarMenuButton
-        isActive={name === 'button.tsx'}
-        className="data-active:bg-transparent"
-      >
+      <SidebarMenuButton isActive={name === 'button.tsx'} className="data-active:bg-transparent">
         <FileIcon animateOnHover />
         {name}
       </SidebarMenuButton>

@@ -13,8 +13,7 @@ export type Locale = (typeof i18n.languages)[number]
 
 /** 站内链接补语言前缀;默认语言不带前缀是 hideLocale 的约定,写死会被 proxy 弹回 */
 export function localizedHref(lang: string, path: string): string {
-  if (lang === i18n.defaultLanguage)
-    return path
+  if (lang === i18n.defaultLanguage) return path
   // 首页要的是 /en 而不是 /en/ —— 后者会被 Next 再重定向一次
   return path === '/' ? `/${lang}` : `/${lang}${path}`
 }

@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import {
   BookOpenIcon,
   BotIcon,
@@ -19,6 +18,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { NavMain } from './nav-main'
 import { NavProjects } from './nav-projects'
 import { NavSecondary } from './nav-secondary'
@@ -34,9 +35,7 @@ const data = {
     {
       title: 'Playground',
       url: '#',
-      icon: (
-        <TerminalIcon animateOnHover />
-      ),
+      icon: <TerminalIcon animateOnHover />,
       isActive: true,
       items: [
         {
@@ -56,9 +55,7 @@ const data = {
     {
       title: 'Models',
       url: '#',
-      icon: (
-        <BotIcon animateOnHover />
-      ),
+      icon: <BotIcon animateOnHover />,
       items: [
         {
           title: 'Genesis',
@@ -77,9 +74,7 @@ const data = {
     {
       title: 'Documentation',
       url: '#',
-      icon: (
-        <BookOpenIcon animateOnHover />
-      ),
+      icon: <BookOpenIcon animateOnHover />,
       items: [
         {
           title: 'Introduction',
@@ -102,9 +97,7 @@ const data = {
     {
       title: 'Settings',
       url: '#',
-      icon: (
-        <SlidersHorizontalIcon animateOnHover />
-      ),
+      icon: <SlidersHorizontalIcon animateOnHover />,
       items: [
         {
           title: 'General',
@@ -129,39 +122,29 @@ const data = {
     {
       title: 'Support',
       url: '#',
-      icon: (
-        <MessageCircleQuestionIcon animateOnHover />
-      ),
+      icon: <MessageCircleQuestionIcon animateOnHover />,
     },
     {
       title: 'Feedback',
       url: '#',
-      icon: (
-        <SendIcon animateOnHover />
-      ),
+      icon: <SendIcon animateOnHover />,
     },
   ],
   projects: [
     {
       name: 'Design Engineering',
       url: '#',
-      icon: (
-        <FrameIcon animateOnHover />
-      ),
+      icon: <FrameIcon animateOnHover />,
     },
     {
       name: 'Sales & Marketing',
       url: '#',
-      icon: (
-        <ChartColumnIcon animateOnHover />
-      ),
+      icon: <ChartColumnIcon animateOnHover />,
     },
     {
       name: 'Travel',
       url: '#',
-      icon: (
-        <MapPinIcon animateOnHover />
-      ),
+      icon: <MapPinIcon animateOnHover />,
     },
   ],
 }
@@ -171,19 +154,16 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
     // In the docs frame that loses to the frame's own (more specific)
     // block-full!, so the panel is frame-tall and pushed down by the header;
     // the bottom padding pulls its content back above the frame's bottom edge.
-    <Sidebar
-      className="inset-bs-(--header-height) pbe-(--header-height)"
-      {...props}
-    >
+    <Sidebar className="inset-bs-(--header-height) pbe-(--header-height)" {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<a href="#" />}>
-              <div className="
-                flex aspect-square items-center justify-center rounded-lg
-                bg-sidebar-primary text-sidebar-primary-foreground block-8
-                inline-8
-              "
+              <div
+                className="
+                  flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                  text-sidebar-primary-foreground block-8 inline-8
+                "
               >
                 <TerminalIcon animateOnHover className="block-4 inline-4" />
               </div>

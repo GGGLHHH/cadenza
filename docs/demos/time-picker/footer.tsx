@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   TimePicker,
   TimePickerCancel,
@@ -7,6 +6,7 @@ import {
   TimePickerFooterClear,
   TimePickerPopup,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Composing Footer switches on confirm mode: picks and typing are only
 // staged (the input previews live); TimePickerClose (or Enter) commits,
@@ -20,7 +20,9 @@ export default function FooterDemo(): ReactElement {
           {defaultChildren}
           <TimePickerPopup>
             <TimePickerFooter>
-              <TimePickerFooterClear className="me-auto" variant="ghost">Clear</TimePickerFooterClear>
+              <TimePickerFooterClear className="me-auto" variant="ghost">
+                Clear
+              </TimePickerFooterClear>
               <TimePickerCancel variant="outline">Cancel</TimePickerCancel>
               <TimePickerClose>OK</TimePickerClose>
             </TimePickerFooter>

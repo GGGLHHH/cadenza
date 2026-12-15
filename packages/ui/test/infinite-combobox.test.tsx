@@ -1,20 +1,31 @@
-import type { ReactElement } from 'react'
-import type { InfiniteComboboxChildren, InfiniteComboboxProps } from '../src/components/infinite-combobox'
-import type { InfiniteSelectOption } from '../src/components/infinite-select'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
+
 import { Button } from '../src'
+import type {
+  InfiniteComboboxChildren,
+  InfiniteComboboxProps,
+} from '../src/components/infinite-combobox'
 import { InfiniteCombobox, useInfiniteComboboxState } from '../src/components/infinite-combobox'
-import { InfiniteSelectCancel, InfiniteSelectClose, InfiniteSelectFooter } from '../src/components/infinite-select'
+import type { InfiniteSelectOption } from '../src/components/infinite-select'
+import {
+  InfiniteSelectCancel,
+  InfiniteSelectClose,
+  InfiniteSelectFooter,
+} from '../src/components/infinite-select'
 
 beforeAll(() => {
   // Base UI's ScrollArea polls viewport.getAnimations(), absent in jsdom.
   Element.prototype.getAnimations = () => []
 })
 
-interface Person { id: string, label: string }
+interface Person {
+  id: string
+  label: string
+}
 
 const people: Person[] = [
   { id: 'a', label: 'Alice' },
@@ -108,13 +119,17 @@ describe('infiniteCombobox trigger and popover', () => {
 describe('infiniteCombobox label channel', () => {
   // Base UI hands the trigger a generated id no caller can predict, so
   // `triggerId` is the only way a `FieldLabel htmlFor` gets something to aim at.
-  it('puts triggerId on the caller\'s own element', () => {
+  it("puts triggerId on the caller's own element", () => {
     render(<Harness triggerId="composer" />)
     expect(screen.getByRole('button', { name: '选择器' }).id).toBe('composer')
   })
 
   it('leaves an id the trigger brought itself alone', () => {
-    render(<Harness triggerId="composer"><Button id="mine">选择器</Button></Harness>)
+    render(
+      <Harness triggerId="composer">
+        <Button id="mine">选择器</Button>
+      </Harness>,
+    )
     expect(screen.getByRole('button', { name: '选择器' }).id).toBe('mine')
   })
 
@@ -159,6 +174,7 @@ describe('infiniteCombobox label channel', () => {
   it('closes on a second click of a wrapping label that carries no htmlFor', async () => {
     const user = userEvent.setup()
     render(
+      // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the control is inside Harness
       <label>
         作曲家
         <Harness />
@@ -182,7 +198,7 @@ describe('infiniteCombobox label channel', () => {
         <Harness triggerId="composer">选择器</Harness>
       </>,
     )
-    expect(document.getElementById('composer')).toBeNull()
+    expect(document.querySelector('#composer')).toBeNull()
     await user.click(screen.getByRole('button', { name: '选择器' }))
     expect(await screen.findByRole('option', { name: 'Alice' })).not.toBeNull()
 

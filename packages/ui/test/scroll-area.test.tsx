@@ -1,27 +1,28 @@
 import { render } from '@testing-library/react'
 import { createRef } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
+
 import { ScrollArea } from '../src/components/scroll-area'
 
 beforeAll(() => {
   // Fires once on observe: Base UI measures overflow inside the RO callback,
   // and without a callback it never mounts any scrollbar.
-  vi.stubGlobal('ResizeObserver', class {
-    private readonly callback: ResizeObserverCallback
-    constructor(callback: ResizeObserverCallback) {
-      this.callback = callback
-    }
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      private readonly callback: ResizeObserverCallback
+      constructor(callback: ResizeObserverCallback) {
+        this.callback = callback
+      }
 
-    observe(target: Element): void {
-      this.callback(
-        [{ target } as ResizeObserverEntry],
-        this,
-      )
-    }
+      observe(target: Element): void {
+        this.callback([{ target } as ResizeObserverEntry], this)
+      }
 
-    unobserve(): void {}
-    disconnect(): void {}
-  })
+      unobserve(): void {}
+      disconnect(): void {}
+    },
+  )
   // Base UI's ScrollArea polls viewport.getAnimations(), absent in jsdom.
   Element.prototype.getAnimations = () => []
   // Base UI unmounts scrollbars when nothing overflows; layout-less jsdom
@@ -53,9 +54,9 @@ describe('scrollArea scrollbars enum', () => {
     const { container } = render(<ScrollArea>content</ScrollArea>)
     const [bar] = scrollbarsIn(container)
     expect(bar).toBeDefined()
-    expect(bar.className).toContain('opacity-0')
-    expect(bar.className).toContain('data-hovering:opacity-100')
-    expect(bar.className).toContain('data-scrolling:opacity-100')
+    expect(bar!.className).toContain('opacity-0')
+    expect(bar!.className).toContain('data-hovering:opacity-100')
+    expect(bar!.className).toContain('data-scrolling:opacity-100')
   })
 
   it('renders both bars for orientation=both', () => {
@@ -72,7 +73,7 @@ describe('scrollArea scrollbars enum', () => {
     const { container } = render(<ScrollArea scrollbars="always">content</ScrollArea>)
     const [bar] = scrollbarsIn(container)
     expect(bar).toBeDefined()
-    expect(bar.className).not.toContain('opacity-0')
+    expect(bar!.className).not.toContain('opacity-0')
   })
 })
 
@@ -83,7 +84,11 @@ describe('scrollArea fade', () => {
 
   it('drives the scroll fade on the viewport and still hands the caller its ref', () => {
     const ref = createRef<HTMLDivElement>()
-    const { container } = render(<ScrollArea fade={{ size: 24 }} viewportRef={ref}>content</ScrollArea>)
+    const { container } = render(
+      <ScrollArea fade={{ size: 24 }} viewportRef={ref}>
+        content
+      </ScrollArea>,
+    )
     expect(viewportIn(container).style.getPropertyValue('--scroll-fade-size')).toBe('24px')
     expect(ref.current).toBe(viewportIn(container))
   })

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Marker, MarkerContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A marker is a row that says something about the conversation rather than in
 // it. Muted, small, and never competing with a message.

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -11,6 +10,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../../lib/sidebar-frame'
 import { AppSidebar } from './components/app-sidebar'
 
@@ -24,10 +25,11 @@ export default function SidebarBlock02(): ReactElement {
         {/* The frame clips the page, so the inset scrolls in its place — the
             sticky header needs a scrolling ancestor. */}
         <SidebarInset className="overflow-y-auto">
-          <header className="
-            sticky inset-bs-0 flex shrink-0 items-center gap-2 border-be
-            bg-background px-4 block-16
-          "
+          <header
+            className="
+              sticky inset-bs-0 flex shrink-0 items-center gap-2 border-be bg-background px-4
+              block-16
+            "
           >
             <SidebarTrigger className="-ms-1" />
             <Separator
@@ -39,17 +41,19 @@ export default function SidebarBlock02(): ReactElement {
             />
             <Breadcrumb>
               <BreadcrumbList>
-                <BreadcrumbItem className="
-                  hidden
-                  md:block
-                "
+                <BreadcrumbItem
+                  className="
+                    hidden
+                    md:block
+                  "
                 >
                   <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator className="
-                  hidden
-                  md:block
-                "
+                <BreadcrumbSeparator
+                  className="
+                    hidden
+                    md:block
+                  "
                 />
                 <BreadcrumbItem>
                   <BreadcrumbPage>Data Fetching</BreadcrumbPage>
@@ -61,9 +65,7 @@ export default function SidebarBlock02(): ReactElement {
             {Array.from({ length: 24 }).map((_, index) => (
               <div
                 key={index}
-                className="
-                  aspect-video rounded-lg bg-muted/50 block-12 inline-full
-                "
+                className="aspect-video rounded-lg bg-muted/50 block-12 inline-full"
               />
             ))}
           </div>

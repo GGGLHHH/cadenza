@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // An image with its fallback, and a fallback alone: the initials show until the
 // image loads, and stay when there is none

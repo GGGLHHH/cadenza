@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import { defaultCatalog } from '../src/catalog'
 import { createByok } from '../src/runtime/byok'
 
@@ -7,6 +8,7 @@ describe('createByok', () => {
     const byok = createByok({ persistent: false, catalog: defaultCatalog })
     await byok.ready()
     await expect(byok.prepare('vertex')).resolves.toBeUndefined()
+    // oxlint-disable-next-line vitest/require-to-throw-message -- only that it refuses matters here
     await expect(byok.prepare('openai')).rejects.toThrow()
   })
 })
@@ -20,7 +22,14 @@ describe('createByok storage', () => {
   })
 
   it('an explicit storage wins over persistent', () => {
-    const storage = { id: 'test', label: 'Test store', persistent: true, load: () => ({}), save: () => {}, clear: () => {} }
+    const storage = {
+      id: 'test',
+      label: 'Test store',
+      persistent: true,
+      load: () => ({}),
+      save: () => {},
+      clear: () => {},
+    }
     expect(createByok({ persistent: false, storage }).storage.label).toBe('Test store')
   })
 })

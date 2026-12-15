@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { ChevronDownIcon, MessageCircleQuestionIcon, SendIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
@@ -14,6 +13,8 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 // shadcn's sidebar-group-collapsible example: the group label is the
@@ -34,10 +35,11 @@ export default function SidebarGroupCollapsibleDemo(): ReactElement {
                   "
                 >
                   Help
-                  <ChevronDownIcon className="
-                    ms-auto transition-transform
-                    group-data-open/collapsible:rotate-180
-                  "
+                  <ChevronDownIcon
+                    className="
+                      ms-auto transition-transform
+                      group-data-open/collapsible:rotate-180
+                    "
                   />
                 </SidebarGroupLabel>
                 <CollapsiblePanel>

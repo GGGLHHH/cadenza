@@ -1,5 +1,6 @@
 import type { Input as InputPrimitive } from '@base-ui/react/input'
 import type { ReactElement, RefAttributes } from 'react'
+
 import { Input as InputPrimitiveStyled } from '#primitives/input'
 
 export type InputState = InputPrimitive.State

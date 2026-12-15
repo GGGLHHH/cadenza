@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactElement } from 'react'
+
 import {
   Empty,
   EmptyContent,
@@ -39,6 +40,8 @@ export type EmptyTitleProps = ComponentProps<typeof EmptyTitle>
 export type EmptyDescriptionProps = ComponentProps<'div'>
 export type EmptyContentProps = ComponentProps<typeof EmptyContent>
 
-export const EmptyDescription = EmptyDescriptionPrimitive as (props: EmptyDescriptionProps) => ReactElement
+export const EmptyDescription = EmptyDescriptionPrimitive as (
+  props: EmptyDescriptionProps,
+) => ReactElement
 
 export { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle }

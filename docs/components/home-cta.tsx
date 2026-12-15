@@ -1,8 +1,9 @@
 'use client'
 
-import type { ReactElement } from 'react'
 import { LinkButton } from '@gedatou/cadenza-ui'
 import { useParams } from 'next/navigation'
+import type { ReactElement } from 'react'
+
 import { getDictionary } from '@/lib/dictionary'
 import { localizedHref } from '@/lib/i18n'
 
@@ -21,10 +22,7 @@ export function HomeCta(): ReactElement {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
       <LinkButton href={localizedHref(lang, '/docs')}>{cta.start}</LinkButton>
-      <LinkButton
-        href={localizedHref(lang, '/docs/components/button')}
-        variant="outline"
-      >
+      <LinkButton href={localizedHref(lang, '/docs/components/button')} variant="outline">
         {cta.components}
       </LinkButton>
       <LinkButton href={REPO} rel="noreferrer" target="_blank" variant="ghost">

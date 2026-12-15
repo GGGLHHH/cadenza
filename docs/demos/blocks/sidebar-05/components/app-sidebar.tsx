@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { GalleryVerticalEndIcon, MinusIcon, PlusIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
@@ -16,6 +15,8 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { SearchForm } from './search-form'
 
 // This is sample data.
@@ -165,16 +166,13 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<a href="#" />}>
-              <div className="
-                flex aspect-square items-center justify-center rounded-lg
-                bg-sidebar-primary text-sidebar-primary-foreground block-8
-                inline-8
-              "
+              <div
+                className="
+                  flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                  text-sidebar-primary-foreground block-8 inline-8
+                "
               >
-                <GalleryVerticalEndIcon
-                  animateOnHover
-                  className="block-4 inline-4"
-                />
+                <GalleryVerticalEndIcon animateOnHover className="block-4 inline-4" />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
                 <span className="font-medium">Documentation</span>
@@ -189,44 +187,39 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
         <SidebarGroup>
           <SidebarMenu>
             {data.navMain.map((item, index) => (
-              <Collapsible
-                key={item.title}
-                defaultOpen={index === 1}
-                className="group/collapsible"
-              >
+              <Collapsible key={item.title} defaultOpen={index === 1} className="group/collapsible">
                 <SidebarMenuItem>
                   <SidebarMenuButton render={<CollapsibleTrigger />}>
-                    {item.title}
-                    {' '}
-                    <PlusIcon className="
-                      ms-auto
-                      group-aria-expanded/menu-button:hidden
-                    "
+                    {item.title}{' '}
+                    <PlusIcon
+                      className="
+                        ms-auto
+                        group-aria-expanded/menu-button:hidden
+                      "
                     />
-                    <MinusIcon className="
-                      ms-auto hidden
-                      group-aria-expanded/menu-button:block
-                    "
+                    <MinusIcon
+                      className="
+                        ms-auto hidden
+                        group-aria-expanded/menu-button:block
+                      "
                     />
                   </SidebarMenuButton>
-                  {item.items?.length
-                    ? (
-                        <CollapsiblePanel>
-                          <SidebarMenuSub>
-                            {item.items.map(item => (
-                              <SidebarMenuSubItem key={item.title}>
-                                <SidebarMenuSubButton
-                                  isActive={item.isActive}
-                                  render={<a href={item.url} />}
-                                >
-                                  {item.title}
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            ))}
-                          </SidebarMenuSub>
-                        </CollapsiblePanel>
-                      )
-                    : null}
+                  {item.items?.length ? (
+                    <CollapsiblePanel>
+                      <SidebarMenuSub>
+                        {item.items.map(item => (
+                          <SidebarMenuSubItem key={item.title}>
+                            <SidebarMenuSubButton
+                              isActive={item.isActive}
+                              render={<a href={item.url} />}
+                            >
+                              {item.title}
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        ))}
+                      </SidebarMenuSub>
+                    </CollapsiblePanel>
+                  ) : null}
                 </SidebarMenuItem>
               </Collapsible>
             ))}

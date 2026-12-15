@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { TimePicker } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // min / max bound the time of day (their dates are ignored): options outside
 // are disabled, typed times outside are rejected. Picking 08 while the minutes

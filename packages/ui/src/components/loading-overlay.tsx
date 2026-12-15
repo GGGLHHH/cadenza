@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactElement } from 'react'
+
 import { cn, dataAttr } from '#lib/utils'
+
 import { Spinner } from './spinner'
 
 export interface LoadingOverlayProps extends ComponentProps<'div'> {
@@ -49,14 +51,11 @@ export function LoadingOverlay({
         // host transform/isolation do not help). Rounded hosts still add
         // overflow-hidden as the belt that shapes the painted background.
         `
-          absolute inset-0 z-10 grid place-items-center rounded-[inherit]
-          bg-background/60 backdrop-blur-sm transition-[opacity,visibility]
-          duration-150
+          absolute inset-0 z-10 grid place-items-center rounded-[inherit] bg-background/60
+          backdrop-blur-sm transition-[opacity,visibility] duration-150
           motion-reduce:transition-none
         `,
-        loading
-          ? 'cursor-wait opacity-100'
-          : `pointer-events-none invisible opacity-0`,
+        loading ? 'cursor-wait opacity-100' : `pointer-events-none invisible opacity-0`,
         className,
       )}
       {...props}

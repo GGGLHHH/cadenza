@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   Dialog,
@@ -10,6 +9,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 // Outer scroll: when the content is taller than the screen, the whole
@@ -32,9 +33,8 @@ export default function ScrollDemo(): ReactElement {
         <DialogHeader>
           <DialogTitle>Full roster</DialogTitle>
           <DialogDescription>
-            {ROSTER.length}
-            {' '}
-            people; header and footer scroll along -- "Close" only appears at the very bottom.
+            {ROSTER.length} people; header and footer scroll along -- "Close" only appears at the
+            very bottom.
           </DialogDescription>
         </DialogHeader>
         <ol className="flex flex-col gap-2">
@@ -43,8 +43,7 @@ export default function ScrollDemo(): ReactElement {
               <span>
                 <span className="text-muted-foreground tabular-nums">
                   {String(index + 1).padStart(2, '0')}
-                </span>
-                {' '}
+                </span>{' '}
                 {person.name}
               </span>
               <span className="text-muted-foreground">{person.role}</span>

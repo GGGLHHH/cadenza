@@ -1,8 +1,9 @@
-import type { ReactElement } from 'react'
 import { indexedDBPersistence, useChat, useStoredState } from '@gedatou/cadenza-ai'
 import { echo } from '@gedatou/cadenza-ai/mock'
 import { ToggleGroup, ToggleGroupItem } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -46,15 +47,12 @@ function Body(): ReactElement {
         value={[threadId]}
         variant="outline"
         onValueChange={([next]) => {
-          if (next !== undefined)
-            setThreadId(next)
+          if (next !== undefined) setThreadId(next)
         }}
       >
         {THREADS.map(id => (
           <ToggleGroupItem key={id} value={id}>
-            Thread
-            {' '}
-            {id.toUpperCase()}
+            Thread {id.toUpperCase()}
           </ToggleGroupItem>
         ))}
       </ToggleGroup>

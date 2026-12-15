@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Marker, MarkerContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The shimmer utility animates the text itself, which is the honest indicator
 // for streaming output: the thing that is arriving is the thing that moves.

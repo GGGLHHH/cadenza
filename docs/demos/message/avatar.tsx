@@ -1,11 +1,5 @@
+import { Bubble, BubbleContent, Message, MessageAvatar, MessageContent } from '@gedatou/cadenza-ui'
 import type { ReactElement } from 'react'
-import {
-  Bubble,
-  BubbleContent,
-  Message,
-  MessageAvatar,
-  MessageContent,
-} from '@gedatou/cadenza-ui'
 
 // The avatar anchors to the BOTTOM of the row, not the top — so it stays
 // beside the last line of a long message rather than floating next to its

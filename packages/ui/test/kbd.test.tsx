@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
 import { expect, it } from 'vitest'
+
 import { Kbd, KbdGroup } from '../src/components/kbd'
 
 it('renders real <kbd> elements for both the key and the group', () => {

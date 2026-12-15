@@ -1,7 +1,8 @@
-import type { InfiniteSelectOption } from '../src/components/infinite-select'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
+
+import type { InfiniteSelectOption } from '../src/components/infinite-select'
 import {
   InfiniteSelect,
   InfiniteSelectEmpty,
@@ -30,11 +31,21 @@ beforeAll(() => {
     get: () => 288,
   })
   HTMLElement.prototype.getBoundingClientRect = function getBoundingClientRect() {
-    return { x: 0, y: 0, top: 0, left: 0, right: 288, bottom: 256, width: 288, height: 256, toJSON: () => ({}) }
+    return {
+      x: 0,
+      y: 0,
+      top: 0,
+      left: 0,
+      right: 288,
+      bottom: 256,
+      width: 288,
+      height: 256,
+      toJSON: () => ({}),
+    }
   }
 })
 
-function getOption(item: { id: string, label: string }): InfiniteSelectOption {
+function getOption(item: { id: string; label: string }): InfiniteSelectOption {
   return {
     id: item.id,
     label: item.label,
@@ -100,6 +111,7 @@ describe('infiniteSelect state slots', () => {
     render(
       <InfiniteSelect getOption={getOption} isLoading items={[{ id: '1', label: 'Alice' }]}>
         <InfiniteSelectList />
+        {/* oxlint-disable-next-line react/jsx-no-useless-fragment -- the fragment is what is being tested */}
         <>
           <InfiniteSelectLoadingOverlay className="backdrop-blur-lg">
             <span data-testid="brand">品牌加载</span>
@@ -177,8 +189,9 @@ describe('infiniteSelect selection', () => {
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    for (const option of screen.getAllByRole('option'))
+    for (const option of screen.getAllByRole('option')) {
       expect(option.className).not.toMatch(/\btransition/)
+    }
   })
 
   it('single: reports the picked item, and re-clicking it keeps it picked', async () => {
@@ -191,7 +204,10 @@ describe('infiniteSelect selection', () => {
     )
 
     await user.click(screen.getByRole('option', { name: 'Alice' }))
-    expect(onChange).toHaveBeenLastCalledWith(items[0], expect.objectContaining({ reason: 'item-press' }))
+    expect(onChange).toHaveBeenLastCalledWith(
+      items[0],
+      expect.objectContaining({ reason: 'item-press' }),
+    )
 
     // Base UI does not toggle a single selection off by re-clicking it — once
     // a value is picked the control has one, the way a native <select> does.
@@ -221,9 +237,9 @@ describe('infiniteSelect selection', () => {
     await userEvent.click(screen.getByRole('option', { name: 'Alice' }))
     expect(onChange).toHaveBeenCalledTimes(1)
     const [loadedItems, ids] = onChange.mock.calls[0] as [unknown[], string[]]
-    expect([...ids].sort()).toEqual(['a', 'x'])
+    expect([...ids].sort()).toStrictEqual(['a', 'x'])
     // Only the loaded object echoes back.
-    expect(loadedItems).toEqual([items[0]])
+    expect(loadedItems).toStrictEqual([items[0]])
   })
 
   it('single: a controlled value clears with null — undefined belongs to "uncontrolled"', () => {
@@ -256,96 +272,119 @@ describe('infiniteSelect selection', () => {
     const spacer = document.querySelector<HTMLElement>('[data-slot="infinite-select-list"] > div')
     expect(spacer?.style.height).toBe('32000px')
     // Not the plain path: there is one spacer, not a thousand rows in flow.
-    expect(document.querySelectorAll('[data-slot="infinite-select-item"]').length).toBeLessThan(1000)
+    expect(document.querySelectorAll('[data-slot="infinite-select-item"]').length).toBeLessThan(
+      1000,
+    )
   })
 
   // The sentinel fires from an IntersectionObserver, which jsdom's stub can
   // never trip — so what is testable here is which tail element is present, in
   // both render paths. The trigger distance is browser-verified.
-  it.each([true, false])('the tail row switches from load-more to end-of-list (virtualized: %s)', (virtualized) => {
-    // Enough rows to overflow the list either way; the count is not under test.
-    const many = Array.from({ length: 100 }, (_, i) => ({ id: `i${i}`, label: `Item ${i}` }))
-    const loadMore = '[data-slot="infinite-select-load-more"]'
-    const noMore = '[data-slot="infinite-select-no-more"]'
-    const { container, rerender } = render(
-      <InfiniteSelect getOption={getOption} hasNextPage items={many} virtualized={virtualized} onLoadMore={vi.fn()}>
-        <InfiniteSelectList />
-      </InfiniteSelect>,
-    )
-    // More to come and not fetching: only the invisible sentinel, no visible row.
-    expect(container.querySelector('[data-slot="infinite-select-load-more-sentinel"]')).not.toBeNull()
-    expect(container.querySelector(loadMore)).toBeNull()
-    expect(container.querySelector(noMore)).toBeNull()
+  it.each([true, false])(
+    'the tail row switches from load-more to end-of-list (virtualized: %s)',
+    virtualized => {
+      // Enough rows to overflow the list either way; the count is not under test.
+      const many = Array.from({ length: 100 }, (_, i) => ({ id: `i${i}`, label: `Item ${i}` }))
+      const loadMore = '[data-slot="infinite-select-load-more"]'
+      const noMore = '[data-slot="infinite-select-no-more"]'
+      const { container, rerender } = render(
+        <InfiniteSelect
+          getOption={getOption}
+          hasNextPage
+          items={many}
+          virtualized={virtualized}
+          onLoadMore={vi.fn()}
+        >
+          <InfiniteSelectList />
+        </InfiniteSelect>,
+      )
+      // More to come and not fetching: only the invisible sentinel, no visible row.
+      expect(
+        container.querySelector('[data-slot="infinite-select-load-more-sentinel"]'),
+      ).not.toBeNull()
+      expect(container.querySelector(loadMore)).toBeNull()
+      expect(container.querySelector(noMore)).toBeNull()
 
-    rerender(
-      <InfiniteSelect
-        getOption={getOption}
-        hasNextPage
-        isFetchingNextPage
-        items={many}
-        virtualized={virtualized}
-        onLoadMore={vi.fn()}
-      >
-        <InfiniteSelectList />
-        <InfiniteSelectLoadingMore>loading…</InfiniteSelectLoadingMore>
-      </InfiniteSelect>,
-    )
-    expect(container.querySelector(loadMore)?.textContent).toBe('loading…')
-    expect(container.querySelector(noMore)).toBeNull()
+      rerender(
+        <InfiniteSelect
+          getOption={getOption}
+          hasNextPage
+          isFetchingNextPage
+          items={many}
+          virtualized={virtualized}
+          onLoadMore={vi.fn()}
+        >
+          <InfiniteSelectList />
+          <InfiniteSelectLoadingMore>loading…</InfiniteSelectLoadingMore>
+        </InfiniteSelect>,
+      )
+      expect(container.querySelector(loadMore)?.textContent).toBe('loading…')
+      expect(container.querySelector(noMore)).toBeNull()
 
-    // No indicator passed: the row still renders, with the copyless default.
-    // The default is required, not decorative — without it the next page would
-    // land with no feedback at all.
-    rerender(
-      <InfiniteSelect
-        getOption={getOption}
-        hasNextPage
-        isFetchingNextPage
-        items={many}
-        virtualized={virtualized}
-        onLoadMore={vi.fn()}
-      >
-        <InfiniteSelectList />
-      </InfiniteSelect>,
-    )
-    expect(container.querySelector(`${loadMore} [data-slot="spinner"]`)).not.toBeNull()
+      // No indicator passed: the row still renders, with the copyless default.
+      // The default is required, not decorative — without it the next page would
+      // land with no feedback at all.
+      rerender(
+        <InfiniteSelect
+          getOption={getOption}
+          hasNextPage
+          isFetchingNextPage
+          items={many}
+          virtualized={virtualized}
+          onLoadMore={vi.fn()}
+        >
+          <InfiniteSelectList />
+        </InfiniteSelect>,
+      )
+      expect(container.querySelector(`${loadMore} [data-slot="spinner"]`)).not.toBeNull()
 
-    rerender(
-      <InfiniteSelect getOption={getOption} items={many} virtualized={virtualized} onLoadMore={vi.fn()}>
-        <InfiniteSelectList />
-      </InfiniteSelect>,
-    )
-    expect(container.querySelector(loadMore)).toBeNull()
-    // Default: a mark, not a sentence — the base ships zero copy.
-    expect(container.querySelector(noMore)?.textContent).toBe('')
-    expect(container.querySelector('[data-slot="infinite-select-no-more-rule"]')).not.toBeNull()
-  })
+      rerender(
+        <InfiniteSelect
+          getOption={getOption}
+          items={many}
+          virtualized={virtualized}
+          onLoadMore={vi.fn()}
+        >
+          <InfiniteSelectList />
+        </InfiniteSelect>,
+      )
+      expect(container.querySelector(loadMore)).toBeNull()
+      // Default: a mark, not a sentence — the base ships zero copy.
+      expect(container.querySelector(noMore)?.textContent).toBe('')
+      expect(container.querySelector('[data-slot="infinite-select-no-more-rule"]')).not.toBeNull()
+    },
+  )
 
-  it('rows a page appends arrive with animate-ui\'s entrance; a new search does not', () => {
-    const page = (from: number, to: number): { id: string, label: string }[] =>
-      Array.from({ length: to - from }, (_, i) => ({ id: `i${from + i}`, label: `Item ${from + i}` }))
-    const arriving = (): string[] => [...document.querySelectorAll('[data-slot="infinite-select-arrival"]')]
-      .map(wrapper => wrapper.textContent ?? '')
+  it("rows a page appends arrive with animate-ui's entrance; a new search does not", () => {
+    const page = (from: number, to: number): { id: string; label: string }[] =>
+      Array.from({ length: to - from }, (_, i) => ({
+        id: `i${from + i}`,
+        label: `Item ${from + i}`,
+      }))
+    const arriving = (): string[] =>
+      [...document.querySelectorAll('[data-slot="infinite-select-arrival"]')].map(
+        wrapper => wrapper.textContent ?? '',
+      )
     const { rerender } = render(
       <InfiniteSelect getOption={getOption} items={page(0, 2)}>
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    expect(arriving()).toEqual([])
+    expect(arriving()).toStrictEqual([])
 
     rerender(
       <InfiniteSelect getOption={getOption} items={page(0, 4)}>
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    expect(arriving()).toEqual(['Item 2', 'Item 3'])
+    expect(arriving()).toStrictEqual(['Item 2', 'Item 3'])
 
     rerender(
       <InfiniteSelect getOption={getOption} items={page(10, 12)}>
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    expect(arriving()).toEqual([])
+    expect(arriving()).toStrictEqual([])
   })
 
   it('infiniteSelectNoMore replaces the default end-of-list mark, and only then', () => {
@@ -355,7 +394,9 @@ describe('infiniteSelect selection', () => {
         <InfiniteSelectNoMore>没有更多数据</InfiniteSelectNoMore>
       </InfiniteSelect>,
     )
-    expect(document.querySelector('[data-slot="infinite-select-no-more"]')?.textContent).toBe('没有更多数据')
+    expect(document.querySelector('[data-slot="infinite-select-no-more"]')?.textContent).toBe(
+      '没有更多数据',
+    )
     expect(document.querySelector('[data-slot="infinite-select-no-more-rule"]')).toBeNull()
   })
 
@@ -379,7 +420,13 @@ describe('infiniteSelect selection', () => {
 
   it('renderItem receives the loaded-list index', () => {
     const many = Array.from({ length: 3 }, (_, i) => ({ id: `i${i}`, label: `Item ${i}` }))
-    const renderWithIndex = ({ option, index }: { option: InfiniteSelectOption, index: number }): string => `#${index} ${String(option.label)}`
+    const renderWithIndex = ({
+      option,
+      index,
+    }: {
+      option: InfiniteSelectOption
+      index: number
+    }): string => `#${index} ${option.label as string}`
 
     render(
       <InfiniteSelect getOption={getOption} items={many}>
@@ -437,11 +484,11 @@ describe('infiniteSelect selection', () => {
     let captured: unknown
     render(
       <InfiniteSelect getOption={getOption} items={items} value="a">
-        <InfiniteSelectList renderItem={(params) => {
-          if (params.option.id === 'a')
-            captured = params
-          return params.option.label
-        }}
+        <InfiniteSelectList
+          renderItem={params => {
+            if (params.option.id === 'a') captured = params
+            return params.option.label
+          }}
         />
       </InfiniteSelect>,
     )
@@ -457,25 +504,35 @@ describe('infiniteSelect selection', () => {
     render(
       <InfiniteSelect getOption={getOption} items={items} value="b">
         <InfiniteSelectList
-          itemClassName={({ selected }) => selected ? 'opacity-25' : 'opacity-75'}
+          itemClassName={({ selected }) => (selected ? 'opacity-25' : 'opacity-75')}
           listClassName="tracking-widest"
         />
       </InfiniteSelect>,
     )
-    expect(document.querySelector('[data-slot="infinite-select-list"]')?.className).toContain('tracking-widest')
+    expect(document.querySelector('[data-slot="infinite-select-list"]')?.className).toContain(
+      'tracking-widest',
+    )
     expect(screen.getByRole('option', { name: 'Bob' }).className).toContain('opacity-25')
     expect(screen.getByRole('option', { name: 'Alice' }).className).toContain('opacity-75')
   })
 
   it('serializes into a form through name — one hidden input per selected id', () => {
     const { rerender } = render(
-      <InfiniteSelect getOption={getOption} items={items} name="composer" selectionMode="multiple" value={['a', 'x']}>
+      <InfiniteSelect
+        getOption={getOption}
+        items={items}
+        name="composer"
+        selectionMode="multiple"
+        value={['a', 'x']}
+      >
         <InfiniteSelectList />
       </InfiniteSelect>,
     )
-    const hidden = [...document.querySelectorAll<HTMLInputElement>('input[type="hidden"][name="composer"]')]
+    const hidden = [
+      ...document.querySelectorAll<HTMLInputElement>('input[type="hidden"][name="composer"]'),
+    ]
     // Every selected id serializes — the unloaded 'x' included, ids are authoritative.
-    expect(hidden.map(input => input.value)).toEqual(['a', 'x'])
+    expect(hidden.map(input => input.value)).toStrictEqual(['a', 'x'])
 
     rerender(
       <InfiniteSelect getOption={getOption} items={items} selectionMode="multiple" value={['a']}>
@@ -518,8 +575,7 @@ describe('infiniteSelect selection', () => {
     // jsdom has no layout, so scrollTop is a no-op there: give the viewport a
     // real accessor and watch what the list writes to it.
     const viewport = container.querySelector<HTMLElement>('[data-slot="scroll-area-viewport"]')
-    if (viewport === null)
-      throw new Error('no viewport')
+    if (viewport === null) throw new Error('no viewport')
     let scrollTop = 240
     Object.defineProperty(viewport, 'scrollTop', {
       configurable: true,

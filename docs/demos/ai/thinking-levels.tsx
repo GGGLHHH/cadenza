@@ -1,6 +1,11 @@
 import type { ThinkingLevel } from '@gedatou/cadenza-ai'
-import type { ReactElement } from 'react'
-import { clampThinkingLevel, defaultCatalog, modelRef, supportedThinkingLevels, THINKING_LEVELS } from '@gedatou/cadenza-ai'
+import {
+  clampThinkingLevel,
+  defaultCatalog,
+  modelRef,
+  supportedThinkingLevels,
+  THINKING_LEVELS,
+} from '@gedatou/cadenza-ai'
 import {
   Select,
   SelectGroup,
@@ -12,7 +17,9 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 
 // Feeds SelectValue only: what the trigger prints for the chosen ref.
@@ -34,9 +41,8 @@ function Body(): ReactElement {
         clearable={false}
         items={ITEMS}
         value={ref}
-        onValueChange={(next) => {
-          if (next !== null)
-            setRef(next)
+        onValueChange={next => {
+          if (next !== null) setRef(next)
         }}
       >
         <SelectTrigger aria-label="Model" className="inline-72">
@@ -47,7 +53,9 @@ function Body(): ReactElement {
             <SelectGroup key={provider.id}>
               <SelectLabel>{provider.label}</SelectLabel>
               {provider.models.map(item => (
-                <SelectItem key={item.id} value={modelRef(item)}>{item.name}</SelectItem>
+                <SelectItem key={item.id} value={modelRef(item)}>
+                  {item.name}
+                </SelectItem>
               ))}
             </SelectGroup>
           ))}
@@ -60,22 +68,17 @@ function Body(): ReactElement {
         value={[effective]}
         variant="outline"
         onValueChange={([next]) => {
-          if (next !== undefined)
-            setRequested(next)
+          if (next !== undefined) setRequested(next)
         }}
       >
         {THINKING_LEVELS.map(level => (
-          <ToggleGroupItem key={level} disabled={!supported.includes(level)} value={level}>{level}</ToggleGroupItem>
+          <ToggleGroupItem key={level} disabled={!supported.includes(level)} value={level}>
+            {level}
+          </ToggleGroupItem>
         ))}
       </ToggleGroup>
       <p className="text-sm text-muted-foreground">
-        Requested
-        {' '}
-        <code>{requested}</code>
-        {' '}
-        → sent
-        {' '}
-        <code>{effective}</code>
+        Requested <code>{requested}</code> → sent <code>{effective}</code>
         {effective !== requested && ' (clamped)'}
       </p>
     </div>

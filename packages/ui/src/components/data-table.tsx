@@ -1,29 +1,31 @@
 'use client'
 
-import type { ComponentProps, CSSProperties, ReactElement, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
-import type { ChangeEventDetails, GenericEventDetails } from '#lib/change-event-details'
-import type { Key, Selection, SortDescriptor } from '#lib/collections'
-import type { ButtonProps } from './button'
-import type { LoadingOverlayProps } from './loading-overlay'
-import type { ScrollAreaScrollbars } from './scroll-area'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { ChevronDownIcon, ChevronUpDownIcon, ChevronUpIcon } from '@gedatou/cadenza-icons'
 import { useControllableState } from '@gedatou/cadenza-utils'
 import { useVirtualizer } from '@tanstack/react-virtual'
+import type {
+  ComponentProps,
+  CSSProperties,
+  ReactElement,
+  MouseEvent as ReactMouseEvent,
+  ReactNode,
+} from 'react'
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+
+import type { ChangeEventDetails, GenericEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails, createGenericEventDetails } from '#lib/change-event-details'
+import type { Key, Selection, SortDescriptor } from '#lib/collections'
 import { findComposedPart } from '#lib/find-part'
 import { cn, dataAttr } from '#lib/utils'
-import {
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '#primitives/table'
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '#primitives/table'
+
+import type { ButtonProps } from './button'
 import { Button } from './button'
 import { Checkbox } from './checkbox'
+import type { LoadingOverlayProps } from './loading-overlay'
 import { LoadingOverlay } from './loading-overlay'
+import type { ScrollAreaScrollbars } from './scroll-area'
 import { ScrollArea } from './scroll-area'
 import { Spinner } from './spinner'
 
@@ -105,62 +107,62 @@ export type DataTableSortEventDetails = GenericEventDetails<'sort-press'>
  * 10000 matches, loaded or not") is inherently a business-layer contract the
  * component cannot express — it never saw the unloaded data.
  */
-export type DataTableSelectionProps<T>
-  = | {
-    selectionMode?: 'none'
-    value?: undefined
-    defaultValue?: undefined
-    onValueChange?: undefined
-  }
+export type DataTableSelectionProps<T> =
   | {
-    selectionMode: 'single'
-    /** Controlled selected row id. `null` is the controlled empty value — `undefined` means uncontrolled. */
-    value?: string | null
-    defaultValue?: string
-    /** `eventDetails.cancel()` rejects the change. */
-    onValueChange?: (item: T | null, eventDetails: DataTableChangeEventDetails) => void
-  }
+      selectionMode?: 'none'
+      value?: undefined
+      defaultValue?: undefined
+      onValueChange?: undefined
+    }
   | {
-    selectionMode: 'multiple'
-    /** Controlled selected row ids — the cross-page archive. */
-    value?: string[]
-    defaultValue?: string[]
-    onValueChange?: (items: T[], ids: string[], eventDetails: DataTableChangeEventDetails) => void
-  }
+      selectionMode: 'single'
+      /** Controlled selected row id. `null` is the controlled empty value — `undefined` means uncontrolled. */
+      value?: string | null
+      defaultValue?: string
+      /** `eventDetails.cancel()` rejects the change. */
+      onValueChange?: (item: T | null, eventDetails: DataTableChangeEventDetails) => void
+    }
+  | {
+      selectionMode: 'multiple'
+      /** Controlled selected row ids — the cross-page archive. */
+      value?: string[]
+      defaultValue?: string[]
+      onValueChange?: (items: T[], ids: string[], eventDetails: DataTableChangeEventDetails) => void
+    }
 
 export interface DataTableBaseProps<T> {
   /** Accessible name for the grid. */
   'aria-label': string
-  'columns': DataTableColumn<T>[]
-  'items': T[]
+  columns: DataTableColumn<T>[]
+  items: T[]
   /** Row key extractor. Defaults to reading `item.id`. */
-  'getRowId'?: (item: T) => string
+  getRowId?: (item: T) => string
 
   // The list-state contract, shaped exactly like InfiniteSelectAdapterProps:
   // an adapter object can be spread straight in — `<DataTable {...list} />`.
-  'isLoading'?: boolean
-  'isFetchingNextPage'?: boolean
-  'hasNextPage'?: boolean
-  'isError'?: boolean
-  'onLoadMore'?: () => void
-  'onRetry'?: () => void
+  isLoading?: boolean
+  isFetchingNextPage?: boolean
+  hasNextPage?: boolean
+  isError?: boolean
+  onLoadMore?: () => void
+  onRetry?: () => void
   /**
    * How far ahead of the visible bottom the next page starts loading, in
    * viewport heights. Larger values make the loading state rarer at the cost
    * of eager requests.
    */
-  'loadMoreScrollOffset'?: number
+  loadMoreScrollOffset?: number
 
   // Raw selection passthrough: `selectedKeys` is the controlled set verbatim
   // (`'all'` reads as "every loaded row"), with no cross-page bookkeeping.
   // Ignored while the value/onValueChange convenience layer (see
   // DataTableSelectionProps) is in use, except that onSelectionChange still
   // observes the raw selection.
-  'selectedKeys'?: Iterable<Key> | 'all'
+  selectedKeys?: Iterable<Key> | 'all'
   /** `eventDetails.cancel()` also stops the convenience layer from applying the change. */
-  'onSelectionChange'?: (keys: Selection, eventDetails: DataTableChangeEventDetails) => void
-  'sortDescriptor'?: SortDescriptor
-  'onSortChange'?: (descriptor: SortDescriptor, eventDetails: DataTableSortEventDetails) => void
+  onSelectionChange?: (keys: Selection, eventDetails: DataTableChangeEventDetails) => void
+  sortDescriptor?: SortDescriptor
+  onSortChange?: (descriptor: SortDescriptor, eventDetails: DataTableSortEventDetails) => void
   /**
    * Prepend a synthesized checkbox column wired to row selection: each row
    * cell is a Checkbox bound to that row's id, the header checkbox selects all
@@ -170,14 +172,14 @@ export interface DataTableBaseProps<T> {
    * together with `onRowAction`, which hands row clicks to the action and
    * leaves checkboxes as the selection gesture.
    */
-  'selectionColumn'?: boolean
+  selectionColumn?: boolean
   /** Row activation (click). Selection stays the checkboxes' job. */
-  'onRowAction'?: (item: T) => void
+  onRowAction?: (item: T) => void
   // Accessible names for the checkbox column. English defaults, the house
   // pattern: they never render visibly, and a translation belongs to the
   // business layer.
-  'selectAllLabel'?: string
-  'selectRowLabel'?: string
+  selectAllLabel?: string
+  selectRowLabel?: string
 
   /**
    * Height cap for the scrollable row area; overflow scrolls under the sticky
@@ -190,9 +192,9 @@ export interface DataTableBaseProps<T> {
    * page. Pass `Number.POSITIVE_INFINITY` for a table that grows without bound
    * and lets the page do the scrolling.
    */
-  'maxHeight'?: number
+  maxHeight?: number
   /** Scrollbar visibility: always shown, shown on hover, or none. */
-  'scrollbars'?: ScrollAreaScrollbars
+  scrollbars?: ScrollAreaScrollbars
   /**
    * Virtualize rows with TanStack Virtual: only the visible window plus
    * overscan reaches the DOM, padded by two inert filler rows so the native
@@ -201,12 +203,12 @@ export interface DataTableBaseProps<T> {
    * (`rowHeight`, unless `dynamicRowHeight`), and only the window is in the
    * DOM — browser find-in-page and select-all reach the visible rows only.
    */
-  'virtualized'?: boolean
+  virtualized?: boolean
   /**
    * Fixed row height in px while `virtualized`; never measured from the DOM.
    * Under `dynamicRowHeight` it becomes the initial estimate instead.
    */
-  'rowHeight'?: number
+  rowHeight?: number
   /**
    * Let virtualized rows keep their natural height: rows are estimated at
    * `rowHeight`, then measured from the DOM (ResizeObserver) and the layout
@@ -214,13 +216,13 @@ export interface DataTableBaseProps<T> {
    * while scrolling — keep it off when rows are uniform. Without `virtualized`
    * rows are always natural-height and this flag is moot.
    */
-  'dynamicRowHeight'?: boolean
-  'className'?: string
+  dynamicRowHeight?: boolean
+  className?: string
   /**
    * Slot channel: the state slots (`DataTableEmpty` / `Loading` / `Error`),
    * rendered in the empty body region under the header. Zero copy in the base.
    */
-  'children'?: ReactNode
+  children?: ReactNode
 }
 
 export type DataTableProps<T> = DataTableBaseProps<T> & DataTableSelectionProps<T>
@@ -249,13 +251,17 @@ interface DataTableStateContextValue {
 }
 
 const DataTableStateContext = createContext<DataTableStateContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   DataTableStateContext.displayName = 'DataTableStateContext'
+}
 
 function useDataTableState(): DataTableStateContextValue {
   const ctx = use(DataTableStateContext)
-  if (ctx === null)
-    throw new Error('cadenza-ui: DataTableStateContext is missing. DataTable parts must be placed within <DataTable>.')
+  if (ctx === null) {
+    throw new Error(
+      'cadenza-ui: DataTableStateContext is missing. DataTable parts must be placed within <DataTable>.',
+    )
+  }
   return ctx
 }
 
@@ -278,27 +284,24 @@ export function DataTableColumnsEmpty(props: ComponentProps<'div'>): ReactElemen
 }
 
 /** Error slot: container for the error copy plus `DataTableRetry`. */
-export function DataTableError({ className, ...props }: ComponentProps<'div'>): ReactElement | null {
+export function DataTableError({
+  className,
+  ...props
+}: ComponentProps<'div'>): ReactElement | null {
   const { error } = useDataTableState()
-  return error
-    ? (
-        <DataTableStatus
-          className={cn('flex flex-col items-center gap-2', className)}
-          {...props}
-        />
-      )
-    : null
+  return error ? (
+    <DataTableStatus className={cn('flex flex-col items-center gap-2', className)} {...props} />
+  ) : null
 }
 
 /** Retry button: wired to the table's `onRetry`; renders nothing without one. */
 export function DataTableRetry({ onClick, ...props }: ButtonProps): ReactElement | null {
   const { onRetry } = useDataTableState()
-  if (!onRetry)
-    return null
+  if (!onRetry) return null
   return (
     <Button
       data-slot="data-table-retry"
-      onClick={(event) => {
+      onClick={event => {
         onRetry()
         onClick?.(event)
       }}
@@ -359,8 +362,13 @@ function defaultGetRowId(item: unknown): string {
 }
 
 function columnSizeStyle<T>(column: DataTableColumn<T>): CSSProperties | undefined {
-  if (column.width === undefined && column.minWidth === undefined && column.maxWidth === undefined)
+  if (
+    column.width === undefined &&
+    column.minWidth === undefined &&
+    column.maxWidth === undefined
+  ) {
     return undefined
+  }
   // `width` alone is only a suggestion to table auto layout — the table would
   // squeeze sized columns to fit its container instead of overflowing into a
   // horizontal scroll. Pin min/max to it (unless given) so a sized column is a
@@ -409,10 +417,17 @@ const PINNED_BODY_CELL_CLASSNAME = `
   [tr[data-selected]>&]:bg-muted
 `
 
-function SortIndicator({ direction }: { direction: 'ascending' | 'descending' | undefined }): ReactElement {
-  const Icon = direction === 'ascending'
-    ? ChevronUpIcon
-    : direction === 'descending' ? ChevronDownIcon : ChevronUpDownIcon
+function SortIndicator({
+  direction,
+}: {
+  direction: 'ascending' | 'descending' | undefined
+}): ReactElement {
+  const Icon =
+    direction === 'ascending'
+      ? ChevronUpIcon
+      : direction === 'descending'
+        ? ChevronDownIcon
+        : ChevronUpDownIcon
   return (
     <Icon
       aria-hidden
@@ -459,17 +474,18 @@ function LoadMoreRow({
   const ref = useRef<HTMLTableRowElement>(null)
   // Read at fire time so a re-render never has to re-arm the observer.
   const latestRef = useRef({ onLoadMore, isFetchingNextPage })
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   latestRef.current = { onLoadMore, isFetchingNextPage }
 
   useEffect(() => {
     const node = ref.current
     const viewport = node?.closest<HTMLElement>('[data-slot="scroll-area-viewport"]')
-    if (!node || !viewport)
-      return
+    if (!node || !viewport) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting && !latestRef.current.isFetchingNextPage)
+        if (entry?.isIntersecting && !latestRef.current.isFetchingNextPage) {
           latestRef.current.onLoadMore?.()
+        }
       },
       { root: viewport, rootMargin: `0px 0px ${scrollOffset * 100}% 0px` },
     )
@@ -487,12 +503,10 @@ function LoadMoreRow({
       // After the spread and merged, never replaced: in React 19 `ref` is an
       // ordinary prop, so a composed `DataTableLoadingMore ref` would otherwise
       // overwrite the observer's and the sentinel would silently stop firing.
-      ref={(node) => {
+      ref={node => {
         ref.current = node
-        if (typeof composedRef === 'function')
-          composedRef(node)
-        else if (composedRef !== null && composedRef !== undefined)
-          composedRef.current = node
+        if (typeof composedRef === 'function') composedRef(node)
+        else if (composedRef !== null && composedRef !== undefined) composedRef.current = node
       }}
     >
       <td className={isFetchingNextPage ? 'py-1.5 text-center' : 'block-px'} colSpan={colSpan}>
@@ -500,6 +514,11 @@ function LoadMoreRow({
       </td>
     </tr>
   )
+}
+
+function normalizeIds(value: string | string[] | null | undefined): string[] {
+  if (value === undefined || value === null) return []
+  return Array.isArray(value) ? value : [value]
 }
 
 export function DataTable<T>(props: DataTableProps<T>): ReactElement {
@@ -564,10 +583,10 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // a screen reader announces as the row's name.
   const rowHeaderId = columns.find(column => column.rowHeader)?.id ?? columns[0]?.id
 
-  const hasSelectionColumn = selectionColumn && selectionMode !== undefined && selectionMode !== 'none'
+  const hasSelectionColumn =
+    selectionColumn && selectionMode !== undefined && selectionMode !== 'none'
   const allColumns = useMemo<DataTableColumn<T>[]>(() => {
-    if (!hasSelectionColumn)
-      return columns
+    if (!hasSelectionColumn) return columns
     const selection: DataTableColumn<T> = {
       id: SELECTION_COLUMN_ID,
       // Filled in at render time — both cells need the selection state, which
@@ -585,8 +604,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
 
   const cellStyle = (column: DataTableColumn<T>): CSSProperties | undefined => {
     const size = columnSizeStyle(column)
-    if (!column.pinned)
-      return size
+    if (!column.pinned) return size
     return {
       ...size,
       position: 'sticky',
@@ -601,14 +619,10 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   //    `selectedKeys` passthrough below is what drives the rows. Controlled-ness
   //    is `value !== undefined`, Base UI's judgment — `undefined` belongs to
   //    "uncontrolled", and a controlled single select clears with `null`. ──
-  const usesSelectionValue = props.value !== undefined || props.defaultValue !== undefined
-    || props.onValueChange !== undefined
-
-  const normalizeIds = (value: string | string[] | null | undefined): string[] => {
-    if (value === undefined || value === null)
-      return []
-    return Array.isArray(value) ? value : [value]
-  }
+  const usesSelectionValue =
+    props.value !== undefined ||
+    props.defaultValue !== undefined ||
+    props.onValueChange !== undefined
 
   const [selectedIds, setSelectedIds] = useControllableState<string[]>({
     value: props.value !== undefined ? normalizeIds(props.value) : undefined,
@@ -622,24 +636,24 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   const selectedItemsCacheRef = useRef<Map<string, T>>(new Map())
   if (usesSelectionValue) {
     for (const row of rows) {
-      if (selectedIds.includes(row.id))
-        selectedItemsCacheRef.current.set(row.id, row.item)
+      if (selectedIds.includes(row.id)) selectedItemsCacheRef.current.set(row.id, row.item)
     }
   }
 
-  const handleSelectionValueChange = (selection: Selection, eventDetails: DataTableChangeEventDetails): void => {
+  const handleSelectionValueChange = (
+    selection: Selection,
+    eventDetails: DataTableChangeEventDetails,
+  ): void => {
     const loadedIds = rows.map(row => row.id)
     let ids: string[]
     if (selection === 'all') {
       // Header select-all: union the loaded rows into the archive.
       ids = [...new Set([...selectedIds, ...loadedIds])]
-    }
-    else if (selection.size === 0) {
+    } else if (selection.size === 0) {
       // An empty set is what header deselect-all (and a single-mode deselect)
       // emits; the archive reading is "remove the loaded rows", never "wipe".
       ids = selectedIds.filter(id => !loadedIds.includes(id))
-    }
-    else {
+    } else {
       // Per-row toggles: `toggleRow` builds the set from `effectiveSelected`,
       // which already is the archive, so nothing outside the page is dropped.
       ids = [...selection].map(String)
@@ -650,8 +664,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     // only happens on commit.
     const cache = selectedItemsCacheRef.current
     for (const row of rows) {
-      if (ids.includes(row.id))
-        cache.set(row.id, row.item)
+      if (ids.includes(row.id)) cache.set(row.id, row.item)
     }
 
     // The same details object flows through every layer (raw
@@ -663,17 +676,14 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
         .map(id => cache.get(id))
         .filter((entry): entry is T => entry !== undefined)
       props.onValueChange?.(selectedItems, ids, eventDetails)
-    }
-    else if (props.selectionMode === 'single') {
+    } else if (props.selectionMode === 'single') {
       const id = ids[0]
-      props.onValueChange?.(id === undefined ? null : cache.get(id) ?? null, eventDetails)
+      props.onValueChange?.(id === undefined ? null : (cache.get(id) ?? null), eventDetails)
     }
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
 
-    for (const id of [...cache.keys()]) {
-      if (!ids.includes(id))
-        cache.delete(id)
+    for (const id of cache.keys()) {
+      if (!ids.includes(id)) cache.delete(id)
     }
     // Controlled mode makes this a no-op (the hook only mirrors props there).
     setSelectedIds(ids)
@@ -700,11 +710,12 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // must run unconditionally (rules of hooks); count 0 keeps it inert when
   // virtualization is off.
   const scrollRef = useRef<HTMLDivElement | null>(null)
+  // oxlint-disable-next-line react/incompatible-library -- not compiled by React Compiler, and the result is not memoised
   const virtualizer = useVirtualizer({
     count: virtualized ? displayRows.length : 0,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => rowHeight,
-    getItemKey: index => displayRows[index].id,
+    getItemKey: index => displayRows[index]?.id ?? index,
     overscan: 12,
     initialRect: { width: 800, height: effectiveMaxHeight ?? DEFAULT_MAX_HEIGHT },
   })
@@ -725,22 +736,20 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   const firstRowId = displayRows[0]?.id
   const previousFirstRowIdRef = useRef(firstRowId)
   useLayoutEffect(() => {
-    if (previousFirstRowIdRef.current === firstRowId)
-      return
+    if (previousFirstRowIdRef.current === firstRowId) return
     previousFirstRowIdRef.current = firstRowId
     // Assigned, not `scrollTo`: the virtualizer listens to the scroll event
     // either way, and a smooth-scroll option would animate through rows that
     // are no longer there.
-    if (scrollRef.current !== null)
-      scrollRef.current.scrollTop = 0
+    if (scrollRef.current !== null) scrollRef.current.scrollTop = 0
   }, [firstRowId])
   const windowRows = virtualized
-    ? virtualItems.map(virtualItem => displayRows[virtualItem.index])
+    ? virtualItems.flatMap(virtualItem => displayRows[virtualItem.index] ?? [])
     : displayRows
-  const padStart = virtualized && virtualItems.length > 0 ? virtualItems[0].start : 0
-  const padEnd = virtualized && virtualItems.length > 0
-    ? virtualizer.getTotalSize() - virtualItems.at(-1)!.end
-    : 0
+  const padStart = virtualized ? (virtualItems[0]?.start ?? 0) : 0
+  const lastVirtualItem = virtualized ? virtualItems.at(-1) : undefined
+  const padEnd =
+    lastVirtualItem === undefined ? 0 : virtualizer.getTotalSize() - lastVirtualItem.end
 
   // The filler rows holding the scrolled-away height. Empty and hover-inert —
   // they only exist so the native <table> keeps its full scroll height.
@@ -763,7 +772,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // nor the horizontal edges dim wrongly. It sits on the ScrollArea viewport:
   // the sibling scrollbars stay outside the mask and never fade.
   const fadeStyle = {
-    'maxHeight': effectiveMaxHeight,
+    maxHeight: effectiveMaxHeight,
     '--scroll-fade-head': `${HEADER_HEIGHT}px`,
     '--scroll-fade-pin-l': `${pinnedLayout.startTotal}px`,
     '--scroll-fade-pin-r': `${pinnedLayout.endTotal}px`,
@@ -779,23 +788,25 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     // User callbacks run before any state write; the raw observer first, then
     // the convenience layer — a cancel() at either level stops the commit.
     onSelectionChange?.(selection, eventDetails)
-    if (eventDetails.isCanceled)
-      return
-    if (usesSelectionValue)
-      handleSelectionValueChange(selection, eventDetails)
+    if (eventDetails.isCanceled) return
+    if (usesSelectionValue) handleSelectionValueChange(selection, eventDetails)
   }
   const loadedIds = rows.map(row => row.id)
-  const allLoadedSelected = loadedIds.length > 0 && loadedIds.every(id => effectiveSelected.includes(id))
+  const allLoadedSelected =
+    loadedIds.length > 0 && loadedIds.every(id => effectiveSelected.includes(id))
   const someLoadedSelected = loadedIds.some(id => effectiveSelected.includes(id))
 
-  const toggleRow = (id: string, next: boolean, eventDetails: DataTableChangeEventDetails): void => {
+  const toggleRow = (
+    id: string,
+    next: boolean,
+    eventDetails: DataTableChangeEventDetails,
+  ): void => {
     if (selectionMode === 'single') {
       emitSelection(next ? new Set([id]) : new Set(), eventDetails)
       return
     }
     const ids = new Set(effectiveSelected)
-    if (next)
-      ids.add(id)
+    if (next) ids.add(id)
     else ids.delete(id)
     emitSelection(ids, eventDetails)
   }
@@ -803,15 +814,19 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // Row click selects only when there is no other gesture for it: with a
   // checkbox column the checkboxes own selection, and with `onRowAction` the
   // click is the action.
-  const rowClickSelects = selectionMode !== undefined && selectionMode !== 'none'
-    && !hasSelectionColumn && onRowAction === undefined
+  const rowClickSelects =
+    selectionMode !== undefined &&
+    selectionMode !== 'none' &&
+    !hasSelectionColumn &&
+    onRowAction === undefined
 
   const sortToggle = (columnId: string, event: Event): void => {
     const isCurrent = sortDescriptor?.column === columnId
     onSortChange?.(
       {
         column: columnId,
-        direction: isCurrent && sortDescriptor.direction === 'ascending' ? 'descending' : 'ascending',
+        direction:
+          isCurrent && sortDescriptor.direction === 'ascending' ? 'descending' : 'ascending',
       },
       createGenericEventDetails('sort-press', event),
     )
@@ -823,7 +838,9 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
         <Checkbox
           aria-label={selectRowLabel}
           checked={effectiveSelected.includes(row.id)}
-          onCheckedChange={(next, details) => toggleRow(row.id, next, createChangeEventDetails('item-press', details.event))}
+          onCheckedChange={(next, details) =>
+            toggleRow(row.id, next, createChangeEventDetails('item-press', details.event))
+          }
         />
       )
     }
@@ -832,24 +849,24 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
 
   const renderHeader = (column: DataTableColumn<T>): ReactNode => {
     if (hasSelectionColumn && column.id === SELECTION_COLUMN_ID) {
-      if (selectionMode !== 'multiple')
-        return null
+      if (selectionMode !== 'multiple') return null
       return (
         <Checkbox
           aria-label={selectAllLabel}
           checked={allLoadedSelected}
           indeterminate={!allLoadedSelected && someLoadedSelected}
-          onCheckedChange={(next, details) => emitSelection(
-            next ? 'all' : new Set(effectiveSelected.filter(id => !loadedIds.includes(id))),
-            createChangeEventDetails('select-all-press', details.event),
-          )}
+          onCheckedChange={(next, details) =>
+            emitSelection(
+              next ? 'all' : new Set(effectiveSelected.filter(id => !loadedIds.includes(id))),
+              createChangeEventDetails('select-all-press', details.event),
+            )
+          }
         />
       )
     }
     const direction = sortDescriptor?.column === column.id ? sortDescriptor.direction : undefined
     const label = <span className="flex items-center gap-1">{column.header}</span>
-    if (!column.sortable)
-      return label
+    if (!column.sortable) return label
     // A button, not a click handler on the <th>: sorting has to be reachable
     // and announceable, and `aria-sort` on the header is what says which way.
     return (
@@ -885,9 +902,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
       // border model declared explicitly: without Tailwind preflight the UA
       // default is border-separate + 2px border-spacing, which opens gaps
       // between the header cell backgrounds and the card's rounded corners.
-      className="
-        caption-bottom border-separate border-spacing-0 text-sm inline-full
-      "
+      className="caption-bottom border-separate border-spacing-0 text-sm inline-full"
     >
       <TableHeader>
         {/* No columns, no header row: a tr with zero th collapses to junk. */}
@@ -895,9 +910,13 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
           <TableRow>
             {allColumns.map(column => (
               <TableHead
-                aria-sort={column.sortable
-                  ? (sortDescriptor?.column === column.id ? sortDescriptor.direction : 'none')
-                  : undefined}
+                aria-sort={
+                  column.sortable
+                    ? sortDescriptor?.column === column.id
+                      ? sortDescriptor.direction
+                      : 'none'
+                    : undefined
+                }
                 key={column.id}
                 style={cellStyle(column)}
                 className={cn(
@@ -915,114 +934,116 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
         )}
       </TableHeader>
       <TableBody>
-        {hasRows
-          ? (
-              <>
-                {padStart > 0 && spacerRow('__cadenza-pad-start', padStart)}
-                {windowRows.map((row) => {
-                  // One activation path for pointer and keyboard. A clickable
-                  // row that only answers the mouse locks keyboard users out of
-                  // the gesture entirely — and with `selectionColumn` off (the
-                  // default) row clicking is the *only* way to select.
-                  const activate = onRowAction !== undefined
-                    ? (): void => onRowAction(row.item)
-                    : rowClickSelects
-                      ? (event: Event): void => toggleRow(
+        {hasRows ? (
+          <>
+            {padStart > 0 && spacerRow('__cadenza-pad-start', padStart)}
+            {windowRows.map(row => {
+              // One activation path for pointer and keyboard. A clickable
+              // row that only answers the mouse locks keyboard users out of
+              // the gesture entirely — and with `selectionColumn` off (the
+              // default) row clicking is the *only* way to select.
+              const activate =
+                onRowAction !== undefined
+                  ? (): void => onRowAction(row.item)
+                  : rowClickSelects
+                    ? (event: Event): void =>
+                        toggleRow(
                           row.id,
                           !effectiveSelected.includes(row.id),
                           createChangeEventDetails('item-press', event),
                         )
-                      : undefined
-                  return (
-                    <TableRow
-                    // The tint has to be spelled out here. The vendored row
-                    // styles its selected background off `data-[state=selected]`
-                    // — Radix's vocabulary, inherited from the shadcn preset —
-                    // and nothing in this library writes `data-state`. So the
-                    // row carries `data-selected` (what the rest of the library
-                    // and Base UI speak) and the class that actually reads it.
-                      className="data-selected:bg-muted"
-                      data-selected={dataAttr(effectiveSelected.includes(row.id))}
-                      data-slot="data-table-row"
-                      key={row.id}
-                      style={virtualized && !dynamicRowHeight ? { blockSize: rowHeight } : undefined}
-                      tabIndex={activate === undefined ? undefined : 0}
-                      onClick={activate === undefined
-                        ? undefined
-                        : (event: ReactMouseEvent) => activate(event.nativeEvent)}
-                      onKeyDown={activate === undefined
-                        ? undefined
-                        : (event) => {
-                            if (event.key !== 'Enter' && event.key !== ' ')
-                              return
-                            // Space would scroll the region out from under the row.
-                            event.preventDefault()
-                            activate(event.nativeEvent)
-                          }}
-                      // TanStack's measureElement maps the node back to its item
-                      // via the data-index attribute; the ref feeds it the <tr>.
-                      {...(virtualized && dynamicRowHeight
-                        ? { 'data-index': row.index, 'ref': virtualizer.measureElement }
-                        : {})}
-                    >
-                      {allColumns.map((column) => {
-                        const cellClassName = cn(
-                          column.pinned && cn('z-10', PINNED_BODY_CELL_CLASSNAME),
-                          column.className,
-                        )
-                        // The row-header column is a <th scope="row">: that is
-                        // what makes a screen reader announce the row by its name
-                        // instead of reading every cell bare.
-                        return column.id === rowHeaderId
-                          ? (
-                              <TableHead
-                                className={cn('font-normal text-foreground', cellClassName)}
-                                key={column.id}
-                                scope="row"
-                                style={cellStyle(column)}
-                              >
-                                {renderCell(column, row)}
-                              </TableHead>
-                            )
-                          : (
-                              <TableCell className={cellClassName} key={column.id} style={cellStyle(column)}>
-                                {renderCell(column, row)}
-                              </TableCell>
-                            )
-                      })}
-                    </TableRow>
-                  )
-                })}
-                {padEnd > 0 && spacerRow('__cadenza-pad-end', padEnd)}
-                {hasNextPage && (
-                  <LoadMoreRow
-                    colSpan={allColumns.length}
-                    data-slot="data-table-load-more"
-                    isFetchingNextPage={isFetchingNextPage}
-                    scrollOffset={loadMoreScrollOffset}
-                    onLoadMore={onLoadMore}
-                    {...loadingMoreProps}
-                    className={cn('text-xs text-muted-foreground', loadingMoreProps?.className)}
-                  >
-                    {/* A default, not an optional extra: without it the next
+                    : undefined
+              return (
+                <TableRow
+                  // The tint has to be spelled out here. The vendored row
+                  // styles its selected background off `data-[state=selected]`
+                  // — Radix's vocabulary, inherited from the shadcn preset —
+                  // and nothing in this library writes `data-state`. So the
+                  // row carries `data-selected` (what the rest of the library
+                  // and Base UI speak) and the class that actually reads it.
+                  className="data-selected:bg-muted"
+                  data-selected={dataAttr(effectiveSelected.includes(row.id))}
+                  data-slot="data-table-row"
+                  key={row.id}
+                  style={virtualized && !dynamicRowHeight ? { blockSize: rowHeight } : undefined}
+                  tabIndex={activate === undefined ? undefined : 0}
+                  onClick={
+                    activate === undefined
+                      ? undefined
+                      : (event: ReactMouseEvent) => activate(event.nativeEvent)
+                  }
+                  onKeyDown={
+                    activate === undefined
+                      ? undefined
+                      : event => {
+                          if (event.key !== 'Enter' && event.key !== ' ') return
+                          // Space would scroll the region out from under the row.
+                          event.preventDefault()
+                          activate(event.nativeEvent)
+                        }
+                  }
+                  // TanStack's measureElement maps the node back to its item
+                  // via the data-index attribute; the ref feeds it the <tr>.
+                  {...(virtualized && dynamicRowHeight
+                    ? { 'data-index': row.index, ref: virtualizer.measureElement }
+                    : {})}
+                >
+                  {allColumns.map(column => {
+                    const cellClassName = cn(
+                      column.pinned && cn('z-10', PINNED_BODY_CELL_CLASSNAME),
+                      column.className,
+                    )
+                    // The row-header column is a <th scope="row">: that is
+                    // what makes a screen reader announce the row by its name
+                    // instead of reading every cell bare.
+                    return column.id === rowHeaderId ? (
+                      <TableHead
+                        className={cn('font-normal text-foreground', cellClassName)}
+                        key={column.id}
+                        scope="row"
+                        style={cellStyle(column)}
+                      >
+                        {renderCell(column, row)}
+                      </TableHead>
+                    ) : (
+                      <TableCell
+                        className={cellClassName}
+                        key={column.id}
+                        style={cellStyle(column)}
+                      >
+                        {renderCell(column, row)}
+                      </TableCell>
+                    )
+                  })}
+                </TableRow>
+              )
+            })}
+            {padEnd > 0 && spacerRow('__cadenza-pad-end', padEnd)}
+            {hasNextPage && (
+              <LoadMoreRow
+                colSpan={allColumns.length}
+                data-slot="data-table-load-more"
+                isFetchingNextPage={isFetchingNextPage}
+                scrollOffset={loadMoreScrollOffset}
+                onLoadMore={onLoadMore}
+                {...loadingMoreProps}
+                className={cn('text-xs text-muted-foreground', loadingMoreProps?.className)}
+              >
+                {/* A default, not an optional extra: without it the next
                         page would land with no feedback at all. */}
-                    {loadingMoreProps?.children ?? (
-                      <Spinner
-                        aria-hidden
-                        className="mx-auto block-3.5 inline-3.5"
-                      />
-                    )}
-                  </LoadMoreRow>
+                {loadingMoreProps?.children ?? (
+                  <Spinner aria-hidden className="mx-auto block-3.5 inline-3.5" />
                 )}
-              </>
-            )
-          : (
-              <TableRow className="hover:bg-transparent">
-                <TableCell className="text-center block-24" colSpan={Math.max(allColumns.length, 1)}>
-                  {children}
-                </TableCell>
-              </TableRow>
+              </LoadMoreRow>
             )}
+          </>
+        ) : (
+          <TableRow className="hover:bg-transparent">
+            <TableCell className="text-center block-24" colSpan={Math.max(allColumns.length, 1)}>
+              {children}
+            </TableCell>
+          </TableRow>
+        )}
       </TableBody>
     </table>
   )
@@ -1031,8 +1052,8 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     <div
       className={cn(
         `
-          relative overflow-hidden rounded-lg border border-border bg-card
-          text-card-foreground shadow-xs
+          relative overflow-hidden rounded-lg border border-border bg-card text-card-foreground
+          shadow-xs
         `,
         // First page still coming: nothing is sizing the card yet, and a
         // frosted overlay over a zero-height area is invisible.

@@ -1,12 +1,13 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   InfiniteCombobox,
   InfiniteSelectLoadingMore,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption } from '../lib/people'
 import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 import { selectSlots } from './slots'
@@ -27,12 +28,8 @@ export default function RenderItemDemo(): ReactElement {
       state={state}
       renderItem={({ item, index, selected }) => (
         <>
-          <span className="
-            text-end text-xs text-muted-foreground tabular-nums inline-8
-          "
-          >
-            {index + 1}
-            .
+          <span className="text-end text-xs text-muted-foreground tabular-nums inline-8">
+            {index + 1}.
           </span>
           <span className="flex-1 truncate">{item.name}</span>
           <span className="text-xs text-muted-foreground">{item.role}</span>

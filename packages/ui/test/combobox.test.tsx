@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react'
 import { SearchIcon } from '@gedatou/cadenza-icons'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactNode } from 'react'
 import { expect, it, vi } from 'vitest'
+
 import {
   Combobox,
   ComboboxChip,
@@ -29,7 +30,9 @@ function renderComposers(
         <ComboboxEmpty>没有匹配</ComboboxEmpty>
         <ComboboxList>
           {(composer: string) => (
-            <ComboboxItem key={composer} value={composer}>{composer}</ComboboxItem>
+            <ComboboxItem key={composer} value={composer}>
+              {composer}
+            </ComboboxItem>
           )}
         </ComboboxList>
       </ComboboxPopup>
@@ -50,7 +53,10 @@ it('filters the list in the browser and reports the pick with details', async ()
   await waitFor(() => expect(screen.queryByRole('option', { name: '德彪西' })).toBeNull())
 
   await user.click(screen.getByRole('option', { name: '萨蒂' }))
-  expect(onValueChange).toHaveBeenCalledWith('萨蒂', expect.objectContaining({ reason: 'item-press' }))
+  expect(onValueChange).toHaveBeenCalledWith(
+    '萨蒂',
+    expect.objectContaining({ reason: 'item-press' }),
+  )
 })
 
 it('swaps the arrow for the clear button once a value is picked', async () => {
@@ -102,7 +108,12 @@ it('lets a root-level disabled reach the input and the row', () => {
 it('keeps the list open when the documented leading addon is pressed', async () => {
   const user = userEvent.setup()
   const onOpenChange = vi.fn()
-  renderComposers({ onOpenChange }, <InputGroupAddon data-testid="search"><SearchIcon /></InputGroupAddon>)
+  renderComposers(
+    { onOpenChange },
+    <InputGroupAddon data-testid="search">
+      <SearchIcon />
+    </InputGroupAddon>,
+  )
 
   const input = screen.getByRole('combobox', { name: '作曲家' })
   await user.click(input)
@@ -123,7 +134,7 @@ it('keeps the list open when the documented leading addon is pressed', async () 
   // the input focused. Only the callback sequence separates them, and the
   // close/reopen is real churn the user can see (unmount, exit animation,
   // highlight reset). So: not one dismissal, cancelled or otherwise.
-  expect(onOpenChange.mock.calls.filter(([nextOpen]) => nextOpen === false)).toEqual([])
+  expect(onOpenChange.mock.calls.filter(([nextOpen]) => nextOpen === false)).toStrictEqual([])
 })
 
 it('registers the row as the popup anchor, not the bare input', async () => {
@@ -172,5 +183,7 @@ it('names the default buttons and keeps the arrow out of the tab order', async (
   await user.type(screen.getByRole('combobox', { name: '作曲家' }), '拉')
   await user.click(await screen.findByRole('option', { name: '拉威尔' }))
   await waitFor(() => expect(document.querySelector('[data-slot="combobox-clear"]')).not.toBeNull())
-  expect(document.querySelector('[data-slot="combobox-clear"]')?.getAttribute('aria-label')).toBe('Clear')
+  expect(document.querySelector('[data-slot="combobox-clear"]')?.getAttribute('aria-label')).toBe(
+    'Clear',
+  )
 })

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { DatePicker } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // disabledDates is a react-day-picker matcher: those days can't be

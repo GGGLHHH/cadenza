@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import {
   Sidebar,
   SidebarContent,
@@ -13,6 +12,7 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
 
 // This is sample data.
 const data = {
@@ -164,27 +164,23 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
             <SidebarMenu>
               {data.navMain.map(item => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    render={<a href={item.url} className="font-medium" />}
-                  >
+                  <SidebarMenuButton render={<a href={item.url} className="font-medium" />}>
                     {item.title}
                   </SidebarMenuButton>
-                  {item.items?.length
-                    ? (
-                        <SidebarMenuSub>
-                          {item.items.map(item => (
-                            <SidebarMenuSubItem key={item.title}>
-                              <SidebarMenuSubButton
-                                isActive={item.isActive}
-                                render={<a href={item.url} />}
-                              >
-                                {item.title}
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-                          ))}
-                        </SidebarMenuSub>
-                      )
-                    : null}
+                  {item.items?.length ? (
+                    <SidebarMenuSub>
+                      {item.items.map(item => (
+                        <SidebarMenuSubItem key={item.title}>
+                          <SidebarMenuSubButton
+                            isActive={item.isActive}
+                            render={<a href={item.url} />}
+                          >
+                            {item.title}
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  ) : null}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>

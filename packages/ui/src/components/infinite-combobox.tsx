@@ -1,25 +1,45 @@
 'use client'
 
-import type { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import type { ChangeEventDetails } from '#lib/change-event-details'
-import type { InfiniteSelectHost } from '#lib/infinite-select-host'
-import type { ControllableSelectionProps, InfiniteSelectActions, InfiniteSelectAdapterProps, InfiniteSelectChangeEventDetails, InfiniteSelectChangeEventReason, InfiniteSelectItemRenderParams, InfiniteSelectOption } from './infinite-select'
-import type { ScrollAreaScrollbars } from './scroll-area'
 import { Combobox as AnimatedCombobox } from '@animate-ui/react/primitives/base-ui/combobox'
+import type { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import { resolveRenderChildren, useControllableState } from '@gedatou/cadenza-utils'
 import { useDebounceFn } from 'ahooks'
-import { Children, cloneElement, isValidElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
+import type { InfiniteSelectHost } from '#lib/infinite-select-host'
 import { InfiniteSelectHostContext } from '#lib/infinite-select-host'
 import { isOwnLabelPress, LABEL_PRESS_REASONS } from '#lib/own-label-press'
 import { cn } from '#lib/utils'
+
+import type {
+  ControllableSelectionProps,
+  InfiniteSelectActions,
+  InfiniteSelectAdapterProps,
+  InfiniteSelectChangeEventDetails,
+  InfiniteSelectChangeEventReason,
+  InfiniteSelectItemRenderParams,
+  InfiniteSelectOption,
+} from './infinite-select'
 import {
   InfiniteSelect,
   InfiniteSelectActionsProvider,
   InfiniteSelectInputGroup,
   InfiniteSelectList,
 } from './infinite-select'
+import type { ScrollAreaScrollbars } from './scroll-area'
 
 // The popup shell: animate-ui's Combobox popup (staggered rows, gliding
 // highlight, a check held through the close), positioned like the vendored
@@ -32,8 +52,11 @@ function PopoverContent({
   side = 'bottom',
   sideOffset = 4,
   ...props
-}: AnimatedCombobox.Popup.Props
-  & Pick<AnimatedCombobox.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>): ReactElement {
+}: AnimatedCombobox.Popup.Props &
+  Pick<
+    AnimatedCombobox.Positioner.Props,
+    'align' | 'alignOffset' | 'side' | 'sideOffset'
+  >): ReactElement {
   return (
     <AnimatedCombobox.Portal>
       <AnimatedCombobox.Positioner
@@ -43,15 +66,10 @@ function PopoverContent({
         sideOffset={sideOffset}
         className="isolate z-50"
       >
-        <AnimatedCombobox.Popup
-          data-slot="popover-content"
-          className={cn(`
-            z-50 flex flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm
-            text-popover-foreground shadow-md ring-1 ring-foreground/10
-            outline-hidden inline-72
-          `, className)}
-          {...props}
-        />
+        <AnimatedCombobox.Popup data-slot="popover-content" className={cn(`
+          z-50 flex flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground
+          shadow-md ring-1 ring-foreground/10 outline-hidden inline-72
+        `, className)} {...props} />
       </AnimatedCombobox.Positioner>
     </AnimatedCombobox.Portal>
   )
@@ -70,10 +88,12 @@ function PopoverContent({
  * `closeOnSelect`, a footer `clear-press`/`close-press`/`cancel-press`) and
  * `'none'` for programmatic `setOpen`.
  */
-export type InfiniteComboboxOpenChangeEventReason
-  = ComboboxPrimitive.Root.ChangeEventReason | InfiniteSelectChangeEventReason
+export type InfiniteComboboxOpenChangeEventReason =
+  | ComboboxPrimitive.Root.ChangeEventReason
+  | InfiniteSelectChangeEventReason
 
-export type InfiniteComboboxOpenChangeEventDetails = ChangeEventDetails<InfiniteComboboxOpenChangeEventReason>
+export type InfiniteComboboxOpenChangeEventDetails =
+  ChangeEventDetails<InfiniteComboboxOpenChangeEventReason>
 
 // `open`/`defaultOpen`/`onOpenChange` for the overlay and
 // `inputValue`/`defaultInputValue`/`onInputValueChange` for the search text.
@@ -91,7 +111,10 @@ export interface InfiniteComboboxStateOptions {
   queryValue?: string
   defaultQueryValue?: string
   /** Gets its own details (same reason and event as the raw change); `cancel()` keeps the settled query. */
-  onQueryValueChange?: (value: string | undefined, eventDetails: InfiniteSelectChangeEventDetails) => void
+  onQueryValueChange?: (
+    value: string | undefined,
+    eventDetails: InfiniteSelectChangeEventDetails,
+  ) => void
   debounceMs?: number
 }
 
@@ -140,22 +163,22 @@ export function useInfiniteComboboxState({
   const commitQuery = useCallback(
     (next: string | undefined, eventDetails: InfiniteSelectChangeEventDetails) => {
       onQueryValueChange?.(next, eventDetails)
-      if (!eventDetails.isCanceled)
-        setQueryState(next)
+      if (!eventDetails.isCanceled) setQueryState(next)
     },
     [onQueryValueChange, setQueryState],
   )
   // `debounceMs` is read at mount: ahooks builds the debounce once.
-  const { run: commitQueryValue, cancel: cancelQueryValue } = useDebounceFn(
-    commitQuery,
-    { wait: debounceMs },
-  )
+  const { run: commitQueryValue, cancel: cancelQueryValue } = useDebounceFn(commitQuery, {
+    wait: debounceMs,
+  })
 
   const setInputValue = useCallback(
-    (value: string, eventDetails: InfiniteSelectChangeEventDetails = createChangeEventDetails('none')) => {
+    (
+      value: string,
+      eventDetails: InfiniteSelectChangeEventDetails = createChangeEventDetails('none'),
+    ) => {
       onInputValueChange?.(value, eventDetails)
-      if (eventDetails.isCanceled)
-        return
+      if (eventDetails.isCanceled) return
       setInputState(value)
       // The query layer gets fresh details (same reason and event): its
       // cancel() must not read a flag the raw-text layer already consumed.
@@ -179,16 +202,17 @@ export function useInfiniteComboboxState({
   const prevOpenRef = useRef<boolean | undefined>(undefined)
 
   const setOpen = useCallback(
-    (nextOpen: boolean, eventDetails: InfiniteComboboxOpenChangeEventDetails = createChangeEventDetails('none')) => {
+    (
+      nextOpen: boolean,
+      eventDetails: InfiniteComboboxOpenChangeEventDetails = createChangeEventDetails('none'),
+    ) => {
       onOpenChange?.(nextOpen, eventDetails)
-      if (eventDetails.isCanceled)
-        return
+      if (eventDetails.isCanceled) return
       if (nextOpen && shouldResetOnNextOpenRef.current) {
         resetSearch()
         shouldResetOnNextOpenRef.current = false
       }
-      if (!nextOpen)
-        shouldResetOnNextOpenRef.current = true
+      if (!nextOpen) shouldResetOnNextOpenRef.current = true
       setOpenState(nextOpen)
     },
     [onOpenChange, resetSearch, setOpenState],
@@ -222,10 +246,10 @@ export function useInfiniteComboboxState({
 // `ReactNode[]` is spelled out even though `ReactNode` already covers iterables:
 // TypeScript only allows multiple JSX children when the children type is itself
 // an array type, and it will not look inside `Iterable<ReactNode>` to find one.
-export type InfiniteComboboxChildren<T>
-  = | ReactNode
-    | ReactNode[]
-    | ((params: InfiniteComboboxState<T> & { disabled: boolean }) => ReactElement)
+export type InfiniteComboboxChildren<T> =
+  | ReactNode
+  | ReactNode[]
+  | ((params: InfiniteComboboxState<T> & { disabled: boolean }) => ReactElement)
 
 interface InfiniteComboboxCommonProps<T> {
   /** Accessible name for the option list. Falls back to `searchPlaceholder`. */
@@ -252,7 +276,7 @@ interface InfiniteComboboxCommonProps<T> {
    * plus the current selection, for summary rendering) and leaves no panel
    * channel; read `state` directly in your JSX when you need both.
    */
-  'children': InfiniteComboboxChildren<T>
+  children: InfiniteComboboxChildren<T>
   /**
    * `id` for the trigger, so a `FieldLabel htmlFor` can point at it. Base UI's
    * `Popover.Trigger` gives it a generated `base-ui-…` id otherwise, which no
@@ -262,61 +286,61 @@ interface InfiniteComboboxCommonProps<T> {
    * `aria-labelledby` on this trigger, so the native `<label for>` association
    * names it outright. An element that carries its own `id` keeps it.
    */
-  'triggerId'?: string
-  'state': InfiniteComboboxState
+  triggerId?: string
+  state: InfiniteComboboxState
   /**
    * Identifies the selection when a form is submitted: with a `name`, hidden
    * inputs render next to the trigger — outside the popover, which unmounts on
    * close — one per selected id (a single input in single mode). Under
    * `commitOnClose` only the committed selection serializes, never the draft.
    */
-  'name'?: string
-  'list': InfiniteSelectAdapterProps<T>
-  'getOption': (item: T) => InfiniteSelectOption
-  'renderItem'?: (params: InfiniteSelectItemRenderParams<T>) => ReactNode
-  'disabled'?: boolean
+  name?: string
+  list: InfiniteSelectAdapterProps<T>
+  getOption: (item: T) => InfiniteSelectOption
+  renderItem?: (params: InfiniteSelectItemRenderParams<T>) => ReactNode
+  disabled?: boolean
   /**
    * The popover's class outlet (`popoverProps` deliberately has no `className`).
    * Function form receives Base UI's popup state — the popover surface is a
    * Base UI slot, not a plain div.
    */
-  'contentClassName'?: ComponentProps<typeof PopoverContent>['className']
+  contentClassName?: ComponentProps<typeof PopoverContent>['className']
   /**
    * Multi only: hold toggles as a draft and commit once, when the popover
    * closes. `InfiniteSelectCancel` (or `cancel()` from the actions context) is
    * the way out without committing.
    */
-  'commitOnClose'?: boolean
-  'searchPlaceholder'?: string
+  commitOnClose?: boolean
+  searchPlaceholder?: string
   /** Prefetch distance in viewport heights. See InfiniteSelect. */
-  'loadMoreScrollOffset'?: number
-  'maxListHeight'?: number
+  loadMoreScrollOffset?: number
+  maxListHeight?: number
   /** Scrollbar visibility for the list: always shown, shown on hover, or none. */
-  'scrollbars'?: ScrollAreaScrollbars
+  scrollbars?: ScrollAreaScrollbars
   /** Virtualize rows for large loaded sets. See InfiniteSelect. */
-  'virtualized'?: boolean
+  virtualized?: boolean
   /** Fixed row height for the virtualized list. See InfiniteSelect. */
-  'rowHeight'?: number
+  rowHeight?: number
   /** Single only: close the popover after picking. Defaults to true. */
-  'closeOnSelect'?: boolean
+  closeOnSelect?: boolean
   /**
    * Base UI's `modal`: lock the page scroll and trap outside interaction while
    * the popover is open. Off by default — the page scrolls freely and the
    * popover follows its anchor.
    */
-  'modal'?: boolean
-  'selectClassName'?: string
+  modal?: boolean
+  selectClassName?: string
   /**
    * The popover shell's positioning surface — `side`, `sideOffset`, `align`
    * and the rest. An object on purpose, not flattened into this panel, and the
    * wiring is written after the spread so it stays in charge.
    * `contentClassName` remains the class outlet.
    */
-  'popoverProps'?: Omit<ComponentProps<typeof PopoverContent>, 'children' | 'className'>
+  popoverProps?: Omit<ComponentProps<typeof PopoverContent>, 'children' | 'className'>
 }
 
-export type InfiniteComboboxProps<T> = InfiniteComboboxCommonProps<T>
-  & ControllableSelectionProps<T>
+export type InfiniteComboboxProps<T> = InfiniteComboboxCommonProps<T> &
+  ControllableSelectionProps<T>
 
 export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactElement {
   const {
@@ -355,6 +379,7 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
   const selectedValue = isValueControlled ? props.value : internalValue
   const externalMultiValue = (props as { value?: string[] }).value
   const externalValueRef = useRef(externalMultiValue)
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   externalValueRef.current = externalMultiValue
 
   const [draftIds, setDraftIds] = useState<string[]>(
@@ -367,34 +392,39 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
   const selectedItemsCacheRef = useRef<Map<string, T>>(new Map())
 
   const effectiveSelectedValue = deferredEnabled ? draftIds : selectedValue
-  const selectedIds = useMemo(() => isMultiple
-    ? ((effectiveSelectedValue as string[] | null | undefined) ?? [])
-    : typeof effectiveSelectedValue === 'string'
-      ? [effectiveSelectedValue]
-      : [], [effectiveSelectedValue, isMultiple])
+  const selectedIds = useMemo(
+    () =>
+      isMultiple
+        ? ((effectiveSelectedValue as string[] | null | undefined) ?? [])
+        : typeof effectiveSelectedValue === 'string'
+          ? [effectiveSelectedValue]
+          : [],
+    [effectiveSelectedValue, isMultiple],
+  )
 
   for (const item of list.items) {
     const id = getOption(item).id
-    if (selectedIds.includes(id))
-      selectedItemsCacheRef.current.set(id, item)
+    // oxlint-disable-next-line react/refs -- render-time cache keyed by id; filling it twice changes nothing
+    if (selectedIds.includes(id)) selectedItemsCacheRef.current.set(id, item)
   }
 
   const selectedItems = useMemo(
-    () => selectedIds
-      .map(id => selectedItemsCacheRef.current.get(id))
-      .filter((entry): entry is T => entry !== undefined),
+    () =>
+      selectedIds
+        // oxlint-disable-next-line react/refs, react/memo-dependencies -- render-time cache keyed by id; filling it twice changes nothing; for the deps see below
+        .map(id => selectedItemsCacheRef.current.get(id))
+        .filter((entry): entry is T => entry !== undefined),
     // `list.items` is deliberate, not exhaustive-deps noise: the cache above
     // fills during render, and a new page landing is exactly when a selected id
     // may become resolvable — nothing else re-runs this memo for it.
-    // eslint-disable-next-line react/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
     [selectedIds, list.items],
   )
 
   useEffect(() => {
     const wasOpen = prevOpenRef.current
     prevOpenRef.current = state.open
-    if (!deferredEnabled)
-      return
+    if (!deferredEnabled) return
 
     const justClosed = wasOpen === true && !state.open
     const justCommitted = justClosed && hasChangedRef.current
@@ -405,13 +435,16 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
       // cancel() rejects the commit and keeps the previous applied selection.
       const ids = draftIdsRef.current
       const eventDetails = createChangeEventDetails<InfiniteSelectChangeEventReason>('none')
-      ;(props as { onValueChange?: (items: T[], ids: string[], eventDetails: InfiniteSelectChangeEventDetails) => void }).onValueChange?.(
-        draftItemsRef.current,
-        ids,
-        eventDetails,
-      )
-      if (!eventDetails.isCanceled)
-        setInternalValue(ids)
+      ;(
+        props as {
+          onValueChange?: (
+            items: T[],
+            ids: string[],
+            eventDetails: InfiniteSelectChangeEventDetails,
+          ) => void
+        }
+      ).onValueChange?.(draftItemsRef.current, ids, eventDetails)
+      if (!eventDetails.isCanceled) setInternalValue(ids)
       hasChangedRef.current = false
     }
 
@@ -422,8 +455,7 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
       const externalValue = externalValueRef.current
       if (externalValue !== undefined) {
         setDraftIds(externalValue)
-        if (!justClosed)
-          hasChangedRef.current = false
+        if (!justClosed) hasChangedRef.current = false
       }
     }
   }, [deferredEnabled, props, setInternalValue, state.open])
@@ -458,16 +490,18 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
    */
   const handleOpenChange = useCallback(
     (next: boolean, eventDetails: ComboboxPrimitive.Root.ChangeEventDetails) => {
-      if (disabled && next)
-        return
+      if (disabled && next) return
       // Base UI closes a single combobox on pick itself — through here, so
       // animate-ui can hold the close until the check has drawn.
       if (!next && eventDetails.reason === 'item-press' && !closeOnSelect) {
         eventDetails.cancel()
         return
       }
-      if (!next && LABEL_PRESS_REASONS.has(eventDetails.reason)
-        && isOwnLabelPress(eventDetails.event, triggerRef.current)) {
+      if (
+        !next &&
+        LABEL_PRESS_REASONS.has(eventDetails.reason) &&
+        isOwnLabelPress(eventDetails.event, triggerRef.current)
+      ) {
         eventDetails.cancel()
         return
       }
@@ -478,32 +512,30 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
     [closeOnSelect, disabled, state],
   )
 
-  const clearSelection = useCallback((
-    eventDetails: InfiniteSelectChangeEventDetails = createChangeEventDetails('none'),
-  ) => {
-    if (deferredEnabled) {
-      // Draft path: empty the draft and mark it changed so the close effect
-      // commits the empty set. No user callback fires until the commit, so
-      // there is nothing here for cancel() to reject.
-      setDraftIds([])
-      draftIdsRef.current = []
-      draftItemsRef.current = []
-      hasChangedRef.current = true
-      return
-    }
-    if (props.selectionMode === 'multiple') {
-      props.onValueChange?.([], [], eventDetails)
-      if (eventDetails.isCanceled)
+  const clearSelection = useCallback(
+    (eventDetails: InfiniteSelectChangeEventDetails = createChangeEventDetails('none')) => {
+      if (deferredEnabled) {
+        // Draft path: empty the draft and mark it changed so the close effect
+        // commits the empty set. No user callback fires until the commit, so
+        // there is nothing here for cancel() to reject.
+        setDraftIds([])
+        draftIdsRef.current = []
+        draftItemsRef.current = []
+        hasChangedRef.current = true
         return
-      setInternalValue([])
-    }
-    else {
-      props.onValueChange?.(null, eventDetails)
-      if (eventDetails.isCanceled)
-        return
-      setInternalValue(null)
-    }
-  }, [deferredEnabled, props, setInternalValue])
+      }
+      if (props.selectionMode === 'multiple') {
+        props.onValueChange?.([], [], eventDetails)
+        if (eventDetails.isCanceled) return
+        setInternalValue([])
+      } else {
+        props.onValueChange?.(null, eventDetails)
+        if (eventDetails.isCanceled) return
+        setInternalValue(null)
+      }
+    },
+    [deferredEnabled, props, setInternalValue],
+  )
 
   // Provider value memoised (the house rule) with stable callbacks, so the
   // footer parts do not re-render with every keystroke in the search field.
@@ -522,31 +554,38 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
    * read while `hasChangedRef` is armed, and every path that arms it writes
    * both first.
    */
-  const cancel = useCallback((eventDetails?: InfiniteSelectChangeEventDetails) => {
-    if (deferredEnabled) {
-      setDraftIds((selectedValue as string[] | null | undefined) ?? [])
-      hasChangedRef.current = false
-    }
-    close(eventDetails)
-  }, [close, deferredEnabled, selectedValue])
+  const cancel = useCallback(
+    (eventDetails?: InfiniteSelectChangeEventDetails) => {
+      if (deferredEnabled) {
+        setDraftIds((selectedValue as string[] | null | undefined) ?? [])
+        hasChangedRef.current = false
+      }
+      close(eventDetails)
+    },
+    [close, deferredEnabled, selectedValue],
+  )
 
-  const actions = useMemo<InfiniteSelectActions<T>>(() => ({
-    selectedItems,
-    selectedIds,
-    clear: clearSelection,
-    close,
-    cancel,
-  }), [cancel, clearSelection, close, selectedItems, selectedIds])
+  const actions = useMemo<InfiniteSelectActions<T>>(
+    () => ({
+      selectedItems,
+      selectedIds,
+      clear: clearSelection,
+      close,
+      cancel,
+    }),
+    [cancel, clearSelection, close, selectedItems, selectedIds],
+  )
 
   // Base UI's Popover.Trigger contract, by position: first child triggers, the
   // rest are the overlay's. A function is the trigger whole — there is no
   // "rest" to split off, and the caller owns `state` anyway.
-  const [triggerChild, panelSlots] = typeof children === 'function'
-    ? [children, null]
-    : (() => {
-        const [first, ...rest] = Children.toArray(children)
-        return [first, rest] as const
-      })()
+  const [triggerChild, panelSlots] =
+    typeof children === 'function'
+      ? [children, null]
+      : (() => {
+          const [first, ...rest] = Children.toArray(children)
+          return [first, rest] as const
+        })()
 
   const trigger = resolveRenderChildren(triggerChild, {
     ...state,
@@ -579,9 +618,10 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
   // right attribute for the element it actually rendered, and — unlike a cloned
   // `disabled` — puts nothing on a trigger that is a plain `<div>`, where the
   // attribute would be inert but present.
-  const wiredTrigger = isValidElement(trigger) && triggerId !== undefined && triggerOwnId === undefined
-    ? cloneElement(trigger as ReactElement<Record<string, unknown>>, { id: triggerId })
-    : trigger
+  const wiredTrigger =
+    isValidElement(trigger) && triggerId !== undefined && triggerOwnId === undefined
+      ? cloneElement(trigger as ReactElement<Record<string, unknown>>, { id: triggerId })
+      : trigger
 
   // Root gets data + selection wiring; presentation config goes to the parts.
   // `setInputValue` receives Base UI's own details through InfiniteSelect and
@@ -590,15 +630,14 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
     'aria-label': props['aria-label'] ?? searchPlaceholder,
     ...list,
     getOption,
-    'className': cn('rounded-none border-0 shadow-none', selectClassName),
-    'inputValue': state.inputValue,
+    className: cn('rounded-none border-0 shadow-none', selectClassName),
+    inputValue: state.inputValue,
     // With the field inside the popup, Base UI clears it once the popup has
     // unmounted. The search resets on the next open instead (see
     // useInfiniteComboboxState) — taking this clear too would fire the
     // caller's callbacks and refetch while nothing is showing.
-    'onInputValueChange': (value: string, eventDetails: InfiniteSelectChangeEventDetails) => {
-      if (eventDetails.reason === 'input-clear' && !state.open)
-        return
+    onInputValueChange: (value: string, eventDetails: InfiniteSelectChangeEventDetails) => {
+      if (eventDetails.reason === 'input-clear' && !state.open) return
       state.setInputValue(value, eventDetails)
     },
     rowHeight,
@@ -640,27 +679,39 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
             label only — the trigger's own text would stop naming it. The
             field in the popup is the combobox; the trigger stays the button
             (with `aria-haspopup="dialog"`) it always was. */}
-        {isValidElement(wiredTrigger)
-          ? <AnimatedCombobox.Trigger ref={triggerRef} data-slot="popover-trigger" disabled={disabled} render={wiredTrigger} role="button" />
-          : <AnimatedCombobox.Trigger ref={triggerRef} data-slot="popover-trigger" disabled={disabled} role="button">{wiredTrigger}</AnimatedCombobox.Trigger>}
-        {name !== undefined && (isMultiple
-          ? ((selectedValue as string[] | null | undefined) ?? []).map(id => (
+        {isValidElement(wiredTrigger) ? (
+          <AnimatedCombobox.Trigger
+            ref={triggerRef}
+            data-slot="popover-trigger"
+            disabled={disabled}
+            render={wiredTrigger}
+            role="button"
+          />
+        ) : (
+          <AnimatedCombobox.Trigger
+            ref={triggerRef}
+            data-slot="popover-trigger"
+            disabled={disabled}
+            role="button"
+          >
+            {wiredTrigger}
+          </AnimatedCombobox.Trigger>
+        )}
+        {name !== undefined &&
+          (isMultiple ? (
+            ((selectedValue as string[] | null | undefined) ?? []).map(id => (
               <input key={id} name={name} type="hidden" value={id} />
             ))
-          : (
-              <input
-                name={name}
-                type="hidden"
-                value={typeof selectedValue === 'string' ? selectedValue : ''}
-              />
-            ))}
-        <PopoverContent
-          {...popoverProps}
-          className={cn(`
-            gap-0 overflow-hidden p-0 inline-(--anchor-width) min-inline-72
-          `, contentClassName)}
-          data-slot="infinite-combobox-content"
-        >
+          ) : (
+            <input
+              name={name}
+              type="hidden"
+              value={typeof selectedValue === 'string' ? selectedValue : ''}
+            />
+          ))}
+        <PopoverContent {...popoverProps} className={cn(`
+          gap-0 overflow-hidden p-0 inline-(--anchor-width) min-inline-72
+        `, contentClassName)} data-slot="infinite-combobox-content">
           {panel}
         </PopoverContent>
       </>
@@ -670,45 +721,43 @@ export function InfiniteCombobox<T>(props: InfiniteComboboxProps<T>): ReactEleme
   return (
     <InfiniteSelectHostContext value={host}>
       <InfiniteSelectActionsProvider value={actions}>
-        {props.selectionMode === 'multiple'
-          ? (
-              <InfiniteSelect<T>
-                {...shared}
-                selectionMode="multiple"
-                value={deferredEnabled ? draftIds : ((selectedValue as string[] | null | undefined) ?? [])}
-                onValueChange={(items, ids, eventDetails) => {
-                  if (deferredEnabled) {
-                    // Draft path: no user callback until the popover closes,
-                    // so nothing here for cancel() to reject.
-                    setDraftIds(ids)
-                    draftItemsRef.current = items
-                    draftIdsRef.current = ids
-                    hasChangedRef.current = true
-                    return
-                  }
-                  props.onValueChange?.(items, ids, eventDetails)
-                  if (eventDetails.isCanceled)
-                    return
-                  setInternalValue(ids)
-                }}
-              >
-                {panelChildren}
-              </InfiniteSelect>
-            )
-          : (
-              <InfiniteSelect<T>
-                {...shared}
-                value={(selectedValue as string | null | undefined) ?? null}
-                onValueChange={(item, eventDetails) => {
-                  props.onValueChange?.(item, eventDetails)
-                  if (eventDetails.isCanceled)
-                    return
-                  setInternalValue(item === null ? null : getOption(item).id)
-                }}
-              >
-                {panelChildren}
-              </InfiniteSelect>
-            )}
+        {props.selectionMode === 'multiple' ? (
+          <InfiniteSelect<T>
+            {...shared}
+            selectionMode="multiple"
+            value={
+              deferredEnabled ? draftIds : ((selectedValue as string[] | null | undefined) ?? [])
+            }
+            onValueChange={(items, ids, eventDetails) => {
+              if (deferredEnabled) {
+                // Draft path: no user callback until the popover closes,
+                // so nothing here for cancel() to reject.
+                setDraftIds(ids)
+                draftItemsRef.current = items
+                draftIdsRef.current = ids
+                hasChangedRef.current = true
+                return
+              }
+              props.onValueChange?.(items, ids, eventDetails)
+              if (eventDetails.isCanceled) return
+              setInternalValue(ids)
+            }}
+          >
+            {panelChildren}
+          </InfiniteSelect>
+        ) : (
+          <InfiniteSelect<T>
+            {...shared}
+            value={(selectedValue as string | null | undefined) ?? null}
+            onValueChange={(item, eventDetails) => {
+              props.onValueChange?.(item, eventDetails)
+              if (eventDetails.isCanceled) return
+              setInternalValue(item === null ? null : getOption(item).id)
+            }}
+          >
+            {panelChildren}
+          </InfiniteSelect>
+        )}
       </InfiniteSelectActionsProvider>
     </InfiniteSelectHostContext>
   )

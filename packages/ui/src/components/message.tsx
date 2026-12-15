@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react'
+
 import {
   Message,
   MessageAvatar,
@@ -54,11 +55,4 @@ export type MessageFooterProps = ComponentProps<typeof MessageFooter>
 /** Which side the turn sits on. Read downstream as `data-align`. */
 export type MessageAlign = NonNullable<MessageProps['align']>
 
-export {
-  Message,
-  MessageAvatar,
-  MessageContent,
-  MessageFooter,
-  MessageGroup,
-  MessageHeader,
-}
+export { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader }

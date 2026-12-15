@@ -1,8 +1,9 @@
-import type { CheckboxChangeEventDetails } from '../src/components/checkbox'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { expect, it, vi } from 'vitest'
+
+import type { CheckboxChangeEventDetails } from '../src/components/checkbox'
 import { Checkbox } from '../src/components/checkbox'
 import { Field, FieldLabel } from '../src/components/field'
 

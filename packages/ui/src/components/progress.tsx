@@ -1,8 +1,9 @@
 'use client'
 
+import { Progress as AnimatedProgress } from '@animate-ui/react/primitives/base-ui/progress'
 import type { Progress as ProgressPrimitive } from '@base-ui/react/progress'
 import type { ReactElement } from 'react'
-import { Progress as AnimatedProgress } from '@animate-ui/react/primitives/base-ui/progress'
+
 import { findComposedPart } from '#lib/find-part'
 import { cn } from '#lib/utils'
 import { ProgressLabel, ProgressTrack } from '#primitives/progress'
@@ -79,8 +80,7 @@ export function ProgressIndicator({ className, ...props }: ProgressIndicatorProp
         // leaves the indeterminate state alone, so that sweep stays ours.
         `
           bg-primary block-full
-          data-indeterminate:animate-progress-indeterminate
-          data-indeterminate:inline-1/3
+          data-indeterminate:animate-progress-indeterminate data-indeterminate:inline-1/3
         `,
         className,
       )}

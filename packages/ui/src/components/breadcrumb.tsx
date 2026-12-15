@@ -1,7 +1,14 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { ChevronRightIcon, EllipsisIcon } from '@gedatou/cadenza-icons'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '#primitives/breadcrumb'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from '#primitives/breadcrumb'
 
 /**
  * The published Breadcrumb family — shadcn's base-nova breadcrumb.
@@ -32,7 +39,11 @@ export type BreadcrumbSeparatorProps = ComponentProps<'li'>
 export type BreadcrumbEllipsisProps = ComponentProps<'span'>
 
 /** A chevron between two items; children replace it. */
-export function BreadcrumbSeparator({ children, className, ...props }: BreadcrumbSeparatorProps): ReactElement {
+export function BreadcrumbSeparator({
+  children,
+  className,
+  ...props
+}: BreadcrumbSeparatorProps): ReactElement {
   return (
     <li
       aria-hidden="true"
@@ -49,16 +60,10 @@ export function BreadcrumbSeparator({ children, className, ...props }: Breadcrum
 /** Stands for collapsed items. */
 export function BreadcrumbEllipsis({ className, ...props }: BreadcrumbEllipsisProps): ReactElement {
   return (
-    <span
-      aria-hidden="true"
-      className={cn(`
-        flex items-center justify-center block-5 inline-5
-        [&>svg]:block-4 [&>svg]:inline-4
-      `, className)}
-      data-slot="breadcrumb-ellipsis"
-      role="presentation"
-      {...props}
-    >
+    <span aria-hidden="true" className={cn(`
+      flex items-center justify-center block-5 inline-5
+      [&>svg]:block-4 [&>svg]:inline-4
+    `, className)} data-slot="breadcrumb-ellipsis" role="presentation" {...props}>
       <EllipsisIcon />
       <span className="sr-only">More</span>
     </span>

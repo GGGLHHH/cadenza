@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   Dialog,
@@ -13,6 +12,7 @@ import {
   FieldLabel,
   Input,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Controlled + close interception. Once the content is dirty, backdrop
@@ -44,19 +44,19 @@ export default function ControlledDemo(): ReactElement {
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
           <DialogDescription>
-            {dirty ? 'Dirty now -- backdrop clicks and Esc are both intercepted.' : 'Try changing a character or two.'}
+            {dirty
+              ? 'Dirty now -- backdrop clicks and Esc are both intercepted.'
+              : 'Try changing a character or two.'}
           </DialogDescription>
         </DialogHeader>
         <Field>
           <FieldLabel htmlFor="dialog-controlled-name">Display name</FieldLabel>
-          <Input
-            id="dialog-controlled-name"
-            value={name}
-            onValueChange={setName}
-          />
+          <Input id="dialog-controlled-name" value={name} onValueChange={setName} />
         </Field>
         {blocked && (
-          <p className="text-sm text-destructive">There are unsaved changes; leave via the buttons below.</p>
+          <p className="text-sm text-destructive">
+            There are unsaved changes; leave via the buttons below.
+          </p>
         )}
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>Discard changes</DialogClose>

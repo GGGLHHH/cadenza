@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -55,7 +56,9 @@ it('checkbox item toggles in place without closing the menu', async () => {
   await user.click(item)
   expect(onCheckedChange).toHaveBeenCalledWith(false, expect.anything())
   // Still open, now unchecked — a settings menu survives its own toggles.
-  expect(screen.getByRole('menuitemcheckbox', { name: '显示行号' }).getAttribute('aria-checked')).toBe('false')
+  expect(
+    screen.getByRole('menuitemcheckbox', { name: '显示行号' }).getAttribute('aria-checked'),
+  ).toBe('false')
 })
 
 it('radio group moves the single choice between radio items', async () => {
@@ -74,7 +77,9 @@ it('radio group moves the single choice between radio items', async () => {
   )
 
   await user.click(screen.getByRole('button', { name: '排序' }))
-  expect((await screen.findByRole('menuitemradio', { name: '按名称' })).getAttribute('aria-checked')).toBe('true')
+  expect(
+    (await screen.findByRole('menuitemradio', { name: '按名称' })).getAttribute('aria-checked'),
+  ).toBe('true')
   await user.click(screen.getByRole('menuitemradio', { name: '按日期' }))
   expect(onValueChange).toHaveBeenCalledWith('date', expect.anything())
 })

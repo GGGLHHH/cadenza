@@ -1,5 +1,12 @@
+import {
+  Badge,
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemHeader,
+  ItemTitle,
+} from '@gedatou/cadenza-ui'
 import type { ReactElement } from 'react'
-import { Badge, Item, ItemContent, ItemDescription, ItemHeader, ItemTitle } from '@gedatou/cadenza-ui'
 
 // An inline SVG banner stands in for a real image so the demo needs no network.
 const BANNER = `data:image/svg+xml,${encodeURIComponent(
@@ -13,11 +20,7 @@ export default function HeaderDemo(): ReactElement {
     <div className="flex flex-col gap-4 inline-full max-inline-md">
       <Item variant="outline">
         <ItemHeader>
-          <img
-            alt="Rolling hills"
-            src={BANNER}
-            className="rounded-sm inline-full"
-          />
+          <img alt="Rolling hills" src={BANNER} className="rounded-sm inline-full" />
         </ItemHeader>
         <ItemContent>
           <ItemTitle>

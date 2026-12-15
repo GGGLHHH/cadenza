@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Combobox,
   ComboboxChip,
@@ -10,6 +9,7 @@ import {
   ComboboxPopup,
   ComboboxValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useRef, useState } from 'react'
 
 const INSTRUMENTS = ['Violin', 'Viola', 'Cello', 'Flute', 'Oboe', 'French horn', 'Trumpet']
@@ -44,7 +44,9 @@ export default function MultipleDemo(): ReactElement {
           <ComboboxEmpty>No matching instruments</ComboboxEmpty>
           <ComboboxList>
             {(instrument: string) => (
-              <ComboboxItem key={instrument} value={instrument}>{instrument}</ComboboxItem>
+              <ComboboxItem key={instrument} value={instrument}>
+                {instrument}
+              </ComboboxItem>
             )}
           </ComboboxList>
         </ComboboxPopup>

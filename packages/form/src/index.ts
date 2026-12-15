@@ -1,10 +1,10 @@
 import type { AnyFieldApi, AnyFormApi, UpdateMetaOptions } from '@tanstack/react-form'
-import type { ComponentType, SyntheticEvent } from 'react'
 import {
   createFormHookContexts,
   createFormHook as createTanstackFormHook,
   useSelector,
 } from '@tanstack/react-form'
+import type { ComponentType, SyntheticEvent } from 'react'
 import { useEffect } from 'react'
 
 export * from '@tanstack/react-form'
@@ -13,15 +13,17 @@ const { fieldContext, formContext, useFieldContext, useFormContext } = createFor
 
 export { useFieldContext, useFormContext }
 
-export interface FormFieldError { message?: string }
+export interface FormFieldError {
+  message?: string
+}
 
 export interface AppFieldControlProps {
   'aria-describedby': string
   'aria-invalid': boolean
   /** 语义必填,自动推导(见 fieldRequired);可选字段省略该属性,不渲染 aria-required="false" 噪声。 */
   'aria-required'?: true
-  'id': string
-  'name': string
+  id: string
+  name: string
 }
 
 export const silentFieldUpdateOptions: UpdateMetaOptions = {
@@ -55,8 +57,8 @@ export function fieldErrorMessage(field: AnyFieldApi): string | undefined {
 // 提交过则全部放行 —— revealFieldErrors 的 isBlurred 写入只作重渲染载体
 export function fieldShouldShowError(field: AnyFieldApi): boolean {
   return (
-    (field.state.meta.isDirty && field.state.meta.isBlurred)
-    || field.form.state.submissionAttempts > 0
+    (field.state.meta.isDirty && field.state.meta.isBlurred) ||
+    field.form.state.submissionAttempts > 0
   )
 }
 
@@ -78,8 +80,8 @@ export function fieldControlProps(field: AnyFieldApi): AppFieldControlProps {
   const { errorId, invalid } = fieldInvalidState(field)
 
   const props: AppFieldControlProps = {
-    'id': field.name as string,
-    'name': field.name as string,
+    id: field.name as string,
+    name: field.name as string,
     'aria-describedby': errorId,
     'aria-invalid': invalid,
   }
@@ -90,7 +92,7 @@ export function fieldControlProps(field: AnyFieldApi): AppFieldControlProps {
 }
 
 export function normalizeFieldErrors(errors: unknown[]): FormFieldError[] {
-  return errors.flatMap((error) => {
+  return errors.flatMap(error => {
     if (Array.isArray(error)) {
       return normalizeFieldErrors(error)
     }
@@ -109,10 +111,10 @@ export function normalizeFieldErrors(errors: unknown[]): FormFieldError[] {
 
 function isErrorWithMessage(error: unknown): error is FormFieldError {
   return (
-    typeof error === 'object'
-    && error !== null
-    && 'message' in error
-    && typeof (error as FormFieldError).message === 'string'
+    typeof error === 'object' &&
+    error !== null &&
+    'message' in error &&
+    typeof (error as FormFieldError).message === 'string'
   )
 }
 
@@ -120,8 +122,8 @@ interface FormSubmitHandlerOptions {
   focusFirstError?: boolean
 }
 
-const INVALID_FORM_CONTROL_SELECTOR
-  = '[aria-invalid="true"]:not(:disabled):not([aria-disabled="true"])'
+const INVALID_FORM_CONTROL_SELECTOR =
+  '[aria-invalid="true"]:not(:disabled):not([aria-disabled="true"])'
 
 // 提交过的表单处于实时纠错模式,但新字段(数组加行)的登记晚于最近一次校验分发,
 // meta 落后于真相且无人再触发校验 —— 监听 fieldMeta 键集,新键出现即补跑一次
@@ -190,7 +192,7 @@ export function formSubmitHandler(
 export function formProps(
   form: AnyFormApi,
   options?: FormSubmitHandlerOptions,
-): { noValidate: true, onSubmit: (event: SyntheticEvent<HTMLFormElement>) => void } {
+): { noValidate: true; onSubmit: (event: SyntheticEvent<HTMLFormElement>) => void } {
   return {
     noValidate: true,
     onSubmit: formSubmitHandler(form, options),
@@ -221,14 +223,18 @@ export function focusFirstInvalidControl(form: HTMLFormElement): void {
   })
 }
 
-// eslint-disable-next-line ts/explicit-function-return-type
+// oxlint-disable-next-line typescript/explicit-function-return-type -- only TanStack can spell the inferred type
 export function createFormHook<
+  // oxlint-disable-next-line typescript/no-explicit-any -- props are contravariant: no other type accepts every component
   FieldComponents extends Record<string, ComponentType<any>> = Record<string, never>,
+  // oxlint-disable-next-line typescript/no-explicit-any -- same
   FormComponents extends Record<string, ComponentType<any>> = Record<string, never>,
->(options: {
-  fieldComponents?: FieldComponents
-  formComponents?: FormComponents
-} = {}) {
+>(
+  options: {
+    fieldComponents?: FieldComponents
+    formComponents?: FormComponents
+  } = {},
+) {
   return createTanstackFormHook({
     fieldComponents: options.fieldComponents ?? ({} as FieldComponents),
     formComponents: options.formComponents ?? ({} as FormComponents),
@@ -256,9 +262,9 @@ interface StandardSchemaIssueLike {
 
 interface StandardSchemaLike {
   '~standard': {
-    validate: (value: unknown) =>
-      | { issues?: readonly StandardSchemaIssueLike[] | undefined }
-      | Promise<unknown>
+    validate: (
+      value: unknown,
+    ) => { issues?: readonly StandardSchemaIssueLike[] | undefined } | Promise<unknown>
   }
 }
 
@@ -294,8 +300,7 @@ function formatIssuePath(path: StandardSchemaIssueLike['path']): string {
     const key = typeof segment === 'object' ? segment.key : segment
     if (typeof key === 'number') {
       name += `[${key}]`
-    }
-    else {
+    } else {
       name += name === '' ? String(key) : `.${String(key)}`
     }
   }
@@ -313,17 +318,18 @@ function requiredFieldsOf(form: AnyFormApi): Set<string> {
     return cached
   }
 
-  const schema = (form.options as {
-    validators?: { onChange?: unknown }
-  }).validators?.onChange
+  const schema = (
+    form.options as {
+      validators?: { onChange?: unknown }
+    }
+  ).validators?.onChange
 
   let derived: Set<string>
   try {
     derived = isStandardSchema(schema)
       ? requiredFields(schema, form.options.defaultValues)
       : new Set<string>()
-  }
-  catch {
+  } catch {
     derived = new Set<string>()
   }
   formRequiredFields.set(form, derived)

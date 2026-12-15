@@ -1,17 +1,18 @@
 'use client'
 
+import { AnimateIcon } from '@animate-ui/react/icons'
+import { Menu as AnimatedMenu } from '@animate-ui/react/primitives/base-ui/menu'
 import type { Menu as MenuPrimitive } from '@base-ui/react/menu'
+import { ChevronRightIcon } from '@gedatou/cadenza-icons'
 import type { ComponentProps, ReactElement, RefAttributes } from 'react'
+
+import { cn } from '#lib/utils'
 import type {
   DropdownMenuCheckboxItem as DropdownMenuCheckboxItemPrimitive,
   DropdownMenuItem as DropdownMenuItemPrimitive,
   DropdownMenuRadioItem as DropdownMenuRadioItemPrimitive,
   DropdownMenuSubTrigger as DropdownMenuSubmenuTriggerPrimitive,
 } from '#primitives/dropdown-menu'
-import { AnimateIcon } from '@animate-ui/react/icons'
-import { Menu as AnimatedMenu } from '@animate-ui/react/primitives/base-ui/menu'
-import { ChevronRightIcon } from '@gedatou/cadenza-icons'
-import { cn } from '#lib/utils'
 import {
   DropdownMenuLabel as DropdownMenuGroupLabelPrimitive,
   DropdownMenuGroup as DropdownMenuGroupPrimitive,
@@ -19,6 +20,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger as DropdownMenuTriggerPrimitive,
 } from '#primitives/dropdown-menu'
+
 import { IndicatorCheck } from '../icons/indicator-check'
 
 /**
@@ -82,8 +84,8 @@ import { IndicatorCheck } from '../icons/indicator-check'
 // classes are the vendored ones minus tw-animate; the items, labels and
 // triggers stay vendored — they only read Base UI's context, which
 // animate-ui's Root still provides.
-type MenuPopupPartProps = AnimatedMenu.Popup.Props
-  & Pick<AnimatedMenu.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
+type MenuPopupPartProps = AnimatedMenu.Popup.Props &
+  Pick<AnimatedMenu.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
 
 function DropdownMenuPopupPart({
   align = 'start',
@@ -103,17 +105,12 @@ function DropdownMenuPopupPart({
         side={side}
         sideOffset={sideOffset}
       >
-        <AnimatedMenu.Popup
-          data-slot="dropdown-menu-content"
-          className={cn(`
-            z-50 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1
-            text-popover-foreground shadow-md ring-1 ring-foreground/10
-            outline-none inline-(--anchor-width) max-block-(--available-height)
-            min-inline-32
-            data-closed:overflow-hidden
-          `, className)}
-          {...props}
-        >
+        <AnimatedMenu.Popup data-slot="dropdown-menu-content" className={cn(`
+          z-50 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground
+          shadow-md ring-1 ring-foreground/10 outline-none inline-(--anchor-width)
+          max-block-(--available-height) min-inline-32
+          data-closed:overflow-hidden
+        `, className)} {...props}>
           {/* A submenu shares its parent's highlight: going into it, the parent's
               surface glides out toward the submenu's row, past this popup's
               edge. Clipped only by the popup itself, that surface still counts
@@ -141,45 +138,49 @@ function DropdownMenuSubmenuPopupPart({
   className,
   ...props
 }: MenuPopupPartProps): ReactElement {
-  return (
-    <DropdownMenuPopupPart
-      data-slot="dropdown-menu-sub-content"
-      className={cn(`
-        rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1
-        ring-foreground/10 inline-auto min-inline-24
-      `, className)}
-      align={align}
-      alignOffset={alignOffset}
-      side={side}
-      sideOffset={sideOffset}
-      {...props}
-    />
-  )
+  return <DropdownMenuPopupPart data-slot="dropdown-menu-sub-content" className={cn(`
+    rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10
+    inline-auto min-inline-24
+  `, className)} align={align} alignOffset={alignOffset} side={side} sideOffset={sideOffset} {...props} />
 }
 
 export type DropdownMenuProps = MenuPrimitive.Root.Props
 /** `onOpenChange`'s second argument. */
 export type DropdownMenuOpenChangeEventDetails = MenuPrimitive.Root.ChangeEventDetails
 
-export type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props & RefAttributes<HTMLButtonElement>
+export type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props &
+  RefAttributes<HTMLButtonElement>
 export type DropdownMenuTriggerState = MenuPrimitive.Trigger.State
-export type DropdownMenuPopupProps = ComponentProps<typeof DropdownMenuPopupPart> & RefAttributes<HTMLDivElement>
+export type DropdownMenuPopupProps = ComponentProps<typeof DropdownMenuPopupPart> &
+  RefAttributes<HTMLDivElement>
 export type DropdownMenuPopupState = MenuPrimitive.Popup.State
 export type DropdownMenuGroupProps = MenuPrimitive.Group.Props & RefAttributes<HTMLDivElement>
-export type DropdownMenuGroupLabelProps = ComponentProps<typeof DropdownMenuGroupLabelPrimitive> & RefAttributes<HTMLDivElement>
-export type DropdownMenuItemProps = ComponentProps<typeof DropdownMenuItemPrimitive> & RefAttributes<HTMLDivElement>
+export type DropdownMenuGroupLabelProps = ComponentProps<typeof DropdownMenuGroupLabelPrimitive> &
+  RefAttributes<HTMLDivElement>
+export type DropdownMenuItemProps = ComponentProps<typeof DropdownMenuItemPrimitive> &
+  RefAttributes<HTMLDivElement>
 export type DropdownMenuItemState = MenuPrimitive.Item.State
-export type DropdownMenuCheckboxItemProps = ComponentProps<typeof DropdownMenuCheckboxItemPrimitive> & RefAttributes<HTMLDivElement>
+export type DropdownMenuCheckboxItemProps = ComponentProps<
+  typeof DropdownMenuCheckboxItemPrimitive
+> &
+  RefAttributes<HTMLDivElement>
 export type DropdownMenuCheckboxItemState = MenuPrimitive.CheckboxItem.State
-export type DropdownMenuRadioGroupProps = MenuPrimitive.RadioGroup.Props & RefAttributes<HTMLDivElement>
-export type DropdownMenuRadioItemProps = ComponentProps<typeof DropdownMenuRadioItemPrimitive> & RefAttributes<HTMLDivElement>
+export type DropdownMenuRadioGroupProps = MenuPrimitive.RadioGroup.Props &
+  RefAttributes<HTMLDivElement>
+export type DropdownMenuRadioItemProps = ComponentProps<typeof DropdownMenuRadioItemPrimitive> &
+  RefAttributes<HTMLDivElement>
 export type DropdownMenuRadioItemState = MenuPrimitive.RadioItem.State
-export type DropdownMenuSeparatorProps = MenuPrimitive.Separator.Props & RefAttributes<HTMLDivElement>
+export type DropdownMenuSeparatorProps = MenuPrimitive.Separator.Props &
+  RefAttributes<HTMLDivElement>
 export type DropdownMenuShortcutProps = ComponentProps<'span'>
 export type DropdownMenuSubmenuProps = MenuPrimitive.SubmenuRoot.Props
-export type DropdownMenuSubmenuTriggerProps = ComponentProps<typeof DropdownMenuSubmenuTriggerPrimitive> & RefAttributes<HTMLDivElement>
+export type DropdownMenuSubmenuTriggerProps = ComponentProps<
+  typeof DropdownMenuSubmenuTriggerPrimitive
+> &
+  RefAttributes<HTMLDivElement>
 export type DropdownMenuSubmenuTriggerState = MenuPrimitive.SubmenuTrigger.State
-export type DropdownMenuSubmenuPopupProps = ComponentProps<typeof DropdownMenuSubmenuPopupPart> & RefAttributes<HTMLDivElement>
+export type DropdownMenuSubmenuPopupProps = ComponentProps<typeof DropdownMenuSubmenuPopupPart> &
+  RefAttributes<HTMLDivElement>
 
 /**
  * The root. Renders no DOM of its own; the seam's one behavioural change is
@@ -189,10 +190,18 @@ export function DropdownMenu({ modal = false, ...props }: DropdownMenuProps): Re
   return <AnimatedMenu.Root data-slot="dropdown-menu" modal={modal} {...props} />
 }
 
-export const DropdownMenuTrigger = DropdownMenuTriggerPrimitive as (props: DropdownMenuTriggerProps) => ReactElement
-export const DropdownMenuPopup = DropdownMenuPopupPart as (props: DropdownMenuPopupProps) => ReactElement
-export const DropdownMenuGroup = DropdownMenuGroupPrimitive as (props: DropdownMenuGroupProps) => ReactElement
-export const DropdownMenuGroupLabel = DropdownMenuGroupLabelPrimitive as (props: DropdownMenuGroupLabelProps) => ReactElement
+export const DropdownMenuTrigger = DropdownMenuTriggerPrimitive as (
+  props: DropdownMenuTriggerProps,
+) => ReactElement
+export const DropdownMenuPopup = DropdownMenuPopupPart as (
+  props: DropdownMenuPopupProps,
+) => ReactElement
+export const DropdownMenuGroup = DropdownMenuGroupPrimitive as (
+  props: DropdownMenuGroupProps,
+) => ReactElement
+export const DropdownMenuGroupLabel = DropdownMenuGroupLabelPrimitive as (
+  props: DropdownMenuGroupLabelProps,
+) => ReactElement
 // The rows are the vendored ones' composition and classes on animate-ui's
 // parts: the vendored rows are Base UI's own, and animate-ui's row motion
 // lives on its parts — the highlight gliding between rows (its items), checks
@@ -218,31 +227,29 @@ const INDICATOR = `
   pointer-events-none absolute inset-e-2 flex items-center justify-center
 `
 
-export function DropdownMenuItem({ className, inset, variant = 'default', ...props }: DropdownMenuItemProps): ReactElement {
-  return (
-    <AnimatedMenu.Item
-      className={cn(
-        ROW,
-        `
-          group/dropdown-menu-item px-1.5
-          not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
-          data-[variant=destructive]:text-destructive
-          data-[variant=destructive]:data-highlighted:bg-destructive/10
-          data-[variant=destructive]:data-highlighted:text-destructive
-          dark:data-[variant=destructive]:data-highlighted:bg-destructive/20
-          data-[variant=destructive]:*:[svg]:text-destructive
-        `,
-        className,
-      )}
-      data-inset={inset}
-      data-slot="dropdown-menu-item"
-      data-variant={variant}
-      {...props}
-    />
-  )
+export function DropdownMenuItem({
+  className,
+  inset,
+  variant = 'default',
+  ...props
+}: DropdownMenuItemProps): ReactElement {
+  return <AnimatedMenu.Item className={cn(ROW, `
+    group/dropdown-menu-item px-1.5
+    not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
+    data-[variant=destructive]:text-destructive
+    data-[variant=destructive]:data-highlighted:bg-destructive/10
+    data-[variant=destructive]:data-highlighted:text-destructive
+    dark:data-[variant=destructive]:data-highlighted:bg-destructive/20
+    data-[variant=destructive]:*:[svg]:text-destructive
+  `, className)} data-inset={inset} data-slot="dropdown-menu-item" data-variant={variant} {...props} />
 }
 
-export function DropdownMenuCheckboxItem({ children, className, inset, ...props }: DropdownMenuCheckboxItemProps): ReactElement {
+export function DropdownMenuCheckboxItem({
+  children,
+  className,
+  inset,
+  ...props
+}: DropdownMenuCheckboxItemProps): ReactElement {
   return (
     <AnimatedMenu.CheckboxItem
       className={cn(ROW, CHECK_ROW, className)}
@@ -250,7 +257,10 @@ export function DropdownMenuCheckboxItem({ children, className, inset, ...props 
       data-slot="dropdown-menu-checkbox-item"
       {...props}
     >
-      <AnimatedMenu.CheckboxItemIndicator className={INDICATOR} data-slot="dropdown-menu-checkbox-item-indicator">
+      <AnimatedMenu.CheckboxItemIndicator
+        className={INDICATOR}
+        data-slot="dropdown-menu-checkbox-item-indicator"
+      >
         <IndicatorCheck />
       </AnimatedMenu.CheckboxItemIndicator>
       {children}
@@ -262,7 +272,12 @@ export function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps): Reac
   return <AnimatedMenu.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />
 }
 
-export function DropdownMenuRadioItem({ children, className, inset, ...props }: DropdownMenuRadioItemProps): ReactElement {
+export function DropdownMenuRadioItem({
+  children,
+  className,
+  inset,
+  ...props
+}: DropdownMenuRadioItemProps): ReactElement {
   return (
     <AnimatedMenu.RadioItem
       className={cn(ROW, CHECK_ROW, className)}
@@ -270,42 +285,45 @@ export function DropdownMenuRadioItem({ children, className, inset, ...props }: 
       data-slot="dropdown-menu-radio-item"
       {...props}
     >
-      <AnimatedMenu.RadioItemIndicator className={INDICATOR} data-slot="dropdown-menu-radio-item-indicator">
+      <AnimatedMenu.RadioItemIndicator
+        className={INDICATOR}
+        data-slot="dropdown-menu-radio-item-indicator"
+      >
         <IndicatorCheck />
       </AnimatedMenu.RadioItemIndicator>
       {children}
     </AnimatedMenu.RadioItem>
   )
 }
-export const DropdownMenuSeparator = DropdownMenuSeparatorPrimitive as (props: DropdownMenuSeparatorProps) => ReactElement
+export const DropdownMenuSeparator = DropdownMenuSeparatorPrimitive as (
+  props: DropdownMenuSeparatorProps,
+) => ReactElement
 export function DropdownMenuSubmenu(props: DropdownMenuSubmenuProps): ReactElement {
   return <AnimatedMenu.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />
 }
-export function DropdownMenuSubmenuTrigger({ children, className, inset, ...props }: DropdownMenuSubmenuTriggerProps): ReactElement {
+export function DropdownMenuSubmenuTrigger({
+  children,
+  className,
+  inset,
+  ...props
+}: DropdownMenuSubmenuTriggerProps): ReactElement {
   return (
     // Hovering the row plays the chevron (animate-ui's icon) as the submenu opens.
     <AnimateIcon animateOnHover asChild>
-      <AnimatedMenu.SubmenuTrigger
-        className={cn(
-          ROW,
-          `
-            px-1.5
-            not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
-            data-popup-open:bg-accent data-popup-open:text-accent-foreground
-            data-open:bg-accent data-open:text-accent-foreground
-          `,
-          className,
-        )}
-        data-inset={inset}
-        data-slot="dropdown-menu-sub-trigger"
-        {...props}
-      >
+      <AnimatedMenu.SubmenuTrigger className={cn(ROW, `
+        px-1.5
+        not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground
+        data-popup-open:bg-accent data-popup-open:text-accent-foreground
+        data-open:bg-accent data-open:text-accent-foreground
+      `, className)} data-inset={inset} data-slot="dropdown-menu-sub-trigger" {...props}>
         {children}
         <ChevronRightIcon className="ms-auto" />
       </AnimatedMenu.SubmenuTrigger>
     </AnimateIcon>
   )
 }
-export const DropdownMenuSubmenuPopup = DropdownMenuSubmenuPopupPart as (props: DropdownMenuSubmenuPopupProps) => ReactElement
+export const DropdownMenuSubmenuPopup = DropdownMenuSubmenuPopupPart as (
+  props: DropdownMenuSubmenuPopupProps,
+) => ReactElement
 
 export { DropdownMenuShortcut }

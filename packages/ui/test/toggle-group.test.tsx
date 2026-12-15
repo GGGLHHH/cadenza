@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+
 import { ToggleGroup, ToggleGroupItem } from '../src/components/toggle-group'
 
 function renderAlign(props: Partial<Parameters<typeof ToggleGroup>[0]> = {}): void {
@@ -38,7 +39,10 @@ it('reports the pressed values as an array with details', async () => {
 
   // Single-select is still an array — `multiple` only decides how many entries
   // may be in it at once.
-  expect(onValueChange).toHaveBeenCalledWith(['center'], expect.objectContaining({ reason: 'none' }))
+  expect(onValueChange).toHaveBeenCalledWith(
+    ['center'],
+    expect.objectContaining({ reason: 'none' }),
+  )
   expect(screen.getByRole('button', { name: '中' }).getAttribute('data-pressed')).toBe('')
 })
 
@@ -46,7 +50,9 @@ it('hands variant and size down to the items, and lets an item override', () => 
   render(
     <ToggleGroup aria-label="对齐" size="sm" variant="outline">
       <ToggleGroupItem value="start">左</ToggleGroupItem>
-      <ToggleGroupItem size="lg" value="center">中</ToggleGroupItem>
+      <ToggleGroupItem size="lg" value="center">
+        中
+      </ToggleGroupItem>
     </ToggleGroup>,
   )
 
@@ -66,7 +72,9 @@ it('hands variant and size down to the items, and lets an item override', () => 
 it('keeps the function className the cn route actually supports', () => {
   render(
     <ToggleGroup aria-label="对齐">
-      <ToggleGroupItem className={state => (state.pressed ? 'on' : 'off')} value="start">左</ToggleGroupItem>
+      <ToggleGroupItem className={state => (state.pressed ? 'on' : 'off')} value="start">
+        左
+      </ToggleGroupItem>
     </ToggleGroup>,
   )
   // Unlike `Toggle`, this file merges the caller's className through `cn`

@@ -1,10 +1,11 @@
 import type { KeyStatus } from '@gedatou/cadenza-ai'
-import type { BadgeVariant } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { ByokKeyDialog, createByok, defaultCatalog, useByok, useChat } from '@gedatou/cadenza-ai'
 import { byokMissing } from '@gedatou/cadenza-ai/mock'
+import type { BadgeVariant } from '@gedatou/cadenza-ui'
 import { Badge, Button } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useMemo, useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -16,7 +17,12 @@ import { mockFetcher } from './mock'
 // marks providers the server keys itself; a button raises a prompt by hand.
 const WATCHED = ['openai', 'anthropic', 'gemini', 'openrouter'] as const
 const COVERAGE: Record<string, boolean> = { gemini: true }
-const VARIANT: Record<KeyStatus['state'], BadgeVariant> = { empty: 'outline', set: 'default', locked: 'secondary', error: 'destructive' }
+const VARIANT: Record<KeyStatus['state'], BadgeVariant> = {
+  empty: 'outline',
+  set: 'default',
+  locked: 'secondary',
+  error: 'destructive',
+}
 
 function Body(): ReactElement {
   const byok = useMemo(() => {
@@ -27,11 +33,16 @@ function Body(): ReactElement {
   }, [])
   const snapshot = useByok(byok)
   const [fetcher] = useState(() => mockFetcher(() => byokMissing('openai')))
-  const chat = useChat({ threadId: 'docs-byok-dialog', fetcher, byok, byokProvider: () => 'openai' })
+  const chat = useChat({
+    threadId: 'docs-byok-dialog',
+    fetcher,
+    byok,
+    byokProvider: () => 'openai',
+  })
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        {WATCHED.map((id) => {
+        {WATCHED.map(id => {
           const status = snapshot.status[id] ?? { state: 'empty' }
           return (
             <Badge key={id} variant={VARIANT[status.state]}>
@@ -42,7 +53,12 @@ function Body(): ReactElement {
             </Badge>
           )
         })}
-        <Button className="ms-auto" size="sm" variant="outline" onClick={() => byok.request('anthropic', 'missing')}>
+        <Button
+          className="ms-auto"
+          size="sm"
+          variant="outline"
+          onClick={() => byok.request('anthropic', 'missing')}
+        >
           Ask for an Anthropic key
         </Button>
       </div>

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Disabling is declared per tab; Base UI has no root-level disabled set --
 // when the set is computed from data, just write disabled={ids.has(id)}
@@ -11,8 +11,12 @@ export default function DisabledDemo(): ReactElement {
     <Tabs defaultValue="overview">
       <TabsList aria-label="Project dashboard">
         <TabsTab value="overview">Overview</TabsTab>
-        <TabsTab disabled value="analytics">Analytics</TabsTab>
-        <TabsTab disabled value="reports">Reports</TabsTab>
+        <TabsTab disabled value="analytics">
+          Analytics
+        </TabsTab>
+        <TabsTab disabled value="reports">
+          Reports
+        </TabsTab>
         <TabsTab value="settings">Settings</TabsTab>
       </TabsList>
       <TabsPanel value="overview">
@@ -24,7 +28,9 @@ export default function DisabledDemo(): ReactElement {
         <p className="text-sm text-muted-foreground">Data collection is not wired up yet.</p>
       </TabsPanel>
       <TabsPanel value="reports">
-        <p className="text-sm text-muted-foreground">This account has no permission to view reports.</p>
+        <p className="text-sm text-muted-foreground">
+          This account has no permission to view reports.
+        </p>
       </TabsPanel>
       <TabsPanel value="settings">
         <p className="text-sm text-muted-foreground">

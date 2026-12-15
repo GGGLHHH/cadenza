@@ -1,8 +1,14 @@
 import type { AnySummarizeAdapter, AnyTranscriptionAdapter, DebugOption } from '@tanstack/ai'
+import {
+  generateTranscription,
+  generationParamsFromRequest,
+  summarize,
+  toServerSentEventsResponse,
+} from '@tanstack/ai'
 import type { ByokProvider } from '@tanstack/ai/byok'
-import type { Envelope } from './envelope'
-import { generateTranscription, generationParamsFromRequest, summarize, toServerSentEventsResponse } from '@tanstack/ai'
 import { byokMissing, getByokKey } from '@tanstack/ai/byok/server'
+
+import type { Envelope } from './envelope'
 import { summarizeParamsFromRequest } from './envelope'
 
 export interface GenerationHandlerOptions<TAdapter> {
@@ -27,7 +33,10 @@ const MODEL_ID = /^[\w.\-:/~]{1,200}$/
 function bad(message: string, type?: string): Response {
   return type === undefined
     ? new Response(message, { status: 400 })
-    : new Response(JSON.stringify({ error: { type } }), { status: 400, headers: { 'content-type': 'application/json' } })
+    : new Response(JSON.stringify({ error: { type } }), {
+        status: 400,
+        headers: { 'content-type': 'application/json' },
+      })
 }
 
 /**
@@ -38,42 +47,45 @@ async function resolve<TAdapter, TParams extends Envelope>(
   request: Request,
   options: GenerationHandlerOptions<TAdapter>,
   parse: (request: Request) => Promise<TParams>,
-): Promise<{ params: TParams, adapter: TAdapter } | Response> {
+): Promise<{ params: TParams; adapter: TAdapter } | Response> {
   const length = Number(request.headers.get('content-length') ?? 0)
-  if (length > (options.maxBodyBytes ?? 8 * 1024 * 1024))
+  if (length > (options.maxBodyBytes ?? 8 * 1024 * 1024)) {
     return new Response('Payload too large', { status: 413 })
+  }
   let params: TParams
   try {
     params = await parse(request)
-  }
-  catch (error) {
-    if (error instanceof Response)
-      return error
+  } catch (error) {
+    if (error instanceof Response) return error
     return bad(error instanceof Error ? error.message : 'Invalid request body')
   }
   const requested = params.forwardedProps.model
   let model = options.defaultModel
   if (requested !== undefined) {
-    if (typeof requested !== 'string' || !MODEL_ID.test(requested))
+    if (typeof requested !== 'string' || !MODEL_ID.test(requested)) {
       return bad('unknown model', 'unknown_model')
+    }
     model = requested
   }
   const key = options.byok ? getByokKey(request, options.byok) : null
-  if (options.byok && key === null)
-    return byokMissing(options.byok)
+  if (options.byok && key === null) return byokMissing(options.byok)
   return { params, adapter: options.adapter(model, key) }
 }
 
 /** `POST /api/ai/transcription` for `useTranscription({ connection })`: the body is the generation envelope, the reply an SSE run ending in `generation:result`. */
-export function createTranscriptionHandler(options: GenerationHandlerOptions<AnyTranscriptionAdapter>): GenerationHandler {
+export function createTranscriptionHandler(
+  options: GenerationHandlerOptions<AnyTranscriptionAdapter>,
+): GenerationHandler {
   return {
-    POST: async (request) => {
-      const resolved = await resolve(request, options, req => generationParamsFromRequest('transcription', req))
-      if (resolved instanceof Response)
-        return resolved
+    POST: async request => {
+      const resolved = await resolve(request, options, req =>
+        generationParamsFromRequest('transcription', req),
+      )
+      if (resolved instanceof Response) return resolved
       const { input, threadId, runId } = resolved.params
-      if (typeof input.audio !== 'string')
+      if (typeof input.audio !== 'string') {
         return bad('Transcription audio must be a base64 or data-URL string.')
+      }
       const abortController = new AbortController()
       // Only the documented fields cross the wire; `modelOptions` stays server-side.
       const stream = generateTranscription({
@@ -94,12 +106,13 @@ export function createTranscriptionHandler(options: GenerationHandlerOptions<Any
 }
 
 /** `POST /api/ai/summarize` for `useSummarize({ connection })`; same lifecycle as the transcription handler. */
-export function createSummarizeHandler(options: GenerationHandlerOptions<AnySummarizeAdapter>): GenerationHandler {
+export function createSummarizeHandler(
+  options: GenerationHandlerOptions<AnySummarizeAdapter>,
+): GenerationHandler {
   return {
-    POST: async (request) => {
+    POST: async request => {
       const resolved = await resolve(request, options, summarizeParamsFromRequest)
-      if (resolved instanceof Response)
-        return resolved
+      if (resolved instanceof Response) return resolved
       const { input, threadId, runId } = resolved.params
       const abortController = new AbortController()
       const stream = summarize({

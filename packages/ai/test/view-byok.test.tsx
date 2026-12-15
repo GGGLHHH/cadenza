@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+
 import { defaultCatalog } from '../src/catalog'
 import { createByok } from '../src/runtime/byok'
 import { ByokKeyDialog } from '../src/view/byok-key-dialog'
@@ -13,7 +14,9 @@ describe('byokKeyDialog', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     act(() => byok.request('openai', 'missing'))
     expect(await screen.findByRole('dialog')).toBeTruthy()
-    const row = screen.getByRole('dialog').querySelector('[data-slot=byok-key-dialog-provider][data-provider=openai]')!
+    const row = screen
+      .getByRole('dialog')
+      .querySelector('[data-slot=byok-key-dialog-provider][data-provider=openai]')!
     expect(row.getAttribute('data-key-status')).toBe('empty')
     await userEvent.type(row.querySelector('input')!, 'sk-test')
     await userEvent.click(row.querySelector('button[aria-label="Save"]')!)
@@ -33,8 +36,7 @@ describe('byokKeyDialog confirm', () => {
         byok={byok}
         catalog={defaultCatalog}
         onOpenChange={(open, details) => {
-          if (!open)
-            closes.push(details.reason)
+          if (!open) closes.push(details.reason)
         }}
       />,
     )
@@ -46,7 +48,7 @@ describe('byokKeyDialog confirm', () => {
     expect(document.activeElement).toBe(input)
     await userEvent.type(input, 'sk-deepseek{Enter}')
     expect(byok.getSnapshot().status.deepseek?.state).toBe('set')
-    expect(closes).toEqual(['confirm'])
+    expect(closes).toStrictEqual(['confirm'])
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
@@ -66,11 +68,13 @@ describe('byokKeyDialog confirm', () => {
 })
 
 describe('byokKeyDialog storage line', () => {
-  it('tells where keys go in the storage\'s own words', async () => {
+  it("tells where keys go in the storage's own words", async () => {
     const byok = createByok({ persistent: false, catalog: defaultCatalog })
     await byok.ready()
     render(<ByokKeyDialog byok={byok} catalog={defaultCatalog} defaultOpen />)
-    const line = (await screen.findByRole('dialog')).querySelector('[data-slot=byok-key-dialog-storage]')!
+    const line = (await screen.findByRole('dialog')).querySelector(
+      '[data-slot=byok-key-dialog-storage]',
+    )!
     expect(line.textContent).toContain(byok.storage.label)
     expect(line.hasAttribute('data-persistent')).toBe(false)
   })

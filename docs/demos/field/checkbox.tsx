@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Checkbox, Field, FieldContent, FieldDescription, FieldLabel } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // box-only: the root element is the box itself; the id lands on the hidden
 // <input>. orientation="horizontal" puts the control first, text after; with

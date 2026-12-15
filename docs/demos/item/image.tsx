@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, EllipsisIcon } from '@gedatou/cadenza-icons'
 import {
   Button,
@@ -9,6 +8,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // An inline SVG stands in for a real cover so the demo needs no network.
 const COVER = `data:image/svg+xml,${encodeURIComponent(

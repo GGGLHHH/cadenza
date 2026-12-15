@@ -1,6 +1,6 @@
 import type { CascaderNode } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Button, Cascader, Field, FieldLabel } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Form serialization: given a name, each path segment renders one hidden
@@ -12,7 +12,13 @@ const REGIONS: CascaderNode[] = [
   {
     value: 'united-states',
     label: 'United States',
-    items: [{ value: 'california', label: 'California', items: [{ value: 'san-francisco', label: 'San Francisco' }] }],
+    items: [
+      {
+        value: 'california',
+        label: 'California',
+        items: [{ value: 'san-francisco', label: 'San Francisco' }],
+      },
+    ],
   },
   { value: 'singapore', label: 'Singapore' },
 ]
@@ -22,7 +28,7 @@ export default function FormDemo(): ReactElement {
   return (
     <form
       className="flex flex-col items-start gap-3"
-      onSubmit={(event) => {
+      onSubmit={event => {
         event.preventDefault()
         setSubmitted(new FormData(event.currentTarget).getAll('region').map(String))
       }}
@@ -31,12 +37,12 @@ export default function FormDemo(): ReactElement {
         <FieldLabel htmlFor="region">Region</FieldLabel>
         <Cascader id="region" items={REGIONS} name="region" placeholder="Select a region" />
       </Field>
-      <Button type="submit" variant="outline">Submit</Button>
+      <Button type="submit" variant="outline">
+        Submit
+      </Button>
       {submitted !== null && (
         <p className="text-sm text-muted-foreground">
-          FormData region:
-          {' '}
-          {JSON.stringify(submitted)}
+          FormData region: {JSON.stringify(submitted)}
         </p>
       )}
     </form>

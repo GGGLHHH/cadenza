@@ -1,10 +1,16 @@
 'use client'
 
 import type { IconProps } from '@animate-ui/react/icons'
+import {
+  getVariants,
+  IconPathStyle,
+  IconWrapper,
+  pathClassName,
+  useAnimateIconContext,
+} from '@animate-ui/react/icons'
 import type { Variants } from 'motion/react'
-import type { ElementType, ReactElement } from 'react'
-import { getVariants, IconPathStyle, IconWrapper, pathClassName, useAnimateIconContext } from '@animate-ui/react/icons'
 import { motion } from 'motion/react'
+import type { ElementType, ReactElement } from 'react'
 import { createElement } from 'react'
 
 type IconTag = 'circle' | 'ellipse' | 'g' | 'line' | 'path' | 'polygon' | 'polyline' | 'rect'
@@ -18,7 +24,12 @@ type IconTag = 'circle' | 'ellipse' | 'g' | 'line' | 'path' | 'polygon' | 'polyl
 export type IconNodeMotion = string | { readonly variants?: string } | null
 
 /** One shape of an icon: its tag, its attributes, how it moves, and the shapes inside it for a group. */
-export type IconNode = readonly [IconTag, Readonly<Record<string, unknown>>, IconNodeMotion, (readonly IconNode[])?]
+export type IconNode = readonly [
+  IconTag,
+  Readonly<Record<string, unknown>>,
+  IconNodeMotion,
+  (readonly IconNode[])?,
+]
 
 /** An icon's named animations, each a variant set per animated shape. */
 export interface IconAnimations {
@@ -54,17 +65,17 @@ function renderNodes(
   controls: unknown,
 ): ReactElement[] {
   // An icon's shapes are a fixed list that never reorders: the index is the key.
-  /* eslint-disable react/no-array-index-key */
   return nodes.map(([tag, attrs, mode, children], index) => {
     const inner = children ? renderNodes(children, variants, controls) : undefined
-    if (mode === null)
-      return createElement(tag, { key: index, ...attrs }, inner)
-    const own = typeof mode === 'string'
-      ? { variants: variants[mode], initial: 'initial', animate: controls }
-      : mode.variants === undefined ? {} : { variants: variants[mode.variants] }
+    if (mode === null) return createElement(tag, { key: index, ...attrs }, inner)
+    const own =
+      typeof mode === 'string'
+        ? { variants: variants[mode], initial: 'initial', animate: controls }
+        : mode.variants === undefined
+          ? {}
+          : { variants: variants[mode.variants] }
     return createElement(MOTION[tag], { key: index, ...attrs, ...own }, inner)
   })
-  /* eslint-enable react/no-array-index-key */
 }
 
 /**
@@ -85,10 +96,18 @@ export function createIcon<A extends IconAnimations>(
   function IconComponent({ size, className, ...props }: IconProps<keyof A & string>): ReactElement {
     const { controls } = useAnimateIconContext()
     const variants = getVariants(animations)
-    const named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined || props.role !== undefined
-    const svgMotion = options.svg === undefined
-      ? {}
-      : { ...(options.svg === true ? {} : { variants: variants[options.svg] }), initial: 'initial', animate: controls }
+    const named =
+      props['aria-label'] !== undefined ||
+      props['aria-labelledby'] !== undefined ||
+      props.role !== undefined
+    const svgMotion =
+      options.svg === undefined
+        ? {}
+        : {
+            ...(options.svg === true ? {} : { variants: variants[options.svg] }),
+            initial: 'initial',
+            animate: controls,
+          }
     const svg = (
       <motion.svg
         xmlns="http://www.w3.org/2000/svg"
@@ -101,21 +120,26 @@ export function createIcon<A extends IconAnimations>(
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden={named ? undefined : true}
-        className={options.pathStyle ? [pathClassName, className].filter(Boolean).join(' ') : className}
+        className={
+          options.pathStyle
+            ? // oxlint-disable-next-line typescript/no-base-to-string -- both are strings; Motion widens the prop
+              [pathClassName, className].filter(Boolean).join(' ')
+            : className
+        }
         {...svgMotion}
         {...props}
       >
         {renderNodes(nodes, variants, controls)}
       </motion.svg>
     )
-    return options.pathStyle
-      ? (
-          <>
-            <IconPathStyle />
-            {svg}
-          </>
-        )
-      : svg
+    return options.pathStyle ? (
+      <>
+        <IconPathStyle />
+        {svg}
+      </>
+    ) : (
+      svg
+    )
   }
 
   function Icon(props: IconProps<keyof A & string>): ReactElement {

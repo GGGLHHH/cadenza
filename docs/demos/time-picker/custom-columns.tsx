@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { TimeColumns, TimePicker, TimePickerPopup } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The popup's function children receive the columns props the seam has
 // already wired (value, onValueChange, granularity, minuteStep, bounds).

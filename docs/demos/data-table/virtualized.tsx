@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataTable } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
+import type { Person } from '../lib/people'
 import { TOTAL } from '../lib/people'
 import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 import { personColumns } from './columns'

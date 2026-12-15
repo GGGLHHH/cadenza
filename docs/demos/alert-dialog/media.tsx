@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { TriangleAlertIcon } from '@gedatou/cadenza-icons'
 import {
   AlertDialog,
@@ -12,6 +11,7 @@ import {
   AlertDialogTrigger,
   Button,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // AlertDialogMedia is the icon cell above the title (to its left on wide
@@ -25,9 +25,7 @@ export default function MediaDemo(): ReactElement {
   return (
     <div className="flex flex-col items-center gap-3">
       <p className="text-sm text-muted-foreground">
-        API key:
-        {' '}
-        {revoked ? 'revoked' : 'sk-live-••••4f2a'}
+        API key: {revoked ? 'revoked' : 'sk-live-••••4f2a'}
       </p>
 
       <AlertDialog>
@@ -41,8 +39,8 @@ export default function MediaDemo(): ReactElement {
             </AlertDialogMedia>
             <AlertDialogTitle>Revoke this key immediately?</AlertDialogTitle>
             <AlertDialogDescription>
-              Every service calling the API with it will start receiving
-              401s within seconds, and only a new key brings them back.
+              Every service calling the API with it will start receiving 401s within seconds, and
+              only a new key brings them back.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

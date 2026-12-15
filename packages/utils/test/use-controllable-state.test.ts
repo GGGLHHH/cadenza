@@ -1,5 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
+
 import { useControllableState } from '../src'
 
 it('uncontrolled: owns state, seeds from fallback, supports updater fn', () => {

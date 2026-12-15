@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Progress } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useEffect, useState } from 'react'
 
 // The bare bar: `value` in, track and indicator rendered for you — it moves
@@ -10,11 +10,5 @@ export default function BasicDemo(): ReactElement {
     const id = setTimeout(setValue, 500, 66)
     return () => clearTimeout(id)
   }, [])
-  return (
-    <Progress
-      value={value}
-      aria-label="Loading"
-      className="inline-full max-inline-sm"
-    />
-  )
+  return <Progress value={value} aria-label="Loading" className="inline-full max-inline-sm" />
 }

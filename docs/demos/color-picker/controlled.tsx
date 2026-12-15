@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { ColorPicker } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // The controlled trio: value drives, onValueChange writes back. The

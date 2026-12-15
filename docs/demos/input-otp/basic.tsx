@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Field,
   FieldDescription,
@@ -8,6 +7,7 @@ import {
   InputOTPSeparator,
   InputOTPSlot,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // maxLength is required and must match the slot count: 6 characters =
 // 6 InputOTPSlots. index numbers run from 0 and stay consecutive across
@@ -31,7 +31,9 @@ export default function BasicDemo(): ReactElement {
           <InputOTPSlot index={5} />
         </InputOTPGroup>
       </InputOTP>
-      <FieldDescription>Pasting the whole code and iOS/Android SMS autofill both work.</FieldDescription>
+      <FieldDescription>
+        Pasting the whole code and iOS/Android SMS autofill both work.
+      </FieldDescription>
     </Field>
   )
 }

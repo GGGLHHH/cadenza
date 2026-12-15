@@ -1,11 +1,13 @@
 'use client'
 
-import type { KeyboardEvent, PointerEvent, ReactElement } from 'react'
 import { Switch as SwitchPrimitive } from '@animate-ui/react/primitives/base-ui/switch'
 import { useReducedMotion } from 'motion/react'
+import type { KeyboardEvent, PointerEvent, ReactElement } from 'react'
 import { useRef } from 'react'
+
 import { MIN_PRESS, replayPress } from '#lib/press'
 import { cn, dataAttr } from '#lib/utils'
+
 import { Spinner } from './spinner'
 
 /**
@@ -65,6 +67,10 @@ export type SwitchState = SwitchPrimitive.Root.State
 /** `onCheckedChange`'s second argument — `reason` is always `'none'`. */
 export type SwitchChangeEventDetails = SwitchPrimitive.Root.ChangeEventDetails
 
+function isPressKey(event: KeyboardEvent<HTMLElement>): boolean {
+  return event.key === ' ' || event.key === 'Enter'
+}
+
 /**
  * animate-ui stretches the thumb while the switch is held — and only while: a
  * trackpad tap releases within a frame, before the stretch shows. So a release
@@ -84,21 +90,17 @@ function useThumbStretchEcho(inert: boolean): {
     pressedAtRef.current = performance.now()
   }
   const end = (root: HTMLElement): void => {
-    if (inert || reduce || performance.now() - pressedAtRef.current >= MIN_PRESS)
-      return
+    if (inert || reduce || performance.now() - pressedAtRef.current >= MIN_PRESS) return
     // A frame on: this release is still on its way to `window`, where it would
     // end the replay the moment Motion began listening for one.
     requestAnimationFrame(() => replayPress(root))
   }
-  const isPressKey = (event: KeyboardEvent<HTMLElement>): boolean => event.key === ' ' || event.key === 'Enter'
   return {
-    onKeyDown: (event) => {
-      if (isPressKey(event) && !event.repeat)
-        start()
+    onKeyDown: event => {
+      if (isPressKey(event) && !event.repeat) start()
     },
-    onKeyUp: (event) => {
-      if (isPressKey(event))
-        end(event.currentTarget)
+    onKeyUp: event => {
+      if (isPressKey(event)) end(event.currentTarget)
     },
     onPointerDown: start,
     onPointerUp: event => end(event.currentTarget),
@@ -130,17 +132,14 @@ export function Switch({
         // spacing scale — inline-8 is calc(var(--spacing) * 8) = the same 32px.
         // block-[18.4px] stays arbitrary: 4.6 is not a scale step.
         `
-          peer group/switch relative inline-flex shrink-0 items-center
-          rounded-full border border-transparent transition-all outline-none
+          peer group/switch relative inline-flex shrink-0 items-center rounded-full border
+          border-transparent transition-all outline-none
           after:absolute after:-inset-x-3 after:-inset-y-2
-          focus-visible:border-ring focus-visible:ring-3
-          focus-visible:ring-ring/50
-          aria-invalid:border-destructive aria-invalid:ring-3
-          aria-invalid:ring-destructive/20
+          focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50
+          aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20
           data-[size=default]:block-[18.4px] data-[size=default]:inline-8
           data-[size=sm]:block-3.5 data-[size=sm]:inline-6
-          dark:aria-invalid:border-destructive/50
-          dark:aria-invalid:ring-destructive/40
+          dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40
           data-checked:bg-primary
           data-unchecked:bg-input
           dark:data-unchecked:bg-input/80
@@ -151,19 +150,19 @@ export function Switch({
       )}
       {...props}
       // Chained, so a caller's own pointer and key handlers still run.
-      onKeyDown={(event) => {
+      onKeyDown={event => {
         echo.onKeyDown(event)
         onKeyDown?.(event)
       }}
-      onKeyUp={(event) => {
+      onKeyUp={event => {
         echo.onKeyUp(event)
         onKeyUp?.(event)
       }}
-      onPointerDown={(event) => {
+      onPointerDown={event => {
         echo.onPointerDown()
         onPointerDown?.(event)
       }}
-      onPointerUp={(event) => {
+      onPointerUp={event => {
         echo.onPointerUp(event)
         onPointerUp?.(event)
       }}
@@ -181,10 +180,8 @@ export function Switch({
           // stretches on press) with Motion.
           `
             pointer-events-none block rounded-full bg-background ring-0
-            group-data-[size=default]/switch:block-4
-            group-data-[size=default]/switch:inline-4
-            group-data-[size=sm]/switch:block-3
-            group-data-[size=sm]/switch:inline-3
+            group-data-[size=default]/switch:block-4 group-data-[size=default]/switch:inline-4
+            group-data-[size=sm]/switch:block-3 group-data-[size=sm]/switch:inline-3
             group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)]
             group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)]
             dark:data-checked:bg-primary-foreground
@@ -201,9 +198,7 @@ export function Switch({
             aria-hidden
             className={cn(
               'text-muted-foreground',
-              size === 'sm'
-                ? 'block-2 inline-2'
-                : 'block-3 inline-3',
+              size === 'sm' ? 'block-2 inline-2' : 'block-3 inline-3',
             )}
           />
         )}

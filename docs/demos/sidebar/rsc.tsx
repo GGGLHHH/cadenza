@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   ChartColumnIcon,
   FrameIcon,
@@ -18,7 +17,9 @@ import {
   SidebarMenuSkeleton,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { Suspense, use, useState } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 const projects = [
@@ -56,7 +57,9 @@ const projects = [
 
 // Dummy fetch function.
 async function fetchProjects(): Promise<typeof projects> {
-  return new Promise(resolve => setTimeout(resolve, 3000, projects))
+  return new Promise(resolve => {
+    setTimeout(resolve, 3000, projects)
+  })
 }
 
 // shadcn's sidebar-rsc example, made client-side: the menu suspends on a
@@ -98,7 +101,11 @@ function NavProjectsSkeleton(): ReactElement {
   )
 }
 
-function NavProjects({ projectsPromise }: { projectsPromise: Promise<typeof projects> }): ReactElement {
+function NavProjects({
+  projectsPromise,
+}: {
+  projectsPromise: Promise<typeof projects>
+}): ReactElement {
   const projects = use(projectsPromise)
 
   return (

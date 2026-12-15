@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { GalleryVerticalEndIcon } from '@gedatou/cadenza-icons'
 import {
   Sidebar,
@@ -10,6 +9,8 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { NavMain } from './nav-main'
 import { SidebarOptInForm } from './sidebar-opt-in-form'
 
@@ -150,16 +151,13 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<a href="#" />}>
-              <div className="
-                flex aspect-square items-center justify-center rounded-lg
-                bg-sidebar-primary text-sidebar-primary-foreground block-8
-                inline-8
-              "
+              <div
+                className="
+                  flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary
+                  text-sidebar-primary-foreground block-8 inline-8
+                "
               >
-                <GalleryVerticalEndIcon
-                  animateOnHover
-                  className="block-4 inline-4"
-                />
+                <GalleryVerticalEndIcon animateOnHover className="block-4 inline-4" />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
                 <span className="font-medium">Documentation</span>

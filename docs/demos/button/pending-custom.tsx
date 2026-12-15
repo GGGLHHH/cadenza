@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Button, Spinner } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // To draw the in-progress look yourself: pass disabled instead of pending --

@@ -1,17 +1,18 @@
 import type { DataTableColumn } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataTable } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 
 const BLURBS = [
   'Renowned for counterpoint.',
-  'Late works famed for grand structures and intense emotion; deeply '
-  + 'influential on later symphonists and still core concert repertoire.',
+  'Late works famed for grand structures and intense emotion; deeply ' +
+    'influential on later symphonists and still core concert repertoire.',
   'Focused on chamber music and art songs, with a delicate touch.',
-  'Equally devoted to opera and sacred music, with a strong gift for '
-  + 'melody; celebrated in his lifetime, with works long staged across '
-  + 'Europe. Turned to teaching in later years, with many students.',
+  'Equally devoted to opera and sacred music, with a strong gift for ' +
+    'melody; celebrated in his lifetime, with works long staged across ' +
+    'Europe. Turned to teaching in later years, with many students.',
   'A leading nationalist composer, skilled with folk melodies.',
 ]
 

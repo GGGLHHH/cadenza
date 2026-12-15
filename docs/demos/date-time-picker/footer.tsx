@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   DateTimePicker,
   DateTimePickerCancel,
@@ -7,6 +6,7 @@ import {
   DateTimePickerFooterClear,
   DateTimePickerPopup,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Composing Footer switches on confirm mode: day and time picks are only
 // staged (the input previews live); DateTimePickerClose (or Enter) commits
@@ -20,7 +20,9 @@ export default function FooterDemo(): ReactElement {
           {defaultChildren}
           <DateTimePickerPopup>
             <DateTimePickerFooter>
-              <DateTimePickerFooterClear className="me-auto" variant="ghost">Clear</DateTimePickerFooterClear>
+              <DateTimePickerFooterClear className="me-auto" variant="ghost">
+                Clear
+              </DateTimePickerFooterClear>
               <DateTimePickerCancel variant="outline">Cancel</DateTimePickerCancel>
               <DateTimePickerClose>OK</DateTimePickerClose>
             </DateTimePickerFooter>

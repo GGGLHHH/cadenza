@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { ReactElement } from 'react'
 import { expect, it, vi } from 'vitest'
+
 import { fieldErrors, formProps, formSubmitHandler, useForm } from '../src'
 
 it('preventDefault 生效且调用 handleSubmit', () => {
@@ -41,7 +42,9 @@ it('focusFirstError: false 时不聚焦', async () => {
   fireEvent.submit(screen.getByTestId('form'))
   await waitFor(() => expect(handleSubmit).toHaveBeenCalledOnce())
   // 给 rAF 一个机会跑完，确认没有聚焦发生
-  await new Promise(resolve => requestAnimationFrame(() => resolve(undefined)))
+  await new Promise(resolve => {
+    requestAnimationFrame(resolve)
+  })
   expect(document.activeElement).not.toBe(screen.getByTestId('bad'))
 })
 
@@ -69,7 +72,9 @@ function TouchedProbe(): ReactElement {
               onChange={event => field.handleChange(event.target.value)}
             />
             <span data-testid="errors">
-              {fieldErrors(field).map(error => error.message).join(',')}
+              {fieldErrors(field)
+                .map(error => error.message)
+                .join(',')}
             </span>
           </>
         )}
@@ -100,10 +105,9 @@ function ArrayProbe(): ReactElement {
     validators: {
       onChange: ({ value }) => {
         const fields: Record<string, { message: string }> = {}
-        value.items.forEach((item, index) => {
-          if (item === '')
-            fields[`items[${index}]`] = { message: '必填' }
-        })
+        for (const [index, item] of value.items.entries()) {
+          if (item === '') fields[`items[${index}]`] = { message: '必填' }
+        }
         return Object.keys(fields).length > 0 ? { fields } : undefined
       },
     },
@@ -117,19 +121,18 @@ function ArrayProbe(): ReactElement {
           <>
             {field.state.value.map((_, index) => (
               // 数组字段按位置寻址,index 就是身份
-              // eslint-disable-next-line react/no-array-index-key
+              // oxlint-disable-next-line react/no-array-index-key
               <form.Field key={index} name={`items[${index}]`}>
                 {subField => (
                   <span data-testid={`error-${index}`}>
-                    {fieldErrors(subField).map(error => error.message).join(',')}
+                    {fieldErrors(subField)
+                      .map(error => error.message)
+                      .join(',')}
                   </span>
                 )}
               </form.Field>
             ))}
-            <button
-              type="button"
-              onClick={() => void field.pushValue('', { dontValidate: true })}
-            >
+            <button type="button" onClick={() => field.pushValue('', { dontValidate: true })}>
               添加
             </button>
           </>
@@ -172,7 +175,9 @@ function FormPropsProbe(): ReactElement {
       <form.Field name="name">
         {field => (
           <span data-testid="errors">
-            {fieldErrors(field).map(error => error.message).join(',')}
+            {fieldErrors(field)
+              .map(error => error.message)
+              .join(',')}
           </span>
         )}
       </form.Field>

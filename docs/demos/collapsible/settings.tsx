@@ -1,6 +1,14 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, ChevronDownIcon } from '@gedatou/cadenza-icons'
-import { Button, Collapsible, CollapsiblePanel, CollapsibleTrigger, Field, FieldLabel, Switch } from '@gedatou/cadenza-ui'
+import {
+  Button,
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+  Field,
+  FieldLabel,
+  Switch,
+} from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Fold away rarely-changed advanced options: frequent items stay put, the
 // trigger is followed by one panel. Put the padding on elements inside the
@@ -20,10 +28,11 @@ export default function SettingsDemo(): ReactElement {
             render={<Button size="sm" variant="ghost" />}
           >
             Advanced options
-            <ChevronDownIcon className="
-              transition-transform
-              group-data-panel-open/trigger:rotate-180
-            "
+            <ChevronDownIcon
+              className="
+                transition-transform
+                group-data-panel-open/trigger:rotate-180
+              "
             />
           </CollapsibleTrigger>
         </AnimateIcon>

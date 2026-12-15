@@ -1,6 +1,6 @@
 import type { MarkerVariant } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Marker, MarkerContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const LABELS: Record<MarkerVariant, string> = {
   default: 'Inline note, status, or action',

@@ -1,7 +1,15 @@
-import type { ReactElement } from 'react'
-import { defaultCatalog, ModelPicker, modelRef, ThinkingLevelPicker, useChat, useModelSelection } from '@gedatou/cadenza-ai'
+import {
+  defaultCatalog,
+  ModelPicker,
+  modelRef,
+  ThinkingLevelPicker,
+  useChat,
+  useModelSelection,
+} from '@gedatou/cadenza-ai'
 import { echo } from '@gedatou/cadenza-ai/mock'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -15,21 +23,29 @@ const KEY = 'docs-model-picker'
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(echo()))
   const sel = useModelSelection({ key: KEY })
-  const chat = useChat({ threadId: 'docs-model-picker', fetcher, forwardedProps: sel.forwardedProps })
+  const chat = useChat({
+    threadId: 'docs-model-picker',
+    fetcher,
+    forwardedProps: sel.forwardedProps,
+  })
   return (
     <ChatShell
       chat={chat}
       empty="Pick a model, then send; the reply names it."
-      toolbar={(
+      toolbar={
         <>
           <ModelPicker
             catalog={defaultCatalog}
             value={modelRef({ provider: sel.selection.provider, id: sel.selection.model })}
             onValueChange={ref => sel.setModel(ref)}
           />
-          <ThinkingLevelPicker model={sel.model} value={sel.selection.thinking} onValueChange={level => sel.setThinking(level)} />
+          <ThinkingLevelPicker
+            model={sel.model}
+            value={sel.selection.thinking}
+            onValueChange={level => sel.setThinking(level)}
+          />
         </>
-      )}
+      }
     />
   )
 }

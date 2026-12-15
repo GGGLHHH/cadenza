@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   BellIcon,
   CheckIcon,
@@ -35,6 +34,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 const data = {
@@ -61,16 +61,15 @@ export function SettingsDialog(): ReactElement {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button size="sm" />}>Open Dialog</DialogTrigger>
-      <DialogPopup className="
-        overflow-hidden p-0
-        md:max-block-125 md:max-inline-175
-        lg:max-inline-200
-      "
+      <DialogPopup
+        className="
+          overflow-hidden p-0
+          md:max-block-125 md:max-inline-175
+          lg:max-inline-200
+        "
       >
         <DialogTitle className="sr-only">Settings</DialogTitle>
-        <DialogDescription className="sr-only">
-          Customize your settings here.
-        </DialogDescription>
+        <DialogDescription className="sr-only">Customize your settings here.</DialogDescription>
         <SidebarProvider className="items-start">
           <Sidebar
             collapsible="none"
@@ -100,26 +99,28 @@ export function SettingsDialog(): ReactElement {
             </SidebarContent>
           </Sidebar>
           <main className="flex flex-1 flex-col overflow-hidden block-120">
-            <header className="
-              flex shrink-0 items-center gap-2 transition-[width,height]
-              ease-linear block-16
-              group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
-            "
+            <header
+              className="
+                flex shrink-0 items-center gap-2 transition-[width,height] ease-linear block-16
+                group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
+              "
             >
               <div className="flex items-center gap-2 px-4">
                 <Breadcrumb>
                   <BreadcrumbList>
-                    <BreadcrumbItem className="
-                      hidden
-                      md:block
-                    "
+                    <BreadcrumbItem
+                      className="
+                        hidden
+                        md:block
+                      "
                     >
                       <BreadcrumbLink href="#">Settings</BreadcrumbLink>
                     </BreadcrumbItem>
-                    <BreadcrumbSeparator className="
-                      hidden
-                      md:block
-                    "
+                    <BreadcrumbSeparator
+                      className="
+                        hidden
+                        md:block
+                      "
                     />
                     <BreadcrumbItem>
                       <BreadcrumbPage>Messages & media</BreadcrumbPage>
@@ -128,17 +129,11 @@ export function SettingsDialog(): ReactElement {
                 </Breadcrumb>
               </div>
             </header>
-            <div className="
-              flex flex-1 flex-col gap-4 overflow-y-auto p-4 pbs-0
-            "
-            >
+            <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4 pbs-0">
               {Array.from({
                 length: 10,
               }).map((_, i) => (
-                <div
-                  key={i}
-                  className="aspect-video rounded-xl bg-muted/50 max-inline-3xl"
-                />
+                <div key={i} className="aspect-video rounded-xl bg-muted/50 max-inline-3xl" />
               ))}
             </div>
           </main>

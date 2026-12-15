@@ -1,5 +1,3 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   fieldControlProps,
   fieldErrors,
@@ -50,11 +48,14 @@ import {
   Textarea,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
+
 import { selectSlots } from '../infinite-select/slots'
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption } from '../lib/people'
 import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 
@@ -69,8 +70,16 @@ const VOICE_PARTS = {
 } as const
 
 const EXPERIENCE_LEVELS = [
-  { id: 'beginner', title: 'Beginner', description: 'No choir experience, willing to learn from scratch.' },
-  { id: 'experienced', title: 'Experienced', description: 'Has sung in a choir or had vocal training.' },
+  {
+    id: 'beginner',
+    title: 'Beginner',
+    description: 'No choir experience, willing to learn from scratch.',
+  },
+  {
+    id: 'experienced',
+    title: 'Experienced',
+    description: 'Has sung in a choir or had vocal training.',
+  },
 ] as const
 
 const WEEKDAYS = [
@@ -95,7 +104,10 @@ const schema = z
       .refine(value => value !== null, 'Enter your age'),
     bio: z.string().max(100, 'Bio must be at most 100 characters'),
     voicePart: z.string().min(1, 'Select a voice part'),
-    composerId: z.string().nullable().refine(value => value !== null, 'Select a composer'),
+    composerId: z
+      .string()
+      .nullable()
+      .refine(value => value !== null, 'Select a composer'),
     experience: z.string().min(1, 'Select an experience level'),
     weekdays: z.array(z.string()).min(1, 'Pick at least one rehearsal slot'),
     weeklyHours: z.number().min(2, 'Commit at least 2 hours per week'),
@@ -137,16 +149,18 @@ export default function ComplexDemo(): ReactElement {
     defaultValues: DEFAULT_VALUES,
     validators: { onChange: schema },
     onSubmit: async ({ formApi, value }) => {
-      await new Promise(resolve => setTimeout(resolve, 800))
+      await new Promise(resolve => {
+        setTimeout(resolve, 800)
+      })
       // validators only validate, never transform: transform output (age
       // as a number) must be obtained by parsing at submit time
       const data = schema.parse(value)
       toast('Submitted the following:', {
         description: (
-          <pre className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+          <pre
+            className="
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(data, null, 2)}</code>
           </pre>
@@ -159,16 +173,13 @@ export default function ComplexDemo(): ReactElement {
   const submitting = useFormSubmitting(form)
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <FieldSet>
           <FieldLegend>Account</FieldLegend>
           <FieldGroup>
             <form.Field name="email">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -193,7 +204,7 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="smsCode">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -223,7 +234,7 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="password">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -243,7 +254,7 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="confirmPassword">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -269,7 +280,7 @@ export default function ComplexDemo(): ReactElement {
           <FieldLegend>Profile</FieldLegend>
           <FieldGroup>
             <form.Field name="fullName">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -288,7 +299,7 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="age">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -314,8 +325,7 @@ export default function ComplexDemo(): ReactElement {
                       </NumberFieldGroup>
                     </NumberField>
                     <FieldDescription>
-                      NumberField values are natively number | null — no
-                      string conversion needed.
+                      NumberField values are natively number | null — no string conversion needed.
                     </FieldDescription>
                     <FieldError id={errorId} errors={fieldErrors(field)} />
                   </Field>
@@ -323,7 +333,7 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="bio">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -348,7 +358,7 @@ export default function ComplexDemo(): ReactElement {
           <FieldLegend>Rehearsal preferences</FieldLegend>
           <FieldGroup>
             <form.Field name="voicePart">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field orientation="responsive" data-invalid={invalid || undefined}>
@@ -386,7 +396,7 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="composerId">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -401,7 +411,7 @@ export default function ComplexDemo(): ReactElement {
                       state={comboboxState}
                       triggerId="signup-composer-trigger"
                       value={field.state.value}
-                      onValueChange={(item) => {
+                      onValueChange={item => {
                         setPickedComposer(item)
                         field.handleChange(item?.id ?? null)
                       }}
@@ -423,7 +433,7 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="experience">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <FieldSet data-invalid={invalid || undefined}>
@@ -435,7 +445,7 @@ export default function ComplexDemo(): ReactElement {
                       aria-required
                       name={field.name}
                       value={field.state.value}
-                      onValueChange={value => field.handleChange(String(value))}
+                      onValueChange={value => field.handleChange(value)}
                     >
                       {EXPERIENCE_LEVELS.map(level => (
                         <Field key={level.id} orientation="horizontal">
@@ -460,11 +470,13 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="weekdays" mode="array">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <FieldSet data-invalid={invalid || undefined}>
-                    <FieldLegend variant="label" required>Rehearsal slots</FieldLegend>
+                    <FieldLegend variant="label" required>
+                      Rehearsal slots
+                    </FieldLegend>
                     <FieldDescription>Multiple choices allowed.</FieldDescription>
                     <FieldGroup>
                       {WEEKDAYS.map(day => (
@@ -475,19 +487,16 @@ export default function ComplexDemo(): ReactElement {
                             checked={field.state.value.includes(day.id)}
                             aria-describedby={errorId}
                             aria-invalid={invalid}
-                            onCheckedChange={(checked) => {
+                            onCheckedChange={checked => {
                               if (checked) {
                                 field.pushValue(day.id)
                                 return
                               }
                               const index = field.state.value.indexOf(day.id)
-                              if (index > -1)
-                                void field.removeValue(index)
+                              if (index !== -1) field.removeValue(index)
                             }}
                           />
-                          <FieldLabel htmlFor={`weekdays-${day.id}`}>
-                            {day.label}
-                          </FieldLabel>
+                          <FieldLabel htmlFor={`weekdays-${day.id}`}>{day.label}</FieldLabel>
                         </Field>
                       ))}
                     </FieldGroup>
@@ -497,15 +506,12 @@ export default function ComplexDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="weeklyHours">
-              {(field) => {
+              {field => {
                 const { errorId, invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
                     <FieldTitle id="weekly-hours-label">
-                      Weekly commitment (
-                      {field.state.value}
-                      {' '}
-                      hours)
+                      Weekly commitment ({field.state.value} hours)
                     </FieldTitle>
                     <Slider
                       aria-labelledby="weekly-hours-label"
@@ -528,8 +534,7 @@ export default function ComplexDemo(): ReactElement {
                   <FieldContent>
                     <FieldLabel htmlFor={field.name}>Rehearsal reminders</FieldLabel>
                     <FieldDescription>
-                      A field with no validation: email me when the
-                      schedule changes.
+                      A field with no validation: email me when the schedule changes.
                     </FieldDescription>
                   </FieldContent>
                   <Switch
@@ -545,7 +550,7 @@ export default function ComplexDemo(): ReactElement {
         </FieldSet>
         <FieldSeparator />
         <form.Field name="agreeTerms">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field orientation="horizontal" data-invalid={invalid || undefined}>
@@ -568,7 +573,9 @@ export default function ComplexDemo(): ReactElement {
           }}
         </form.Field>
         <Field orientation="horizontal">
-          <Button type="submit" pending={submitting}>Sign up</Button>
+          <Button type="submit" pending={submitting}>
+            Sign up
+          </Button>
           <Button type="button" variant="outline" onClick={() => form.reset()}>
             Reset
           </Button>

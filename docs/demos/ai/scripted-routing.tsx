@@ -1,8 +1,9 @@
-import type { ScriptContext, Step } from '@gedatou/cadenza-ai/mock'
-import type { ReactElement } from 'react'
 import { useChat } from '@gedatou/cadenza-ai'
+import type { ScriptContext, Step } from '@gedatou/cadenza-ai/mock'
 import { approvalOf, echo, respond, sequence, text, tool } from '@gedatou/cadenza-ai/mock'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -20,22 +21,29 @@ function moveWithApproval(ctx: ScriptContext): Step[] {
   if (decision === undefined) {
     return [
       text('Firebird before La Mer? That needs a sign-off.'),
-      tool('move', { work: 'Firebird', before: 'La Mer' }, { approval: true, toolCallId: `move-${ctx.turn}` }),
+      tool(
+        'move',
+        { work: 'Firebird', before: 'La Mer' },
+        { approval: true, toolCallId: `move-${ctx.turn}` },
+      ),
     ]
   }
   return decision.approved
-    ? [tool.result(`move-${ctx.turn - 1}`, { ok: true }), text('Moved — Firebird now opens the second half.')]
+    ? [
+        tool.result(`move-${ctx.turn - 1}`, { ok: true }),
+        text('Moved — Firebird now opens the second half.'),
+      ]
     : [tool.result(`move-${ctx.turn - 1}`, { ok: false }, { error: true }), text('Left as it was.')]
 }
 
-const script = respond([
-  [/^\/plan/, planningReply()],
-  [/move/i, moveWithApproval],
-  [ctx => ctx.messages.length >= 8, [text('This thread is getting long — start a new one?')]],
-], sequence([
-  [text('First turn: try `/plan`, `move Firebird`, or anything else.')],
-  echo(),
-]))
+const script = respond(
+  [
+    [/^\/plan/, planningReply()],
+    [/move/i, moveWithApproval],
+    [ctx => ctx.messages.length >= 8, [text('This thread is getting long — start a new one?')]],
+  ],
+  sequence([[text('First turn: try `/plan`, `move Firebird`, or anything else.')], echo()]),
+)
 
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(script))

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Select } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const FRUITS = [
   { value: 'apple', label: 'Apple' },
@@ -15,7 +15,12 @@ export default function ClearableDemo(): ReactElement {
   return (
     <div className="flex flex-col gap-4">
       <Select aria-label="Fruit" items={FRUITS} placeholder="Default: clearable" />
-      <Select aria-label="Fruit (required)" clearable={false} items={FRUITS} placeholder="clearable={false}: not clearable" />
+      <Select
+        aria-label="Fruit (required)"
+        clearable={false}
+        items={FRUITS}
+        placeholder="clearable={false}: not clearable"
+      />
     </div>
   )
 }

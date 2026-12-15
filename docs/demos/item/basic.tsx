@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { MessageSquareIcon } from '@gedatou/cadenza-icons'
 import {
   Button,
@@ -9,6 +8,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The canonical row: icon media, title + description, and an action on the
 // trailing edge — one Item, all four parts in place.

@@ -1,6 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { Dialog, DialogBody, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '../src/components/dialog'
+
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogPopup,
+  DialogTitle,
+  DialogTrigger,
+} from '../src/components/dialog'
 
 function openDialog(popupProps: Partial<Parameters<typeof DialogPopup>[0]> = {}): HTMLElement {
   const { baseElement } = render(
@@ -28,8 +36,8 @@ describe('dialogPopup structure', () => {
 
     expect(viewport).toBeDefined()
     expect(popup).toBeDefined()
-    expect(viewport.contains(popup)).toBe(true)
-    expect(viewport.className).toContain('overflow-y-auto')
+    expect(viewport!.contains(popup!)).toBe(true)
+    expect(viewport!.className).toContain('overflow-y-auto')
   })
 
   // Auto margins, not `items-center` — centring a flex item taller than its
@@ -37,9 +45,9 @@ describe('dialogPopup structure', () => {
   it('centres the popup with auto margins rather than a fixed translate', () => {
     const [popup] = slot(openDialog(), 'dialog-popup')
 
-    expect(popup.className).toContain('m-auto')
-    expect(popup.className).not.toContain('translate')
-    expect(popup.className).not.toContain('fixed')
+    expect(popup!.className).toContain('m-auto')
+    expect(popup!.className).not.toContain('translate')
+    expect(popup!.className).not.toContain('fixed')
   })
 
   // Renaming the public part to Backdrop is only half the job: reusing the
@@ -62,9 +70,9 @@ describe('dialogPopup structure', () => {
     const [viewport] = slot(base, 'dialog-viewport')
     const [popup] = slot(base, 'dialog-popup')
 
-    expect(backdrop.className).toContain('test-backdrop')
-    expect(viewport.className).toContain('test-viewport')
-    expect(popup.className).toContain('test-popup')
+    expect(backdrop!.className).toContain('test-backdrop')
+    expect(viewport!.className).toContain('test-viewport')
+    expect(popup!.className).toContain('test-popup')
   })
 })
 
@@ -72,7 +80,7 @@ describe('dialogPopup structure', () => {
 // own handlers — so a caller's handler has to survive the merge. "Save" is an ordinary DialogClose with an onClick; if that were
 // swallowed the button would look fine and do nothing.
 describe('dialog caller handlers', () => {
-  it('keeps the trigger\'s own onClick', () => {
+  it("keeps the trigger's own onClick", () => {
     const onClick = vi.fn()
     render(
       <Dialog>
@@ -87,7 +95,7 @@ describe('dialog caller handlers', () => {
     expect(onClick).toHaveBeenCalledOnce()
   })
 
-  it('keeps a close button\'s own onClick', () => {
+  it("keeps a close button's own onClick", () => {
     const onClick = vi.fn()
     render(
       <Dialog defaultOpen>
@@ -121,7 +129,7 @@ describe('dialogBody', () => {
     const [body] = slot(baseElement, 'dialog-body')
 
     expect(body).toBeDefined()
-    expect(body.parentElement).toBe(popup)
+    expect(body!.parentElement).toBe(popup)
   })
 
   // `overflow` has to sit on the flex item itself. Handing the scrolling to a
@@ -139,10 +147,10 @@ describe('dialogBody', () => {
     )
     const [body] = slot(baseElement, 'dialog-body')
 
-    expect(body.className).toContain('flex-1')
-    expect(body.className).toContain('min-block-0')
+    expect(body!.className).toContain('flex-1')
+    expect(body!.className).toContain('min-block-0')
     // ScrollFade writes the overflow inline, on the same element it masks.
-    expect(body.style.overflowY).toBe('auto')
+    expect(body!.style.overflowY).toBe('auto')
   })
 })
 
@@ -157,8 +165,8 @@ describe('dialogPopup close button', () => {
   it('pins itself to the top corner', () => {
     const [close] = slot(openDialog(), 'dialog-close')
 
-    expect(close.className).toContain('inset-bs-2')
-    expect(close.className).not.toContain('inset-be-')
+    expect(close!.className).toContain('inset-bs-2')
+    expect(close!.className).not.toContain('inset-be-')
   })
 
   it('drops it under showCloseButton={false}', () => {

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Button } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Six variants: default is the primary action, the rest weaken by semantics;
 // destructive is reserved for irreversible operations

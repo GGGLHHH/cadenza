@@ -1,10 +1,4 @@
-import type { ReactElement } from 'react'
-import {
-  fieldErrors,
-  fieldInvalidState,
-  formProps,
-  useForm,
-} from '@gedatou/cadenza-form'
+import { fieldErrors, fieldInvalidState, formProps, useForm } from '@gedatou/cadenza-form'
 import {
   Button,
   Field,
@@ -18,6 +12,7 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -40,10 +35,10 @@ export default function RadioGroupDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+          <pre
+            className="
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -54,13 +49,10 @@ export default function RadioGroupDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="plan">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <FieldSet data-invalid={invalid || undefined}>
@@ -71,7 +63,7 @@ export default function RadioGroupDemo(): ReactElement {
                   aria-required
                   name={field.name}
                   value={field.state.value}
-                  onValueChange={value => field.handleChange(String(value))}
+                  onValueChange={value => field.handleChange(value)}
                 >
                   {PLANS.map(plan => (
                     <Field key={plan.id} orientation="horizontal">
@@ -82,9 +74,7 @@ export default function RadioGroupDemo(): ReactElement {
                         aria-invalid={invalid}
                       />
                       <FieldContent>
-                        <FieldLabel htmlFor={`plan-${plan.id}`}>
-                          {plan.title}
-                        </FieldLabel>
+                        <FieldLabel htmlFor={`plan-${plan.id}`}>{plan.title}</FieldLabel>
                         <FieldDescription>{plan.description}</FieldDescription>
                       </FieldContent>
                     </Field>

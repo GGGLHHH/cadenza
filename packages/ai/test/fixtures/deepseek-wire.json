@@ -96,9 +96,7 @@
         "id": "call_00_WS",
         "action": {
           "type": "search",
-          "queries": [
-            "shadcn select"
-          ]
+          "queries": ["shadcn select"]
         },
         "status": "completed"
       },
@@ -148,9 +146,7 @@
               "type": "string"
             }
           },
-          "required": [
-            "tz"
-          ],
+          "required": ["tz"],
           "additionalProperties": false
         },
         "strict": true

@@ -1,5 +1,3 @@
-import type { ReactElement } from 'react'
-import type { ChatMessage } from './transcript'
 import {
   Button,
   MessageScroller,
@@ -9,9 +7,12 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { MessageRow } from './message-row'
+import type { ChatMessage } from './transcript'
 import { useFakeChat } from './transcript'
 
 // scrollAnchor is what the viewport lifts to the top when a new turn
@@ -44,11 +45,7 @@ function AnchoringBody(): ReactElement {
         >
           Anchor replies
         </Button>
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={sendNext}
-        >
+        <Button size="sm" variant="secondary" onClick={sendNext}>
           Send a message
         </Button>
       </div>

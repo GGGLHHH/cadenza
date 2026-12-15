@@ -1,6 +1,7 @@
 'use client'
 
 import type { ReactElement } from 'react'
+
 import LightRays from '@/components/reactbits/LightRays'
 import { useMediaQuery } from '@/lib/use-media-query'
 
@@ -26,16 +27,14 @@ export function HomeBackdrop(): ReactElement | null {
 
   // 只挡 reduced-motion,不挡触屏:光柱本身就是一幅静态构图,鼠标跟随只是
   // 加分项,没有指针时它照样成立
-  if (reduced)
-    return null
+  if (reduced) return null
 
   return (
     <div
       aria-hidden
       className="
-        pointer-events-none absolute inset-s-1/2 inset-bs-0 -z-10
-        -translate-x-1/2 mask-[linear-gradient(to_bottom,black_45%,transparent)]
-        opacity-40 block-155 inline-screen
+        pointer-events-none absolute inset-s-1/2 inset-bs-0 -z-10 -translate-x-1/2
+        mask-[linear-gradient(to_bottom,black_45%,transparent)] opacity-40 block-155 inline-screen
       "
     >
       <LightRays

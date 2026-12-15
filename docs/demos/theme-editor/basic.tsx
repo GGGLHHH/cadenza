@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { ThemeEditor } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The library component floats fixed at the viewport's bottom-right by
 // default; this demo overrides it inline and static via className.

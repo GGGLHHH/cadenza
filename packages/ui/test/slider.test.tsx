@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
+
 import { Slider } from '../src/components/slider'
 
 function thumbs(container: HTMLElement): HTMLElement[] {

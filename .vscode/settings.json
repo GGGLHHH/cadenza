@@ -1,38 +1,38 @@
 {
-  // Disable the default formatter, use eslint instead
+  // oxfmt formats, oxlint lints (the extension is in extensions.json)
   "prettier.enable": false,
-  "editor.formatOnSave": false,
+  "eslint.enable": false,
+  // Tailwind v4: @source, @theme, @custom-variant
+  "css.lint.unknownAtRules": "ignore",
 
-  // Auto fix
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
+    // The parent kind, not just .oxc: a "source.fixAll": "never" in the user settings would win.
+    // TypeScript's own fixAll stays off, it can change behaviour (adds await, drops code).
+    "source.fixAll": "explicit",
+    "source.fixAll.ts": "never",
     "source.organizeImports": "never"
   },
+  // Saving applies safe fixes only, whatever the user setting says: a suggestion may change behaviour
+  // (unicorn/prefer-number-coercion turns parseFloat("16px") into NaN).
+  "oxc.fixKind": "safe_fix",
+  // With "onSave" the fixes computed before the last edit are stale, and saving fixes nothing.
+  "oxc.lint.run": "onType",
 
-  // Silent the stylistic rules in you IDE, but still auto fix them
-  "eslint.rules.customizations": [
-    { "rule": "style/*", "severity": "off" },
-    { "rule": "*-indent", "severity": "off" },
-    { "rule": "*-spacing", "severity": "off" },
-    { "rule": "*-spaces", "severity": "off" },
-    { "rule": "*-order", "severity": "off" },
-    { "rule": "*-dangle", "severity": "off" },
-    { "rule": "*-newline", "severity": "off" },
-    { "rule": "*quotes", "severity": "off" },
-    { "rule": "*semi", "severity": "off" }
+  // Vendored source nobody edits here: no Tailwind suggestions for it.
+  "tailwindCSS.files.exclude": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/src/primitives/**",
+    "**/components/reactbits/**",
+    "**/lint-fixtures/**"
   ],
 
-  // Enable eslint for all supported languages
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "vue",
-    "html",
-    "markdown",
-    "json",
-    "jsonc",
-    "yaml"
-  ]
+  // Where the $schema of components.json and vercel.json points. Opened through a multi-root
+  // workspace this one is read from the .code-workspace file instead.
+  "json.schemaDownload.trustedDomains": {
+    "https://ui.shadcn.com": true,
+    "https://openapi.vercel.sh": true
+  }
 }

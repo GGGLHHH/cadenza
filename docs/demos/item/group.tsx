@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { MusicIcon } from '@gedatou/cadenza-icons'
 import {
   Button,
@@ -11,6 +10,7 @@ import {
   ItemSeparator,
   ItemTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const PIECES = [
   { title: 'Prelude in C', description: 'Bach · BWV 846' },

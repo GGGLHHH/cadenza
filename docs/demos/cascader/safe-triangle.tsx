@@ -1,6 +1,6 @@
 import type { CascaderNode } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Cascader } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -153,12 +153,9 @@ const REGIONS: CascaderNode[] = [
 // The two endpoints of the subpanel edge nearest the cursor (cascading
 // panels open sideways, so the left/right edges are the usual hit).
 function nearEdge(x: number, y: number, rect: DOMRect): [string, string] {
-  if (x <= rect.left)
-    return [`${rect.left},${rect.top}`, `${rect.left},${rect.bottom}`]
-  if (x >= rect.right)
-    return [`${rect.right},${rect.top}`, `${rect.right},${rect.bottom}`]
-  if (y <= rect.top)
-    return [`${rect.left},${rect.top}`, `${rect.right},${rect.top}`]
+  if (x <= rect.left) return [`${rect.left},${rect.top}`, `${rect.left},${rect.bottom}`]
+  if (x >= rect.right) return [`${rect.right},${rect.top}`, `${rect.right},${rect.bottom}`]
+  if (y <= rect.top) return [`${rect.left},${rect.top}`, `${rect.right},${rect.top}`]
   return [`${rect.left},${rect.bottom}`, `${rect.right},${rect.bottom}`]
 }
 
@@ -178,13 +175,16 @@ export default function SafeTriangleDemo(): ReactElement {
     let frame = 0
 
     function contains(rect: DOMRect, pad: number): boolean {
-      return lastX >= rect.left - pad && lastX <= rect.right + pad
-        && lastY >= rect.top - pad && lastY <= rect.bottom + pad
+      return (
+        lastX >= rect.left - pad &&
+        lastX <= rect.right + pad &&
+        lastY >= rect.top - pad &&
+        lastY <= rect.bottom + pad
+      )
     }
 
     function update(): void {
-      if (!seen)
-        return
+      if (!seen) return
       // DOM order is the open chain: root → child → grandchild. The
       // diagonal only exists in one posture -- "cursor inside panel i,
       // heading for panel i+1"; a cursor inside none of the chain's
@@ -202,11 +202,12 @@ export default function SafeTriangleDemo(): ReactElement {
         '[data-slot="cascader-popup"][data-open], [data-slot="cascader-submenu-popup"][data-open]',
       )) {
         const labelId = popup.getAttribute('aria-labelledby')
-        const label = labelId === null ? null : document.getElementById(labelId)
-        if (label === null)
-          continue
-        if (chain.length === 0 ? label === trigger : chain[chain.length - 1].contains(label))
+        const label = labelId === null ? null : document.querySelector(`#${labelId}`)
+        if (label === null) continue
+        const last = chain.at(-1)
+        if (last === undefined ? label === trigger : last.contains(label)) {
           chain.push(popup)
+        }
       }
       const rects = chain.map(popup => popup.getBoundingClientRect())
       // The deepest panel the cursor actually sits in: drilling moves
@@ -219,8 +220,7 @@ export default function SafeTriangleDemo(): ReactElement {
       // between panels: the lenient check takes the shallowest hit and
       // treats the cursor as still in the departure panel, so the target
       // stays put and the diagonal does not flicker off mid-gap.
-      if (index === -1)
-        index = rects.findIndex(rect => contains(rect, containsPad))
+      if (index === -1) index = rects.findIndex(rect => contains(rect, containsPad))
       const target = index === -1 ? undefined : rects[index + 1]
       // Cursor already inside the target = it has arrived; there is no
       // diagonal left to protect. This guard also seals nearEdge's
@@ -278,24 +278,28 @@ export default function SafeTriangleDemo(): ReactElement {
     <>
       {/* The display:contents anchor exists only to find this instance's trigger; it takes no part in layout */}
       <span className="contents" ref={anchorRef}>
-        <Cascader aria-label="Region" defaultOpen items={REGIONS} placeholder="Hover a branch, move diagonally into the subpanel" />
+        <Cascader
+          aria-label="Region"
+          defaultOpen
+          items={REGIONS}
+          placeholder="Hover a branch, move diagonally into the subpanel"
+        />
       </span>
-      {points !== null && createPortal(
-        <svg
-          aria-hidden
-          className="
-            pointer-events-none fixed inset-0 z-50 block-full inline-full
-          "
-        >
-          <polygon
-            className="fill-primary/10 stroke-primary/50"
-            points={points}
-            strokeDasharray="4 4"
-            strokeWidth={1.5}
-          />
-        </svg>,
-        document.body,
-      )}
+      {points !== null &&
+        createPortal(
+          <svg
+            aria-hidden
+            className="pointer-events-none fixed inset-0 z-50 block-full inline-full"
+          >
+            <polygon
+              className="fill-primary/10 stroke-primary/50"
+              points={points}
+              strokeDasharray="4 4"
+              strokeWidth={1.5}
+            />
+          </svg>,
+          document.body,
+        )}
     </>
   )
 }

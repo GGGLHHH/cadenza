@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Field,
   FieldLabel,
@@ -7,6 +6,7 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Controlled: value + onValueChange both live on the group. Values need not
@@ -39,13 +39,7 @@ export default function ControlledDemo(): ReactElement {
           </Field>
         </RadioGroup>
       </FieldSet>
-      <p className="text-sm text-muted-foreground">
-        Currently selected:
-        {' '}
-        {minutes}
-        {' '}
-        minutes
-      </p>
+      <p className="text-sm text-muted-foreground">Currently selected: {minutes} minutes</p>
     </div>
   )
 }

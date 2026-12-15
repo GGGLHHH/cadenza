@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, BellIcon, RefreshCwIcon, SendIcon } from '@gedatou/cadenza-icons'
 import { Button } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // AnimateIcon carries the trigger, so the whole button is the hover target and
 // the icon inside plays — no trigger prop on the icon itself.

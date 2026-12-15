@@ -1,5 +1,14 @@
+import {
+  BellIcon,
+  HeartIcon,
+  SearchIcon,
+  SendIcon,
+  SettingsIcon,
+  Trash2Icon,
+  UploadIcon,
+  XIcon,
+} from '@gedatou/cadenza-icons'
 import type { ReactElement } from 'react'
-import { BellIcon, HeartIcon, SearchIcon, SendIcon, SettingsIcon, Trash2Icon, UploadIcon, XIcon } from '@gedatou/cadenza-icons'
 
 // A row of everyday icons, each playing its own animation on hover — the bell
 // swings, the cog turns, the heart beats.

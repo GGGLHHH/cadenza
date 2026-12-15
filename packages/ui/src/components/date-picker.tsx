@@ -1,29 +1,26 @@
 'use client'
 
-import type { Locale } from 'date-fns'
-import type { ComponentProps, ReactElement, ReactNode, RefObject } from 'react'
-import type { Matcher } from 'react-day-picker'
-import type { ChangeEventDetails } from '#lib/change-event-details'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { Popover as PopoverPrimitive } from '@animate-ui/react/primitives/base-ui/popover'
 import { CalendarIcon, XIcon } from '@gedatou/cadenza-icons'
 import { resolveRenderChildren, useControllableState } from '@gedatou/cadenza-utils'
+import type { Locale } from 'date-fns'
 import { format as formatDate, isValid, parse as parseDate, startOfDay } from 'date-fns'
+import type { ComponentProps, ReactElement, ReactNode, RefObject } from 'react'
 import { createContext, use, useEffect, useRef, useState } from 'react'
+import type { Matcher } from 'react-day-picker'
 import { dateMatchModifiers } from 'react-day-picker'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { findComposedPart } from '#lib/find-part'
 import { isOwnLabelPress, LABEL_PRESS_REASONS } from '#lib/own-label-press'
 import { popupClassName, SERIAL_FORMAT } from '#lib/popup'
 import { cn, dataAttr } from '#lib/utils'
+
 import { Button } from './button'
 import { Calendar } from './calendar'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from './input-group'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from './input-group'
 
 /**
  * The published DatePicker family.
@@ -47,8 +44,13 @@ import {
  */
 
 /** Why the value changed. Clearing is a reason, not a separate callback; `close-press` is the footer's confirm. */
-export type DatePickerChangeEventReason
-  = 'input-change' | 'input-clear' | 'item-press' | 'clear-press' | 'close-press' | 'none'
+export type DatePickerChangeEventReason =
+  | 'input-change'
+  | 'input-clear'
+  | 'item-press'
+  | 'clear-press'
+  | 'close-press'
+  | 'none'
 
 export type DatePickerChangeEventDetails = ChangeEventDetails<DatePickerChangeEventReason>
 
@@ -56,9 +58,12 @@ export type DatePickerChangeEventDetails = ChangeEventDetails<DatePickerChangeEv
  * Why the popup opened or closed. Base UI's own reasons pass through
  * untouched; the seam adds the input-side gestures it wires itself.
  */
-export type DatePickerOpenChangeEventReason
-  = PopoverPrimitive.Root.ChangeEventReason
-    | 'input-press' | 'item-press' | 'list-navigation' | 'keyboard'
+export type DatePickerOpenChangeEventReason =
+  | PopoverPrimitive.Root.ChangeEventReason
+  | 'input-press'
+  | 'item-press'
+  | 'list-navigation'
+  | 'keyboard'
 
 export type DatePickerOpenChangeEventDetails = ChangeEventDetails<DatePickerOpenChangeEventReason>
 
@@ -89,125 +94,128 @@ export interface DatePickerCalendarProps {
 }
 
 interface DatePickerContextValue extends DatePickerState {
-  'value': Date | null
+  value: Date | null
   /** What the input and calendar show: the staged value while confirming, the committed one otherwise. */
-  'preview': Date | null
+  preview: Date | null
   /** A `DatePickerFooter` is mounted: picks stage instead of committing. */
-  'confirmMode': boolean
-  'draft': string | null
-  'clearable': boolean
-  'format': string
-  'locale': Locale | undefined
-  'disabledDates': Matcher | Matcher[] | undefined
-  'placeholder'?: string
-  'id'?: string
+  confirmMode: boolean
+  draft: string | null
+  clearable: boolean
+  format: string
+  locale: Locale | undefined
+  disabledDates: Matcher | Matcher[] | undefined
+  placeholder?: string
+  id?: string
   'aria-label'?: string
-  'inputRef': RefObject<HTMLInputElement | null>
-  'rootRef': RefObject<HTMLDivElement | null>
-  'portalRef': RefObject<HTMLDivElement | null>
-  'setDraft': (draft: string | null) => void
-  'setValue': (value: Date | null, eventDetails?: DatePickerChangeEventDetails) => void
+  inputRef: RefObject<HTMLInputElement | null>
+  rootRef: RefObject<HTMLDivElement | null>
+  portalRef: RefObject<HTMLDivElement | null>
+  setDraft: (draft: string | null) => void
+  setValue: (value: Date | null, eventDetails?: DatePickerChangeEventDetails) => void
   /** Settles the draft: commit an empty draft as a clear, drop an unparseable one. */
-  'commitDraft': (event: Event) => void
+  commitDraft: (event: Event) => void
   /** Typed text → day (already start-of-day normalised), `null` when it is not a date yet. */
-  'parseText': (text: string, referenceDate: Date) => Date | null
-  'setOpen': (open: boolean, eventDetails: DatePickerOpenChangeEventDetails) => void
-  'month': Date
-  'setMonth': (month: Date) => void
+  parseText: (text: string, referenceDate: Date) => Date | null
+  setOpen: (open: boolean, eventDetails: DatePickerOpenChangeEventDetails) => void
+  month: Date
+  setMonth: (month: Date) => void
   /** Stages a value while confirming (`DatePickerFooter` mounted) instead of committing it; `undefined` drops the stage (the pending domain's own word for "nothing staged"). */
-  'stage': (next: Date | null | undefined) => void
+  stage: (next: Date | null | undefined) => void
   /** Commits the staged value (reason `close-press`) and closes. */
-  'confirm': (event: Event) => void
-  'setFooterMounted': (mounted: boolean) => void
+  confirm: (event: Event) => void
+  setFooterMounted: (mounted: boolean) => void
   /** Flag the next close as submitting — call before `setOpen(false)`; the root then settles the caret. */
-  'markSubmitClose': () => void
+  markSubmitClose: () => void
   /** The popup's `finalFocus`: whether this close should return focus at all (see the root). */
-  'resolveReturnFocus': () => boolean
+  resolveReturnFocus: () => boolean
 }
 
 const DatePickerContext = createContext<DatePickerContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  DatePickerContext.displayName = 'DatePickerContext'
+if (process.env.NODE_ENV !== 'production') DatePickerContext.displayName = 'DatePickerContext'
 
 function useDatePickerContext(): DatePickerContextValue {
   const context = use(DatePickerContext)
-  if (context === null)
-    throw new Error('cadenza-ui: DatePickerContext is missing. DatePicker parts must be placed within <DatePicker>.')
+  if (context === null) {
+    throw new Error(
+      'cadenza-ui: DatePickerContext is missing. DatePicker parts must be placed within <DatePicker>.',
+    )
+  }
   return context
 }
 
 // `onChange` joins the omitted div props: the root is a `<div>`, so React
 // declares a native handler under that name and an intersection would demand a
 // callback satisfying both signatures. Ours never reaches the element.
-export type DatePickerProps
-  = Omit<ComponentProps<'div'>, 'children' | 'defaultValue' | 'onChange'>
-    & {
-      /** Controlled value. `null` is the controlled empty value. */
-      'value'?: Date | null
-      /** Uncontrolled initial value. */
-      'defaultValue'?: Date | null
-      /**
-       * Fires on every committed change with why it happened (`reason:
-       * 'clear-press'`/`'input-clear'` replaces an `onClear` callback).
-       * `eventDetails.cancel()` rejects the change entirely.
-       */
-      'onValueChange'?: (value: Date | null, eventDetails: DatePickerChangeEventDetails) => void
-      /** Controlled popup state. */
-      'open'?: boolean
-      /** Whether the popup is initially open. */
-      'defaultOpen'?: boolean
-      /** Fires when the popup opens or closes. `cancel()` keeps it where it is. */
-      'onOpenChange'?: (open: boolean, eventDetails: DatePickerOpenChangeEventDetails) => void
-      /** Fires after the popup's open/close animation completes. */
-      'onOpenChangeComplete'?: (open: boolean) => void
-      /** Imperative popup actions (`unmount`, `close`), Base UI's own type. */
-      'actionsRef'?: PopoverPrimitive.Root.Props['actionsRef']
-      /** Base UI's modal switch, pinned to `false`: an inline date field must not lock the page. */
-      'modal'?: PopoverPrimitive.Root.Props['modal']
-      /**
-       * The display and parse format, date-fns tokens. The hidden input always
-       * serialises as `yyyy-MM-dd`, whatever is shown.
-       */
-      'format'?: string
-      /** date-fns locale for formatting, parsing and the calendar. */
-      'locale'?: Locale
-      /**
-       * Replaces how typed text parses into a date — accept several formats,
-       * compact digits, whatever the field should understand. `null` means
-       * "not a date yet". Must be pure; the result is normalised to the start
-       * of its day, and display still follows `format`. Defaults to strict
-       * parsing by `format`.
-       */
-      'inputToValue'?: (text: string) => Date | null
-      /**
-       * Days the calendar disables — react-day-picker matchers. A typed date
-       * matching one is rejected too, not just unpickable.
-       */
-      'disabledDates'?: Matcher | Matcher[]
-      /** With a name, a hidden input serialises the value for the form. */
-      'name'?: string
-      'disabled'?: boolean
-      'readOnly'?: boolean
-      /**
-       * The clear affordance's master switch, default ON — `false` removes the
-       * clear button everywhere, an explicitly composed `DatePickerClear`
-       * included.
-       */
-      'clearable'?: boolean
-      /** Placeholder for the default composition's input. */
-      'placeholder'?: string
-      /** Forwarded to the input, so a `FieldLabel htmlFor` reaches it. */
-      'id'?: string
-      /** Accessible name for the default composition's input. */
-      'aria-label'?: string
-      /**
-       * Replaces the default composition (input, clear, calendar button).
-       * Compose the parts yourself inside the root; the popup stays present
-       * unless a `DatePickerPopup` is composed. A function receives the
-       * field's state plus the default composition as `defaultChildren`.
-       */
-      'children'?: ReactNode | ((state: DatePickerState & { defaultChildren: ReactNode }) => ReactNode)
-    }
+export type DatePickerProps = Omit<
+  ComponentProps<'div'>,
+  'children' | 'defaultValue' | 'onChange'
+> & {
+  /** Controlled value. `null` is the controlled empty value. */
+  value?: Date | null
+  /** Uncontrolled initial value. */
+  defaultValue?: Date | null
+  /**
+   * Fires on every committed change with why it happened (`reason:
+   * 'clear-press'`/`'input-clear'` replaces an `onClear` callback).
+   * `eventDetails.cancel()` rejects the change entirely.
+   */
+  onValueChange?: (value: Date | null, eventDetails: DatePickerChangeEventDetails) => void
+  /** Controlled popup state. */
+  open?: boolean
+  /** Whether the popup is initially open. */
+  defaultOpen?: boolean
+  /** Fires when the popup opens or closes. `cancel()` keeps it where it is. */
+  onOpenChange?: (open: boolean, eventDetails: DatePickerOpenChangeEventDetails) => void
+  /** Fires after the popup's open/close animation completes. */
+  onOpenChangeComplete?: (open: boolean) => void
+  /** Imperative popup actions (`unmount`, `close`), Base UI's own type. */
+  actionsRef?: PopoverPrimitive.Root.Props['actionsRef']
+  /** Base UI's modal switch, pinned to `false`: an inline date field must not lock the page. */
+  modal?: PopoverPrimitive.Root.Props['modal']
+  /**
+   * The display and parse format, date-fns tokens. The hidden input always
+   * serialises as `yyyy-MM-dd`, whatever is shown.
+   */
+  format?: string
+  /** date-fns locale for formatting, parsing and the calendar. */
+  locale?: Locale
+  /**
+   * Replaces how typed text parses into a date — accept several formats,
+   * compact digits, whatever the field should understand. `null` means
+   * "not a date yet". Must be pure; the result is normalised to the start
+   * of its day, and display still follows `format`. Defaults to strict
+   * parsing by `format`.
+   */
+  inputToValue?: (text: string) => Date | null
+  /**
+   * Days the calendar disables — react-day-picker matchers. A typed date
+   * matching one is rejected too, not just unpickable.
+   */
+  disabledDates?: Matcher | Matcher[]
+  /** With a name, a hidden input serialises the value for the form. */
+  name?: string
+  disabled?: boolean
+  readOnly?: boolean
+  /**
+   * The clear affordance's master switch, default ON — `false` removes the
+   * clear button everywhere, an explicitly composed `DatePickerClear`
+   * included.
+   */
+  clearable?: boolean
+  /** Placeholder for the default composition's input. */
+  placeholder?: string
+  /** Forwarded to the input, so a `FieldLabel htmlFor` reaches it. */
+  id?: string
+  /** Accessible name for the default composition's input. */
+  'aria-label'?: string
+  /**
+   * Replaces the default composition (input, clear, calendar button).
+   * Compose the parts yourself inside the root; the popup stays present
+   * unless a `DatePickerPopup` is composed. A function receives the
+   * field's state plus the default composition as `defaultChildren`.
+   */
+  children?: ReactNode | ((state: DatePickerState & { defaultChildren: ReactNode }) => ReactNode)
+}
 
 export type DatePickerInputProps = ComponentProps<typeof InputGroupInput>
 export type DatePickerTriggerProps = ComponentProps<typeof InputGroupButton>
@@ -232,8 +240,11 @@ export function DatePickerInput({
   ...props
 }: DatePickerInputProps): ReactElement {
   const field = useDatePickerContext()
-  const text = field.draft
-    ?? (field.preview === null ? '' : formatDate(field.preview, field.format, { locale: field.locale }))
+  const text =
+    field.draft ??
+    (field.preview === null
+      ? ''
+      : formatDate(field.preview, field.format, { locale: field.locale }))
   return (
     <InputGroupInput
       aria-expanded={field.open}
@@ -249,15 +260,14 @@ export function DatePickerInput({
       // Claimed, not taken: the caller's ref still gets the element. The
       // root's label-press and final-focus wiring need it.
       ref={(node: HTMLInputElement | null) => {
+        // oxlint-disable-next-line react/immutability -- callback ref: it runs at commit, not during render
         field.inputRef.current = node
-        if (typeof ref === 'function')
-          return ref(node)
-        if (ref !== null && ref !== undefined)
-          ref.current = node
+        if (typeof ref === 'function') return ref(node)
+        if (ref !== null && ref !== undefined) ref.current = node
       }}
       // Chained after the spread: the field's text is wired through these
       // handlers, and a caller listening in must not silently unhook them.
-      onBlur={(event) => {
+      onBlur={event => {
         onBlur?.(event)
         const next = event.relatedTarget
         // Focus moving into our own box or portal is not leaving the field.
@@ -270,43 +280,43 @@ export function DatePickerInput({
         // onto its selected option. Nested portals resolve their container to
         // the parent portal node, so containment still answers — the same
         // reasoning Base UI's own focus manager uses (see the popup part).
-        if (next !== null && (field.rootRef.current?.contains(next)
-          || field.portalRef.current?.contains(next))) {
+        if (
+          next !== null &&
+          (field.rootRef.current?.contains(next) || field.portalRef.current?.contains(next))
+        ) {
           return
         }
         field.commitDraft(event.nativeEvent)
-        if (field.open)
+        if (field.open) {
           field.setOpen(false, createChangeEventDetails('focus-out', event.nativeEvent))
+        }
       }}
-      onChange={(event) => {
+      onChange={event => {
         const raw = event.target.value
         field.setDraft(raw)
         const day = field.parseText(raw, new Date())
         if (day !== null) {
-          const disabledMatch = field.disabledDates !== undefined
-            && dateMatchModifiers(day, field.disabledDates)
+          const disabledMatch =
+            field.disabledDates !== undefined && dateMatchModifiers(day, field.disabledDates)
           const sameDay = field.preview !== null && day.getTime() === field.preview.getTime()
           if (!disabledMatch && !sameDay) {
-            if (field.confirmMode)
-              field.stage(day)
-            else
-              field.setValue(day, createChangeEventDetails('input-change', event.nativeEvent))
+            if (field.confirmMode) field.stage(day)
+            else field.setValue(day, createChangeEventDetails('input-change', event.nativeEvent))
             field.setMonth(day)
           }
         }
         onChange?.(event)
       }}
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
-        if (event.defaultPrevented)
-          return
-        if (!field.open && !field.readOnly && !field.disabled)
+        if (event.defaultPrevented) return
+        if (!field.open && !field.readOnly && !field.disabled) {
           field.setOpen(true, createChangeEventDetails('input-press', event.nativeEvent))
+        }
       }}
-      onKeyDown={(event) => {
+      onKeyDown={event => {
         onKeyDown?.(event)
-        if (event.defaultPrevented)
-          return
+        if (event.defaultPrevented) return
         if (event.key === 'Escape' && field.open) {
           // The popup's Escape, not the page's: an enclosing dialog must not
           // also close off this press.
@@ -319,14 +329,13 @@ export function DatePickerInput({
             // While the popup is open, Enter belongs to it — settling the
             // draft, not submitting the form. Confirming, it IS the confirm.
             event.preventDefault()
-            if (field.confirmMode)
-              field.confirm(event.nativeEvent)
-            else
-              field.setOpen(false, createChangeEventDetails('keyboard', event.nativeEvent))
+            if (field.confirmMode) field.confirm(event.nativeEvent)
+            else field.setOpen(false, createChangeEventDetails('keyboard', event.nativeEvent))
           }
         }
-        if (event.key === 'ArrowDown' && !field.open && !field.readOnly)
+        if (event.key === 'ArrowDown' && !field.open && !field.readOnly) {
           field.setOpen(true, createChangeEventDetails('list-navigation', event.nativeEvent))
+        }
       }}
     />
   )
@@ -363,10 +372,9 @@ export function DatePickerTrigger({
           {...props}
           // After the spread: a caller listening for clicks must not silently
           // take the toggle away.
-          onClick={(event) => {
+          onClick={event => {
             onClick?.(event)
-            if (event.defaultPrevented || field.readOnly)
-              return
+            if (event.defaultPrevented || field.readOnly) return
             field.setOpen(!field.open, createChangeEventDetails('trigger-press', event.nativeEvent))
           }}
         >
@@ -389,8 +397,7 @@ export function DatePickerClear({
   ...props
 }: DatePickerClearProps): ReactElement | null {
   const field = useDatePickerContext()
-  if (!field.clearable)
-    return null
+  if (!field.clearable) return null
   return (
     <InputGroupAddon
       align="inline-end"
@@ -412,10 +419,9 @@ export function DatePickerClear({
           tabIndex={-1}
           {...props}
           // After the spread for the same reason as the trigger's onClick.
-          onClick={(event) => {
+          onClick={event => {
             onClick?.(event)
-            if (event.defaultPrevented)
-              return
+            if (event.defaultPrevented) return
             field.setDraft(null)
             // A staged-but-unconfirmed pick is part of what this button clears —
             // left in place it would keep previewing, and confirming would
@@ -433,19 +439,20 @@ export function DatePickerClear({
 
 // `initialFocus`/`finalFocus` are the form's, not the caller's: focus stays in
 // the input while picking, and returns there when a pick closes the popup.
-export type DatePickerPopupProps
-  = Omit<PopoverPrimitive.Popup.Props, 'children' | 'initialFocus' | 'finalFocus'>
-    & Pick<PopoverPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
-    & {
-      /**
-       * Extends or replaces the popup's content. Plain children render BELOW
-       * the default calendar (`<DatePickerPopup><DatePickerFooter …/></DatePickerPopup>`);
-       * a function replaces the calendar entirely — it receives the seam's
-       * wiring to spread into your own:
-       * `{(calendar) => <Calendar {...calendar} numberOfMonths={2} />}`.
-       */
-      children?: ReactNode | ReactNode[] | ((calendarProps: DatePickerCalendarProps) => ReactNode)
-    }
+export type DatePickerPopupProps = Omit<
+  PopoverPrimitive.Popup.Props,
+  'children' | 'initialFocus' | 'finalFocus'
+> &
+  Pick<PopoverPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
+    /**
+     * Extends or replaces the popup's content. Plain children render BELOW
+     * the default calendar (`<DatePickerPopup><DatePickerFooter …/></DatePickerPopup>`);
+     * a function replaces the calendar entirely — it receives the seam's
+     * wiring to spread into your own:
+     * `{(calendar) => <Calendar {...calendar} numberOfMonths={2} />}`.
+     */
+    children?: ReactNode | ReactNode[] | ((calendarProps: DatePickerCalendarProps) => ReactNode)
+  }
 
 /**
  * Portal + Positioner + Popup in one part, anchored to the root's box rather
@@ -520,20 +527,20 @@ export function DatePickerPopup({
           // and nothing to return — the guarded default only ever works for
           // keyboard users, whose focus genuinely enters the popup. Chained
           // after the spread so a caller cannot silently unhook it.
-          onMouseDown={(event) => {
+          onMouseDown={event => {
             onMouseDown?.(event)
             event.preventDefault()
           }}
           ref={ref}
         >
-          {typeof children === 'function'
-            ? children(calendarProps)
-            : (
-                <>
-                  <Calendar {...calendarProps} />
-                  {children}
-                </>
-              )}
+          {typeof children === 'function' ? (
+            children(calendarProps)
+          ) : (
+            <>
+              <Calendar {...calendarProps} />
+              {children}
+            </>
+          )}
         </PopoverPrimitive.Popup>
       </PopoverPrimitive.Positioner>
     </PopoverPrimitive.Portal>
@@ -566,9 +573,7 @@ export function DatePickerFooter({ className, ...props }: DatePickerFooterProps)
   }, [setFooterMounted])
   return (
     <div
-      className={cn(`
-        flex items-center justify-end gap-2 border-bs border-border p-2
-      `, className)}
+      className={cn(`flex items-center justify-end gap-2 border-bs border-border p-2`, className)}
       data-slot="date-picker-footer"
       {...props}
     />
@@ -581,7 +586,10 @@ export function DatePickerFooter({ className, ...props }: DatePickerFooterProps)
  * `DatePickerClear`; wording and variant are the caller's, per the
  * `AlertDialogClose` treatment.
  */
-export function DatePickerFooterClear({ onClick, ...props }: DatePickerFooterClearProps): ReactElement {
+export function DatePickerFooterClear({
+  onClick,
+  ...props
+}: DatePickerFooterClearProps): ReactElement {
   const field = useDatePickerContext()
   return (
     <Button
@@ -591,10 +599,9 @@ export function DatePickerFooterClear({ onClick, ...props }: DatePickerFooterCle
       {...props}
       // After the spread: a caller listening for clicks must not silently
       // take the clearing away.
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
-          field.stage(null)
+        if (!event.defaultPrevented) field.stage(null)
       }}
     />
   )
@@ -610,10 +617,11 @@ export function DatePickerCancel({ onClick, ...props }: DatePickerCancelProps): 
       type="button"
       {...props}
       // After the spread for the same reason as the clear's onClick.
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           field.setOpen(false, createChangeEventDetails('close-press', event.nativeEvent))
+        }
       }}
     />
   )
@@ -632,10 +640,9 @@ export function DatePickerClose({ onClick, ...props }: DatePickerCloseProps): Re
       type="button"
       {...props}
       // After the spread for the same reason as the clear's onClick.
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
-          field.confirm(event.nativeEvent)
+        if (!event.defaultPrevented) field.confirm(event.nativeEvent)
       }}
     />
   )
@@ -682,7 +689,9 @@ export function DatePicker({
   const [draft, setDraft] = useState<string | null>(null)
   // The calendar's month is internal: it resets to the value when the popup
   // opens and follows typing while it is up.
-  const [month, setMonth] = useState<Date>(() => startOfDay(valueProp ?? defaultValue ?? new Date()))
+  const [month, setMonth] = useState<Date>(() =>
+    startOfDay(valueProp ?? defaultValue ?? new Date()),
+  )
   // Confirm mode's staging area: `undefined` = nothing staged. Only a footer
   // (mounted while the popup is open) routes changes through here.
   const [pending, setPending] = useState<Date | null | undefined>(undefined)
@@ -724,10 +733,9 @@ export function DatePicker({
       // The new value itself is the parse reference — render-pure, and "did
       // this draft produce that value" is exactly the question being asked.
       const parsed = value === null ? null : parseText(draft, value)
-      const draftProducedIt = value !== null && parsed !== null
-        && parsed.getTime() === value.getTime()
-      if (!draftProducedIt)
-        setDraft(null)
+      const draftProducedIt =
+        value !== null && parsed !== null && parsed.getTime() === value.getTime()
+      if (!draftProducedIt) setDraft(null)
     }
   }
 
@@ -736,23 +744,19 @@ export function DatePicker({
     eventDetails: DatePickerChangeEventDetails = createChangeEventDetails('none'),
   ): void => {
     onValueChange?.(next, eventDetails)
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
     setValueState(next)
   }
 
   const setOpen = (next: boolean, eventDetails: DatePickerOpenChangeEventDetails): void => {
-    if (next === open)
-      return
+    if (next === open) return
     onOpenChange?.(next, eventDetails)
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
     if (next) {
       setMonth(startOfDay(value ?? new Date()))
       setSubmittedClose(false)
       focusLeftFieldRef.current = false
-    }
-    else {
+    } else {
       // Closing settles confirm mode: whatever was staged and not confirmed
       // is dropped — dismissing IS the cancel (the MUI/antd treatment).
       setPending(undefined)
@@ -760,15 +764,14 @@ export function DatePicker({
       // that mean "focus already left" are recognised. A press on empty space
       // blurs the input first, which is the input's own `focus-out` close —
       // it never reaches Base UI as an outside press.
-      focusLeftFieldRef.current
-        = eventDetails.reason === 'focus-out' || eventDetails.reason === 'outside-press'
+      focusLeftFieldRef.current =
+        eventDetails.reason === 'focus-out' || eventDetails.reason === 'outside-press'
     }
     setOpenState(next)
   }
 
   const confirm = (event: Event): void => {
-    if (pending !== undefined)
-      setValue(pending, createChangeEventDetails('close-press', event))
+    if (pending !== undefined) setValue(pending, createChangeEventDetails('close-press', event))
     setSubmittedClose(true)
     setOpen(false, createChangeEventDetails('close-press', event))
   }
@@ -790,8 +793,11 @@ export function DatePicker({
       requestAnimationFrame(() => {
         const input = inputRef.current
         const end = input?.value.length ?? 0
-        if (input !== null && document.activeElement === input
-          && (input.selectionStart !== end || input.selectionEnd !== end)) {
+        if (
+          input !== null &&
+          document.activeElement === input &&
+          (input.selectionStart !== end || input.selectionEnd !== end)
+        ) {
           input.setSelectionRange(end, end)
         }
       })
@@ -800,16 +806,13 @@ export function DatePicker({
   }
 
   const commitDraft = (event: Event): void => {
-    if (draft === null)
-      return
+    if (draft === null) return
     setDraft(null)
     if (draft.trim() === '') {
       // While confirming, an emptied field stages the clear like every other
       // popup-open change; confirm settles it.
-      if (footerMounted)
-        setPending(null)
-      else if (value !== null)
-        setValue(null, createChangeEventDetails('input-clear', event))
+      if (footerMounted) setPending(null)
+      else if (value !== null) setValue(null, createChangeEventDetails('input-clear', event))
     }
     // A parseable draft already committed on change; anything else reverts to
     // the formatted value by dropping the draft.
@@ -826,15 +829,16 @@ export function DatePicker({
     // already set — the Cascader label treatment widened to the whole field.
     if (!nextOpen && LABEL_PRESS_REASONS.has(eventDetails.reason)) {
       const target = eventDetails.event.target
-      if (isOwnLabelPress(eventDetails.event, inputRef.current)
-        || (target instanceof Node && rootRef.current?.contains(target) === true)) {
+      if (
+        isOwnLabelPress(eventDetails.event, inputRef.current) ||
+        (target instanceof Node && rootRef.current?.contains(target) === true)
+      ) {
         eventDetails.cancel()
       }
     }
     // Focus leaving through the popup's far side never blurs the input (it
     // lost focus when the calendar took it), so the draft settles here.
-    if (!nextOpen && eventDetails.reason === 'focus-out')
-      commitDraft(eventDetails.event)
+    if (!nextOpen && eventDetails.reason === 'focus-out') commitDraft(eventDetails.event)
     setOpen(nextOpen, eventDetails)
   }
 
@@ -868,32 +872,32 @@ export function DatePicker({
   // exception to the provider-value-must-memo rule.)
   const context: DatePickerContextValue = {
     ...state,
-    'value': value,
-    'preview': preview,
-    'confirmMode': footerMounted,
-    'draft': draft,
-    'clearable': clearable,
-    'format': format,
-    'locale': locale,
-    'disabledDates': disabledDates,
-    'placeholder': placeholder,
-    'id': id,
+    value,
+    preview,
+    confirmMode: footerMounted,
+    draft,
+    clearable,
+    format,
+    locale,
+    disabledDates,
+    placeholder,
+    id,
     'aria-label': ariaLabel,
-    'inputRef': inputRef,
-    'rootRef': rootRef,
-    'portalRef': portalRef,
-    'setDraft': setDraft,
-    'setValue': setValue,
-    'commitDraft': commitDraft,
-    'parseText': parseText,
-    'setOpen': setOpen,
-    'month': month,
-    'setMonth': setMonth,
-    'stage': setPending,
-    'confirm': confirm,
-    'setFooterMounted': setFooterMounted,
-    'markSubmitClose': () => setSubmittedClose(true),
-    'resolveReturnFocus': resolveReturnFocus,
+    inputRef,
+    rootRef,
+    portalRef,
+    setDraft,
+    setValue,
+    commitDraft,
+    parseText,
+    setOpen,
+    month,
+    setMonth,
+    stage: setPending,
+    confirm,
+    setFooterMounted,
+    markSubmitClose: () => setSubmittedClose(true),
+    resolveReturnFocus,
   }
 
   const defaultChildren = (
@@ -910,6 +914,7 @@ export function DatePicker({
   const resolvedChildren = resolveRenderChildren(children, state, defaultChildren)
   const hasComposedPopup = findComposedPart(resolvedChildren, DatePickerPopup) !== undefined
   return (
+    // oxlint-disable-next-line react/jsx-no-constructed-context-values -- most of it changes with every keystroke; memoising would buy nothing
     <DatePickerContext value={context}>
       <div
         className={cn('group/date-picker inline-full', className)}

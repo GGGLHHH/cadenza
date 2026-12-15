@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   DateRangePicker,
   DateRangePickerCancel,
@@ -7,6 +6,7 @@ import {
   DateRangePickerFooterClear,
   DateRangePickerPopup,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Confirm mode for ranges: both picks are only staged, and the panel
 // stays open for review once you're done; DateRangePickerClose commits
@@ -23,7 +23,9 @@ export default function FooterDemo(): ReactElement {
           {defaultChildren}
           <DateRangePickerPopup>
             <DateRangePickerFooter>
-              <DateRangePickerFooterClear className="me-auto" variant="ghost">Clear</DateRangePickerFooterClear>
+              <DateRangePickerFooterClear className="me-auto" variant="ghost">
+                Clear
+              </DateRangePickerFooterClear>
               <DateRangePickerCancel variant="outline">Cancel</DateRangePickerCancel>
               <DateRangePickerClose>OK</DateRangePickerClose>
             </DateRangePickerFooter>

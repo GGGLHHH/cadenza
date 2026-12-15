@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
+
 import { Field, FieldLabel } from '../src/components/field'
 import {
   Select,
@@ -15,8 +16,14 @@ import {
   SelectValue,
 } from '../src/components/select'
 
-interface Fruit { id: string, name: string }
-const FRUITS: Fruit[] = [{ id: 'apple', name: '苹果' }, { id: 'pear', name: '梨' }]
+interface Fruit {
+  id: string
+  name: string
+}
+const FRUITS: Fruit[] = [
+  { id: 'apple', name: '苹果' },
+  { id: 'pear', name: '梨' },
+]
 
 // `items` is what tells SelectValue how to render a value in the trigger — the
 // option list does not feed it. Without it the trigger shows the raw value.
@@ -25,11 +32,15 @@ const FRUIT_LABELS = FRUITS.map(fruit => ({ value: fruit.id, label: fruit.name }
 function renderFruits(props: Partial<Parameters<typeof Select>[0]> = {}): void {
   render(
     <Select items={FRUIT_LABELS} {...props}>
-      <SelectTrigger aria-label="水果"><SelectValue placeholder="选一个" /></SelectTrigger>
+      <SelectTrigger aria-label="水果">
+        <SelectValue placeholder="选一个" />
+      </SelectTrigger>
       <SelectPopup>
         <SelectGroup>
           {FRUITS.map(fruit => (
-            <SelectItem key={fruit.id} value={fruit.id}>{fruit.name}</SelectItem>
+            <SelectItem key={fruit.id} value={fruit.id}>
+              {fruit.name}
+            </SelectItem>
           ))}
         </SelectGroup>
       </SelectPopup>
@@ -40,11 +51,15 @@ function renderFruits(props: Partial<Parameters<typeof Select>[0]> = {}): void {
 function renderFruitsWithEmpty(fruits: Fruit[]): void {
   render(
     <Select items={fruits.map(fruit => ({ value: fruit.id, label: fruit.name }))}>
-      <SelectTrigger aria-label="水果"><SelectValue placeholder="选一个" /></SelectTrigger>
+      <SelectTrigger aria-label="水果">
+        <SelectValue placeholder="选一个" />
+      </SelectTrigger>
       <SelectPopup>
         <SelectEmpty>没有数据</SelectEmpty>
         {fruits.map(fruit => (
-          <SelectItem key={fruit.id} value={fruit.id}>{fruit.name}</SelectItem>
+          <SelectItem key={fruit.id} value={fruit.id}>
+            {fruit.name}
+          </SelectItem>
         ))}
       </SelectPopup>
     </Select>,
@@ -78,7 +93,7 @@ describe('select', () => {
     expect(document.querySelector('[role="presentation"][data-base-ui-inert]')).toBeNull()
   })
 
-  it('modal stays a plain prop — passing it restores Base UI\'s locked behaviour', async () => {
+  it("modal stays a plain prop — passing it restores Base UI's locked behaviour", async () => {
     renderFruits({ modal: true })
     const user = userEvent.setup()
     await user.click(screen.getByRole('combobox'))
@@ -96,7 +111,9 @@ describe('select', () => {
         </SelectTrigger>
         <SelectPopup>
           {FRUITS.map(fruit => (
-            <SelectItem key={fruit.id} value={fruit.id}>{fruit.name}</SelectItem>
+            <SelectItem key={fruit.id} value={fruit.id}>
+              {fruit.name}
+            </SelectItem>
           ))}
         </SelectPopup>
       </Select>,
@@ -108,7 +125,10 @@ describe('select', () => {
 
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Clear selection' }))
-    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null, expect.objectContaining({ reason: 'clear-press' }))
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(
+      null,
+      expect.objectContaining({ reason: 'clear-press' }),
+    )
     // Cleared back to the placeholder, and the popup never opened.
     expect(screen.getByRole('combobox').getAttribute('aria-expanded')).toBe('false')
     expect(screen.queryByRole('option', { name: '苹果' })).toBeNull()
@@ -125,7 +145,9 @@ describe('select', () => {
         </SelectTrigger>
         <SelectPopup>
           {FRUITS.map(fruit => (
-            <SelectItem key={fruit.id} value={fruit.id}>{fruit.name}</SelectItem>
+            <SelectItem key={fruit.id} value={fruit.id}>
+              {fruit.name}
+            </SelectItem>
           ))}
         </SelectPopup>
       </Select>,
@@ -148,7 +170,11 @@ describe('select', () => {
     expect(document.querySelector('[data-slot="select-clear"]')).toBeNull()
 
     rerender(
-      <Select defaultValue="pear" items={FRUIT_LABELS} onValueChange={(_value, details) => details.cancel()}>
+      <Select
+        defaultValue="pear"
+        items={FRUIT_LABELS}
+        onValueChange={(_value, details) => details.cancel()}
+      >
         <SelectTrigger aria-label="水果">
           <SelectValue />
           <SelectClear />
@@ -173,14 +199,21 @@ describe('select', () => {
     const onOpenChange = vi.fn()
     const onValueChange = vi.fn()
     render(
-      <Select defaultValue="pear" items={FRUIT_LABELS} onOpenChange={onOpenChange} onValueChange={onValueChange}>
+      <Select
+        defaultValue="pear"
+        items={FRUIT_LABELS}
+        onOpenChange={onOpenChange}
+        onValueChange={onValueChange}
+      >
         <SelectTrigger aria-label="水果">
           <SelectValue />
           <SelectClear />
         </SelectTrigger>
         <SelectPopup>
           {FRUITS.map(fruit => (
-            <SelectItem key={fruit.id} value={fruit.id}>{fruit.name}</SelectItem>
+            <SelectItem key={fruit.id} value={fruit.id}>
+              {fruit.name}
+            </SelectItem>
           ))}
         </SelectPopup>
       </Select>,
@@ -192,10 +225,13 @@ describe('select', () => {
     await user.click(screen.getByRole('button', { name: 'Clear selection' }))
     // The value change is still reported — it is the only thing the gesture
     // actually did.
-    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null, expect.objectContaining({ reason: 'clear-press' }))
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(
+      null,
+      expect.objectContaining({ reason: 'clear-press' }),
+    )
     const dismissals = onOpenChange.mock.calls
       .filter(([nextOpen]) => nextOpen === false)
-      .map(([, details]) => details as { reason: string, isCanceled: boolean })
+      .map(([, details]) => details as { reason: string; isCanceled: boolean })
     // Base UI still calls the press outside — HTML forbids a button inside a
     // button, so the ✕ is lifted out of the trigger and lands in neither of
     // the two elements its dismissal machinery knows about. Every one of those
@@ -203,7 +239,7 @@ describe('select', () => {
     // the mousedown default (Base UI's own clear does the same), so focus never
     // moves and there is no honest `focus-out` behind the phantom one.
     expect(dismissals.some(details => details.reason === 'outside-press')).toBe(true)
-    expect(dismissals.filter(details => !details.isCanceled)).toEqual([])
+    expect(dismissals.filter(details => !details.isCanceled)).toStrictEqual([])
     // Pressing a control's own part is not leaving it: the list stays up.
     expect(screen.queryByRole('option', { name: '苹果' })).not.toBeNull()
   })
@@ -227,7 +263,14 @@ describe('select', () => {
 
   it('one-liner: no children renders the whole default composition from items', async () => {
     const onValueChange = vi.fn()
-    render(<Select aria-label="水果" items={FRUIT_LABELS} placeholder="选一个" onValueChange={onValueChange} />)
+    render(
+      <Select
+        aria-label="水果"
+        items={FRUIT_LABELS}
+        placeholder="选一个"
+        onValueChange={onValueChange}
+      />,
+    )
     const trigger = screen.getByRole('combobox', { name: '水果' })
     expect(trigger.textContent).toContain('选一个')
 
@@ -243,7 +286,15 @@ describe('select', () => {
   })
 
   it('one-liner: clearable={false} is the master switch — no ✕ anywhere', async () => {
-    render(<Select aria-label="水果" clearable={false} defaultValue="pear" items={FRUIT_LABELS} placeholder="选一个" />)
+    render(
+      <Select
+        aria-label="水果"
+        clearable={false}
+        defaultValue="pear"
+        items={FRUIT_LABELS}
+        placeholder="选一个"
+      />,
+    )
     expect(screen.queryByRole('button', { name: 'Clear selection' })).toBeNull()
   })
 
@@ -274,7 +325,7 @@ describe('select', () => {
     await screen.findByRole('option', { name: '长笛' })
     expect(screen.getByRole('option', { name: '圆号' })).not.toBeNull()
     // One implicit group only — no headings, and the dev warning points at composition.
-    expect(document.querySelectorAll('[data-slot="select-group"]').length).toBe(1)
+    expect(document.querySelectorAll('[data-slot="select-group"]')).toHaveLength(1)
     expect(screen.queryByText('木管')).toBeNull()
     expect(error).toHaveBeenCalledWith(expect.stringContaining('composition'))
     error.mockRestore()
@@ -302,7 +353,9 @@ describe('select', () => {
         <SelectTrigger aria-label="水果" />
         <SelectPopup>
           {FRUITS.map(fruit => (
-            <SelectItem key={fruit.id} value={fruit.id}>{fruit.name}</SelectItem>
+            <SelectItem key={fruit.id} value={fruit.id}>
+              {fruit.name}
+            </SelectItem>
           ))}
         </SelectPopup>
       </Select>,
@@ -318,7 +371,7 @@ describe('select', () => {
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: '苹果' })
     const groups = document.querySelectorAll('[data-slot="select-group"]')
-    expect(groups.length).toBe(1)
+    expect(groups).toHaveLength(1)
     // The options landed inside it.
     expect(groups[0]?.querySelectorAll('[role="option"]').length).toBe(2)
   })
@@ -328,7 +381,7 @@ describe('select', () => {
     const user = userEvent.setup()
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: '苹果' })
-    expect(document.querySelectorAll('[data-slot="select-group"]').length).toBe(1)
+    expect(document.querySelectorAll('[data-slot="select-group"]')).toHaveLength(1)
   })
 
   it('selectEmpty: an :only-child slot — present among options it stays CSS-hidden', async () => {
@@ -351,8 +404,7 @@ describe('select', () => {
     await user.click(screen.getByRole('combobox'))
     const empty = await vi.waitFor(() => {
       const found = document.querySelector('[data-slot="select-empty"]')
-      if (!found)
-        throw new Error('not mounted yet')
+      if (!found) throw new Error('not mounted yet')
       return found
     })
     expect(empty.parentElement?.children.length).toBe(1)
@@ -365,7 +417,9 @@ describe('select', () => {
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: '苹果' })
     // The vendored popup echoes the flag as data-align-trigger (value form).
-    expect(document.querySelector('[data-slot="select-content"]')?.getAttribute('data-align-trigger')).toBe('false')
+    expect(
+      document.querySelector('[data-slot="select-content"]')?.getAttribute('data-align-trigger'),
+    ).toBe('false')
   })
 
   it('commits the picked option and reports it', async () => {
@@ -391,7 +445,9 @@ describe('select', () => {
   it('opens with no options at all — an empty select is still a select', async () => {
     render(
       <Select>
-        <SelectTrigger aria-label="水果"><SelectValue placeholder="选一个" /></SelectTrigger>
+        <SelectTrigger aria-label="水果">
+          <SelectValue placeholder="选一个" />
+        </SelectTrigger>
         <SelectPopup>
           <div data-testid="empty">还没有可选的</div>
         </SelectPopup>
@@ -418,12 +474,16 @@ describe('select', () => {
     const onValueChange = vi.fn()
     render(
       <Select onValueChange={onValueChange}>
-        <SelectTrigger aria-label="水果"><SelectValue placeholder="选一个" /></SelectTrigger>
+        <SelectTrigger aria-label="水果">
+          <SelectValue placeholder="选一个" />
+        </SelectTrigger>
         <SelectPopup>
           <SelectGroup>
             <SelectItem value="apple">苹果</SelectItem>
             <SelectSeparator />
-            <SelectItem disabled value="pear">梨</SelectItem>
+            <SelectItem disabled value="pear">
+              梨
+            </SelectItem>
           </SelectGroup>
         </SelectPopup>
       </Select>,
@@ -438,8 +498,12 @@ describe('select', () => {
     const trigger = createRef<HTMLButtonElement>()
     render(
       <Select>
-        <SelectTrigger aria-label="水果" ref={trigger}><SelectValue /></SelectTrigger>
-        <SelectPopup><SelectItem value="apple">苹果</SelectItem></SelectPopup>
+        <SelectTrigger aria-label="水果" ref={trigger}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectPopup>
+          <SelectItem value="apple">苹果</SelectItem>
+        </SelectPopup>
       </Select>,
     )
     expect(trigger.current?.dataset.slot).toBe('select-trigger')
@@ -452,8 +516,12 @@ describe('the label channel', () => {
       <Field>
         <FieldLabel htmlFor="fruit">水果</FieldLabel>
         <Select>
-          <SelectTrigger id="fruit"><SelectValue placeholder="选一个" /></SelectTrigger>
-          <SelectPopup><SelectItem value="apple">苹果</SelectItem></SelectPopup>
+          <SelectTrigger id="fruit">
+            <SelectValue placeholder="选一个" />
+          </SelectTrigger>
+          <SelectPopup>
+            <SelectItem value="apple">苹果</SelectItem>
+          </SelectPopup>
         </Select>
       </Field>,
     )
@@ -494,7 +562,9 @@ describe('the label channel', () => {
     await waitFor(() => {
       expect(screen.queryByRole('option', { name: '苹果' })).toBeNull()
     })
-    expect(screen.getByRole('combobox', { name: '水果' }).getAttribute('aria-expanded')).toBe('false')
+    expect(screen.getByRole('combobox', { name: '水果' }).getAttribute('aria-expanded')).toBe(
+      'false',
+    )
   })
 
   it('a press outside still dismisses', async () => {
@@ -504,8 +574,12 @@ describe('the label channel', () => {
         <Field>
           <FieldLabel htmlFor="fruit">水果</FieldLabel>
           <Select>
-            <SelectTrigger id="fruit"><SelectValue placeholder="选一个" /></SelectTrigger>
-            <SelectPopup><SelectItem value="apple">苹果</SelectItem></SelectPopup>
+            <SelectTrigger id="fruit">
+              <SelectValue placeholder="选一个" />
+            </SelectTrigger>
+            <SelectPopup>
+              <SelectItem value="apple">苹果</SelectItem>
+            </SelectPopup>
           </Select>
         </Field>
       </>,

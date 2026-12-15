@@ -21,6 +21,7 @@ import { OPENROUTER_CHAT_MODELS } from '@tanstack/ai-openrouter/model-meta'
 import { VERCEL_GATEWAY_CHAT_MODELS } from '@tanstack/ai-vercel-gateway'
 import { vercelGatewayByok } from '@tanstack/ai-vercel-gateway/byok'
 import { describe, expect, it } from 'vitest'
+
 import { providers } from '../src/catalog'
 
 // 元数据表是手抄的；adapter 升级删掉模型时这里先红。
@@ -35,17 +36,20 @@ const CASES = [
   ['mistral', MISTRAL_CHAT_MODELS, mistralByok],
   ['vercelGateway', VERCEL_GATEWAY_CHAT_MODELS, vercelGatewayByok],
   ['llmgateway', LLMGATEWAY_CHAT_MODELS, { id: 'llmgateway', env: ['LLM_GATEWAY_API_KEY'] }],
-  ['bedrock', BEDROCK_CONVERSE_MODELS, { id: bedrockByok.id, env: ['BEDROCK_API_KEY', 'AWS_BEARER_TOKEN_BEDROCK'] }],
+  [
+    'bedrock',
+    BEDROCK_CONVERSE_MODELS,
+    { id: bedrockByok.id, env: ['BEDROCK_API_KEY', 'AWS_BEARER_TOKEN_BEDROCK'] },
+  ],
 ] as const
 
 describe('catalog drift', () => {
   it.each(CASES)('%s: every catalog model id exists in the adapter constant', (id, ids, byok) => {
     const p = providers[id]
     const set = new Set<string>(ids)
-    for (const m of p.models)
-      expect(set.has(m.id), `${id}/${m.id}`).toBe(true)
+    for (const m of p.models) expect(set.has(m.id), `${id}/${m.id}`).toBe(true)
     expect(p.byok?.id).toBe(byok.id)
-    expect(p.byok?.env).toEqual(byok.env)
+    expect(p.byok?.env).toStrictEqual(byok.env)
   })
 
   // vertex 复用 gemini 的模型表（上面已断言）；ollama 的 id 是开放的 `name:tag`，只对 byok。

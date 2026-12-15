@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { DataPagination } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Every label customised: pageIndicator adds text before the page numbers,
 // the icon buttons take translated aria-labels; when the per-page selector is

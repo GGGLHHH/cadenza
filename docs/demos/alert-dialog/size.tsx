@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   AlertDialog,
   AlertDialogClose,
@@ -10,6 +9,7 @@ import {
   AlertDialogTrigger,
   Button,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // size="sm": one notch narrower, the header always centered, the footer
@@ -21,14 +21,12 @@ export default function SizeDemo(): ReactElement {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <p className="text-sm text-muted-foreground">
-        Last choice:
-        {' '}
-        {choice ?? 'none yet'}
-      </p>
+      <p className="text-sm text-muted-foreground">Last choice: {choice ?? 'none yet'}</p>
 
       <AlertDialog>
-        <AlertDialogTrigger render={<Button variant="outline" />}>Leave the editor</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button variant="outline" />}>
+          Leave the editor
+        </AlertDialogTrigger>
         <AlertDialogPopup size="sm">
           <AlertDialogHeader>
             <AlertDialogTitle>You have unsaved changes</AlertDialogTitle>

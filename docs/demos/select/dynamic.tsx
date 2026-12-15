@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Select,
   SelectGroup,
@@ -7,12 +6,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
-interface Piece { id: string, title: string, opus: string }
+interface Piece {
+  id: string
+  title: string
+  opus: string
+}
 
 const PIECES: Piece[] = [
   { id: 'gaspard', title: 'Gaspard de la nuit', opus: 'M. 55' },
-  { id: 'jeux', title: 'Jeux d\'eau', opus: 'M. 30' },
+  { id: 'jeux', title: "Jeux d'eau", opus: 'M. 30' },
   { id: 'pavane', title: 'Pavane pour une infante défunte', opus: 'M. 19' },
   { id: 'sonatine', title: 'Sonatine', opus: 'M. 40' },
 ]

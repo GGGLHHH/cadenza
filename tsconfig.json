@@ -7,15 +7,21 @@
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "strict": true,
-    "strictNullChecks": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    // An indexed read (array, Record) may come back undefined.
+    "noUncheckedIndexedAccess": true,
+    // Two more of the strict family stay off, unlike in basereact:
+    // - exactOptionalPropertyTypes: the vendored primitives do not compile under it and must not be
+    //   edited, and it would change the type of every optional prop we publish.
+    // - noPropertyAccessFromIndexSignature: it wants process.env['NODE_ENV'], and the dotted form is
+    //   the one every consumer's bundler replaces statically.
     "noEmit": true,
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,
     "skipDefaultLibCheck": true,
     "skipLibCheck": true
   },
-  // eslint-fixtures is here only so typescript-eslint's projectService can
-  // resolve it — the fixture is linted explicitly with --no-ignore and is in
-  // eslint.config.js `ignores`, so it never reaches `pnpm run lint`.
-  "include": ["*.config.ts", "vitest.setup.ts", "eslint-fixtures/*.tsx"]
+  // lint-fixtures is linted on its own, see the header of the file there.
+  "include": ["*.config.ts", "vitest.setup.ts", "lint-fixtures/*.tsx"]
 }

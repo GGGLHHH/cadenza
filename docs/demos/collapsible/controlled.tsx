@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Button, Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // open + onOpenChange hand the open state over: the external button and the
@@ -34,9 +34,7 @@ export default function ControlledDemo(): ReactElement {
           Toggle from outside
         </Button>
         <span className="text-xs text-muted-foreground">
-          reason:
-          {' '}
-          <code>{reason}</code>
+          reason: <code>{reason}</code>
         </span>
       </div>
     </div>

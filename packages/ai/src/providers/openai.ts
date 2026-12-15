@@ -1,5 +1,6 @@
 import type { OPENAI_CHAT_MODELS } from '@tanstack/ai-openai'
 import { createOpenaiChat } from '@tanstack/ai-openai'
+
 import { openai as data } from '../catalog/providers/openai'
 import { definePreset } from '../server/preset'
 import { openaiThinking } from '../server/thinking'

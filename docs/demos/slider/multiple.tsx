@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldTitle, Slider } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Multiple thumbs: as many as the array is long, numbered from 0 --

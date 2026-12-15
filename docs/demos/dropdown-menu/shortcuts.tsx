@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   DropdownMenu,
@@ -8,15 +7,14 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Shortcut is a right-aligned key hint, purely visual — it binds no keyboard
 // events.
 export default function ShortcutsDemo(): ReactElement {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
-        Edit
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>Edit</DropdownMenuTrigger>
       <DropdownMenuPopup>
         <DropdownMenuItem>
           Undo

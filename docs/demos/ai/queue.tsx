@@ -1,9 +1,10 @@
 import type { WhenBusy } from '@gedatou/cadenza-ai'
-import type { ReactElement } from 'react'
 import { QueueList, useChat } from '@gedatou/cadenza-ai'
 import { text } from '@gedatou/cadenza-ai/mock'
 import { Button, ToggleGroup, ToggleGroupItem } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -20,7 +21,9 @@ const POLICIES: readonly WhenBusy[] = ['queue', 'drop', 'interrupt']
 const PROMPTS = ['First', 'Second', 'Third']
 
 function Body(): ReactElement {
-  const [fetcher] = useState(() => mockFetcher(ctx => [text(`**Re: ${ctx.lastUserText}**\n\n${REPLIES.long}`)], { pace: 4 }))
+  const [fetcher] = useState(() =>
+    mockFetcher(ctx => [text(`**Re: ${ctx.lastUserText}**\n\n${REPLIES.long}`)], { pace: 4 }),
+  )
   const chat = useChat({ threadId: 'docs-queue', fetcher, queue: { whenBusy: 'queue' } })
   const [whenBusy, setWhenBusy] = useState<WhenBusy>('queue')
   const send = (message: string): Promise<void> => chat.sendMessage(message, { whenBusy })
@@ -34,16 +37,19 @@ function Body(): ReactElement {
           value={[whenBusy]}
           variant="outline"
           onValueChange={([next]) => {
-            if (next !== undefined)
-              setWhenBusy(next)
+            if (next !== undefined) setWhenBusy(next)
           }}
         >
           {POLICIES.map(policy => (
-            <ToggleGroupItem key={policy} value={policy}>{policy}</ToggleGroupItem>
+            <ToggleGroupItem key={policy} value={policy}>
+              {policy}
+            </ToggleGroupItem>
           ))}
         </ToggleGroup>
         {PROMPTS.map(prompt => (
-          <Button key={prompt} size="sm" variant="outline" onClick={() => void send(prompt)}>{prompt}</Button>
+          <Button key={prompt} size="sm" variant="outline" onClick={() => void send(prompt)}>
+            {prompt}
+          </Button>
         ))}
       </div>
       {chat.queue.length > 0 && (
@@ -51,7 +57,11 @@ function Body(): ReactElement {
           <p className="text-xs text-muted-foreground">Sends when the reply finishes.</p>
         </QueueList>
       )}
-      <ChatShell chat={chat} empty="Press First, then Second and Third while the reply streams." onCommit={send} />
+      <ChatShell
+        chat={chat}
+        empty="Press First, then Second and Third while the reply streams."
+        onCommit={send}
+      />
     </div>
   )
 }

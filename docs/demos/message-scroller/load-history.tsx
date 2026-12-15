@@ -1,5 +1,3 @@
-import type { ReactElement } from 'react'
-import type { ChatMessage } from './transcript'
 import {
   Button,
   MessageScroller,
@@ -9,9 +7,12 @@ import {
   MessageScrollerViewport,
   Spinner,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { MessageRow } from './message-row'
+import type { ChatMessage } from './transcript'
 import { EARLIER, TRANSCRIPT } from './transcript'
 
 // Prepending older rows must not move the row the reader is looking at.
@@ -42,24 +43,24 @@ function LoadHistoryBody(): ReactElement {
                 used to be first has moved down, so a permanent first row
                 inside the content would hide every prepend from it */}
             <div className="flex justify-center pbs-4">
-              {loading
-                ? <Spinner className="text-muted-foreground" />
-                : (
-                    <Button
-                      disabled={exhausted}
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => {
-                        setLoading(true)
-                        window.setTimeout(() => {
-                          setEarlier(EARLIER)
-                          setLoading(false)
-                        }, 400)
-                      }}
-                    >
-                      {exhausted ? 'Beginning of the conversation' : 'Load earlier messages'}
-                    </Button>
-                  )}
+              {loading ? (
+                <Spinner className="text-muted-foreground" />
+              ) : (
+                <Button
+                  disabled={exhausted}
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    setLoading(true)
+                    window.setTimeout(() => {
+                      setEarlier(EARLIER)
+                      setLoading(false)
+                    }, 400)
+                  }}
+                >
+                  {exhausted ? 'Beginning of the conversation' : 'Load earlier messages'}
+                </Button>
+              )}
             </div>
             <MessageScrollerContent className="gap-8 p-5">
               {[...earlier, ...TRANSCRIPT].map(message => (

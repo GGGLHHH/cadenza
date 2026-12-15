@@ -1,5 +1,6 @@
 import type { Input as BaseInput } from '@base-ui/react/input'
 import type { ComponentProps, ReactElement, RefAttributes } from 'react'
+
 import { Press, PRESS_TRANSITION } from '#lib/press'
 import { cn } from '#lib/utils'
 import {
@@ -33,8 +34,10 @@ export type InputGroupAddonProps = ComponentProps<typeof InputGroupAddon>
  * and takes the variant classes down with it. Style off the `data-*` attributes
  * Base UI writes instead.
  */
-export type InputGroupButtonProps
-  = Omit<ComponentProps<typeof InputGroupButtonPrimitive>, 'className'> & { className?: string }
+export type InputGroupButtonProps = Omit<
+  ComponentProps<typeof InputGroupButtonPrimitive>,
+  'className'
+> & { className?: string }
 export type InputGroupTextProps = ComponentProps<typeof InputGroupText>
 export type InputGroupTextareaProps = ComponentProps<typeof InputGroupTextarea>
 export type InputGroupInputProps = BaseInput.Props & RefAttributes<HTMLInputElement>

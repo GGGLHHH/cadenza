@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { CheckIcon, ChevronRightIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
@@ -12,6 +11,7 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { Fragment } from 'react'
 
 export function Calendars({
@@ -27,10 +27,7 @@ export function Calendars({
       {calendars.map((calendar, index) => (
         <Fragment key={calendar.name}>
           <SidebarGroup key={calendar.name}>
-            <Collapsible
-              defaultOpen={index === 0}
-              className="group/collapsible"
-            >
+            <Collapsible defaultOpen={index === 0} className="group/collapsible">
               <SidebarGroupLabel
                 className="
                   group/label text-sm text-sidebar-foreground inline-full
@@ -38,12 +35,12 @@ export function Calendars({
                 "
                 render={<CollapsibleTrigger />}
               >
-                {calendar.name}
-                {' '}
-                <ChevronRightIcon className="
-                  ms-auto transition-transform
-                  group-data-open/collapsible:rotate-90
-                "
+                {calendar.name}{' '}
+                <ChevronRightIcon
+                  className="
+                    ms-auto transition-transform
+                    group-data-open/collapsible:rotate-90
+                  "
                 />
               </SidebarGroupLabel>
               <CollapsiblePanel>
@@ -55,18 +52,18 @@ export function Calendars({
                           <div
                             data-active={index < 2}
                             className="
-                              group/calendar-item flex aspect-square shrink-0
-                              items-center justify-center rounded-xs border
-                              border-sidebar-border
+                              group/calendar-item flex aspect-square shrink-0 items-center
+                              justify-center rounded-xs border border-sidebar-border
                               text-sidebar-primary-foreground block-4 inline-4
                               data-[active=true]:border-sidebar-primary
                               data-[active=true]:bg-sidebar-primary
                             "
                           >
-                            <CheckIcon className="
-                              hidden block-3 inline-3
-                              group-data-[active=true]/calendar-item:block
-                            "
+                            <CheckIcon
+                              className="
+                                hidden block-3 inline-3
+                                group-data-[active=true]/calendar-item:block
+                              "
                             />
                           </div>
                           {item}

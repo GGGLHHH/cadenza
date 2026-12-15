@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   ColorPicker,
   ColorPickerArea,
@@ -8,6 +7,7 @@ import {
   ColorPickerSwatch,
   ColorPickerTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Composition is configuration: write the popup content yourself and
 // leave out the channel="alpha" slider, and it becomes a picker that

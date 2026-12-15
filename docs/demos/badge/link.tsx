@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Badge } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // render swaps the span for an <a>: the badge classes stay, and the [a]:hover
 // rules in each variant light up only now that the element is a real link

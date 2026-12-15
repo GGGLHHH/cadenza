@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   fieldControlProps,
   fieldErrors,
@@ -20,6 +19,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -40,10 +40,10 @@ export default function ArrayDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+          <pre
+            className="
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -54,13 +54,10 @@ export default function ArrayDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="emails" mode="array">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <FieldSet data-invalid={invalid || undefined}>
@@ -70,9 +67,8 @@ export default function ArrayDemo(): ReactElement {
                   {field.state.value.map((_, index) => (
                     // Array fields are addressed by position; the index IS
                     // the identity — using it as the key here is correct
-                    // eslint-disable-next-line react/no-array-index-key
                     <form.Field key={index} name={`emails[${index}].address`}>
-                      {(subField) => {
+                      {subField => {
                         const sub = fieldInvalidState(subField)
                         return (
                           <Field data-invalid={sub.invalid || undefined}>
@@ -94,7 +90,7 @@ export default function ArrayDemo(): ReactElement {
                                       variant="ghost"
                                       size="icon-xs"
                                       aria-label={`Remove email ${index + 1}`}
-                                      onClick={() => void field.removeValue(index)}
+                                      onClick={() => field.removeValue(index)}
                                     >
                                       <XIcon aria-hidden />
                                     </InputGroupButton>
@@ -116,7 +112,7 @@ export default function ArrayDemo(): ReactElement {
                     variant="outline"
                     size="sm"
                     disabled={field.state.value.length >= 5}
-                    onClick={() => void field.pushValue({ address: '' })}
+                    onClick={() => field.pushValue({ address: '' })}
                   >
                     Add email
                   </Button>

@@ -1,17 +1,18 @@
 'use client'
 
-import type { ComponentProps, ReactElement, RefObject } from 'react'
-import type { ChangeEventDetails } from '#lib/change-event-details'
-import type { TimeConstraints, TimeGranularity } from '#lib/time'
 // animate-ui's: each cell gets its Motion press. The group is Base UI's own,
 // re-exported unchanged.
 import { Radio as RadioPrimitive } from '@animate-ui/react/primitives/base-ui/radio'
 import { RadioGroup as RadioGroupPrimitive } from '@animate-ui/react/primitives/base-ui/radio-group'
 import { useControllableState } from '@gedatou/cadenza-utils'
 import { set, startOfDay } from 'date-fns'
+import type { ComponentProps, ReactElement, RefObject } from 'react'
 import { useLayoutEffect, useRef } from 'react'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { usePressEcho } from '#lib/press'
+import type { TimeConstraints, TimeGranularity } from '#lib/time'
 import { secondsOfDay, truncateTime } from '#lib/time'
 import { cn, dataAttr } from '#lib/utils'
 
@@ -56,25 +57,26 @@ export interface TimeColumnsLabels {
 // `onChange` joins the omitted div props for the reason DatePicker gives: the
 // root is a `<div>`, and an intersection with its native handler would demand
 // a callback satisfying both signatures.
-export type TimeColumnsProps
-  = Omit<ComponentProps<'div'>, 'children' | 'defaultValue' | 'onChange'>
-    & TimeConstraints
-    & {
-      /** Controlled value. `null` checks nothing. Only the time of day is read. */
-      value?: Date | null
-      /** Uncontrolled initial value. */
-      defaultValue?: Date | null
-      /**
-       * Fires on every pick with the new value — the old one's date with the
-       * picked time. `eventDetails.cancel()` rejects the pick.
-       */
-      onValueChange?: (value: Date, eventDetails: TimeColumnsChangeEventDetails) => void
-      /** `'second'` adds the seconds column. */
-      granularity?: TimeGranularity
-      disabled?: boolean
-      /** Replaces the columns' English accessible names. */
-      labels?: Partial<TimeColumnsLabels>
-    }
+export type TimeColumnsProps = Omit<
+  ComponentProps<'div'>,
+  'children' | 'defaultValue' | 'onChange'
+> &
+  TimeConstraints & {
+    /** Controlled value. `null` checks nothing. Only the time of day is read. */
+    value?: Date | null
+    /** Uncontrolled initial value. */
+    defaultValue?: Date | null
+    /**
+     * Fires on every pick with the new value — the old one's date with the
+     * picked time. `eventDetails.cancel()` rejects the pick.
+     */
+    onValueChange?: (value: Date, eventDetails: TimeColumnsChangeEventDetails) => void
+    /** `'second'` adds the seconds column. */
+    granularity?: TimeGranularity
+    disabled?: boolean
+    /** Replaces the columns' English accessible names. */
+    labels?: Partial<TimeColumnsLabels>
+  }
 
 const DEFAULT_LABELS: TimeColumnsLabels = { hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds' }
 const HOURS = Array.from({ length: 24 }, (_, index) => index)
@@ -126,8 +128,7 @@ export function TimeColumns({
   const firstAllowed = (hour: number, onlyMinute?: number): [number, number] | undefined => {
     for (const minute of onlyMinute === undefined ? minutes : [onlyMinute]) {
       const second = granularity === 'second' ? Math.max(0, lo - (hour * 3600 + minute * 60)) : 0
-      if (second <= 59 && allowed(hour, minute, second))
-        return [minute, second]
+      if (second <= 59 && allowed(hour, minute, second)) return [minute, second]
     }
     return undefined
   }
@@ -135,23 +136,25 @@ export function TimeColumns({
   const pick = (hour: number, minute: number, second: number, event: Event): void => {
     // The value's day, or today's for a first pick.
     const day = value ?? startOfDay(new Date())
-    const next = truncateTime(set(day, { hours: hour, minutes: minute, seconds: second, milliseconds: 0 }), granularity)
+    const next = truncateTime(
+      set(day, { hours: hour, minutes: minute, seconds: second, milliseconds: 0 }),
+      granularity,
+    )
     const eventDetails = createChangeEventDetails('item-press', event)
     onValueChange?.(next, eventDetails)
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
     setValueState(next)
   }
   const pickHour = (hour: number, event: Event): void => {
     const [minute, second] = allowed(hour, baseMinute, baseSecond)
       ? [baseMinute, baseSecond]
-      : firstAllowed(hour) ?? [baseMinute, baseSecond]
+      : (firstAllowed(hour) ?? [baseMinute, baseSecond])
     pick(hour, minute, second, event)
   }
   const pickMinute = (minute: number, event: Event): void => {
     const second = allowed(baseHour, minute, baseSecond)
       ? baseSecond
-      : firstAllowed(baseHour, minute)?.[1] ?? baseSecond
+      : (firstAllowed(baseHour, minute)?.[1] ?? baseSecond)
     pick(baseHour, minute, second, event)
   }
 
@@ -168,9 +171,11 @@ export function TimeColumns({
   // at the bottom. Later (a typed time, a press) only an option that is out of
   // view moves: one the pointer just pressed stays under the pointer.
   useLayoutEffect(() => {
-    for (const column of [hoursRef.current, minutesRef.current, secondsRef.current])
+    for (const column of [hoursRef.current, minutesRef.current, secondsRef.current]) {
       revealChecked(column, !revealedRef.current)
+    }
     revealedRef.current = true
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- these three are the trigger, not inputs
   }, [checkedHour, checkedMinute, checkedSecond])
 
   const columnLabels = { ...DEFAULT_LABELS, ...labels }
@@ -216,12 +221,12 @@ export function TimeColumns({
 
 interface TimeColumnProps {
   'aria-label': string
-  'checked': number | null
-  'columnRef': RefObject<HTMLDivElement | null>
-  'disabled': boolean
-  'isOptionDisabled': (option: number) => boolean
-  'options': number[]
-  'onPick': (option: number, event: Event) => void
+  checked: number | null
+  columnRef: RefObject<HTMLDivElement | null>
+  disabled: boolean
+  isOptionDisabled: (option: number) => boolean
+  options: number[]
+  onPick: (option: number, event: Event) => void
 }
 
 /**
@@ -248,8 +253,8 @@ function TimeColumn({
     <RadioGroupPrimitive<number | null>
       aria-label={ariaLabel}
       className="
-        relative flex scrollbar-none flex-col gap-0.5 overflow-y-auto p-1
-        outline-none block-full inline-14
+        relative flex scrollbar-none flex-col gap-0.5 overflow-y-auto p-1 outline-none block-full
+        inline-14
         not-first:border-s
       "
       data-slot="time-columns-column"
@@ -258,8 +263,7 @@ function TimeColumn({
       // `null`, not `undefined`: nothing checked must stay controlled.
       value={checked}
       onValueChange={(option, eventDetails) => {
-        if (option !== null)
-          onPick(option, eventDetails.event)
+        if (option !== null) onPick(option, eventDetails.event)
       }}
     >
       {options.map(option => (
@@ -271,8 +275,8 @@ function TimeColumn({
         // under its dark text, and its digits vanished until the pointer left.
         <RadioPrimitive.Root
           className="
-            flex shrink-0 items-center justify-center rounded-md text-sm
-            tabular-nums outline-none select-none block-(--cell-size)
+            flex shrink-0 items-center justify-center rounded-md text-sm tabular-nums outline-none
+            select-none block-(--cell-size)
             focus-visible:ring-[3px] focus-visible:ring-ring/50
             data-checked:bg-primary data-checked:text-primary-foreground
             data-unchecked:hover:bg-muted data-unchecked:hover:text-foreground
@@ -294,10 +298,12 @@ function TimeColumn({
 
 function revealChecked(column: HTMLElement | null, always: boolean): void {
   const item = column?.querySelector<HTMLElement>('[data-checked]') ?? null
-  if (column === null || item === null)
-    return
-  const outOfView = item.offsetTop < column.scrollTop
-    || item.offsetTop + item.offsetHeight > column.scrollTop + column.clientHeight
-  if (always || outOfView)
+  if (column === null || item === null) return
+  const outOfView =
+    item.offsetTop < column.scrollTop ||
+    item.offsetTop + item.offsetHeight > column.scrollTop + column.clientHeight
+  if (always || outOfView) {
+    // oxlint-disable-next-line unicorn/prefer-number-coercion -- the value carries a unit ("4px"); Number() would give NaN
     column.scrollTop = item.offsetTop - Number.parseFloat(getComputedStyle(column).paddingTop)
+  }
 }

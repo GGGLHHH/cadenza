@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { Stepper } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
 
 // Controlled + async advance (the Origin UI stepper-05 shape): "Next"
@@ -20,14 +21,12 @@ export default function ControlledDemo(): ReactElement {
 
   return (
     <div className="flex flex-col items-center gap-6 inline-full max-inline-sm">
-      <Stepper
-        loading={loading}
-        onValueChange={value => setStep(value)}
-        steps={4}
-        value={step}
-      />
+      <Stepper loading={loading} onValueChange={value => setStep(value)} steps={4} value={step} />
       <div className="flex gap-2">
-        <DemoButton disabled={step === 1 || loading} onClick={() => setStep(current => current - 1)}>
+        <DemoButton
+          disabled={step === 1 || loading}
+          onClick={() => setStep(current => current - 1)}
+        >
           Previous
         </DemoButton>
         <DemoButton disabled={step > 4 || loading} onClick={handleNext}>

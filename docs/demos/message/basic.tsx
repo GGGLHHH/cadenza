@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Bubble, BubbleContent, Message, MessageContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Message is the row, Bubble is the surface. align is the whole alignment
 // story — it flips the row and pulls everything inside to the same side.
@@ -10,8 +10,8 @@ export default function BasicDemo(): ReactElement {
         <MessageContent>
           <Bubble variant="ghost">
             <BubbleContent>
-              La Mer is the natural substitute: twenty-four minutes, and it asks
-              far less of the low strings.
+              La Mer is the natural substitute: twenty-four minutes, and it asks far less of the low
+              strings.
             </BubbleContent>
           </Bubble>
         </MessageContent>

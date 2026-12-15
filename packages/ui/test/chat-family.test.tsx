@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+
 import {
   Attachment,
   AttachmentAction,
@@ -51,8 +52,9 @@ describe('message', () => {
     )
     expect(slot(container, 'message')?.dataset.align).toBe('end')
     // The avatar lifts clear of a footer, which is why it probes for one.
-    expect(slot(container, 'message-avatar')?.className)
-      .toContain('group-has-data-[slot=message-footer]/message:-translate-y-8')
+    expect(slot(container, 'message-avatar')?.className).toContain(
+      'group-has-data-[slot=message-footer]/message:-translate-y-8',
+    )
   })
 })
 
@@ -92,8 +94,9 @@ describe('attachment', () => {
     expect(root.dataset.orientation).toBe('vertical')
     // Only an image media dims; the title shimmers while bytes move.
     expect(slot(container, 'attachment-media')?.className).toContain('opacity-60')
-    expect(slot(container, 'attachment-title')?.className)
-      .toContain('group-data-[state=uploading]/attachment:shimmer')
+    expect(slot(container, 'attachment-title')?.className).toContain(
+      'group-data-[state=uploading]/attachment:shimmer',
+    )
   })
 
   it('keeps a string className on the action, which cva would otherwise swallow', () => {
@@ -108,6 +111,8 @@ describe('attachment', () => {
     // buttonVariants → cva → clsx, which returns '' for a function. Typing the
     // function form here would be the half-open door §3 forbids.
     // @ts-expect-error className is narrowed to a string on this part
-    expect(() => <AttachmentAction aria-label="x" className={() => 'nope'} />).toBeTypeOf('function')
+    expect(() => <AttachmentAction aria-label="x" className={() => 'nope'} />).toBeTypeOf(
+      'function',
+    )
   })
 })

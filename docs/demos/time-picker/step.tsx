@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { TimePicker } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // minuteStep thins the minutes column to multiples of the step, and a typed
 // time off the step is rejected the same way -- try typing "09:20".

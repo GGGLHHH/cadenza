@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { BellIcon } from '@gedatou/cadenza-icons'
 import {
   Button,
@@ -9,6 +8,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Three densities: default, sm and xs. xs also drops the content gap and
 // shrinks the description text.

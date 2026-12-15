@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
+
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../src/components/tooltip'
 
 // Base UI's tooltip popup carries no `role="tooltip"` (upstream leaves the
@@ -7,8 +8,7 @@ import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../src/c
 // its slot rather than by role.
 function getPopup(): HTMLElement {
   const popup = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')
-  if (!popup)
-    throw new Error('tooltip popup not mounted')
+  if (!popup) throw new Error('tooltip popup not mounted')
   return popup
 }
 

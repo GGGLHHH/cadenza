@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, FileTextIcon, XIcon } from '@gedatou/cadenza-icons'
 import {
   Attachment,
@@ -9,6 +8,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A file card: media, metadata, actions. Nothing here uploads anything — the
 // component renders whatever state you hand it.

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Uncontrolled usage: defaultValue picks the initial tab; TabsTab and
 // TabsPanel pair up automatically through the shared value.
@@ -18,13 +18,19 @@ export default function BasicDemo(): ReactElement {
         <TabsTab value="reports">Reports</TabsTab>
       </TabsList>
       <TabsPanel value="overview">
-        <p className="text-sm text-muted-foreground">A summary view of overall progress, member assignments, and this week's to-dos.</p>
+        <p className="text-sm text-muted-foreground">
+          A summary view of overall progress, member assignments, and this week's to-dos.
+        </p>
       </TabsPanel>
       <TabsPanel value="analytics">
-        <p className="text-sm text-muted-foreground">Weekly aggregated traffic, retention, and conversion trends.</p>
+        <p className="text-sm text-muted-foreground">
+          Weekly aggregated traffic, retention, and conversion trends.
+        </p>
       </TabsPanel>
       <TabsPanel value="reports">
-        <p className="text-sm text-muted-foreground">Archived monthly reports, exportable as PDF or CSV.</p>
+        <p className="text-sm text-muted-foreground">
+          Archived monthly reports, exportable as PDF or CSV.
+        </p>
       </TabsPanel>
     </Tabs>
   )

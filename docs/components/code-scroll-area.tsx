@@ -1,7 +1,7 @@
 'use client'
 
-import type { ReactElement, ReactNode } from 'react'
 import { ScrollArea } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 
 /**
  * ComponentSource(RSC)用的滚动区。cadenza-ui 的每个组件模块自带 'use client'(见
@@ -10,11 +10,7 @@ import { ScrollArea } from '@gedatou/cadenza-ui'
  */
 export function CodeScrollArea({ children }: { children: ReactNode }): ReactElement {
   return (
-    <ScrollArea
-      fade
-      orientation="both"
-      viewportClassName="max-block-96"
-    >
+    <ScrollArea fade orientation="both" viewportClassName="max-block-96">
       {children}
     </ScrollArea>
   )

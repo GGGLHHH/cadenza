@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
+
 import { Spinner } from '../src'
 
 it('renders a status role with the aria-only English fallback name', () => {

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // variant="line" changes looks only: the pill background is replaced by a
 // 2px line along the bottom edge; the same indicator (present by default)

@@ -1,6 +1,6 @@
-import type { OpenAIChatModel } from '@tanstack/ai-openai'
 import { openai } from '@gedatou/cadenza-ai/providers/openai'
 import { createSummarizeHandler } from '@gedatou/cadenza-ai/server'
+import type { OpenAIChatModel } from '@tanstack/ai-openai'
 import { createOpenaiSummarize } from '@tanstack/ai-openai'
 
 // Playground auto titles: BYOK like `/api/ai/chat`, OpenAI only. `key ?? ''`:

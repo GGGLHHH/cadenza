@@ -1,7 +1,5 @@
 'use client'
 
-import type { SortedResult } from 'fumadocs-core/search'
-import type { ReactElement } from 'react'
 import { AlignLeftIcon, AnimateIcon, FileIcon, HashIcon, SearchIcon } from '@gedatou/cadenza-icons'
 import {
   Dialog,
@@ -14,10 +12,13 @@ import {
   InfiniteSelectInputGroup,
   InfiniteSelectList,
 } from '@gedatou/cadenza-ui'
+import type { SortedResult } from 'fumadocs-core/search'
 import { useDocsSearch } from 'fumadocs-core/search/client'
 import { fetchClient } from 'fumadocs-core/search/client/fetch'
 import { useParams, useRouter } from 'next/navigation'
+import type { ReactElement } from 'react'
 import { useEffect, useMemo, useState } from 'react'
+
 import { getDictionary } from '@/lib/dictionary'
 import { cn } from '@/lib/utils'
 
@@ -29,7 +30,7 @@ const TYPE_ICON = {
 
 /** 结果内容是 Markdown 片段:剥掉命中标记 <mark> 和行内记号(`、**) */
 function cleanContent(content: string): string {
-  return content.replace(/<\/?mark>/g, '').replace(/\*\*|`/g, '')
+  return content.replaceAll(/<\/?mark>/g, '').replaceAll(/\*\*|`/g, '')
 }
 
 /**
@@ -46,6 +47,7 @@ export function CommandMenu(): ReactElement {
 
   // 索引按语言隔离(loader 的 i18n 决定),不带 locale 会搜到另一语言的页面
   const client = useMemo(() => fetchClient({ api: '/api/search', locale: lang }), [lang])
+  // oxlint-disable-next-line typescript/no-deprecated -- fumadocs 换掉了这个重载,迁移另做
   const { search, setSearch, query } = useDocsSearch({ client })
 
   const results = Array.isArray(query.data) ? query.data : []
@@ -64,8 +66,7 @@ export function CommandMenu(): ReactElement {
 
   function onOpenChange(next: boolean): void {
     setOpen(next)
-    if (!next)
-      setSearch('')
+    if (!next) setSearch('')
   }
 
   return (
@@ -73,9 +74,8 @@ export function CommandMenu(): ReactElement {
       <AnimateIcon animateOnHover asChild>
         <DialogTrigger
           className="
-            hidden items-center justify-between gap-2 rounded-lg border
-            bg-surface px-3 text-sm text-muted-foreground transition-colors
-            block-8 inline-56
+            hidden items-center justify-between gap-2 rounded-lg border bg-surface px-3 text-sm
+            text-muted-foreground transition-colors block-8 inline-56
             hover:bg-muted/50
             md:inline-flex
             [&_svg]:block-4 [&_svg]:inline-4
@@ -85,10 +85,10 @@ export function CommandMenu(): ReactElement {
             <SearchIcon />
             {dict.search.placeholder}
           </span>
-          <kbd className="
-            rounded-sm border bg-muted px-1.5 font-mono text-[10px]
-            text-muted-foreground
-          "
+          <kbd
+            className="
+              rounded-sm border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground
+            "
           >
             ⌘K
           </kbd>
@@ -97,8 +97,8 @@ export function CommandMenu(): ReactElement {
       <AnimateIcon animateOnHover asChild>
         <DialogTrigger
           className="
-            inline-flex items-center justify-center rounded-md text-foreground
-            transition-colors block-8 inline-8
+            inline-flex items-center justify-center rounded-md text-foreground transition-colors
+            block-8 inline-8
             hover:bg-muted
             md:hidden
             [&_svg]:block-4.5 [&_svg]:inline-4.5
@@ -129,9 +129,8 @@ export function CommandMenu(): ReactElement {
           // 什么都不保持选中:选一条就是跳过去
           value={null}
           onInputValueChange={setSearch}
-          onValueChange={(result) => {
-            if (result === null)
-              return
+          onValueChange={result => {
+            if (result === null) return
             onOpenChange(false)
             router.push(result.url)
           }}
@@ -142,16 +141,10 @@ export function CommandMenu(): ReactElement {
             renderItem={({ item }) => {
               const Icon = TYPE_ICON[item.type]
               return (
-                <span
-                  className={cn(
-                    `
-                      flex flex-1 items-center gap-2 min-inline-0
-                      [&_svg]:shrink-0 [&_svg]:text-muted-foreground
-                      [&_svg]:block-4 [&_svg]:inline-4
-                    `,
-                    item.type !== 'page' && 'ps-4',
-                  )}
-                >
+                <span className={cn(`
+                  flex flex-1 items-center gap-2 min-inline-0
+                  [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg]:block-4 [&_svg]:inline-4
+                `, item.type !== 'page' && 'ps-4')}>
                   <Icon />
                   <span className="truncate">{cleanContent(item.content)}</span>
                 </span>
@@ -161,7 +154,9 @@ export function CommandMenu(): ReactElement {
           <InfiniteSelectEmpty className="py-8 text-center">
             {search === '' ? dict.search.hint : dict.search.empty}
           </InfiniteSelectEmpty>
-          <InfiniteSelectError className="py-8 text-center">{dict.search.error}</InfiniteSelectError>
+          <InfiniteSelectError className="py-8 text-center">
+            {dict.search.error}
+          </InfiniteSelectError>
         </InfiniteSelect>
       </DialogPopup>
     </Dialog>

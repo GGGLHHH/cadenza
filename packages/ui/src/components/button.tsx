@@ -1,8 +1,10 @@
 import type { ComponentProps, ReactElement } from 'react'
 import { cloneElement } from 'react'
+
 import { Press, PRESS_TRANSITION } from '#lib/press'
 import { cn, dataAttr } from '#lib/utils'
 import { Button as ButtonPrimitive } from '#primitives/button'
+
 import { LoadingOverlay } from './loading-overlay'
 import { Spinner } from './spinner'
 
@@ -78,13 +80,15 @@ export function Button({
   return (
     <Press fallback="button" inert={disabled === true || pending === true}>
       <ButtonPrimitive
-      // overflow-hidden shapes the flat scrim to the button's rounded padding
-      // box — the same clip that shapes the background, so they coincide to
-      // the pixel. Focus ring and outline are box-shadow/outline, which
-      // clipping never touches.
-        className={cn(PRESS_TRANSITION, pending !== undefined && `
-          relative overflow-hidden
-        `, className)}
+        // overflow-hidden shapes the flat scrim to the button's rounded padding
+        // box — the same clip that shapes the background, so they coincide to
+        // the pixel. Focus ring and outline are box-shadow/outline, which
+        // clipping never touches.
+        className={cn(
+          PRESS_TRANSITION,
+          pending !== undefined && `relative overflow-hidden`,
+          className,
+        )}
         disabled={disabled || pending}
         focusableWhenDisabled={pending === true && disabled !== true}
         // Spread, not `type={…}`: passing an explicit undefined wins the merge
@@ -101,51 +105,46 @@ export function Button({
         aria-busy={pending === true || undefined}
         data-pending={dataAttr(pending)}
       >
-        {pending === undefined
-          ? children
-          : (
-              <>
-                {/* The frost, without backdrop-filter: a blur kernel sampling
+        {pending === undefined ? (
+          children
+        ) : (
+          <>
+            {/* The frost, without backdrop-filter: a blur kernel sampling
                   up to the button's own silhouette smears halos along every
                   edge and corner (verified on the real button — inset,
                   transform, isolation, smaller radii all fail). Blurring the
                   CONTENT instead melts the label identically while the
                   button's edges never enter a kernel: the label stays put,
                   veiled and softly visible — covered, never replaced. */}
-                <span
-                  data-slot="button-label"
-                  className="
-                    inline-flex items-center gap-[inherit] transition-[filter]
-                    duration-150
-                    group-data-pending/button:blur-[2px]
-                    motion-reduce:transition-none
-                  "
-                >
-                  {children}
-                </span>
-                {/* rounded-none + backdrop-blur-none: the flat scrim is shaped
+            <span
+              data-slot="button-label"
+              className="
+                inline-flex items-center gap-[inherit] transition-[filter] duration-150
+                group-data-pending/button:blur-[2px]
+                motion-reduce:transition-none
+              "
+            >
+              {children}
+            </span>
+            {/* rounded-none + backdrop-blur-none: the flat scrim is shaped
                   entirely by the host's overflow clip — the same geometry
                   that shapes the background, so they coincide to the pixel. */}
-                <LoadingOverlay className="rounded-none backdrop-blur-none" loading={pending}>
-                  {/* text-foreground, not currentColor: inside the button the
+            <LoadingOverlay className="rounded-none backdrop-blur-none" loading={pending}>
+              {/* text-foreground, not currentColor: inside the button the
                     inherited colour is the label's own, which camouflages the
                     spinner against the veiled label — foreground pairs with
                     the background-toned scrim in both themes. */}
-                  <Spinner
-                    aria-hidden
-                    className="text-foreground block-[1em] inline-[1em]"
-                  />
-                </LoadingOverlay>
-              </>
-            )}
+              <Spinner aria-hidden className="text-foreground block-[1em] inline-[1em]" />
+            </LoadingOverlay>
+          </>
+        )}
       </ButtonPrimitive>
     </Press>
   )
 }
 
-export type LinkButtonProps = Omit<ComponentProps<'a'>, 'className'>
-  & Pick<ButtonProps, 'className' | 'size' | 'variant'>
-  & {
+export type LinkButtonProps = Omit<ComponentProps<'a'>, 'className'> &
+  Pick<ButtonProps, 'className' | 'size' | 'variant'> & {
     /** Renders the link inert: no `href`, not focusable, not activatable. */
     disabled?: boolean
     /**
@@ -169,7 +168,16 @@ export type LinkButtonProps = Omit<ComponentProps<'a'>, 'className'>
  * The variants express their disabled look as `disabled:` pseudo-class styles,
  * which an anchor can never match — hence the `data-disabled:` mirror.
  */
-export function LinkButton({ className, disabled, href, render, size, variant, ...props }: LinkButtonProps): ReactElement {
+export function LinkButton({
+  className,
+  disabled,
+  href,
+  render,
+  size,
+  variant,
+  ...props
+}: LinkButtonProps): ReactElement {
+  // oxlint-disable-next-line jsx-a11y/anchor-is-valid -- a template for cloneElement; href is added below
   const anchor = disabled === true || render === undefined ? <a /> : render
   return (
     <Press fallback="button" inert={disabled === true}>
@@ -182,7 +190,11 @@ export function LinkButton({ className, disabled, href, render, size, variant, .
         // a link — otherwise a screen reader calls it a button and its user has
         // no reason to expect a new page. Render-element props win the merge, a
         // router link's (`render`) included.
-        render={cloneElement(anchor, { ...(disabled !== true && href !== undefined && { href }), role: undefined, ...props })}
+        render={cloneElement(anchor, {
+          ...(disabled !== true && href !== undefined && { href }),
+          role: undefined,
+          ...props,
+        })}
         size={size}
         variant={variant}
       />

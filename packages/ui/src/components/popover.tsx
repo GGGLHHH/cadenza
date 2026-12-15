@@ -1,7 +1,8 @@
 'use client'
 
-import type { ComponentProps, ReactElement } from 'react'
 import { Popover as PopoverPrimitive } from '@animate-ui/react/primitives/base-ui/popover'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
 
 /**
@@ -36,8 +37,8 @@ export type PopoverChangeEventDetails = PopoverPrimitive.Root.ChangeEventDetails
 export type PopoverTriggerProps = PopoverPrimitive.Trigger.Props
 export type PopoverTriggerState = PopoverPrimitive.Trigger.State
 /** Popup props plus the four positioner knobs it forwards. */
-export type PopoverPopupProps = ComponentProps<typeof PopoverPrimitive.Popup>
-  & Pick<PopoverPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
+export type PopoverPopupProps = ComponentProps<typeof PopoverPrimitive.Popup> &
+  Pick<PopoverPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
 export type PopoverPopupState = PopoverPrimitive.Popup.State
 export type PopoverHeaderProps = ComponentProps<'div'>
 export type PopoverTitleProps = PopoverPrimitive.Title.Props
@@ -88,13 +89,31 @@ export function PopoverPopup({
 }
 
 export function PopoverHeader({ className, ...props }: PopoverHeaderProps): ReactElement {
-  return <div className={cn('flex flex-col gap-0.5 text-sm', className)} data-slot="popover-header" {...props} />
+  return (
+    <div
+      className={cn('flex flex-col gap-0.5 text-sm', className)}
+      data-slot="popover-header"
+      {...props}
+    />
+  )
 }
 
 export function PopoverTitle({ className, ...props }: PopoverTitleProps): ReactElement {
-  return <PopoverPrimitive.Title className={cn('font-medium', className)} data-slot="popover-title" {...props} />
+  return (
+    <PopoverPrimitive.Title
+      className={cn('font-medium', className)}
+      data-slot="popover-title"
+      {...props}
+    />
+  )
 }
 
 export function PopoverDescription({ className, ...props }: PopoverDescriptionProps): ReactElement {
-  return <PopoverPrimitive.Description className={cn('text-muted-foreground', className)} data-slot="popover-description" {...props} />
+  return (
+    <PopoverPrimitive.Description
+      className={cn('text-muted-foreground', className)}
+      data-slot="popover-description"
+      {...props}
+    />
+  )
 }

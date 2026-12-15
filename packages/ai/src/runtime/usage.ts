@@ -21,22 +21,21 @@ type NumericDetails = Record<string, number | undefined>
  * away — present on a single run, gone the moment a second one landed.
  */
 function addDetails<T extends object>(a: T | undefined, b: T | undefined): T | undefined {
-  if (a === undefined && b === undefined)
-    return undefined
+  if (a === undefined && b === undefined) return undefined
   // The detail interfaces are all-optional numbers but declare no index
   // signature, so walking their keys needs the wider view of them.
   const left = a as NumericDetails | undefined
   const right = b as NumericDetails | undefined
   const out: NumericDetails = {}
-  for (const key of new Set([...Object.keys(left ?? {}), ...Object.keys(right ?? {})]))
+  for (const key of new Set([...Object.keys(left ?? {}), ...Object.keys(right ?? {})])) {
     out[key] = add(left?.[key], right?.[key])
+  }
   return out as T
 }
 
 /** Field-wise sum, including the nested detail breakdowns and the provider's own cost. */
 export function addTokenUsage(a: TokenUsage | undefined, b: TokenUsage): TokenUsage {
-  if (!a)
-    return b
+  if (!a) return b
   const promptTokensDetails = addDetails(a.promptTokensDetails, b.promptTokensDetails)
   const completionTokensDetails = addDetails(a.completionTokensDetails, b.completionTokensDetails)
   // What the provider itself billed, when it says. Summed for the same reason
@@ -69,10 +68,8 @@ type RunFinished = Extract<StreamChunk, { type: typeof EventType.RUN_FINISHED }>
 
 function usageOf(chunk: RunFinished): TokenUsage | undefined {
   const usage = chunk.usage
-  if (usage === undefined)
-    return undefined
-  if (Array.isArray(usage))
-    return fromSpecTokenUsage(usage, chunk.metadata?.tanstack?.usage)
+  if (usage === undefined) return undefined
+  if (Array.isArray(usage)) return fromSpecTokenUsage(usage, chunk.metadata?.tanstack?.usage)
   return usage
 }
 
@@ -82,14 +79,16 @@ function usageOf(chunk: RunFinished): TokenUsage | undefined {
  */
 export function useUsageTracker(): UsageTracker {
   const pendingRef = useRef(new Map<string, TokenUsage>())
-  const [state, setState] = useState<{ total: TokenUsage, lastRun: TokenUsage | undefined, byMessage: Map<string, TokenUsage> }>(() => ({ total: ZERO, lastRun: undefined, byMessage: new Map() }))
+  const [state, setState] = useState<{
+    total: TokenUsage
+    lastRun: TokenUsage | undefined
+    byMessage: Map<string, TokenUsage>
+  }>(() => ({ total: ZERO, lastRun: undefined, byMessage: new Map() }))
 
   const onChunk = useCallback((chunk: StreamChunk): void => {
-    if (chunk.type !== EventType.RUN_FINISHED)
-      return
+    if (chunk.type !== EventType.RUN_FINISHED) return
     const usage = usageOf(chunk)
-    if (!usage)
-      return
+    if (!usage) return
     pendingRef.current.set(chunk.runId, addTokenUsage(pendingRef.current.get(chunk.runId), usage))
   }, [])
 
@@ -101,14 +100,11 @@ export function useUsageTracker(): UsageTracker {
     // too — the oldest pending run is the one this message closes.
     const runId = pendingRef.current.keys().next().value
     const run = runId === undefined ? undefined : pendingRef.current.get(runId)
-    if (runId !== undefined)
-      pendingRef.current.delete(runId)
-    if (!run)
-      return
+    if (runId !== undefined) pendingRef.current.delete(runId)
+    if (!run) return
     const booked = run
-    setState((s) => {
-      const byMessage = new Map(s.byMessage)
-      byMessage.set(message.id, booked)
+    setState(s => {
+      const byMessage = new Map([...s.byMessage, [message.id, booked]])
       return { total: addTokenUsage(s.total, booked), lastRun: booked, byMessage }
     })
   }, [])

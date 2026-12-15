@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   Dialog,
@@ -13,6 +12,7 @@ import {
   FieldLabel,
   Input,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 const INITIAL_NAME = 'Maurice Ravel'
@@ -33,9 +33,7 @@ export default function BasicDemo(): ReactElement {
   return (
     <div className="flex flex-col items-center gap-3">
       <p className="text-sm text-muted-foreground">
-        Current display name:
-        {' '}
-        <span className="font-medium text-foreground">{name}</span>
+        Current display name: <span className="font-medium text-foreground">{name}</span>
       </p>
 
       <Dialog>
@@ -45,7 +43,9 @@ export default function BasicDemo(): ReactElement {
         <DialogPopup>
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
-            <DialogDescription>Remember to save; closing directly does not commit.</DialogDescription>
+            <DialogDescription>
+              Remember to save; closing directly does not commit.
+            </DialogDescription>
           </DialogHeader>
           <Field>
             <FieldLabel htmlFor="dialog-basic-name">Display name</FieldLabel>

@@ -1,6 +1,4 @@
 import type { AnyFieldApi, AppFieldControlProps } from '@gedatou/cadenza-form'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   fieldControlProps,
   fieldErrors,
@@ -52,11 +50,14 @@ import {
   Textarea,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
+
 import { selectSlots } from '../infinite-select/slots'
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption } from '../lib/people'
 import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 
@@ -79,8 +80,16 @@ const VOICE_PARTS = {
 } as const
 
 const EXPERIENCE_LEVELS = [
-  { id: 'beginner', title: 'Beginner', description: 'No choir experience, willing to learn from scratch.' },
-  { id: 'experienced', title: 'Experienced', description: 'Has sung in a choir or had vocal training.' },
+  {
+    id: 'beginner',
+    title: 'Beginner',
+    description: 'No choir experience, willing to learn from scratch.',
+  },
+  {
+    id: 'experienced',
+    title: 'Experienced',
+    description: 'Has sung in a choir or had vocal training.',
+  },
 ] as const
 
 const WEEKDAYS = [
@@ -105,7 +114,10 @@ const schema = z
       .refine(value => value !== null, 'Enter your age'),
     bio: z.string().max(100, 'Bio must be at most 100 characters'),
     voicePart: z.string().min(1, 'Select a voice part'),
-    composerId: z.string().nullable().refine(value => value !== null, 'Select a composer'),
+    composerId: z
+      .string()
+      .nullable()
+      .refine(value => value !== null, 'Select a composer'),
     experience: z.string().min(1, 'Select an experience level'),
     weekdays: z.array(z.string()).min(1, 'Pick at least one rehearsal slot'),
     weeklyHours: z.number().min(2, 'Commit at least 2 hours per week'),
@@ -164,7 +176,7 @@ function msErrorId(name: string): string {
 function msControlProps(field: AnyFieldApi): AppFieldControlProps {
   return {
     ...fieldControlProps(field),
-    'id': msId(field.name as string),
+    id: msId(field.name as string),
     'aria-describedby': msErrorId(field.name as string),
   }
 }
@@ -180,16 +192,18 @@ export default function MultiStepDemo(): ReactElement {
     defaultValues: DEFAULT_VALUES,
     validators: { onChange: schema },
     onSubmit: async ({ formApi, value }) => {
-      await new Promise(resolve => setTimeout(resolve, 800))
+      await new Promise(resolve => {
+        setTimeout(resolve, 800)
+      })
       // validators only validate, never transform: transform output must
       // be obtained by parsing at submit time
       const data = schema.parse(value)
       toast('Submitted the following:', {
         description: (
-          <pre className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+          <pre
+            className="
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(data, null, 2)}</code>
           </pre>
@@ -205,8 +219,7 @@ export default function MultiStepDemo(): ReactElement {
   const handleNext = async (): Promise<void> => {
     // The pending button already swallows repeat clicks; this is the
     // fallback for keyboard and other entry points
-    if (advancing || submitting)
-      return
+    if (advancing || submitting) return
     // Untouched fields have no validation record yet, so force one
     // change-validation pass first
     await form.validate('change')
@@ -216,10 +229,10 @@ export default function MultiStepDemo(): ReactElement {
     if (invalid.length > 0) {
       // "Trying to advance" is this step's submit attempt: mark
       // dirty+blurred so the gate opens only for these fields
-      for (const name of invalid)
+      for (const name of invalid) {
         form.setFieldMeta(name, meta => ({ ...meta, isBlurred: true, isDirty: true }))
-      if (formRef.current)
-        focusFirstInvalidControl(formRef.current)
+      }
+      if (formRef.current) focusFirstInvalidControl(formRef.current)
       return
     }
     // Only after local validation passes does the async confirmation go
@@ -227,10 +240,11 @@ export default function MultiStepDemo(): ReactElement {
     // surface locks meanwhile
     setAdvancing(true)
     try {
-      await new Promise(resolve => setTimeout(resolve, 200 + Math.random() * 300))
+      await new Promise(resolve => {
+        setTimeout(resolve, 200 + Math.random() * 300)
+      })
       setStep(current => current + 1)
-    }
-    finally {
+    } finally {
       setAdvancing(false)
     }
   }
@@ -262,7 +276,7 @@ export default function MultiStepDemo(): ReactElement {
           <FieldLegend>Account</FieldLegend>
           <FieldGroup>
             <form.Field name="email">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -287,7 +301,7 @@ export default function MultiStepDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="smsCode">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -317,7 +331,7 @@ export default function MultiStepDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="password">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -337,7 +351,7 @@ export default function MultiStepDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="confirmPassword">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -364,7 +378,7 @@ export default function MultiStepDemo(): ReactElement {
           <FieldLegend>Profile</FieldLegend>
           <FieldGroup>
             <form.Field name="fullName">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -383,7 +397,7 @@ export default function MultiStepDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="age">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -414,7 +428,7 @@ export default function MultiStepDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="bio">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -440,7 +454,7 @@ export default function MultiStepDemo(): ReactElement {
           <FieldLegend>Rehearsal preferences</FieldLegend>
           <FieldGroup>
             <form.Field name="voicePart">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field orientation="responsive" data-invalid={invalid || undefined}>
@@ -478,7 +492,7 @@ export default function MultiStepDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="composerId">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
@@ -493,7 +507,7 @@ export default function MultiStepDemo(): ReactElement {
                       state={comboboxState}
                       triggerId="ms-composer-trigger"
                       value={field.state.value}
-                      onValueChange={(item) => {
+                      onValueChange={item => {
                         setPickedComposer(item)
                         field.handleChange(item?.id ?? null)
                       }}
@@ -514,7 +528,7 @@ export default function MultiStepDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="experience">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <FieldSet data-invalid={invalid || undefined}>
@@ -526,7 +540,7 @@ export default function MultiStepDemo(): ReactElement {
                       aria-required
                       name={field.name}
                       value={field.state.value}
-                      onValueChange={value => field.handleChange(String(value))}
+                      onValueChange={value => field.handleChange(value)}
                     >
                       {EXPERIENCE_LEVELS.map(level => (
                         <Field key={level.id} orientation="horizontal">
@@ -558,11 +572,13 @@ export default function MultiStepDemo(): ReactElement {
           <FieldLegend>Schedule</FieldLegend>
           <FieldGroup>
             <form.Field name="weekdays" mode="array">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <FieldSet data-invalid={invalid || undefined}>
-                    <FieldLegend variant="label" required>Rehearsal slots</FieldLegend>
+                    <FieldLegend variant="label" required>
+                      Rehearsal slots
+                    </FieldLegend>
                     <FieldDescription>Multiple choices allowed.</FieldDescription>
                     <FieldGroup>
                       {WEEKDAYS.map(day => (
@@ -573,19 +589,16 @@ export default function MultiStepDemo(): ReactElement {
                             checked={field.state.value.includes(day.id)}
                             aria-describedby={msErrorId(field.name)}
                             aria-invalid={invalid}
-                            onCheckedChange={(checked) => {
+                            onCheckedChange={checked => {
                               if (checked) {
                                 field.pushValue(day.id)
                                 return
                               }
                               const index = field.state.value.indexOf(day.id)
-                              if (index > -1)
-                                void field.removeValue(index)
+                              if (index !== -1) field.removeValue(index)
                             }}
                           />
-                          <FieldLabel htmlFor={`ms-weekdays-${day.id}`}>
-                            {day.label}
-                          </FieldLabel>
+                          <FieldLabel htmlFor={`ms-weekdays-${day.id}`}>{day.label}</FieldLabel>
                         </Field>
                       ))}
                     </FieldGroup>
@@ -595,15 +608,12 @@ export default function MultiStepDemo(): ReactElement {
               }}
             </form.Field>
             <form.Field name="weeklyHours">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field data-invalid={invalid || undefined}>
                     <FieldTitle id="ms-weekly-hours-label">
-                      Weekly commitment (
-                      {field.state.value}
-                      {' '}
-                      hours)
+                      Weekly commitment ({field.state.value} hours)
                     </FieldTitle>
                     <Slider
                       aria-labelledby="ms-weekly-hours-label"
@@ -645,10 +655,7 @@ export default function MultiStepDemo(): ReactElement {
           <FieldGroup>
             {/* Only agreeTerms is editable on this step; the summary values
                 cannot change while shown, so read form.state.values directly */}
-            <dl className="
-              grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm
-            "
-            >
+            <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
               <dt className="text-muted-foreground">Name</dt>
               <dd>{values.fullName}</dd>
               <dt className="text-muted-foreground">Email</dt>
@@ -660,20 +667,22 @@ export default function MultiStepDemo(): ReactElement {
               <dt className="text-muted-foreground">Composer</dt>
               <dd>{pickedComposer?.name ?? '—'}</dd>
               <dt className="text-muted-foreground">Experience</dt>
-              <dd>{EXPERIENCE_LEVELS.find(level => level.id === values.experience)?.title ?? '—'}</dd>
+              <dd>
+                {EXPERIENCE_LEVELS.find(level => level.id === values.experience)?.title ?? '—'}
+              </dd>
               <dt className="text-muted-foreground">Rehearsal slots</dt>
-              <dd>{WEEKDAYS.filter(day => values.weekdays.includes(day.id)).map(day => day.label).join(', ')}</dd>
+              <dd>
+                {WEEKDAYS.filter(day => values.weekdays.includes(day.id))
+                  .map(day => day.label)
+                  .join(', ')}
+              </dd>
               <dt className="text-muted-foreground">Weekly commitment</dt>
               <dd>
-                {values.weeklyHours}
-                {' '}
-                hours, reminders
-                {' '}
-                {values.notifications ? 'on' : 'off'}
+                {values.weeklyHours} hours, reminders {values.notifications ? 'on' : 'off'}
               </dd>
             </dl>
             <form.Field name="agreeTerms">
-              {(field) => {
+              {field => {
                 const { invalid } = fieldInvalidState(field)
                 return (
                   <Field orientation="horizontal" data-invalid={invalid || undefined}>
@@ -687,8 +696,12 @@ export default function MultiStepDemo(): ReactElement {
                       onCheckedChange={checked => field.handleChange(checked)}
                     />
                     <FieldContent>
-                      <FieldLabel htmlFor={msId(field.name)}>Agree to the rehearsal rules</FieldLabel>
-                      <FieldDescription>Show up on time; ask for leave a day ahead.</FieldDescription>
+                      <FieldLabel htmlFor={msId(field.name)}>
+                        Agree to the rehearsal rules
+                      </FieldLabel>
+                      <FieldDescription>
+                        Show up on time; ask for leave a day ahead.
+                      </FieldDescription>
                       <FieldError id={msErrorId(field.name)} errors={fieldErrors(field)} />
                     </FieldContent>
                   </Field>
@@ -707,17 +720,15 @@ export default function MultiStepDemo(): ReactElement {
         >
           Back
         </Button>
-        {step < 5
-          ? (
-              <Button pending={advancing} type="button" onClick={() => void handleNext()}>
-                Next
-              </Button>
-            )
-          : (
-              <Button pending={submitting} type="submit">
-                Sign up
-              </Button>
-            )}
+        {step < 5 ? (
+          <Button pending={advancing} type="button" onClick={() => void handleNext()}>
+            Next
+          </Button>
+        ) : (
+          <Button pending={submitting} type="submit">
+            Sign up
+          </Button>
+        )}
         <Button
           disabled={advancing || submitting}
           type="button"

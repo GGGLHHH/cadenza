@@ -1,12 +1,13 @@
 'use client'
 
 import type { ReactElement } from 'react'
+
 import { DemoRenderer } from '@/demos'
 
 // themes 页正文的组件预览网格;主题编辑器本体已提升进 cadenza-ui,
 // 由 docs layout 挂全局实例
 // 每个组件一个代表性 demo;Calendar 无独立 demo 组,由 DatePicker 覆盖
-const PREVIEWS: { title: string, name: string, wide?: boolean }[] = [
+const PREVIEWS: { title: string; name: string; wide?: boolean }[] = [
   { title: 'Button', name: 'button/variants' },
   { title: 'Toggle', name: 'toggle/variants' },
   { title: 'ToggleGroup', name: 'toggle-group/basic' },
@@ -63,20 +64,12 @@ export function ThemePreviewGrid(): ReactElement {
       "
     >
       {PREVIEWS.map(preview => (
-        <section
-          key={preview.name}
-          className={`
-            flex flex-col overflow-hidden rounded-xl border
-            ${preview.wide === true ? 'sm:col-span-2' : ''}
-          `}
-        >
-          <div className="border-be px-4 py-2 text-sm font-medium">
-            {preview.title}
-          </div>
-          <div className="
-            flex flex-1 items-center justify-center p-6 min-block-40
-          "
-          >
+        <section key={preview.name} className={`
+          flex flex-col overflow-hidden rounded-xl border
+          ${preview.wide === true ? 'sm:col-span-2' : ''}
+        `}>
+          <div className="border-be px-4 py-2 text-sm font-medium">{preview.title}</div>
+          <div className="flex flex-1 items-center justify-center p-6 min-block-40">
             <DemoRenderer name={preview.name} />
           </div>
         </section>

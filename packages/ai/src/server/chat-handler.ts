@@ -1,9 +1,22 @@
-import type { AgentLoopStrategy, AnyTool, ChatMiddleware, DebugOption, StreamDurability, SystemPrompt } from '@tanstack/ai'
+import type {
+  AgentLoopStrategy,
+  AnyTool,
+  ChatMiddleware,
+  DebugOption,
+  StreamDurability,
+  SystemPrompt,
+} from '@tanstack/ai'
+import {
+  chat,
+  chatParamsFromRequest,
+  mergeAgentTools,
+  toServerSentEventsResponse,
+} from '@tanstack/ai'
+import { byokMissing, getByokKey } from '@tanstack/ai/byok/server'
+
+import { ollamaHostAllowed } from './ollama-host'
 import type { ProviderPreset } from './preset'
 import type { Selection } from './selection'
-import { chat, chatParamsFromRequest, mergeAgentTools, toServerSentEventsResponse } from '@tanstack/ai'
-import { byokMissing, getByokKey } from '@tanstack/ai/byok/server'
-import { ollamaHostAllowed } from './ollama-host'
 import { pickSelection } from './selection'
 import { resolveThinking } from './thinking'
 
@@ -18,8 +31,8 @@ export interface ChatHandlerOptions<TContext = unknown> {
    * per vendor, and an adapter that does not recognise the brand silently
    * degrades the tool into a schema-less function call nothing can execute.
    */
-  tools?: ReadonlyArray<AnyTool> | ((selection: Selection) => ReadonlyArray<AnyTool>)
-  middleware?: Array<ChatMiddleware<TContext>>
+  tools?: readonly AnyTool[] | ((selection: Selection) => readonly AnyTool[])
+  middleware?: ChatMiddleware<TContext>[]
   context?: (request: Request) => TContext | Promise<TContext>
   agentLoopStrategy?: AgentLoopStrategy
   /** Inspect or replace the resolved selection; return a `Response` to refuse the request. */
@@ -51,7 +64,9 @@ export interface ChatHandler {
  * thinking → chat() → SSE. `GET` serves persistence reconstruction and
  * durable-stream resumption when those options are present.
  */
-export function createChatHandler<TContext = unknown>(options: ChatHandlerOptions<TContext>): ChatHandler {
+export function createChatHandler<TContext = unknown>(
+  options: ChatHandlerOptions<TContext>,
+): ChatHandler {
   const onVercel = process.env.VERCEL === '1'
   // Local runtimes (ollama) cannot be reached from a serverless region.
   const presets = options.providers.filter(p => !(onVercel && p.runtime === 'local'))
@@ -62,29 +77,28 @@ export function createChatHandler<TContext = unknown>(options: ChatHandlerOption
     // (HTTP/2, chunked) gets past this, so it is a cheap first cut and not the
     // real limit — that is the platform's, and the parse below is what meets it.
     const declared = request.headers.get('content-length')
-    if (declared !== null && !(Number(declared) <= maxBody))
+    if (declared !== null && !(Number(declared) <= maxBody)) {
       return new Response('Payload too large', { status: 413 })
+    }
     let params: Awaited<ReturnType<typeof chatParamsFromRequest>>
     try {
       params = await chatParamsFromRequest(request)
-    }
-    catch (error) {
-      if (error instanceof Response)
-        return error
+    } catch (error) {
+      if (error instanceof Response) return error
       throw error
     }
-    const picked = pickSelection(params.forwardedProps ?? {}, presets, { defaultModel: options.defaultModel })
-    if (picked instanceof Response)
-      return picked
+    const picked = pickSelection(params.forwardedProps ?? {}, presets, {
+      defaultModel: options.defaultModel,
+    })
+    if (picked instanceof Response) return picked
     const selection = options.onSelect ? options.onSelect(picked, request) : picked
-    if (selection instanceof Response)
-      return selection
+    if (selection instanceof Response) return selection
     const { preset, model, thinking } = selection
     const key = preset.byok ? getByokKey(request, preset.byok) : null
-    if (preset.keyRequired && key === null && preset.byok)
-      return byokMissing(preset.byok)
-    if (preset.id === 'ollama' && key !== null && !ollamaHostAllowed(key, options.ollamaHosts))
+    if (preset.keyRequired && key === null && preset.byok) return byokMissing(preset.byok)
+    if (preset.id === 'ollama' && key !== null && !ollamaHostAllowed(key, options.ollamaHosts)) {
       return new Response('Ollama host not allowed', { status: 400 })
+    }
     const adapter = preset.create(model.id, key)
     const modelOptions = resolveThinking(preset, model, thinking)
     const abortController = new AbortController()
@@ -104,8 +118,14 @@ export function createChatHandler<TContext = unknown>(options: ChatHandlerOption
       runId: params.runId,
       parentRunId: params.parentRunId,
       resume: params.resume,
-      tools: mergeAgentTools(typeof options.tools === 'function' ? options.tools(selection) : options.tools ?? [], params.tools),
-      systemPrompts: typeof options.systemPrompts === 'function' ? options.systemPrompts(selection) : options.systemPrompts,
+      tools: mergeAgentTools(
+        typeof options.tools === 'function' ? options.tools(selection) : (options.tools ?? []),
+        params.tools,
+      ),
+      systemPrompts:
+        typeof options.systemPrompts === 'function'
+          ? options.systemPrompts(selection)
+          : options.systemPrompts,
       modelOptions,
       middleware,
       agentLoopStrategy: options.agentLoopStrategy,
@@ -130,7 +150,10 @@ export function createChatHandler<TContext = unknown>(options: ChatHandlerOption
         { authorize: options.authorize } as Parameters<typeof reconstructChat>[2],
       )
     }
-    if (options.durability && (url.searchParams.has('runId') || request.headers.has('last-event-id'))) {
+    if (
+      options.durability &&
+      (url.searchParams.has('runId') || request.headers.has('last-event-id'))
+    ) {
       const { resumeServerSentEventsResponse } = await import('@tanstack/ai')
       return resumeServerSentEventsResponse({ adapter: options.durability(request) })
     }

@@ -1,7 +1,5 @@
-import type { DataTableColumn } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { ColumnsIcon } from '@gedatou/cadenza-icons'
+import type { DataTableColumn } from '@gedatou/cadenza-ui'
 import {
   Button,
   DataTable,
@@ -14,7 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 import { personColumns } from './columns'
 
@@ -32,7 +33,7 @@ const items = PEOPLE.slice(0, 6)
 export default function ColumnsSelectComposedDemo(): ReactElement {
   const [order, setOrder] = useState<string[]>(defaultOrder)
   const [visible, setVisible] = useState<string[]>(defaultOrder)
-  const ordered = order.map(id => allColumns.find(column => column.id === id)!)
+  const ordered = order.flatMap(id => allColumns.filter(column => column.id === id))
 
   return (
     <div className="flex flex-col gap-3 inline-full">

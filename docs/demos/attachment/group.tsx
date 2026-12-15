@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { FileTextIcon, ImageIcon, MusicIcon, TableIcon } from '@gedatou/cadenza-icons'
 import {
   Attachment,
@@ -8,6 +7,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const FILES = [
   { icon: <FileTextIcon animateOnHover />, name: 'programme-draft.pdf', size: '240 KB' },

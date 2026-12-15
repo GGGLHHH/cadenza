@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactElement } from 'react'
+
 import { Kbd, KbdGroup as KbdGroupPrimitive } from '#primitives/kbd'
 
 /**

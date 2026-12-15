@@ -1,12 +1,13 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   InfiniteCombobox,
   InfiniteSelectLoadingMore,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption } from '../lib/people'
 import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 import { selectSlots } from './slots'

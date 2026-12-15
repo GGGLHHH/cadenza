@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   BookOpenIcon,
   BotIcon,
@@ -47,7 +46,9 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 // shadcn's sidebar-icon-example: `collapsible="icon"` — collapsed, the panel
@@ -191,7 +192,7 @@ export default function SidebarIconExample(): ReactElement {
               <SidebarMenuItem>
                 <DropdownMenu>
                   <DropdownMenuTrigger
-                    render={(
+                    render={
                       <SidebarMenuButton
                         size="lg"
                         className="
@@ -199,7 +200,7 @@ export default function SidebarIconExample(): ReactElement {
                           data-popup-open:text-sidebar-accent-foreground
                         "
                       />
-                    )}
+                    }
                   >
                     <Button
                       size="icon-sm"
@@ -207,11 +208,8 @@ export default function SidebarIconExample(): ReactElement {
                       nativeButton={false}
                       className="block-8 inline-8"
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 256 256"
-                      >
-                        <rect width="256" height="256" fill="none"></rect>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+                        <rect width="256" height="256" fill="none" />
                         <line
                           x1="208"
                           y1="128"
@@ -222,8 +220,7 @@ export default function SidebarIconExample(): ReactElement {
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           strokeWidth="32"
-                        >
-                        </line>
+                        />
                         <line
                           x1="192"
                           y1="40"
@@ -234,14 +231,11 @@ export default function SidebarIconExample(): ReactElement {
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           strokeWidth="32"
-                        >
-                        </line>
+                        />
                       </svg>
                     </Button>
                     <div className="grid flex-1 text-start text-sm/tight">
-                      <span className="truncate font-medium">
-                        {activeTeam.name}
-                      </span>
+                      <span className="truncate font-medium">{activeTeam.name}</span>
                       <span className="truncate text-xs">{activeTeam.plan}</span>
                     </div>
                     <ChevronUpDownIcon />
@@ -252,10 +246,7 @@ export default function SidebarIconExample(): ReactElement {
                     </DropdownMenuGroup>
                     <DropdownMenuGroup>
                       {data.teams.map(team => (
-                        <DropdownMenuItem
-                          key={team.name}
-                          onClick={() => setActiveTeam(team)}
-                        >
+                        <DropdownMenuItem key={team.name} onClick={() => setActiveTeam(team)}>
                           {team.name}
                         </DropdownMenuItem>
                       ))}
@@ -276,24 +267,21 @@ export default function SidebarIconExample(): ReactElement {
                     className="group/collapsible"
                   >
                     <SidebarMenuItem>
-                      <CollapsibleTrigger
-                        render={<SidebarMenuButton tooltip={item.title} />}
-                      >
+                      <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
                         {item.icon}
                         <span>{item.title}</span>
-                        <ChevronRightIcon className="
-                          ms-auto transition-transform duration-100
-                          group-data-open/collapsible:rotate-90
-                        "
+                        <ChevronRightIcon
+                          className="
+                            ms-auto transition-transform duration-100
+                            group-data-open/collapsible:rotate-90
+                          "
                         />
                       </CollapsibleTrigger>
                       <CollapsiblePanel>
                         <SidebarMenuSub>
                           {item.items.map(subItem => (
                             <SidebarMenuSubItem key={subItem.title}>
-                              <SidebarMenuSubButton
-                                render={<a href={subItem.url} />}
-                              >
+                              <SidebarMenuSubButton render={<a href={subItem.url} />}>
                                 {subItem.title}
                               </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
@@ -324,7 +312,7 @@ export default function SidebarIconExample(): ReactElement {
               <SidebarMenuItem>
                 <DropdownMenu>
                   <DropdownMenuTrigger
-                    render={(
+                    render={
                       <SidebarMenuButton
                         size="lg"
                         className="
@@ -332,16 +320,14 @@ export default function SidebarIconExample(): ReactElement {
                           data-popup-open:text-sidebar-accent-foreground
                         "
                       />
-                    )}
+                    }
                   >
                     <Avatar>
                       <AvatarImage src={data.user.avatar} alt={data.user.name} />
                       <AvatarFallback className="rounded-lg">CN</AvatarFallback>
                     </Avatar>
                     <div className="grid flex-1 text-start text-sm/tight">
-                      <span className="truncate font-medium">
-                        {data.user.name}
-                      </span>
+                      <span className="truncate font-medium">{data.user.name}</span>
                       <span className="truncate text-xs">{data.user.email}</span>
                     </div>
                     <ChevronUpDownIcon />
@@ -352,19 +338,13 @@ export default function SidebarIconExample(): ReactElement {
                         <Item size="xs">
                           <ItemMedia>
                             <Avatar>
-                              <AvatarImage
-                                src={data.user.avatar}
-                                alt={data.user.name}
-                              />
+                              <AvatarImage src={data.user.avatar} alt={data.user.name} />
                               <AvatarFallback>CN</AvatarFallback>
                             </Avatar>
                           </ItemMedia>
                           <ItemContent>
                             <ItemTitle>{data.user.name}</ItemTitle>
-                            <ItemDescription>
-                              {' '}
-                              {data.user.email}
-                            </ItemDescription>
+                            <ItemDescription> {data.user.email}</ItemDescription>
                           </ItemContent>
                         </Item>
                       </DropdownMenuGroupLabel>
@@ -387,30 +367,33 @@ export default function SidebarIconExample(): ReactElement {
           <SidebarRail />
         </Sidebar>
         <SidebarInset>
-          <header className="
-            flex shrink-0 items-center gap-2 border-be transition-[width,height]
-            ease-linear block-16
-            group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
-          "
+          <header
+            className="
+              flex shrink-0 items-center gap-2 border-be transition-[width,height] ease-linear
+              block-16
+              group-has-data-[collapsible=icon]/sidebar-wrapper:block-12
+            "
           >
             <div className="flex items-center gap-2 px-4">
               <SidebarTrigger className="-ms-1" />
             </div>
           </header>
           <div className="flex flex-1 flex-col gap-4 p-4 pbs-0">
-            <div className="
-              grid auto-rows-min gap-4
-              md:grid-cols-3
-            "
+            <div
+              className="
+                grid auto-rows-min gap-4
+                md:grid-cols-3
+              "
             >
               <div className="aspect-video rounded-xl bg-muted/50" />
               <div className="aspect-video rounded-xl bg-muted/50" />
               <div className="aspect-video rounded-xl bg-muted/50" />
             </div>
-            <div className="
-              flex-1 rounded-xl bg-muted/50 min-block-screen
-              md:min-block-min
-            "
+            <div
+              className="
+                flex-1 rounded-xl bg-muted/50 min-block-screen
+                md:min-block-min
+              "
             />
           </div>
         </SidebarInset>

@@ -1,14 +1,15 @@
 'use client'
 
-import type { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
-import type { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group'
-import type { VariantProps } from 'class-variance-authority'
-import type { CSSProperties, ReactElement } from 'react'
 // animate-ui's: the group slides one highlight between pressed items,
 // and finds them by a marker only its own Toggle stamps.
 import { Toggle as TogglePrimitiveRoot } from '@animate-ui/react/primitives/base-ui/toggle'
 import { ToggleGroup as ToggleGroupPrimitiveRoot } from '@animate-ui/react/primitives/base-ui/toggle-group'
+import type { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
+import type { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group'
+import type { VariantProps } from 'class-variance-authority'
+import type { CSSProperties, ReactElement } from 'react'
 import { createContext, use, useMemo } from 'react'
+
 import { PRESS_TRANSITION, usePressEcho } from '#lib/press'
 import { cn } from '#lib/utils'
 import { toggleVariants } from '#primitives/toggle'
@@ -25,16 +26,14 @@ export type ToggleGroupChangeEventDetails = ToggleGroupPrimitive.ChangeEventDeta
 // caller's through `cn`, which resolves a function against the state. Narrowing
 // here would be the half-open door in reverse: the route works, the type just
 // would not say so.
-export type ToggleGroupProps<Value extends string = string>
-  = ToggleGroupPrimitive.Props<Value>
-    & ToggleVariants
-    & {
+export type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Props<Value> &
+  ToggleVariants & {
     /** Gap between items, in spacing units. `0` fuses them into one segmented bar. */
-      spacing?: number
-    }
+    spacing?: number
+  }
 
-export type ToggleGroupItemProps<Value extends string = string>
-  = TogglePrimitive.Props<Value> & ToggleVariants
+export type ToggleGroupItemProps<Value extends string = string> = TogglePrimitive.Props<Value> &
+  ToggleVariants
 /** The state a `ToggleGroupItem`'s function `className` receives. */
 export type ToggleGroupItemState = TogglePrimitive.State
 
@@ -43,8 +42,7 @@ const ToggleGroupContext = createContext<ToggleVariants & { spacing?: number }>(
   spacing: 2,
   variant: 'default',
 })
-if (process.env.NODE_ENV !== 'production')
-  ToggleGroupContext.displayName = 'ToggleGroupContext'
+if (process.env.NODE_ENV !== 'production') ToggleGroupContext.displayName = 'ToggleGroupContext'
 
 /**
  * The published ToggleGroup — related toggles that share a value.
@@ -89,36 +87,23 @@ export function ToggleGroup<Value extends string = string>({
   // (the gap collapses while `data-spacing` still claims the old value). Merged
   // here instead — and through the function form too, which Base UI allows.
   const withGap = (base: CSSProperties | undefined): CSSProperties =>
-    ({ '--gap': spacing, ...base } as CSSProperties)
-  const mergedStyle = typeof style === 'function'
-    ? (state: ToggleGroupState) => withGap(style(state))
-    : withGap(style)
+    ({ '--gap': spacing, ...base }) as CSSProperties
+  const mergedStyle =
+    typeof style === 'function'
+      ? (state: ToggleGroupState) => withGap(style(state))
+      : withGap(style)
   // §6: context value is memoised before it reaches the Provider — three scalar
   // props, so there is nothing here that earns the "changes key by key" exemption.
   const contextValue = useMemo(() => ({ size, spacing, variant }), [size, spacing, variant])
 
   return (
-    <ToggleGroupPrimitiveRoot
-      className={cn(
-        `
-          group/toggle-group flex flex-row items-center
-          gap-[--spacing(var(--gap))] rounded-lg inline-fit
-          data-[size=sm]:rounded-[min(var(--radius-md),10px)]
-          data-vertical:flex-col data-vertical:items-stretch
-        `,
-        className,
-      )}
-      data-size={size}
-      data-slot="toggle-group"
-      data-spacing={spacing}
-      data-variant={variant}
-      orientation={orientation}
-      style={mergedStyle}
-      {...props}
-    >
-      <ToggleGroupContext value={contextValue}>
-        {children}
-      </ToggleGroupContext>
+    <ToggleGroupPrimitiveRoot className={cn(`
+      group/toggle-group flex flex-row items-center gap-[--spacing(var(--gap))] rounded-lg
+      inline-fit
+      data-[size=sm]:rounded-[min(var(--radius-md),10px)]
+      data-vertical:flex-col data-vertical:items-stretch
+    `, className)} data-size={size} data-slot="toggle-group" data-spacing={spacing} data-variant={variant} orientation={orientation} style={mergedStyle} {...props}>
+      <ToggleGroupContext value={contextValue}>{children}</ToggleGroupContext>
     </ToggleGroupPrimitiveRoot>
   )
 }
@@ -152,8 +137,7 @@ export function ToggleGroupItem<Value extends string = string>({
       className={cn(
         `
           shrink-0
-          group-data-[spacing=0]/toggle-group:rounded-none
-          group-data-[spacing=0]/toggle-group:px-2
+          group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2
           focus:z-10
           focus-visible:z-10
           group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pe-1.5

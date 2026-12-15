@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { PlusIcon } from '@gedatou/cadenza-icons'
 import {
   Sidebar,
@@ -10,6 +9,8 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { Calendars } from './calendars'
 import { DatePicker } from './date-picker'
 import { NavUser } from './nav-user'
@@ -37,9 +38,7 @@ const data = {
   ],
 }
 
-export function SidebarRight({
-  ...props
-}: ComponentProps<typeof Sidebar>): ReactElement {
+export function SidebarRight({ ...props }: ComponentProps<typeof Sidebar>): ReactElement {
   return (
     // Upstream also sets h-svh here. This collapsible="none" panel is a plain
     // column the docs frame does not reach, so h-svh would run past the

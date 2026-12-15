@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, PaperclipIcon, SendIcon } from '@gedatou/cadenza-icons'
 import {
   InputGroup,
@@ -7,6 +6,7 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // block-end: the addon spans the full row and sits below; InputGroup
@@ -31,9 +31,7 @@ export default function TextareaDemo(): ReactElement {
               <PaperclipIcon aria-hidden />
             </InputGroupButton>
           </AnimateIcon>
-          <InputGroupText className="ms-auto">
-            {`${value.length} / 500`}
-          </InputGroupText>
+          <InputGroupText className="ms-auto">{`${value.length} / 500`}</InputGroupText>
           <AnimateIcon animateOnHover asChild>
             <InputGroupButton disabled={value.trim() === ''} variant="default">
               Send

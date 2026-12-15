@@ -1,4 +1,5 @@
 import { createI18nMiddleware } from 'fumadocs-core/i18n/middleware'
+
 import { i18n } from '@/lib/i18n'
 
 // 语言协商与 rewrite/redirect 全部由 fumadocs 提供:

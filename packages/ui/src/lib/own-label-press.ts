@@ -17,8 +17,7 @@ export const LABEL_PRESS_REASONS = new Set<string>(['outside-press', 'cancel-ope
  * form controls (Select, Cascader) cancel the close when this returns true.
  */
 export function isOwnLabelPress(event: Event, trigger: HTMLElement | null): boolean {
-  if (trigger === null || !(event.target instanceof Element))
-    return false
+  if (trigger === null || !(event.target instanceof Element)) return false
   const label = event.target.closest('label')
   return label !== null && label.control === trigger
 }

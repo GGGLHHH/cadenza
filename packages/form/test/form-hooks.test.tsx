@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { expect, it } from 'vitest'
+
 import { useForm, useFormReset, useFormSubmitting } from '../src'
 
 it('useFormReset：defaultValues 引用变化时整表回填（覆盖脏值）', () => {
@@ -38,7 +39,7 @@ it('useFormSubmitting：跟随 isSubmitting', async () => {
     const form = useForm({
       defaultValues: { name: '' },
       onSubmit: () =>
-        new Promise<void>((resolve) => {
+        new Promise<void>(resolve => {
           resolveSubmit = resolve
         }),
     })

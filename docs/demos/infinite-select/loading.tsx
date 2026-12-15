@@ -1,6 +1,4 @@
 import type { InfiniteSelectAdapterProps } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   InfiniteCombobox,
   InfiniteSelectEmpty,
@@ -8,7 +6,10 @@ import {
   InfiniteSelectRetry,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption } from '../lib/people'
 
 // Static loading adapter: during first load the list area renders a

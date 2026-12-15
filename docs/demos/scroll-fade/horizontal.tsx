@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import { Badge, ScrollFade } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 // orientation="horizontal": the overflow runs sideways, and so does the fade

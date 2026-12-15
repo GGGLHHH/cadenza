@@ -1,6 +1,7 @@
 import type { ScrollAreaScrollbars } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { ScrollArea } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 const MODES: ScrollAreaScrollbars[] = ['always', 'hover', 'hidden']

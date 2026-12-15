@@ -1,8 +1,9 @@
 'use client'
 
-import type { ReactElement } from 'react'
 import Link from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
+import type { ReactElement } from 'react'
+
 import { getDictionary } from '@/lib/dictionary'
 
 // 判语言用 useParams(rewrite 后的路由参数),算目标 URL 用 usePathname
@@ -21,8 +22,8 @@ export function LocaleSwitcher(): ReactElement {
       href={target}
       aria-label={english ? dict.header.switchToChinese : dict.header.switchToEnglish}
       className="
-        inline-flex items-center justify-center rounded-md px-1.5 text-sm
-        font-medium text-foreground transition-colors block-8 min-inline-8
+        inline-flex items-center justify-center rounded-md px-1.5 text-sm font-medium
+        text-foreground transition-colors block-8 min-inline-8
         hover:bg-muted
       "
     >

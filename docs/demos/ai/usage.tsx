@@ -1,8 +1,15 @@
 import type { TokenUsage } from '@gedatou/cadenza-ai'
-import type { ReactElement } from 'react'
-import { ContextUsage, defaultCatalog, estimateCost, useChat, useUsageTracker } from '@gedatou/cadenza-ai'
+import {
+  ContextUsage,
+  defaultCatalog,
+  estimateCost,
+  useChat,
+  useUsageTracker,
+} from '@gedatou/cadenza-ai'
 import { text, usage } from '@gedatou/cadenza-ai/mock'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -22,26 +29,35 @@ function describe(u: TokenUsage): string {
 
 function Body(): ReactElement {
   const tracker = useUsageTracker()
-  const [fetcher] = useState(() => mockFetcher(ctx => [
-    text(REPLIES.plan),
-    usage({ inputTokens: 412 + 140 * ctx.turn, outputTokens: 96 }),
-  ]))
-  const chat = useChat({ threadId: 'docs-usage', fetcher, onChunk: tracker.onChunk, onFinish: tracker.onFinish })
+  const [fetcher] = useState(() =>
+    mockFetcher(ctx => [
+      text(REPLIES.plan),
+      usage({ inputTokens: 412 + 140 * ctx.turn, outputTokens: 96 }),
+    ]),
+  )
+  const chat = useChat({
+    threadId: 'docs-usage',
+    fetcher,
+    onChunk: tracker.onChunk,
+    onFinish: tracker.onFinish,
+  })
   return (
     <div className="flex flex-col gap-2">
       <p aria-live="polite" className="text-xs text-muted-foreground">
-        total:
-        {' '}
-        {describe(tracker.total)}
+        total: {describe(tracker.total)}
       </p>
       <ChatShell
         chat={chat}
         empty="Every reply reports its tokens."
-        renderActions={(message) => {
+        renderActions={message => {
           const u = tracker.byMessage.get(message.id)
           return u && <span className="text-xs text-muted-foreground">{describe(u)}</span>
         }}
-        toolbar={<ContextUsage model={model} usage={tracker.total}>tokens</ContextUsage>}
+        toolbar={
+          <ContextUsage model={model} usage={tracker.total}>
+            tokens
+          </ContextUsage>
+        }
       />
     </div>
   )

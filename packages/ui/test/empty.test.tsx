@@ -1,6 +1,14 @@
 import { render } from '@testing-library/react'
 import { expect, it } from 'vitest'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '../src/components/empty'
+
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '../src/components/empty'
 
 it('lays out header, media, title, description and content under their slots', () => {
   const { container } = render(

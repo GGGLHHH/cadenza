@@ -1,7 +1,20 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
-import { Sidebar, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarTrigger, TooltipProvider } from '../src'
+
+import {
+  Sidebar,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarProvider,
+  SidebarTrigger,
+  TooltipProvider,
+} from '../src'
 
 // The published entry wires the provider, panel and trigger together (jsdom is
 // 1024px wide, so the desktop panel renders, not the mobile sheet).
@@ -9,7 +22,9 @@ it('toggles the panel from the trigger and from ⌘B', () => {
   const { container } = render(
     <SidebarProvider>
       <Sidebar collapsible="icon">导航</Sidebar>
-      <SidebarInset><SidebarTrigger /></SidebarInset>
+      <SidebarInset>
+        <SidebarTrigger />
+      </SidebarInset>
     </SidebarProvider>,
   )
   const panel = container.querySelector('[data-slot=sidebar]')!
@@ -29,21 +44,26 @@ it('keeps one highlight that rests on the active button and follows the hover', 
     <SidebarProvider>
       <Sidebar collapsible="none">
         <SidebarMenu>
-          <SidebarMenuItem><SidebarMenuButton isActive>首页</SidebarMenuButton></SidebarMenuItem>
-          <SidebarMenuItem><SidebarMenuButton>收件箱</SidebarMenuButton></SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton isActive>首页</SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton>收件箱</SidebarMenuButton>
+          </SidebarMenuItem>
         </SidebarMenu>
       </Sidebar>
     </SidebarProvider>,
   )
   // A surface handed off stays mounted, at opacity 0, until its exit settles.
-  const lit = (): (string | null)[] => [...document.querySelectorAll<HTMLElement>('[data-slot=sidebar-menu-highlight]')]
-    .filter(surface => surface.style.opacity !== '0')
-    .map(surface => surface.parentElement!.textContent)
-  expect(lit()).toEqual(['首页'])
+  const lit = (): (string | null)[] =>
+    [...document.querySelectorAll<HTMLElement>('[data-slot=sidebar-menu-highlight]')]
+      .filter(surface => surface.style.opacity !== '0')
+      .map(surface => surface.parentElement!.textContent)
+  expect(lit()).toStrictEqual(['首页'])
   await user.hover(screen.getByRole('button', { name: '收件箱' }))
-  await waitFor(() => expect(lit()).toEqual(['收件箱']))
+  await waitFor(() => expect(lit()).toStrictEqual(['收件箱']))
   await user.unhover(screen.getByRole('button', { name: '收件箱' }))
-  await waitFor(() => expect(lit()).toEqual(['首页']))
+  await waitFor(() => expect(lit()).toStrictEqual(['首页']))
 })
 
 // Expanded, a tooltip stays disabled — unless the object form says
@@ -55,8 +75,14 @@ it('shows an expanded tooltip only when the object form unhides it', async () =>
       <SidebarProvider>
         <Sidebar collapsible="none">
           <SidebarMenu>
-            <SidebarMenuItem><SidebarMenuButton tooltip="首页提示">首页</SidebarMenuButton></SidebarMenuItem>
-            <SidebarMenuItem><SidebarMenuButton tooltip={{ children: '收件箱提示', hidden: false }}>收件箱</SidebarMenuButton></SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="首页提示">首页</SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip={{ children: '收件箱提示', hidden: false }}>
+                收件箱
+              </SidebarMenuButton>
+            </SidebarMenuItem>
           </SidebarMenu>
         </Sidebar>
       </SidebarProvider>
@@ -65,7 +91,9 @@ it('shows an expanded tooltip only when the object form unhides it', async () =>
   await user.hover(screen.getByRole('button', { name: '收件箱' }))
   expect(await screen.findByText('收件箱提示')).toBeTruthy()
   await user.hover(screen.getByRole('button', { name: '首页' }))
-  await new Promise(resolve => setTimeout(resolve, 50))
+  await new Promise(resolve => {
+    setTimeout(resolve, 50)
+  })
   expect(screen.queryByText('首页提示')).toBeNull()
 })
 
@@ -81,7 +109,9 @@ it('nudges the sub-menu without making it a stacking context', () => {
           <SidebarMenuItem>
             <SidebarMenuButton>报表</SidebarMenuButton>
             <SidebarMenuSub>
-              <SidebarMenuSubItem><SidebarMenuSubButton isActive>地区</SidebarMenuSubButton></SidebarMenuSubItem>
+              <SidebarMenuSubItem>
+                <SidebarMenuSubButton isActive>地区</SidebarMenuSubButton>
+              </SidebarMenuSubItem>
             </SidebarMenuSub>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -89,6 +119,8 @@ it('nudges the sub-menu without making it a stacking context', () => {
     </SidebarProvider>,
   )
   const sub = document.querySelector('[data-slot=sidebar-menu-sub]')!
-  expect([...sub.classList]).toEqual(expect.arrayContaining(['relative', 'inset-s-px', 'translate-none']))
-  expect([...sub.classList].filter(name => /^-?translate-(?!none$)/.test(name))).toEqual([])
+  expect([...sub.classList]).toStrictEqual(
+    expect.arrayContaining(['relative', 'inset-s-px', 'translate-none']),
+  )
+  expect([...sub.classList].filter(name => /^-?translate-(?!none$)/.test(name))).toStrictEqual([])
 })

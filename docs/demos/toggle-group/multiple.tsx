@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, BoldIcon, ItalicIcon, UnderlineIcon } from '@gedatou/cadenza-icons'
 import { ToggleGroup, ToggleGroupItem } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // multiple: several items can be pressed at once. value has exactly the
@@ -18,13 +18,23 @@ export default function MultipleDemo(): ReactElement {
         value={marks}
         variant="outline"
       >
-        <AnimateIcon animateOnHover asChild><ToggleGroupItem aria-label="Bold" value="bold"><BoldIcon /></ToggleGroupItem></AnimateIcon>
-        <AnimateIcon animateOnHover asChild><ToggleGroupItem aria-label="Italic" value="italic"><ItalicIcon /></ToggleGroupItem></AnimateIcon>
-        <AnimateIcon animateOnHover asChild><ToggleGroupItem aria-label="Underline" value="underline"><UnderlineIcon /></ToggleGroupItem></AnimateIcon>
+        <AnimateIcon animateOnHover asChild>
+          <ToggleGroupItem aria-label="Bold" value="bold">
+            <BoldIcon />
+          </ToggleGroupItem>
+        </AnimateIcon>
+        <AnimateIcon animateOnHover asChild>
+          <ToggleGroupItem aria-label="Italic" value="italic">
+            <ItalicIcon />
+          </ToggleGroupItem>
+        </AnimateIcon>
+        <AnimateIcon animateOnHover asChild>
+          <ToggleGroupItem aria-label="Underline" value="underline">
+            <UnderlineIcon />
+          </ToggleGroupItem>
+        </AnimateIcon>
       </ToggleGroup>
-      <p className="text-sm text-muted-foreground">
-        {`value: [${marks.join(', ')}]`}
-      </p>
+      <p className="text-sm text-muted-foreground">{`value: [${marks.join(', ')}]`}</p>
     </div>
   )
 }

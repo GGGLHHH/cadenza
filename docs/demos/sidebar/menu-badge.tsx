@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   ChartColumnIcon,
   FrameIcon,
@@ -18,6 +17,8 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 const projects = [
@@ -69,9 +70,7 @@ export default function SidebarMenuBadgeDemo(): ReactElement {
                     <SidebarMenuItem key={project.name}>
                       <SidebarMenuButton
                         render={<a href={project.url} />}
-                        className="
-                          group-has-data-popup-open/menu-item:bg-sidebar-accent
-                        "
+                        className="group-has-data-popup-open/menu-item:bg-sidebar-accent"
                       >
                         <project.icon animateOnHover />
                         <span>{project.name}</span>

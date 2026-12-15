@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactElement } from 'react'
+
 import { Press, PRESS_TRANSITION } from '#lib/press'
 import { cn } from '#lib/utils'
 import {
@@ -73,8 +74,10 @@ export type AttachmentActionsProps = ComponentProps<typeof AttachmentActions>
  * function. Typing the function form while the runtime swallows it is the
  * half-open door this library refuses.
  */
-export type AttachmentActionProps
-  = Omit<ComponentProps<typeof AttachmentActionPrimitive>, 'className'> & { className?: string }
+export type AttachmentActionProps = Omit<
+  ComponentProps<typeof AttachmentActionPrimitive>,
+  'className'
+> & { className?: string }
 export type AttachmentTriggerProps = ComponentProps<typeof AttachmentTrigger>
 
 /** Where the transfer is up to. Mirrored as `data-state`; drives every part's look. */

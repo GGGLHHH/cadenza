@@ -1,12 +1,5 @@
+import { Checkbox, Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@gedatou/cadenza-ui'
 import type { ReactElement } from 'react'
-import {
-  Checkbox,
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '@gedatou/cadenza-ui'
 import { useState } from 'react'
 
 const SECTIONS = [
@@ -44,11 +37,11 @@ export default function IndeterminateDemo(): ReactElement {
               <Checkbox
                 checked={selected.includes(section.id)}
                 id={`checkbox-indeterminate-${section.id}`}
-                onCheckedChange={next => setSelected(current => (
-                  next
-                    ? [...current, section.id]
-                    : current.filter(id => id !== section.id)
-                ))}
+                onCheckedChange={next =>
+                  setSelected(current =>
+                    next ? [...current, section.id] : current.filter(id => id !== section.id),
+                  )
+                }
               />
               <FieldLabel htmlFor={`checkbox-indeterminate-${section.id}`}>
                 {section.label}

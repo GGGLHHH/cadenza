@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   AlertDialog,
   AlertDialogClose,
@@ -11,9 +10,13 @@ import {
   Button,
   createAlertDialogHandle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
-interface Track { id: string, name: string }
+interface Track {
+  id: string
+  name: string
+}
 
 const INITIAL: Track[] = [
   { id: 't1', name: 'Gaspard de la nuit' },
@@ -51,11 +54,12 @@ export default function HandleDemo(): ReactElement {
           <AlertDialogPopup>
             <AlertDialogHeader>
               <AlertDialogTitle>
-                Delete “
-                {track?.name}
+                Delete “{track?.name}
                 ”?
               </AlertDialogTitle>
-              <AlertDialogDescription>This entry will be removed from the track list; it cannot be undone.</AlertDialogDescription>
+              <AlertDialogDescription>
+                This entry will be removed from the track list; it cannot be undone.
+              </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>

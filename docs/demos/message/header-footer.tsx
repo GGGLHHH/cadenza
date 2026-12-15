@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Bubble,
   BubbleContent,
@@ -7,6 +6,7 @@ import {
   MessageFooter,
   MessageHeader,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Header for who is speaking, footer for what happened to the message.
 // Both carry an inset that lines them up with a padded bubble — and drop it

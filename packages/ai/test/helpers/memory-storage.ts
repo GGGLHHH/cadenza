@@ -9,11 +9,11 @@ export function createMemoryStorage(): Storage {
     clear: () => map.clear(),
     getItem: key => map.get(key) ?? null,
     key: index => [...map.keys()][index] ?? null,
-    removeItem: (key) => {
+    removeItem: key => {
       map.delete(key)
     },
     setItem: (key, value) => {
-      map.set(key, String(value))
+      map.set(key, value)
     },
   }
 }

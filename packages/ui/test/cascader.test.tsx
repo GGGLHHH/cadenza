@@ -1,8 +1,9 @@
-import type { CascaderChangeEventDetails, CascaderNode } from '../src/components/cascader'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
+
+import type { CascaderChangeEventDetails, CascaderNode } from '../src/components/cascader'
 import { Cascader, CascaderClear, CascaderTrigger, CascaderValue } from '../src/components/cascader'
 import { Field, FieldLabel } from '../src/components/field'
 
@@ -43,7 +44,8 @@ describe('cascader', () => {
   })
 
   it('drills into a branch by keyboard and commits the full path from the picked leaf', async () => {
-    const onValueChange = vi.fn<(value: string[] | null, eventDetails: CascaderChangeEventDetails) => void>()
+    const onValueChange =
+      vi.fn<(value: string[] | null, eventDetails: CascaderChangeEventDetails) => void>()
     render(<Cascader items={REGIONS} placeholder="选择地区" onValueChange={onValueChange} />)
     // Keyboard, not pointer: jsdom's synthetic pointer races Base UI's
     // hover-intent timers on submenus. The pointer path is browser-verified;
@@ -59,8 +61,8 @@ describe('cascader', () => {
     await user.keyboard('{Enter}')
 
     expect(onValueChange).toHaveBeenCalledTimes(1)
-    const [value, eventDetails] = onValueChange.mock.calls[0]
-    expect(value).toEqual(['zhejiang', 'hangzhou', 'xihu'])
+    const [value, eventDetails] = onValueChange.mock.calls[0]!
+    expect(value).toStrictEqual(['zhejiang', 'hangzhou', 'xihu'])
     expect(eventDetails.reason).toBe('item-press')
     // The trigger shows the resolved labels, and the popup is gone.
     const trigger = screen.getByRole('button', { name: /浙江/ })
@@ -86,7 +88,9 @@ describe('cascader', () => {
 
   it('a controlled value renders and does not move on its own', async () => {
     const onValueChange = vi.fn()
-    render(<Cascader items={REGIONS} value={['zhejiang', 'ningbo']} onValueChange={onValueChange} />)
+    render(
+      <Cascader items={REGIONS} value={['zhejiang', 'ningbo']} onValueChange={onValueChange} />,
+    )
     const trigger = screen.getByRole('button', { name: /宁波/ })
     expect(trigger.textContent).toContain('浙江')
     const user = userEvent.setup()
@@ -109,14 +113,17 @@ describe('cascader', () => {
     const { container, rerender } = render(
       <Cascader items={REGIONS} value={['zhejiang', 'hangzhou', 'xihu']} name="region" />,
     )
-    const inputs = [...container.querySelectorAll<HTMLInputElement>('input[type=hidden][name=region]')]
-    expect(inputs.map(input => input.value)).toEqual(['zhejiang', 'hangzhou', 'xihu'])
+    const inputs = [
+      ...container.querySelectorAll<HTMLInputElement>('input[type=hidden][name=region]'),
+    ]
+    expect(inputs.map(input => input.value)).toStrictEqual(['zhejiang', 'hangzhou', 'xihu'])
     rerender(<Cascader items={REGIONS} name="region" value={null} />)
     expect(container.querySelector('input[type=hidden]')).toBeNull()
   })
 
   it('clears to null with reason clear-press, without opening the popup', async () => {
-    const onValueChange = vi.fn<(value: string[] | null, eventDetails: CascaderChangeEventDetails) => void>()
+    const onValueChange =
+      vi.fn<(value: string[] | null, eventDetails: CascaderChangeEventDetails) => void>()
     render(
       <Cascader
         items={REGIONS}
@@ -127,7 +134,7 @@ describe('cascader', () => {
     )
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Clear selection' }))
-    const [value, eventDetails] = onValueChange.mock.calls[0]
+    const [value, eventDetails] = onValueChange.mock.calls[0]!
     expect(value).toBeNull()
     expect(eventDetails.reason).toBe('clear-press')
     expect(screen.getByRole('button', { name: '选择地区' }).textContent).toContain('选择地区')
@@ -143,7 +150,8 @@ describe('cascader', () => {
   // `!contains(clearRef.current, target)`, AriaCombobox.js:911).
   it('pressing the ✕ with the menu open is not an outside press', async () => {
     const onOpenChange = vi.fn()
-    const onValueChange = vi.fn<(value: string[] | null, eventDetails: CascaderChangeEventDetails) => void>()
+    const onValueChange =
+      vi.fn<(value: string[] | null, eventDetails: CascaderChangeEventDetails) => void>()
     render(
       <Cascader
         items={REGIONS}
@@ -160,10 +168,13 @@ describe('cascader', () => {
     await user.click(screen.getByRole('button', { name: 'Clear selection' }))
     // The value change is still reported — it is the only thing the gesture
     // actually did.
-    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null, expect.objectContaining({ reason: 'clear-press' }))
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(
+      null,
+      expect.objectContaining({ reason: 'clear-press' }),
+    )
     const dismissals = onOpenChange.mock.calls
       .filter(([nextOpen]) => nextOpen === false)
-      .map(([, details]) => details as { reason: string, isCanceled: boolean })
+      .map(([, details]) => details as { reason: string; isCanceled: boolean })
     // Base UI still calls the press outside — HTML forbids a button inside a
     // button, so the ✕ is lifted out of the trigger and lands in neither of
     // the two elements its dismissal machinery knows about. Every one of those
@@ -171,7 +182,7 @@ describe('cascader', () => {
     // the mousedown default (Base UI's own clear does the same), so focus never
     // moves and there is no honest `focus-out` behind the phantom one.
     expect(dismissals.some(details => details.reason === 'outside-press')).toBe(true)
-    expect(dismissals.filter(details => !details.isCanceled)).toEqual([])
+    expect(dismissals.filter(details => !details.isCanceled)).toStrictEqual([])
     // Pressing a control's own part is not leaving it: the menu stays up.
     expect(screen.queryByRole('menu')).not.toBeNull()
   })
@@ -219,15 +230,19 @@ describe('cascader', () => {
     )
     const trigger = screen.getByRole('button', { name: '地区' })
     const label = screen.getByText('地区', { selector: 'label' })
-    if (!(label instanceof HTMLLabelElement))
-      throw new TypeError('expected a <label>')
+    if (!(label instanceof HTMLLabelElement)) throw new TypeError('expected a <label>')
     expect(label.control).toBe(trigger)
   })
 
   it('loads the first level through loadItems([]) when items is absent, once per lifetime', async () => {
-    const loadItems = vi.fn(async (path: string[]) => path.length === 0
-      ? [{ value: 'a', label: '甲' }, { value: 'b', label: '乙', leaf: true }]
-      : [{ value: 'a1', label: '甲一', leaf: true }])
+    const loadItems = vi.fn(async (path: string[]) =>
+      path.length === 0
+        ? [
+            { value: 'a', label: '甲' },
+            { value: 'b', label: '乙', leaf: true },
+          ]
+        : [{ value: 'a1', label: '甲一', leaf: true }],
+    )
     render(<Cascader loadItems={loadItems} placeholder="选" />)
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: '选' }))
@@ -245,21 +260,24 @@ describe('cascader', () => {
 
   it('frosts the panel with a LoadingOverlay and data-loading while the first page is in flight', async () => {
     let resolve!: (nodes: CascaderNode[]) => void
-    const loadItems = vi.fn(async () => new Promise<CascaderNode[]>((res) => {
-      resolve = res
-    }))
+    const loadItems = vi.fn(
+      async () =>
+        new Promise<CascaderNode[]>(res => {
+          resolve = res
+        }),
+    )
     render(<Cascader loadItems={loadItems} placeholder="选" />)
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: '选' }))
     const panel = await waitFor(() => {
       const found = document.querySelector('[data-slot="cascader-panel"]')
       expect(found).not.toBeNull()
-      return found as HTMLElement
+      return found!
     })
     // The house loading visual: a frosted LoadingOverlay over the shell, not
     // a spinner row (InfiniteSelect pattern).
     expect(panel.hasAttribute('data-loading')).toBe(true)
-    const overlay = panel.querySelector('[data-slot="loading-overlay"]') as HTMLElement
+    const overlay = panel.querySelector<HTMLElement>('[data-slot="loading-overlay"]')!
     expect(overlay.hasAttribute('data-loading')).toBe(true)
     resolve([{ value: 'x', label: '叶', leaf: true }])
     expect(await screen.findByRole('menuitemradio', { name: '叶' })).not.toBeNull()
@@ -269,11 +287,13 @@ describe('cascader', () => {
   })
 
   it('echoes a lazy value without opening — the selected path prefetches level by level', async () => {
-    const loadItems = vi.fn(async (path: string[]) => path.length === 0
-      ? [{ value: 'a', label: '甲' }]
-      : [{ value: 'a1', label: '甲一', leaf: true }])
+    const loadItems = vi.fn(async (path: string[]) =>
+      path.length === 0
+        ? [{ value: 'a', label: '甲' }]
+        : [{ value: 'a1', label: '甲一', leaf: true }],
+    )
     render(<Cascader defaultValue={['a', 'a1']} loadItems={loadItems} />)
-    const trigger = document.querySelector('[data-slot="cascader-trigger"]') as HTMLElement
+    const trigger = document.querySelector<HTMLElement>('[data-slot="cascader-trigger"]')!
     // No interaction at all: the walk fills the cache and the labels swap in.
     await waitFor(() => expect(trigger.textContent).toContain('甲一'))
     expect(trigger.textContent).toContain('甲')
@@ -286,18 +306,20 @@ describe('cascader', () => {
     const loadItems = vi.fn(async () => [{ value: 'x', label: '某', leaf: true }])
     render(<Cascader defaultValue={['ghost', 'deep']} loadItems={loadItems} />)
     await waitFor(() => expect(loadItems).toHaveBeenCalledTimes(1))
-    const trigger = document.querySelector('[data-slot="cascader-trigger"]') as HTMLElement
+    const trigger = document.querySelector<HTMLElement>('[data-slot="cascader-trigger"]')!
     // Level 0 loaded but has no 'ghost': raw fallback, no further requests.
     expect(trigger.textContent).toContain('ghost')
     expect(loadItems).toHaveBeenCalledTimes(1)
   })
 
   it('reopening a lazy selection loads level by level and swaps raw values for cached labels', async () => {
-    const loadItems = vi.fn(async (path: string[]) => path.length === 0
-      ? [{ value: 'a', label: '甲' }]
-      : [{ value: 'a1', label: '甲一', leaf: true }])
+    const loadItems = vi.fn(async (path: string[]) =>
+      path.length === 0
+        ? [{ value: 'a', label: '甲' }]
+        : [{ value: 'a1', label: '甲一', leaf: true }],
+    )
     render(<Cascader defaultValue={['a', 'a1']} loadItems={loadItems} />)
-    const trigger = document.querySelector('[data-slot="cascader-trigger"]') as HTMLElement
+    const trigger = document.querySelector<HTMLElement>('[data-slot="cascader-trigger"]')!
     // Nothing is cached yet — the segments print their raw values.
     expect(trigger.textContent).toContain('a1')
     const user = userEvent.setup()
@@ -316,7 +338,8 @@ describe('cascader', () => {
   it('a rejected load marks the panel data-error and retries on reopen', async () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
     try {
-      const loadItems = vi.fn()
+      const loadItems = vi
+        .fn()
         .mockRejectedValueOnce(new Error('boom'))
         .mockResolvedValue([{ value: 'ok', label: '好', leaf: true }])
       render(<Cascader loadItems={loadItems} placeholder="选" />)
@@ -331,8 +354,7 @@ describe('cascader', () => {
       await user.click(screen.getByRole('button', { name: '选' }))
       expect(await screen.findByRole('menuitemradio', { name: '好' })).not.toBeNull()
       expect(loadItems).toHaveBeenCalledTimes(2)
-    }
-    finally {
+    } finally {
       consoleError.mockRestore()
     }
   })
@@ -354,14 +376,17 @@ describe('cascader', () => {
   })
 
   it('virtualized renders a windowed subset inside a total-height spacer', async () => {
-    const many = Array.from({ length: 1000 }, (_, index) => ({ value: `v${index}`, label: `项 ${index}` }))
+    const many = Array.from({ length: 1000 }, (_, index) => ({
+      value: `v${index}`,
+      label: `项 ${index}`,
+    }))
     render(<Cascader items={many} placeholder="选" virtualized />)
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: '选' }))
     const list = await waitFor(() => {
       const found = document.querySelector<HTMLElement>('[data-slot="cascader-virtual-list"]')
       expect(found).not.toBeNull()
-      return found as HTMLElement
+      return found!
     })
     // 1000 rows × 32px estimate — the spacer holds the full scroll height.
     // jsdom measures every rect as zero so no window mounts here; the mounted
@@ -373,7 +398,9 @@ describe('cascader', () => {
     const ref = createRef<HTMLButtonElement>()
     render(
       <Cascader items={REGIONS}>
-        <CascaderTrigger ref={ref}><CascaderValue placeholder="选择地区" /></CascaderTrigger>
+        <CascaderTrigger ref={ref}>
+          <CascaderValue placeholder="选择地区" />
+        </CascaderTrigger>
       </Cascader>,
     )
     expect(ref.current).toBe(screen.getByRole('button', { name: '选择地区' }))

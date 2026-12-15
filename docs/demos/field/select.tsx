@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Field,
   FieldDescription,
@@ -10,10 +9,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const PIECES = {
   gaspard: 'Gaspard de la nuit',
-  jeux: 'Jeux d\'eau',
+  jeux: "Jeux d'eau",
   pavane: 'Pavane pour une infante défunte',
 }
 
@@ -32,7 +32,9 @@ export default function SelectDemo(): ReactElement {
         <SelectPopup>
           <SelectGroup>
             {Object.entries(PIECES).map(([value, label]) => (
-              <SelectItem key={value} value={value}>{label}</SelectItem>
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
             ))}
           </SelectGroup>
         </SelectPopup>

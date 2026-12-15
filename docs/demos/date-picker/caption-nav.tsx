@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { Calendar, DatePicker, DatePickerPopup } from '@gedatou/cadenza-ui'
 import { zhCN } from 'date-fns/locale'
+import type { ReactElement } from 'react'
 
 // The year and month in the panel caption are dropdowns themselves -- no
 // stepping through arrows page by page. They are on by default: the basic

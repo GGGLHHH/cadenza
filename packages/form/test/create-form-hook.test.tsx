@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
+
 import { createFormHook, fieldControlProps, fieldErrorMessage, useFieldContext } from '../src'
 
 function TextField({ label }: { label: string }) {
@@ -31,11 +32,7 @@ function Demo() {
     onSubmit: () => {},
   })
 
-  return (
-    <form.AppField name="name">
-      {field => <field.TextField label="姓名" />}
-    </form.AppField>
-  )
+  return <form.AppField name="name">{field => <field.TextField label="姓名" />}</form.AppField>
 }
 
 it('使用方注入的 field 组件经包内单例 contexts 拿到字段，门禁贯通', () => {

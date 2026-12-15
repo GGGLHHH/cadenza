@@ -1,7 +1,7 @@
 'use client'
 import type { ButtonProps, ChangeEventDetails } from '@gedatou/cadenza-ui'
-import type { ReactElement, ReactNode } from 'react'
 import { Button, cn, createChangeEventDetails, ScrollArea } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 import { createContext, use, useMemo } from 'react'
 
 export type SuggestionsChangeEventDetails = ChangeEventDetails<'item-press'>
@@ -19,18 +19,24 @@ interface SuggestionsContextValue {
 }
 
 const SuggestionsContext = createContext<SuggestionsContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  SuggestionsContext.displayName = 'SuggestionsContext'
+if (process.env.NODE_ENV !== 'production') SuggestionsContext.displayName = 'SuggestionsContext'
 
 function useSuggestionsContext(): SuggestionsContextValue {
   const context = use(SuggestionsContext)
-  if (context === null)
-    throw new Error('cadenza-ai: SuggestionsContext is missing. Suggestions parts must be placed within <Suggestions>.')
+  if (context === null) {
+    throw new Error(
+      'cadenza-ai: SuggestionsContext is missing. Suggestions parts must be placed within <Suggestions>.',
+    )
+  }
   return context
 }
 
 /** A horizontally scrolling row of prompt chips. */
-export function Suggestions({ children, className, onValueChange }: SuggestionsProps): ReactElement {
+export function Suggestions({
+  children,
+  className,
+  onValueChange,
+}: SuggestionsProps): ReactElement {
   const context = useMemo<SuggestionsContextValue>(() => ({ onValueChange }), [onValueChange])
   return (
     <SuggestionsContext value={context}>
@@ -57,10 +63,11 @@ export function SuggestionsItem({ onClick, value, ...props }: SuggestionsItemPro
       size="sm"
       variant="outline"
       {...props}
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
-        if (!event.defaultPrevented)
+        if (!event.defaultPrevented) {
           onValueChange(value, createChangeEventDetails('item-press', event.nativeEvent))
+        }
       }}
     />
   )

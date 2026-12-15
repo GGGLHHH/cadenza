@@ -1,0 +1,10 @@
+{
+  // For editors only. packages/ui/tsconfig.json excludes these two vendored files (the reason is
+  // written there); opened in an editor they would still be checked, as a project of their own, and
+  // show an error nobody may fix here. Every other file falls through to ../tsconfig.json.
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noCheck": true },
+  "files": ["primitives/accordion.tsx", "primitives/combobox.tsx"],
+  "include": [],
+  "exclude": []
+}

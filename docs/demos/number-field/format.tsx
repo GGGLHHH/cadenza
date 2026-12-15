@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldLabel, NumberField } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // format takes Intl.NumberFormatOptions: the display carries a currency
 // symbol while the value stays a plain number; step sets the increment
@@ -14,7 +14,9 @@ export default function FormatDemo(): ReactElement {
         step={50}
         format={{ style: 'currency', currency: 'CNY' }}
       />
-      <FieldDescription>Steps by 50, displays as CNY, the value stays a plain number.</FieldDescription>
+      <FieldDescription>
+        Steps by 50, displays as CNY, the value stays a plain number.
+      </FieldDescription>
     </Field>
   )
 }

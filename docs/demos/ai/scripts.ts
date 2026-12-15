@@ -31,7 +31,11 @@ $$19{:}30 + 71\\,\\text{min} + 20\\,\\text{min settle} \\approx 21{:}00$$`,
 const programme = ['Pavane', 'La Mer', 'Firebird']
 const interval = { after: 'La Mer', minutes: 20 }
 \`\`\``,
-  long: Array.from({ length: 12 }, (_, i) => `Paragraph ${i + 1}: the section leaders should hear the running order before the dress rehearsal, so nobody discovers a change on the night.`).join('\n\n'),
+  long: Array.from(
+    { length: 12 },
+    (_, i) =>
+      `Paragraph ${i + 1}: the section leaders should hear the running order before the dress rehearsal, so nobody discovers a change on the night.`,
+  ).join('\n\n'),
 }
 
 /** The hero flow: think → tool → Markdown → usage. */
@@ -46,11 +50,14 @@ export function planningReply(): Step[] {
 
 /** What most demos answer with: a small router over the last user message. */
 export function rehearsalScript(): Script {
-  return respond([
-    [/table/i, [text(REPLIES.table)]],
-    [/math|minutes/i, [text(REPLIES.math)]],
-    [/code/i, [text(REPLIES.code)]],
-    [/slow|long/i, [text(REPLIES.long)]],
-    [/plan|programme|program/i, planningReply()],
-  ], echo())
+  return respond(
+    [
+      [/table/i, [text(REPLIES.table)]],
+      [/math|minutes/i, [text(REPLIES.math)]],
+      [/code/i, [text(REPLIES.code)]],
+      [/slow|long/i, [text(REPLIES.long)]],
+      [/plan|programme|program/i, planningReply()],
+    ],
+    echo(),
+  )
 }

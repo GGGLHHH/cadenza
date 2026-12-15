@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
 import { expect, it } from 'vitest'
+
 import { Badge } from '../src/components/badge'
 
 it('mirrors the variant as a data attribute on the badge slot', () => {

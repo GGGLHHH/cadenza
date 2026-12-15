@@ -1,9 +1,15 @@
 'use client'
 
+import {
+  CircleCheckIcon,
+  CircleXIcon,
+  InfoIcon,
+  LoaderCircleIcon,
+  TriangleAlertIcon,
+} from '@gedatou/cadenza-icons'
+import { useTheme } from 'next-themes'
 import type { ReactElement } from 'react'
 import type { ToasterProps } from 'sonner'
-import { CircleCheckIcon, CircleXIcon, InfoIcon, LoaderCircleIcon, TriangleAlertIcon } from '@gedatou/cadenza-icons'
-import { useTheme } from 'next-themes'
 import { Toaster as Sonner } from 'sonner'
 
 // shadcn v4 的 sonner 封装(registry/new-york-v4/ui/sonner.tsx),
@@ -21,10 +27,7 @@ export function Toaster(props: ToasterProps): ReactElement {
         error: <CircleXIcon animate className="block-4 inline-4" />,
         loading: (
           // animate-ui's loader turns on its own; no `animate-spin` on top.
-          <LoaderCircleIcon
-            animate
-            className="block-4 inline-4"
-          />
+          <LoaderCircleIcon animate className="block-4 inline-4" />
         ),
       }}
       style={

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   DatePicker,
   DatePickerCancel,
@@ -7,6 +6,7 @@ import {
   DatePickerFooterClear,
   DatePickerPopup,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Composing Footer switches on confirm mode: picking and typing are only
 // staged (the input previews live); DatePickerClose (or Enter) commits,
@@ -21,7 +21,9 @@ export default function FooterDemo(): ReactElement {
           {defaultChildren}
           <DatePickerPopup>
             <DatePickerFooter>
-              <DatePickerFooterClear className="me-auto" variant="ghost">Clear</DatePickerFooterClear>
+              <DatePickerFooterClear className="me-auto" variant="ghost">
+                Clear
+              </DatePickerFooterClear>
               <DatePickerCancel variant="outline">Cancel</DatePickerCancel>
               <DatePickerClose>OK</DatePickerClose>
             </DatePickerFooter>

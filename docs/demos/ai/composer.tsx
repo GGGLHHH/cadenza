@@ -1,8 +1,9 @@
-import type { ReactElement } from 'react'
 import { useChat } from '@gedatou/cadenza-ai'
 import { echo } from '@gedatou/cadenza-ai/mock'
 import { Kbd } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -18,15 +19,11 @@ function Body(): ReactElement {
     <ChatShell
       chat={chat}
       empty="Type a few lines; the reply repeats them."
-      toolbar={(
+      toolbar={
         <span className="text-xs text-muted-foreground">
-          <Kbd>Shift</Kbd>
-          +
-          <Kbd>↵</Kbd>
-          {' '}
-          newline
+          <Kbd>Shift</Kbd>+<Kbd>↵</Kbd> newline
         </span>
-      )}
+      }
     />
   )
 }

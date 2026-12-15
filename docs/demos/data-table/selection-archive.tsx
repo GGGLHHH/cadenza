@@ -1,7 +1,8 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataPagination, DataTable } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
+import type { Person } from '../lib/people'
 import { usePersonPage } from '../lib/use-person-page'
 import { personColumns } from './columns'
 import { tableSlots } from './slots'
@@ -41,9 +42,7 @@ export default function ArchiveDemo(): ReactElement {
         onPageChange={setPage}
       />
       <p className="text-sm text-muted-foreground">
-        {selectedIds.length}
-        {' '}
-        selected
+        {selectedIds.length} selected
         {selectedItems.length > 0 && `: ${selectedItems.map(person => person.name).join(', ')}`}
       </p>
     </div>

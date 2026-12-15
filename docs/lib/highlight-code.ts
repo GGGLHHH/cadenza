@@ -9,8 +9,7 @@ const highlightCache = new Map<string, string>()
 export const transformers = [
   {
     code(node) {
-      if (node.tagName === 'code')
-        node.properties.__raw__ = this.source
+      if (node.tagName === 'code') node.properties.__raw__ = this.source
     },
   },
 ] as ShikiTransformer[]
@@ -19,8 +18,7 @@ export const transformers = [
 export async function highlightCode(code: string, language = 'tsx'): Promise<string> {
   const key = `${language}:${code}`
   const cached = highlightCache.get(key)
-  if (cached !== undefined)
-    return cached
+  if (cached !== undefined) return cached
 
   const html = await codeToHtml(code, {
     lang: language,
@@ -33,8 +31,8 @@ export async function highlightCode(code: string, language = 'tsx'): Promise<str
       {
         pre(node) {
           // 滚动交给外层 ScrollArea 的视口;pre 只按内容撑开(w-max)
-          node.properties.class
-            = 'w-max min-w-full px-4 py-3.5 outline-none has-[[data-line-numbers]]:px-0 !bg-transparent'
+          node.properties.class =
+            'w-max min-w-full px-4 py-3.5 outline-none has-[[data-line-numbers]]:px-0 !bg-transparent'
         },
         code(node) {
           node.properties['data-line-numbers'] = ''

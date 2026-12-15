@@ -1,4 +1,5 @@
 import { defineByokProvider } from '@tanstack/ai/byok'
+
 import { definePreset } from '../server/preset'
 import { noThinking } from '../server/thinking'
 
@@ -8,12 +9,18 @@ import { noThinking } from '../server/thinking'
 export const byteplus = definePreset({
   id: 'byteplus',
   label: 'BytePlus',
-  byok: defineByokProvider({ id: 'byteplus', label: 'BytePlus', env: ['ARK_API_KEY', 'BYTEPLUS_API_KEY'] }),
+  byok: defineByokProvider({
+    id: 'byteplus',
+    label: 'BytePlus',
+    env: ['ARK_API_KEY', 'BYTEPLUS_API_KEY'],
+  }),
   keyRequired: true,
   runtime: 'node',
   models: [],
   create: () => {
-    throw new Error('cadenza-ai: install @tanstack/ai-byteplus and define the preset with `definePreset` — the built-in `byteplus` is a placeholder.')
+    throw new Error(
+      'cadenza-ai: install @tanstack/ai-byteplus and define the preset with `definePreset` — the built-in `byteplus` is a placeholder.',
+    )
   },
   thinking: noThinking,
 })

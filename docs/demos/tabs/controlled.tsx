@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
 
 const TAB_VALUES = ['overview', 'analytics', 'reports']
@@ -21,13 +22,19 @@ export default function ControlledDemo(): ReactElement {
           <TabsTab value="reports">Reports</TabsTab>
         </TabsList>
         <TabsPanel value="overview">
-          <p className="text-sm text-muted-foreground">Overall progress and this week's key metrics.</p>
+          <p className="text-sm text-muted-foreground">
+            Overall progress and this week's key metrics.
+          </p>
         </TabsPanel>
         <TabsPanel value="analytics">
-          <p className="text-sm text-muted-foreground">Traffic trends, conversion funnels, and source breakdowns.</p>
+          <p className="text-sm text-muted-foreground">
+            Traffic trends, conversion funnels, and source breakdowns.
+          </p>
         </TabsPanel>
         <TabsPanel value="reports">
-          <p className="text-sm text-muted-foreground">Archive of generated weekly and monthly reports.</p>
+          <p className="text-sm text-muted-foreground">
+            Archive of generated weekly and monthly reports.
+          </p>
         </TabsPanel>
       </Tabs>
       <div className="flex items-center gap-3">
@@ -39,11 +46,7 @@ export default function ControlledDemo(): ReactElement {
         >
           Next
         </DemoButton>
-        <span className="text-sm text-muted-foreground">
-          Currently selected:
-          {' '}
-          {value}
-        </span>
+        <span className="text-sm text-muted-foreground">Currently selected: {value}</span>
       </div>
     </div>
   )

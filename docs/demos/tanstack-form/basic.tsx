@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   fieldControlProps,
   fieldErrors,
@@ -17,6 +16,7 @@ import {
   Input,
   Textarea,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -25,8 +25,14 @@ import { z } from 'zod'
 // (fieldControlProps) and submit handling (formSubmitHandler) are
 // package defaults, so the demo has zero glue
 const schema = z.object({
-  title: z.string().min(5, 'Title must be at least 5 characters').max(32, 'Title must be at most 32 characters'),
-  description: z.string().min(20, 'Description must be at least 20 characters').max(100, 'Description must be at most 100 characters'),
+  title: z
+    .string()
+    .min(5, 'Title must be at least 5 characters')
+    .max(32, 'Title must be at most 32 characters'),
+  description: z
+    .string()
+    .min(20, 'Description must be at least 20 characters')
+    .max(100, 'Description must be at most 100 characters'),
 })
 
 const DEFAULT_VALUES = { title: '', description: '' }
@@ -36,13 +42,15 @@ export default function BasicDemo(): ReactElement {
     defaultValues: DEFAULT_VALUES,
     validators: { onChange: schema },
     onSubmit: async ({ formApi, value }) => {
-      await new Promise(resolve => setTimeout(resolve, 800))
+      await new Promise(resolve => {
+        setTimeout(resolve, 800)
+      })
       toast('Submitted the following:', {
         description: (
-          <pre className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+          <pre
+            className="
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -54,13 +62,10 @@ export default function BasicDemo(): ReactElement {
   const submitting = useFormSubmitting(form)
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="title">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field data-invalid={invalid || undefined}>
@@ -80,7 +85,7 @@ export default function BasicDemo(): ReactElement {
           }}
         </form.Field>
         <form.Field name="description">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field data-invalid={invalid || undefined}>
@@ -92,14 +97,18 @@ export default function BasicDemo(): ReactElement {
                   onBlur={field.handleBlur}
                   onChange={event => field.handleChange(event.target.value)}
                 />
-                <FieldDescription>20-100 characters; the more specific the better.</FieldDescription>
+                <FieldDescription>
+                  20-100 characters; the more specific the better.
+                </FieldDescription>
                 <FieldError id={errorId} errors={fieldErrors(field)} />
               </Field>
             )
           }}
         </form.Field>
         <Field orientation="horizontal">
-          <Button type="submit" pending={submitting}>Submit</Button>
+          <Button type="submit" pending={submitting}>
+            Submit
+          </Button>
           <Button type="button" variant="outline" onClick={() => form.reset()}>
             Reset
           </Button>

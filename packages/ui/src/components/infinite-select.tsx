@@ -1,10 +1,5 @@
 'use client'
 
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import type { ChangeEventDetails } from '#lib/change-event-details'
-import type { ButtonProps } from './button'
-import type { LoadingOverlayProps } from './loading-overlay'
-import type { ScrollAreaProps, ScrollAreaScrollbars } from './scroll-area'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { Combobox as AnimatedCombobox } from '@animate-ui/react/primitives/base-ui/combobox'
 import { Effect } from '@animate-ui/react/primitives/effects/effect'
@@ -14,15 +9,22 @@ import { Combobox } from '@base-ui/react/combobox'
 import { SearchIcon } from '@gedatou/cadenza-icons'
 import { useControllableState } from '@gedatou/cadenza-utils'
 import { useVirtualizer } from '@tanstack/react-virtual'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { findComposedPart } from '#lib/find-part'
 import { InfiniteSelectHostContext } from '#lib/infinite-select-host'
 import { cn, dataAttr } from '#lib/utils'
 import { Separator } from '#primitives/separator'
+
 import { IndicatorCheck } from '../icons/indicator-check'
+import type { ButtonProps } from './button'
 import { Button } from './button'
+import type { LoadingOverlayProps } from './loading-overlay'
 import { LoadingOverlay } from './loading-overlay'
+import type { ScrollAreaProps, ScrollAreaScrollbars } from './scroll-area'
 import { ScrollArea } from './scroll-area'
 import { Spinner } from './spinner'
 
@@ -55,7 +57,10 @@ export interface InfiniteSelectOption {
  * same channel as the footer's `clear-press` / `close-press` and only ever
  * reaches `onOpenChange` — a cancel commits nothing, so no value change fires.
  */
-export type InfiniteSelectChangeEventReason = Combobox.Root.ChangeEventReason | 'none' | 'cancel-press'
+export type InfiniteSelectChangeEventReason =
+  | Combobox.Root.ChangeEventReason
+  | 'none'
+  | 'cancel-press'
 
 export type InfiniteSelectChangeEventDetails = ChangeEventDetails<InfiniteSelectChangeEventReason>
 
@@ -95,22 +100,22 @@ export interface InfiniteSelectAdapterProps<T> {
 interface InfiniteSelectCommonProps<T> {
   /** Root accessible name; the List part falls back to it. */
   'aria-label'?: string
-  'items': T[]
+  items: T[]
 
-  'isLoading'?: boolean
-  'isFetchingNextPage'?: boolean
-  'hasNextPage'?: boolean
-  'isError'?: boolean
+  isLoading?: boolean
+  isFetchingNextPage?: boolean
+  hasNextPage?: boolean
+  isError?: boolean
 
-  'onLoadMore'?: () => void
-  'onRetry'?: () => void
+  onLoadMore?: () => void
+  onRetry?: () => void
 
   // The search text. The root hosts Base UI's Combobox, which context-wires any
   // Input / List descendants — that is what lets the parts compose freely as
   // children. The callback is Base UI's own, details included — `reason`
   // distinguishes typing from clearing from an item press backfilling.
-  'inputValue'?: string
-  'onInputValueChange'?: (value: string, eventDetails: Combobox.Root.ChangeEventDetails) => void
+  inputValue?: string
+  onInputValueChange?: (value: string, eventDetails: Combobox.Root.ChangeEventDetails) => void
 
   /**
    * Identifies the selection when a form is submitted: with a `name` the panel
@@ -119,16 +124,16 @@ interface InfiniteSelectCommonProps<T> {
    * that machinery exists for native validation and autofill, neither of which
    * a server-filtered panel participates in.
    */
-  'name'?: string
+  name?: string
 
   /**
    * Placeholder for the default composition's input group, doubling as its
    * accessible name — the same word `InfiniteCombobox` uses. Ignored once you
    * write your own children.
    */
-  'searchPlaceholder'?: string
+  searchPlaceholder?: string
 
-  'getOption': (item: T) => InfiniteSelectOption
+  getOption: (item: T) => InfiniteSelectOption
 
   /**
    * Virtualize rows with TanStack Virtual: only the visible window plus
@@ -137,15 +142,15 @@ interface InfiniteSelectCommonProps<T> {
    * with rows missing from the DOM it navigates by the value list instead of by
    * DOM order.
    */
-  'virtualized'?: boolean
+  virtualized?: boolean
   /**
    * Fixed pixel height of every virtualized row. Heights come from this number,
    * never from DOM measurement, so a custom `renderItem` taller than the default
    * must set it accordingly. Ignored when `virtualized` is off.
    */
-  'rowHeight'?: number
+  rowHeight?: number
 
-  'className'?: string
+  className?: string
   /**
    * The composition channel: parts (`InfiniteSelectInputGroup` /
    * `InfiniteSelectList`), state slots (`InfiniteSelectEmpty` / `Error`) and
@@ -154,7 +159,7 @@ interface InfiniteSelectCommonProps<T> {
    * takes the whole channel over. The base renders no copy of its own either
    * way.
    */
-  'children'?: ReactNode
+  children?: ReactNode
 }
 
 /**
@@ -192,52 +197,56 @@ export interface InfiniteSelectListProps<T = unknown> {
    * Base UI's to own and it is not readable during render. Style it off
    * `data-highlighted` on the row instead — that is the real API.
    */
-  'renderItem'?: (params: InfiniteSelectItemRenderParams<T>) => ReactNode
+  renderItem?: (params: InfiniteSelectItemRenderParams<T>) => ReactNode
   /**
    * How far ahead of the visible bottom the next page starts loading, in
    * viewport heights. Larger values make the loading state rarer at the cost of
    * eager requests.
    */
-  'loadMoreScrollOffset'?: number
-  'maxListHeight'?: number
+  loadMoreScrollOffset?: number
+  maxListHeight?: number
   /** Scrollbar visibility for the list: always shown, shown on hover, or none. */
-  'scrollbars'?: ScrollAreaScrollbars
+  scrollbars?: ScrollAreaScrollbars
   /**
    * Class for the scroll container around the list. Function form receives the
    * ScrollArea root's Base UI state (`scrolling`, the overflow flags) — the
    * list's own container is a Base UI slot, not a plain div.
    */
-  'className'?: ScrollAreaProps['className']
+  className?: ScrollAreaProps['className']
   /** Class for the listbox element itself. Function form receives Base UI's list state. */
-  'listClassName'?: ComponentProps<typeof Combobox.List>['className']
+  listClassName?: ComponentProps<typeof Combobox.List>['className']
   /** Class for every row. Function form receives Base UI's item state. */
-  'itemClassName'?: ComponentProps<typeof Combobox.Item>['className']
+  itemClassName?: ComponentProps<typeof Combobox.Item>['className']
 }
 
 /**
  * Controlled/uncontrolled selection props, discriminated on `selectionMode`
  * (an enum, same as our DataTable — never a `multiple` boolean).
  */
-export type ControllableSelectionProps<TItem = unknown>
-  = | {
-    selectionMode: 'multiple'
-    value?: string[]
-    defaultValue?: string[]
-    /**
-     * `ids` is the authoritative selection (every toggled id), while `items`
-     * only holds the objects that were actually loaded — a preselected id from
-     * an unloaded page has an id but no item. Persist `ids`, not `items`.
-     * `eventDetails.cancel()` rejects the change.
-     */
-    onValueChange?: (items: TItem[], ids: string[], eventDetails: InfiniteSelectChangeEventDetails) => void
-  }
+export type ControllableSelectionProps<TItem = unknown> =
   | {
-    selectionMode?: 'single'
-    /** Controlled selected id. `null` is the controlled empty value — `undefined` means uncontrolled. */
-    value?: string | null
-    defaultValue?: string
-    onValueChange?: (item: TItem | null, eventDetails: InfiniteSelectChangeEventDetails) => void
-  }
+      selectionMode: 'multiple'
+      value?: string[]
+      defaultValue?: string[]
+      /**
+       * `ids` is the authoritative selection (every toggled id), while `items`
+       * only holds the objects that were actually loaded — a preselected id from
+       * an unloaded page has an id but no item. Persist `ids`, not `items`.
+       * `eventDetails.cancel()` rejects the change.
+       */
+      onValueChange?: (
+        items: TItem[],
+        ids: string[],
+        eventDetails: InfiniteSelectChangeEventDetails,
+      ) => void
+    }
+  | {
+      selectionMode?: 'single'
+      /** Controlled selected id. `null` is the controlled empty value — `undefined` means uncontrolled. */
+      value?: string | null
+      defaultValue?: string
+      onValueChange?: (item: TItem | null, eventDetails: InfiniteSelectChangeEventDetails) => void
+    }
 
 export type InfiniteSelectProps<T> = InfiniteSelectCommonProps<T> & ControllableSelectionProps<T>
 
@@ -251,8 +260,7 @@ const EMPTY_IDS: string[] = []
  * Module scope so the memos below can depend on the raw prop alone.
  */
 function normalizeIds(value: string | string[] | null | undefined): string[] {
-  if (value === undefined || value === null)
-    return []
+  if (value === undefined || value === null) return []
   return Array.isArray(value) ? value : [value]
 }
 
@@ -270,7 +278,10 @@ export interface InfiniteSelectSelectionState<T> {
    * (`createChangeEventDetails('none')` for a programmatic change): the second
    * argument is never optional, same as every other change callback here.
    */
-  onValueChange: (value: string | string[] | null, eventDetails: InfiniteSelectChangeEventDetails) => void
+  onValueChange: (
+    value: string | string[] | null,
+    eventDetails: InfiniteSelectChangeEventDetails,
+  ) => void
 }
 
 /**
@@ -313,8 +324,8 @@ export function useInfiniteSelectSelection<T>(
   if (isMultiple) {
     for (const item of items) {
       const id = getOption(item).id
-      if (selectedIds.includes(id))
-        selectedItemsCacheRef.current.set(id, item)
+      // oxlint-disable-next-line react/refs -- render-time cache keyed by id; filling it twice changes nothing
+      if (selectedIds.includes(id)) selectedItemsCacheRef.current.set(id, item)
     }
   }
 
@@ -332,19 +343,16 @@ export function useInfiniteSelectSelection<T>(
       // pruning waits for the commit.
       for (const item of items) {
         const id = getOption(item).id
-        if (ids.includes(id))
-          selectedItemsCacheRef.current.set(id, item)
+        if (ids.includes(id)) selectedItemsCacheRef.current.set(id, item)
       }
       const nextItems = ids
         .map(id => selectedItemsCacheRef.current.get(id))
         .filter((entry): entry is T => entry !== undefined)
       options.onValueChange?.(nextItems, ids, eventDetails)
-      if (eventDetails.isCanceled)
-        return
+      if (eventDetails.isCanceled) return
       // Map 迭代器允许边遍历边删,无需先拷贝
       for (const id of selectedItemsCacheRef.current.keys()) {
-        if (!ids.includes(id))
-          selectedItemsCacheRef.current.delete(id)
+        if (!ids.includes(id)) selectedItemsCacheRef.current.delete(id)
       }
       setSelectedIds(ids)
       return
@@ -352,16 +360,16 @@ export function useInfiniteSelectSelection<T>(
 
     const id = ids[0]
     options.onValueChange?.(
-      id === undefined ? null : items.find(item => getOption(item).id === id) ?? null,
+      id === undefined ? null : (items.find(item => getOption(item).id === id) ?? null),
       eventDetails,
     )
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
     // Controlled mode makes this a no-op (the hook only mirrors props there).
     setSelectedIds(ids)
   }
 
   const selectedItems = selectedIds
+    // oxlint-disable-next-line react/refs -- render-time cache keyed by id; filling it twice changes nothing
     .map(id => selectedItemsCacheRef.current.get(id))
     .filter((entry): entry is T => entry !== undefined)
 
@@ -372,36 +380,37 @@ export function useInfiniteSelectSelection<T>(
 //    parts compose in caller order as plain children. ──
 
 export interface InfiniteSelectContextValue<T = unknown> {
-  'items': T[]
-  'getOption': (item: T) => InfiniteSelectOption
-  'selectionMode': 'single' | 'multiple'
-  'selectedIds': string[]
+  items: T[]
+  getOption: (item: T) => InfiniteSelectOption
+  selectionMode: 'single' | 'multiple'
+  selectedIds: string[]
   /**
    * The list has rows to show (loaded, no error, non-empty) — Base UI's Field
    * word for "has content", not a coined `hasItems`.
    */
-  'filled': boolean
+  filled: boolean
   // Verbatim mirrors of the adapter contract props, kept in react-query's word
   // forms on purpose: a custom part reads them and hands them back to the same
   // adapter. The exemption covers these two, nothing derived.
-  'hasNextPage': boolean
-  'isFetchingNextPage': boolean
-  'onLoadMore'?: (() => void) | undefined
-  'virtualized': boolean
-  'rowHeight': number
+  hasNextPage: boolean
+  isFetchingNextPage: boolean
+  onLoadMore?: (() => void) | undefined
+  virtualized: boolean
+  rowHeight: number
   /** Root-level accessible name — the List part's fallback. */
   'aria-label'?: string | undefined
   /** Lifted from a composed `InfiniteSelectLoadingOverlay`; the List renders it. */
-  'loadingOverlayProps'?: InfiniteSelectLoadingOverlayProps | undefined
+  loadingOverlayProps?: InfiniteSelectLoadingOverlayProps | undefined
   /** Lifted from a composed `InfiniteSelectNoMore`; the List renders it. */
-  'noMoreProps'?: InfiniteSelectNoMoreProps | undefined
+  noMoreProps?: InfiniteSelectNoMoreProps | undefined
   /** Lifted from a composed `InfiniteSelectLoadingMore`; the List renders it. */
-  'loadingMoreProps'?: InfiniteSelectLoadingMoreProps | undefined
+  loadingMoreProps?: InfiniteSelectLoadingMoreProps | undefined
 }
 
 const InfiniteSelectContext = createContext<InfiniteSelectContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   InfiniteSelectContext.displayName = 'InfiniteSelectContext'
+}
 
 // The highlighted option's id, for the List's gliding highlight only. Private
 // on purpose: the public word for the highlight stays `data-highlighted`.
@@ -410,8 +419,11 @@ const HighlightedIdContext = createContext<string | null>(null)
 /** Read the panel wiring inside custom parts. Throws outside `InfiniteSelect`. */
 export function useInfiniteSelectContext<T = unknown>(): InfiniteSelectContextValue<T> {
   const ctx = use(InfiniteSelectContext)
-  if (ctx === null)
-    throw new Error('cadenza-ui: InfiniteSelectContext is missing. InfiniteSelect parts must be placed within <InfiniteSelect>.')
+  if (ctx === null) {
+    throw new Error(
+      'cadenza-ui: InfiniteSelectContext is missing. InfiniteSelect parts must be placed within <InfiniteSelect>.',
+    )
+  }
   return ctx as InfiniteSelectContextValue<T>
 }
 
@@ -439,13 +451,17 @@ interface InfiniteSelectStateContextValue {
 }
 
 const InfiniteSelectStateContext = createContext<InfiniteSelectStateContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   InfiniteSelectStateContext.displayName = 'InfiniteSelectStateContext'
+}
 
 function useInfiniteSelectState(): InfiniteSelectStateContextValue {
   const ctx = use(InfiniteSelectStateContext)
-  if (ctx === null)
-    throw new Error('cadenza-ui: InfiniteSelectStateContext is missing. InfiniteSelect parts must be placed within <InfiniteSelect>.')
+  if (ctx === null) {
+    throw new Error(
+      'cadenza-ui: InfiniteSelectStateContext is missing. InfiniteSelect parts must be placed within <InfiniteSelect>.',
+    )
+  }
   return ctx
 }
 
@@ -518,27 +534,27 @@ export function InfiniteSelectNoMore(_props: InfiniteSelectNoMoreProps): null {
 }
 
 /** Error slot: container for the error copy plus `InfiniteSelectRetry`. */
-export function InfiniteSelectError({ className, ...props }: ComponentProps<'div'>): ReactElement | null {
+export function InfiniteSelectError({
+  className,
+  ...props
+}: ComponentProps<'div'>): ReactElement | null {
   const { error } = useInfiniteSelectState()
-  return error
-    ? (
-        <InfiniteSelectStatus
-          className={cn(`flex flex-col items-center gap-2 py-4`, className)}
-          {...props}
-        />
-      )
-    : null
+  return error ? (
+    <InfiniteSelectStatus
+      className={cn(`flex flex-col items-center gap-2 py-4`, className)}
+      {...props}
+    />
+  ) : null
 }
 
 /** Retry button: wired to the panel's `onRetry`; renders nothing without one. */
 export function InfiniteSelectRetry({ onClick, ...props }: ButtonProps): ReactElement | null {
   const { onRetry } = useInfiniteSelectState()
-  if (!onRetry)
-    return null
+  if (!onRetry) return null
   return (
     <Button
       data-slot="infinite-select-retry"
-      onClick={(event) => {
+      onClick={event => {
         onRetry()
         onClick?.(event)
       }}
@@ -588,35 +604,38 @@ export function InfiniteSelect<T>(props: InfiniteSelectProps<T>): ReactElement {
   // part, and an unstable object would re-render them all per keystroke of
   // unrelated state. The marker-part lookups live inside so `children` is
   // their honest dependency.
-  const contextValue = useMemo<InfiniteSelectContextValue<T>>(() => ({
-    items,
-    getOption,
-    selectionMode,
-    selectedIds,
-    filled,
-    hasNextPage,
-    isFetchingNextPage,
-    onLoadMore,
-    virtualized,
-    rowHeight,
-    'aria-label': ariaLabel,
-    'loadingOverlayProps': findComposedPart(children, InfiniteSelectLoadingOverlay),
-    'noMoreProps': findComposedPart(children, InfiniteSelectNoMore),
-    'loadingMoreProps': findComposedPart(children, InfiniteSelectLoadingMore),
-  }), [
-    items,
-    getOption,
-    selectionMode,
-    selectedIds,
-    filled,
-    hasNextPage,
-    isFetchingNextPage,
-    onLoadMore,
-    virtualized,
-    rowHeight,
-    ariaLabel,
-    children,
-  ])
+  const contextValue = useMemo<InfiniteSelectContextValue<T>>(
+    () => ({
+      items,
+      getOption,
+      selectionMode,
+      selectedIds,
+      filled,
+      hasNextPage,
+      isFetchingNextPage,
+      onLoadMore,
+      virtualized,
+      rowHeight,
+      'aria-label': ariaLabel,
+      loadingOverlayProps: findComposedPart(children, InfiniteSelectLoadingOverlay),
+      noMoreProps: findComposedPart(children, InfiniteSelectNoMore),
+      loadingMoreProps: findComposedPart(children, InfiniteSelectLoadingMore),
+    }),
+    [
+      items,
+      getOption,
+      selectionMode,
+      selectedIds,
+      filled,
+      hasNextPage,
+      isFetchingNextPage,
+      onLoadMore,
+      virtualized,
+      rowHeight,
+      ariaLabel,
+      children,
+    ],
+  )
 
   const stateContextValue = useMemo<InfiniteSelectStateContextValue>(
     () => ({ loading: isLoading, error: isError, empty: isEmpty, onRetry }),
@@ -624,13 +643,10 @@ export function InfiniteSelect<T>(props: InfiniteSelectProps<T>): ReactElement {
   )
 
   const panelProps = {
-    'className': cn(
-      `
-        flex flex-col rounded-md border border-border bg-popover
-        text-popover-foreground shadow-md inline-full
-      `,
-      className,
-    ),
+    className: cn(`
+      flex flex-col rounded-md border border-border bg-popover text-popover-foreground shadow-md
+      inline-full
+    `, className),
     'data-empty': dataAttr(isEmpty),
     'data-error': dataAttr(isError),
     'data-loading': dataAttr(isLoading),
@@ -646,11 +662,13 @@ export function InfiniteSelect<T>(props: InfiniteSelectProps<T>): ReactElement {
       )}
     </HighlightedIdContext>
   )
-  const hiddenInputs = name !== undefined && (isMultiple
-    ? selectedIds.map(id => (
-        <input key={id} name={name} type="hidden" value={id} />
-      ))
-    : <input name={name} type="hidden" value={selectedIds[0] ?? ''} />)
+  const hiddenInputs =
+    name !== undefined &&
+    (isMultiple ? (
+      selectedIds.map(id => <input key={id} name={name} type="hidden" value={id} />)
+    ) : (
+      <input name={name} type="hidden" value={selectedIds[0] ?? ''} />
+    ))
 
   const root = (inner: ReactNode): ReactElement => (
     <InfiniteSelectStateContext value={stateContextValue}>
@@ -661,7 +679,11 @@ export function InfiniteSelect<T>(props: InfiniteSelectProps<T>): ReactElement {
           // the root is the popup's, and the host owns open state.
           {...(host
             ? { open: host.open, onOpenChange: host.onOpenChange, modal: host.modal }
-            : { inline: true, open: true, onItemHighlighted: (value: string | undefined) => setHighlightedId(value ?? null) })}
+            : {
+                inline: true,
+                open: true,
+                onItemHighlighted: (value: string | undefined) => setHighlightedId(value ?? null),
+              })}
           // Our filtering is the server's: typing drives onInputValueChange, the
           // caller refetches, and `items` is already the answer. Leaving Base
           // UI's client filter on would filter the results a second time.
@@ -680,19 +702,17 @@ export function InfiniteSelect<T>(props: InfiniteSelectProps<T>): ReactElement {
     </InfiniteSelectStateContext>
   )
 
-  return host
-    ? (
-        <>
-          {root(host.wrap(<div {...panelProps}>{content}</div>))}
-          {hiddenInputs}
-        </>
-      )
-    : (
-        <div {...panelProps}>
-          {root(content)}
-          {hiddenInputs}
-        </div>
-      )
+  return host ? (
+    <>
+      {root(host.wrap(<div {...panelProps}>{content}</div>))}
+      {hiddenInputs}
+    </>
+  ) : (
+    <div {...panelProps}>
+      {root(content)}
+      {hiddenInputs}
+    </div>
+  )
 }
 
 /** The input-group part: animate-ui's `Combobox.Input` plus the icon, wired by the root. */
@@ -723,8 +743,8 @@ export function InfiniteSelectInputGroup({
               aria-label={placeholder ?? 'Search'}
               autoFocus={autoFocus}
               className="
-                flex-1 bg-transparent py-2 text-sm/5 text-popover-foreground
-                outline-none min-inline-0
+                flex-1 bg-transparent py-2 text-sm/5 text-popover-foreground outline-none
+                min-inline-0
                 placeholder:text-muted-foreground
                 [&::-webkit-search-cancel-button]:appearance-none
               "
@@ -760,17 +780,18 @@ function LoadMoreSentinel({
   const ref = useRef<HTMLDivElement>(null)
   // Read at fire time so a re-render never has to re-arm the observer.
   const latestRef = useRef({ onLoadMore, isFetchingNextPage })
+  // oxlint-disable-next-line react/refs -- latest-value ref: handlers and effects read it, render never does
   latestRef.current = { onLoadMore, isFetchingNextPage }
 
   useEffect(() => {
     const node = ref.current
     const viewport = node?.closest<HTMLElement>('[data-slot="scroll-area-viewport"]')
-    if (!node || !viewport)
-      return
+    if (!node || !viewport) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting && !latestRef.current.isFetchingNextPage)
+        if (entry?.isIntersecting && !latestRef.current.isFetchingNextPage) {
           latestRef.current.onLoadMore?.()
+        }
       },
       { root: viewport, rootMargin: `0px 0px ${scrollOffset * 100}% 0px` },
     )
@@ -795,36 +816,44 @@ const NO_ARRIVALS: ReadonlyMap<string, number> = new Map()
  * once, at mount: a row the virtualizer remounts on scroll just shows, and
  * the element tree never changes under a mounted row.
  */
-function Arrival({ delay, children }: { delay: number | undefined, children: ReactElement }): ReactElement {
+function Arrival({
+  delay,
+  children,
+}: {
+  delay: number | undefined
+  children: ReactElement
+}): ReactElement {
   const [arriving] = useState(delay !== undefined)
   const ref = useRef<HTMLDivElement>(null)
-  return arriving
-    ? (
-        <Effect
-          blur={{ initialBlur: 4 }}
-          data-slot="infinite-select-arrival"
-          delay={delay}
-          fade
-          // The blur settles at `blur(0px)`, which is still a filter, and a
-          // filter keeps the row in a stacking context of its own. The gliding
-          // highlight inside it (z-index -1, meant to pass under every row)
-          // would then paint over the text of the rows before it. Motion
-          // writes that final value inline after this callback runs, so the
-          // reset is an important class keyed to a mark Motion never touches.
-          className="data-arrived:filter-none!"
-          onAnimationComplete={() => ref.current?.setAttribute('data-arrived', '')}
-          ref={ref}
-          slide={{ direction: 'left', offset: 8 }}
-          transition={ARRIVAL_TRANSITION}
-        >
-          {children}
-        </Effect>
-      )
-    : children
+  return arriving ? (
+    <Effect
+      blur={{ initialBlur: 4 }}
+      data-slot="infinite-select-arrival"
+      delay={delay}
+      fade
+      // The blur settles at `blur(0px)`, which is still a filter, and a
+      // filter keeps the row in a stacking context of its own. The gliding
+      // highlight inside it (z-index -1, meant to pass under every row)
+      // would then paint over the text of the rows before it. Motion
+      // writes that final value inline after this callback runs, so the
+      // reset is an important class keyed to a mark Motion never touches.
+      className="data-arrived:filter-none!"
+      onAnimationComplete={() => ref.current?.setAttribute('data-arrived', '')}
+      ref={ref}
+      slide={{ direction: 'left', offset: 8 }}
+      transition={ARRIVAL_TRANSITION}
+    >
+      {children}
+    </Effect>
+  ) : (
+    children
+  )
 }
 
 /** The option-list part: ScrollArea + Base UI `Combobox.List`, virtualized on demand. */
-export function InfiniteSelectList<T = unknown>(props: InfiniteSelectListProps<T>): ReactElement | null {
+export function InfiniteSelectList<T = unknown>(
+  props: InfiniteSelectListProps<T>,
+): ReactElement | null {
   const {
     renderItem,
     loadMoreScrollOffset = 1,
@@ -857,6 +886,7 @@ export function InfiniteSelectList<T = unknown>(props: InfiniteSelectListProps<T
   const ariaLabel = ariaLabelProp ?? ctx['aria-label']
 
   const viewportRef = useRef<HTMLDivElement>(null)
+  // oxlint-disable-next-line react/incompatible-library -- not compiled by React Compiler, and the result is not memoised
   const virtualizer = useVirtualizer({
     count: virtualized ? items.length : 0,
     estimateSize: () => rowHeight,
@@ -876,11 +906,9 @@ export function InfiniteSelectList<T = unknown>(props: InfiniteSelectListProps<T
   const firstItemId = items[0] === undefined ? undefined : getOption(items[0]).id
   const previousFirstItemIdRef = useRef(firstItemId)
   useLayoutEffect(() => {
-    if (previousFirstItemIdRef.current === firstItemId)
-      return
+    if (previousFirstItemIdRef.current === firstItemId) return
     previousFirstItemIdRef.current = firstItemId
-    if (viewportRef.current !== null)
-      viewportRef.current.scrollTop = 0
+    if (viewportRef.current !== null) viewportRef.current.scrollTop = 0
   }, [firstItemId])
 
   // The gliding highlight. In a host's popup it is animate-ui's own: the popup
@@ -890,20 +918,21 @@ export function InfiniteSelectList<T = unknown>(props: InfiniteSelectListProps<T
   // virtualized rows included, since it never unmounts with them.
   const inPopup = use(InfiniteSelectHostContext) !== null
   const highlightedId = use(HighlightedIdContext)
-  const glide = (rows: ReactNode, containerClassName: string): ReactNode => inPopup
-    ? rows
-    : (
-        <Highlight
-          className="rounded-lg bg-muted"
-          click={false}
-          containerClassName={containerClassName}
-          controlledItems
-          mode="parent"
-          value={highlightedId}
-        >
-          {rows}
-        </Highlight>
-      )
+  const glide = (rows: ReactNode, containerClassName: string): ReactNode =>
+    inPopup ? (
+      rows
+    ) : (
+      <Highlight
+        className="rounded-lg bg-muted"
+        click={false}
+        containerClassName={containerClassName}
+        controlledItems
+        mode="parent"
+        value={highlightedId}
+      >
+        {rows}
+      </Highlight>
+    )
 
   // Rows a page appends arrive the way the popup's rows do on open. Only
   // appends: the first option kept its id (the same tell as the scroll reset
@@ -917,15 +946,22 @@ export function InfiniteSelectList<T = unknown>(props: InfiniteSelectListProps<T
     const added = before.has(firstItemId ?? '')
       ? items.map(item => getOption(item).id).filter(id => !before.has(id))
       : []
-    const step = added.length > ARRIVAL_CALM ? ARRIVAL_STEP_MS * Math.sqrt(ARRIVAL_CALM / added.length) : ARRIVAL_STEP_MS
-    setArrivals({ items, delays: added.length > 0 ? new Map(added.map((id, i) => [id, i * step])) : NO_ARRIVALS })
+    const step =
+      added.length > ARRIVAL_CALM
+        ? ARRIVAL_STEP_MS * Math.sqrt(ARRIVAL_CALM / added.length)
+        : ARRIVAL_STEP_MS
+    setArrivals({
+      items,
+      delays: added.length > 0 ? new Map(added.map((id, i) => [id, i * step])) : NO_ARRIVALS,
+    })
   }
   useEffect(() => {
     if (arrivals.delays.size > 0)
-      // One extra render per page landed, and it has to come after the commit:
-      // the arriving rows read their delay while mounting in it.
-      // eslint-disable-next-line react/set-state-in-effect
+    // One extra render per page landed, and it has to come after the commit:
+    // the arriving rows read their delay while mounting in it.
+    {
       setArrivals(current => ({ ...current, delays: NO_ARRIVALS }))
+    }
   }, [arrivals.delays])
 
   const renderOption = (item: T, index: number): ReactElement => {
@@ -936,78 +972,64 @@ export function InfiniteSelectList<T = unknown>(props: InfiniteSelectListProps<T
       // transition: in a popup animate-ui lifts the row's own background the
       // moment it lights, and a transition would turn that lift into a 150ms
       // fade — the row's own fill showing beside the gliding one.
-      <AnimatedCombobox.Item
-        className={cn(
-          `
-            group/option relative flex cursor-default items-center gap-2
-            rounded-lg px-2 py-1.5 text-sm/5 text-popover-foreground
-            outline-none select-none
-          `,
-          inPopup && 'data-highlighted:bg-muted',
-          `data-selected:not-data-highlighted:bg-muted/50`,
-          `data-disabled:cursor-not-allowed data-disabled:opacity-50`,
-          itemClassName,
-        )}
-        data-slot="infinite-select-item"
-        disabled={option.disabled}
-        value={option.id}
-      >
-        {renderItem
-          ? renderItem({
-              item,
-              option,
-              index,
-              selected: isSelected,
-              disabled: option.disabled ?? false,
-              selectionMode,
-            })
-          : (
-              <>
-                {/* State lives on the row's data-selected (Base UI writes it);
+      <AnimatedCombobox.Item className={cn(`
+        group/option relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5
+        text-sm/5 text-popover-foreground outline-none select-none
+      `, inPopup && 'data-highlighted:bg-muted', `data-selected:not-data-highlighted:bg-muted/50`, `
+        data-disabled:cursor-not-allowed data-disabled:opacity-50
+      `, itemClassName)} data-slot="infinite-select-item" disabled={option.disabled} value={option.id}>
+        {renderItem ? (
+          renderItem({
+            item,
+            option,
+            index,
+            selected: isSelected,
+            disabled: option.disabled ?? false,
+            selectionMode,
+          })
+        ) : (
+          <>
+            {/* State lives on the row's data-selected (Base UI writes it);
                     the box reads it through CSS, and a custom itemClassName
                     sees the same channel. The checks are animate-ui's item
                     indicators: drawn in on select, erased on deselect. */}
-                {isMultiple && (
-                  <span
-                    aria-hidden
-                    data-slot="infinite-select-checkbox"
-                    className="
-                      flex shrink-0 items-center justify-center rounded-sm
-                      border border-input bg-background transition-colors
-                      block-4 inline-4
-                      group-data-selected/option:border-primary
-                      group-data-selected/option:bg-primary
-                      group-data-selected/option:text-primary-foreground
-                    "
-                  >
-                    <AnimatedCombobox.ItemIndicator render={(
-                      <span className="flex" />
-                    )}
-                    >
-                      <IndicatorCheck className="block-3 inline-3" />
-                    </AnimatedCombobox.ItemIndicator>
-                  </span>
-                )}
-                <span className="flex-1 truncate min-inline-0">{option.label}</span>
-                {!isMultiple && (
-                  <AnimatedCombobox.ItemIndicator
-                    render={(
-                      <span className="
-                        flex shrink-0 text-primary block-4 inline-4
-                      "
-                      />
-                    )}
-                  >
-                    <IndicatorCheck className="block-4 inline-4" />
-                  </AnimatedCombobox.ItemIndicator>
-                )}
-              </>
+            {isMultiple && (
+              <span
+                aria-hidden
+                data-slot="infinite-select-checkbox"
+                className="
+                  flex shrink-0 items-center justify-center rounded-sm border border-input
+                  bg-background transition-colors block-4 inline-4
+                  group-data-selected/option:border-primary group-data-selected/option:bg-primary
+                  group-data-selected/option:text-primary-foreground
+                "
+              >
+                <AnimatedCombobox.ItemIndicator render={<span className="flex" />}>
+                  <IndicatorCheck className="block-3 inline-3" />
+                </AnimatedCombobox.ItemIndicator>
+              </span>
             )}
+            <span className="flex-1 truncate min-inline-0">{option.label}</span>
+            {!isMultiple && (
+              <AnimatedCombobox.ItemIndicator
+                render={<span className="flex shrink-0 text-primary block-4 inline-4" />}
+              >
+                <IndicatorCheck className="block-4 inline-4" />
+              </AnimatedCombobox.ItemIndicator>
+            )}
+          </>
+        )}
       </AnimatedCombobox.Item>
     )
     return (
       <Arrival key={option.id} delay={arrivals.delays.get(option.id)}>
-        {inPopup ? row : <HighlightItem asChild value={option.id}>{row}</HighlightItem>}
+        {inPopup ? (
+          row
+        ) : (
+          <HighlightItem asChild value={option.id}>
+            {row}
+          </HighlightItem>
+        )}
       </Arrival>
     )
   }
@@ -1016,13 +1038,11 @@ export function InfiniteSelectList<T = unknown>(props: InfiniteSelectListProps<T
   // shell gets a minimum height for the frosted overlay to show on. Same
   // look as a refresh — one loading visual everywhere.
   if (!filled) {
-    return loading
-      ? (
-          <div className="relative min-block-24" data-slot="infinite-select-list-container">
-            <LoadingOverlay {...loadingOverlayProps} loading />
-          </div>
-        )
-      : null
+    return loading ? (
+      <div className="relative min-block-24" data-slot="infinite-select-list-container">
+        <LoadingOverlay {...loadingOverlayProps} loading />
+      </div>
+    ) : null
   }
 
   return (
@@ -1053,88 +1073,71 @@ export function InfiniteSelectList<T = unknown>(props: InfiniteSelectListProps<T
           )}
           data-slot="infinite-select-list"
         >
-          {virtualized
-            ? (
-                <div className="relative inline-full" style={{ height: virtualizer.getTotalSize() }}>
-                  {glide(virtualItems.map(virtualItem => (
-                    // Placed by offset, not `transform`: a transform gives
-                    // every row a stacking context, and the popup's gliding
-                    // highlight inside a row would then paint over the text of
-                    // the rows before it.
+          {virtualized ? (
+            <div className="relative inline-full" style={{ height: virtualizer.getTotalSize() }}>
+              {glide(
+                virtualItems.map(virtualItem => {
+                  const item = items[virtualItem.index]
+                  if (item === undefined) return null
+                  // Placed by offset, not `transform`: a transform gives
+                  // every row a stacking context, and the popup's gliding
+                  // highlight inside a row would then paint over the text of
+                  // the rows before it.
+                  return (
                     <div
                       key={virtualItem.key}
                       className="absolute inset-s-0 px-1 inline-full"
                       style={{ height: virtualItem.size, insetBlockStart: virtualItem.start }}
                     >
-                      {renderOption(items[virtualItem.index], virtualItem.index)}
+                      {renderOption(item, virtualItem.index)}
                     </div>
-                  )), 'block-full')}
-                </div>
-              )
+                  )
+                }),
+                'block-full',
+              )}
+            </div>
+          ) : (
             // The standalone glide's container is one more box between the
             // list and its rows; it takes the list's gap so `listClassName`
             // still spaces them.
-            : glide(items.map((item, index) => renderOption(item, index)), 'flex flex-col gap-[inherit]')}
+            glide(
+              items.map((item, index) => renderOption(item, index)),
+              'flex flex-col gap-[inherit]',
+            )
+          )}
         </Combobox.List>
 
-        {hasNextPage
-          ? (
-              <>
-                <LoadMoreSentinel
-                  isFetchingNextPage={isFetchingNextPage}
-                  scrollOffset={loadMoreScrollOffset}
-                  onLoadMore={onLoadMore}
-                />
-                {isFetchingNextPage && (
-                  <div
-                    data-slot="infinite-select-load-more"
-                    {...loadingMoreProps}
-                    className={cn(
-                      `
-                        flex items-center justify-center py-1.5 text-center
-                        text-xs text-muted-foreground
-                      `,
-                      loadingMoreProps?.className,
-                    )}
-                  >
-                    {/* A default, not an optional extra: without it the next
+        {hasNextPage ? (
+          <>
+            <LoadMoreSentinel
+              isFetchingNextPage={isFetchingNextPage}
+              scrollOffset={loadMoreScrollOffset}
+              onLoadMore={onLoadMore}
+            />
+            {isFetchingNextPage && (
+              <div data-slot="infinite-select-load-more" {...loadingMoreProps} className={cn(`
+                flex items-center justify-center py-1.5 text-center text-xs text-muted-foreground
+              `, loadingMoreProps?.className)}>
+                {/* A default, not an optional extra: without it the next
                         page would arrive with no feedback at all. A Spinner is
                         the copyless default, same rule as LoadingOverlay. */}
-                    {loadingMoreProps?.children ?? (
-                      <Spinner
-                        aria-hidden
-                        className="block-3.5 inline-3.5"
-                      />
-                    )}
-                  </div>
-                )}
-              </>
-            )
-          : (
-              // Every page is in: the list visibly ends instead of just stopping.
-              <div
-                data-slot="infinite-select-no-more"
-                {...noMoreProps}
-                className={cn(
-                  `
-                    flex items-center justify-center py-3 text-center text-xs
-                    text-muted-foreground
-                  `,
-                  noMoreProps?.className,
-                )}
-              >
-                {noMoreProps?.children ?? (
-                  <span
-                    aria-hidden
-                    className={`
-                      bg-linear-to-r from-transparent via-muted-foreground/40
-                      to-transparent block-px inline-24
-                    `}
-                    data-slot="infinite-select-no-more-rule"
-                  />
+                {loadingMoreProps?.children ?? (
+                  <Spinner aria-hidden className="block-3.5 inline-3.5" />
                 )}
               </div>
             )}
+          </>
+        ) : (
+          // Every page is in: the list visibly ends instead of just stopping.
+          <div data-slot="infinite-select-no-more" {...noMoreProps} className={cn(`
+            flex items-center justify-center py-3 text-center text-xs text-muted-foreground
+          `, noMoreProps?.className)}>
+            {noMoreProps?.children ?? <span aria-hidden className={`
+              bg-linear-to-r from-transparent via-muted-foreground/40 to-transparent block-px
+              inline-24
+            `} data-slot="infinite-select-no-more-rule" />}
+          </div>
+        )}
       </ScrollArea>
       <LoadingOverlay {...loadingOverlayProps} loading={loading} />
     </div>
@@ -1165,8 +1168,9 @@ export interface InfiniteSelectActions<T = unknown> {
 }
 
 const InfiniteSelectActionsContext = createContext<InfiniteSelectActions | null>(null)
-if (process.env.NODE_ENV !== 'production')
+if (process.env.NODE_ENV !== 'production') {
   InfiniteSelectActionsContext.displayName = 'InfiniteSelectActionsContext'
+}
 
 /**
  * Feeds the footer parts their actions. `InfiniteCombobox` fills it in for you
@@ -1176,21 +1180,23 @@ if (process.env.NODE_ENV !== 'production')
  * it). It lives in this file rather than in infinite-combobox.tsx only because
  * hosting it up there would make an import cycle.
  */
-export function InfiniteSelectActionsProvider<T>({ value, children }: {
+export function InfiniteSelectActionsProvider<T>({
+  value,
+  children,
+}: {
   value: InfiniteSelectActions<T>
   children: ReactNode
 }): ReactElement {
-  return (
-    <InfiniteSelectActionsContext value={value}>
-      {children}
-    </InfiniteSelectActionsContext>
-  )
+  return <InfiniteSelectActionsContext value={value}>{children}</InfiniteSelectActionsContext>
 }
 
 export function useInfiniteSelectActions<T = unknown>(): InfiniteSelectActions<T> {
   const ctx = use(InfiniteSelectActionsContext)
-  if (ctx === null)
-    throw new Error('cadenza-ui: InfiniteSelectActionsContext is missing. Footer action parts must be placed within <InfiniteCombobox>.')
+  if (ctx === null) {
+    throw new Error(
+      'cadenza-ui: InfiniteSelectActionsContext is missing. Footer action parts must be placed within <InfiniteCombobox>.',
+    )
+  }
   return ctx as InfiniteSelectActions<T>
 }
 
@@ -1206,7 +1212,10 @@ export function InfiniteSelectFooter({ className, ...props }: ComponentProps<'di
 }
 
 /** Divider between footer actions. Vertical, sized by the footer's height. */
-export function InfiniteSelectFooterSeparator({ className, ...props }: ComponentProps<typeof Separator>): ReactElement {
+export function InfiniteSelectFooterSeparator({
+  className,
+  ...props
+}: ComponentProps<typeof Separator>): ReactElement {
   return (
     <Separator
       className={className}
@@ -1228,7 +1237,7 @@ export function InfiniteSelectClear({ className, onClick, ...props }: ButtonProp
     <Button
       className={cn('flex-1 rounded-none rounded-es-lg', className)}
       data-slot="infinite-select-clear"
-      onClick={(event) => {
+      onClick={event => {
         clear(createChangeEventDetails('clear-press', event.nativeEvent))
         close(createChangeEventDetails('close-press', event.nativeEvent))
         onClick?.(event)
@@ -1252,7 +1261,7 @@ export function InfiniteSelectClose({ className, onClick, ...props }: ButtonProp
     <Button
       className={cn('flex-1 rounded-none rounded-ee-lg', className)}
       data-slot="infinite-select-close"
-      onClick={(event) => {
+      onClick={event => {
         close(createChangeEventDetails('close-press', event.nativeEvent))
         onClick?.(event)
       }}
@@ -1279,7 +1288,7 @@ export function InfiniteSelectCancel({ className, onClick, ...props }: ButtonPro
     <Button
       className={cn('flex-1 rounded-none', className)}
       data-slot="infinite-select-cancel"
-      onClick={(event) => {
+      onClick={event => {
         cancel(createChangeEventDetails('cancel-press', event.nativeEvent))
         onClick?.(event)
       }}

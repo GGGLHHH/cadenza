@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { DateRangePicker } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // One-liner: two inputs + a two-month calendar. In the calendar the first
 // press sets the start, the second completes the range and closes; both

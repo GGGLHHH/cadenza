@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldTitle, Slider } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Orientation: orientation="vertical" flips data-orientation to vertical
 // all the way down, and the track switches axis into an upright bar.

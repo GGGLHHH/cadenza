@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Bubble,
   BubbleContent,
@@ -7,6 +6,7 @@ import {
   MessageContent,
   MessageGroup,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Consecutive turns from one sender. Only the last row carries a real avatar;
 // the earlier ones render an empty MessageAvatar so their text still lines up

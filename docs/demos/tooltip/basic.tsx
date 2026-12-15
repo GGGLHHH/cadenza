@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Button, Tooltip, TooltipPopup, TooltipTrigger } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The default composition: a trigger that borrows the library Button, and a
 // popup that opens on hover and on keyboard focus alike

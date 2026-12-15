@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { ToggleGroup, ToggleGroupItem } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // spacing={0}: the gap goes to zero and every item gets the "fused into
 // one bar" styles -- middle items lose their radius, the ends regain the

@@ -1,6 +1,5 @@
 'use client'
 
-import type { ReactElement } from 'react'
 import {
   Button,
   DropdownMenu,
@@ -10,6 +9,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Radio group: the controlled pair value / onValueChange, mutually exclusive

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { CheckIcon, ChevronUpDownIcon, SearchIcon } from '@gedatou/cadenza-icons'
 import {
   DropdownMenu,
@@ -26,7 +25,9 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useId, useState } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 // shadcn's sidebar-example (the "sidebar" variant): a docs sidebar with a
@@ -175,7 +176,7 @@ export default function SidebarExample(): ReactElement {
               <SidebarMenuItem>
                 <DropdownMenu>
                   <DropdownMenuTrigger
-                    render={(
+                    render={
                       <SidebarMenuButton
                         size="lg"
                         className="
@@ -183,15 +184,12 @@ export default function SidebarExample(): ReactElement {
                           data-popup-open:text-sidebar-accent-foreground
                         "
                       />
-                    )}
+                    }
                   >
                     <Item className="p-0" size="xs">
                       <ItemContent>
                         <ItemTitle className="text-sm">Documentation</ItemTitle>
-                        <ItemDescription>
-                          v
-                          {selectedVersion}
-                        </ItemDescription>
+                        <ItemDescription>v{selectedVersion}</ItemDescription>
                       </ItemContent>
                       <ItemActions>
                         <ChevronUpDownIcon />
@@ -200,16 +198,9 @@ export default function SidebarExample(): ReactElement {
                   </DropdownMenuTrigger>
                   <DropdownMenuPopup>
                     {data.versions.map(version => (
-                      <DropdownMenuItem
-                        key={version}
-                        onClick={() => setSelectedVersion(version)}
-                      >
-                        v
-                        {version}
-                        {' '}
-                        {version === selectedVersion && (
-                          <CheckIcon className="ms-auto" />
-                        )}
+                      <DropdownMenuItem key={version} onClick={() => setSelectedVersion(version)}>
+                        v{version}{' '}
+                        {version === selectedVersion && <CheckIcon className="ms-auto" />}
                       </DropdownMenuItem>
                     ))}
                   </DropdownMenuPopup>
@@ -222,15 +213,12 @@ export default function SidebarExample(): ReactElement {
                   <Label htmlFor={searchId} className="sr-only">
                     Search
                   </Label>
-                  <SidebarInput
-                    id={searchId}
-                    placeholder="Search the docs..."
-                    className="ps-8"
-                  />
-                  <SearchIcon className="
-                    pointer-events-none absolute inset-s-2 inset-bs-1/2
-                    -translate-y-1/2 opacity-50 select-none block-4 inline-4
-                  "
+                  <SidebarInput id={searchId} placeholder="Search the docs..." className="ps-8" />
+                  <SearchIcon
+                    className="
+                      pointer-events-none absolute inset-s-2 inset-bs-1/2 -translate-y-1/2
+                      opacity-50 select-none block-4 inline-4
+                    "
                   />
                 </SidebarGroupContent>
               </SidebarGroup>
@@ -264,19 +252,21 @@ export default function SidebarExample(): ReactElement {
             <SidebarTrigger className="-ms-1" />
           </header>
           <div className="flex flex-1 flex-col gap-4 p-4">
-            <div className="
-              grid auto-rows-min gap-4
-              md:grid-cols-3
-            "
+            <div
+              className="
+                grid auto-rows-min gap-4
+                md:grid-cols-3
+              "
             >
               <div className="aspect-video rounded-xl bg-muted/50" />
               <div className="aspect-video rounded-xl bg-muted/50" />
               <div className="aspect-video rounded-xl bg-muted/50" />
             </div>
-            <div className="
-              flex-1 rounded-xl bg-muted/50 min-block-screen
-              md:min-block-min
-            "
+            <div
+              className="
+                flex-1 rounded-xl bg-muted/50 min-block-screen
+                md:min-block-min
+              "
             />
           </div>
         </SidebarInset>

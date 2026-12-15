@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   BadgeCheckIcon,
   BellIcon,
@@ -23,6 +22,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 export function NavUser({
   user,
@@ -39,16 +39,15 @@ export function NavUser({
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={(
+            render={
               <SidebarMenuButton
                 size="lg"
                 className="
-                  data-popup-open:bg-sidebar-accent
-                  data-popup-open:text-sidebar-accent-foreground
+                  data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground
                   md:p-0 md:block-8
                 "
               />
-            )}
+            }
           >
             <Avatar className="rounded-lg block-8 inline-8">
               <AvatarImage src={user.avatar} alt={user.name} />
@@ -69,10 +68,7 @@ export function NavUser({
             {/* Base UI's group label must sit in a group; upstream left it bare. */}
             <DropdownMenuGroup>
               <DropdownMenuGroupLabel className="p-0 font-normal">
-                <div className="
-                  flex items-center gap-2 px-1 py-1.5 text-start text-sm
-                "
-                >
+                <div className="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
                   <Avatar className="rounded-lg block-8 inline-8">
                     <AvatarImage src={user.avatar} alt={user.name} />
                     <AvatarFallback className="rounded-lg">CN</AvatarFallback>

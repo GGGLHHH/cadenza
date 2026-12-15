@@ -1,13 +1,14 @@
 import type { InfiniteSelectAdapterProps } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   InfiniteCombobox,
   InfiniteSelectLoadingOverlay,
   Spinner,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption, PEOPLE } from '../lib/people'
 
 // Slotted customisation: marker parts sit in the slots channel, render

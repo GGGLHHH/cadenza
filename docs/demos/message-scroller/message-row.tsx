@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
-import type { ChatMessage } from './transcript'
 import { Bubble, BubbleContent, Message, MessageContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
+import type { ChatMessage } from './transcript'
 
 // The real composition, not a hand-drawn box: Message owns the row and its
 // alignment, Bubble owns the surface. The assistant turn is `ghost` — no

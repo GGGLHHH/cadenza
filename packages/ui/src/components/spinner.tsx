@@ -1,5 +1,6 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { LoaderIcon } from '@gedatou/cadenza-icons'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
 
 /**

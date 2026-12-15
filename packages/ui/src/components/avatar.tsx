@@ -1,16 +1,23 @@
 'use client'
 
 import type { AvatarGroupProps as AnimatedAvatarGroupProps } from '@animate-ui/react/primitives/avatar-group'
-import type { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import {
   AvatarGroup as AnimatedAvatarGroup,
   AvatarGroupTooltip as AnimatedAvatarGroupTooltip,
   AvatarGroupTooltipArrow,
 } from '@animate-ui/react/primitives/avatar-group'
+import type { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
 import { motion } from 'motion/react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
+
 import { cn } from '#lib/utils'
-import { Avatar, AvatarBadge, AvatarFallback, AvatarGroupCount, AvatarImage } from '#primitives/avatar'
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroupCount,
+  AvatarImage,
+} from '#primitives/avatar'
 
 /**
  * The published Avatar family — Base UI's avatar in shadcn's base-nova skin.
@@ -68,13 +75,10 @@ export type AvatarGroupTooltipProps = ComponentProps<typeof AnimatedAvatarGroupT
  */
 export function AvatarGroup({ children, className, ...props }: AvatarGroupProps): ReactElement {
   return (
-    <AnimatedAvatarGroup
-      className={cn(`
-        group/avatar-group -space-x-2
-        **:data-[slot=avatar]:ring-2 **:data-[slot=avatar]:ring-background
-      `, className)}
-      {...props}
-    >
+    <AnimatedAvatarGroup className={cn(`
+      group/avatar-group -space-x-2
+      **:data-[slot=avatar]:ring-2 **:data-[slot=avatar]:ring-background
+    `, className)} {...props}>
       {/* The narrower type is animate-ui's, not its runtime's (see the prop). */}
       {children as ReactElement[]}
     </AnimatedAvatarGroup>
@@ -86,20 +90,18 @@ export function AvatarGroup({ children, className, ...props }: AvatarGroupProps)
  * avatar it belongs to. The library tooltip's look, arrow included; the text
  * keeps its proportions while the tooltip resizes from one name to the next.
  */
-export function AvatarGroupTooltip({ children, className, ...props }: AvatarGroupTooltipProps): ReactElement {
+export function AvatarGroupTooltip({
+  children,
+  className,
+  ...props
+}: AvatarGroupTooltipProps): ReactElement {
   return (
-    <AnimatedAvatarGroupTooltip
-      className={cn(`
-        rounded-md bg-foreground px-3 py-1.5 text-xs text-background
-      `, className)}
-      {...props}
-    >
+    <AnimatedAvatarGroupTooltip className={cn(`
+      rounded-md bg-foreground px-3 py-1.5 text-xs text-background
+    `, className)} {...props}>
       {/* One element: animate-ui's content takes a single child. */}
       <>
-        <AvatarGroupTooltipArrow className="
-          fill-foreground block-2.5 inline-2.5
-        "
-        />
+        <AvatarGroupTooltipArrow className="fill-foreground block-2.5 inline-2.5" />
         <motion.span className="block whitespace-nowrap" layout="preserve-aspect">
           {children}
         </motion.span>

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { DateTimePicker } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // One-liner: with no children it renders the full default composition --
 // editable input, clear ✕, picker button, and a popup with the calendar

@@ -1,6 +1,7 @@
 import type { InfiniteSelectAdapterProps } from '@gedatou/cadenza-ui'
-import type { Person } from './people'
 import { useCallback, useEffect, useRef, useState } from 'react'
+
+import type { Person } from './people'
 import { delay, fetchPeople } from './people'
 
 // Data adapter: wires the cursor-paginated API into the shape of
@@ -8,7 +9,11 @@ import { delay, fetchPeople } from './people'
 // played by react-query's useInfiniteQuery.
 export function useFakeInfiniteList(
   query?: string,
-  { failFirst = false, pageSize, limit }: { failFirst?: boolean, pageSize?: number, limit?: number } = {},
+  {
+    failFirst = false,
+    pageSize,
+    limit,
+  }: { failFirst?: boolean; pageSize?: number; limit?: number } = {},
 ): InfiniteSelectAdapterProps<Person> {
   const [items, setItems] = useState<Person[]>([])
   const [nextCursor, setNextCursor] = useState<number | undefined>(undefined)
@@ -27,32 +32,29 @@ export function useFakeInfiniteList(
     attemptRef.current += 1
     if (failFirst && attemptRef.current === 1) {
       await delay()
-      if (requestId !== requestIdRef.current)
-        return
+      if (requestId !== requestIdRef.current) return
       setIsError(true)
       setIsLoading(false)
       return
     }
     const page = await fetchPeople({ query, pageSize, limit })
-    if (requestId !== requestIdRef.current)
-      return
+    if (requestId !== requestIdRef.current) return
     setItems(page.items)
     setNextCursor(page.nextCursor)
     setIsLoading(false)
   }, [failFirst, limit, pageSize, query])
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- a fake fetch; the loading flag belongs to it
     void loadFirstPage()
   }, [loadFirstPage])
 
   const onLoadMore = useCallback(async () => {
-    if (nextCursor === undefined || isFetchingNextPage)
-      return
+    if (nextCursor === undefined || isFetchingNextPage) return
     const requestId = requestIdRef.current
     setIsFetchingNextPage(true)
     const page = await fetchPeople({ cursor: nextCursor, query, pageSize, limit })
-    if (requestId !== requestIdRef.current)
-      return
+    if (requestId !== requestIdRef.current) return
     setItems(current => [...current, ...page.items])
     setNextCursor(page.nextCursor)
     setIsFetchingNextPage(false)

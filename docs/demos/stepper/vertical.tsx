@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Stepper } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // orientation="vertical": the root stacks vertically and the connectors
 // turn into vertical lines; the default composition applies just the same

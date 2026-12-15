@@ -1,11 +1,5 @@
+import { fieldErrors, fieldInvalidState, formProps, useForm } from '@gedatou/cadenza-form'
 import type { CascaderNode } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import {
-  fieldErrors,
-  fieldInvalidState,
-  formProps,
-  useForm,
-} from '@gedatou/cadenza-form'
 import {
   Button,
   Cascader,
@@ -17,6 +11,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -30,7 +25,14 @@ const REGIONS: CascaderNode[] = [
     value: 'zhejiang',
     label: 'Zhejiang',
     items: [
-      { value: 'hangzhou', label: 'Hangzhou', items: [{ value: 'xihu', label: 'Xihu District' }, { value: 'binjiang', label: 'Binjiang District' }] },
+      {
+        value: 'hangzhou',
+        label: 'Hangzhou',
+        items: [
+          { value: 'xihu', label: 'Xihu District' },
+          { value: 'binjiang', label: 'Binjiang District' },
+        ],
+      },
       { value: 'ningbo', label: 'Ningbo', items: [{ value: 'haishu', label: 'Haishu District' }] },
     ],
   },
@@ -38,7 +40,10 @@ const REGIONS: CascaderNode[] = [
 ]
 
 const schema = z.object({
-  region: z.array(z.string()).nullable().refine(path => path !== null, 'Select a region'),
+  region: z
+    .array(z.string())
+    .nullable()
+    .refine(path => path !== null, 'Select a region'),
 })
 
 export default function CascaderDemo(): ReactElement {
@@ -48,10 +53,10 @@ export default function CascaderDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
-            mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
-            inline-[320px]
-          "
+          <pre
+            className="
+              mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground inline-[320px]
+            "
           >
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
@@ -62,13 +67,10 @@ export default function CascaderDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="region">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field orientation="responsive" data-invalid={invalid || undefined}>

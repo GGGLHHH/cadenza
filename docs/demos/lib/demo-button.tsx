@@ -1,5 +1,5 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { Button } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
 
 /**
  * Demo-only trigger button: Button is not part of the documented surface,

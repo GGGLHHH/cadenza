@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Select,
   SelectGroup,
@@ -7,6 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 const INSTRUMENTS = {
@@ -31,7 +31,9 @@ export default function MultipleDemo(): ReactElement {
         <SelectPopup>
           <SelectGroup>
             {Object.entries(INSTRUMENTS).map(([id, label]) => (
-              <SelectItem key={id} value={id}>{label}</SelectItem>
+              <SelectItem key={id} value={id}>
+                {label}
+              </SelectItem>
             ))}
           </SelectGroup>
         </SelectPopup>

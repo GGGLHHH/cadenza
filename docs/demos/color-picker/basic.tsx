@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { ColorPicker } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The full experience with zero composition: the swatch trigger and the
 // popup (saturation/brightness area, hue and alpha sliders, hex input)

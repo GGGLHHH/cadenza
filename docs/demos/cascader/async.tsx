@@ -1,6 +1,6 @@
 import type { CascaderNode } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Cascader } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Stepwise async + infinite loading, one loader covers it all: the state
 // and city levels lazy-load level by level (returning a bare array =
@@ -12,7 +12,9 @@ import { Cascader } from '@gedatou/cadenza-ui'
 // InfiniteSelect); results are cached for the component's lifetime, so
 // closing and reopening does not refetch.
 async function sleep(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms))
+  return new Promise(resolve => {
+    setTimeout(resolve, ms)
+  })
 }
 
 export default function AsyncDemo(): ReactElement {

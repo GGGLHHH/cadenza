@@ -1,10 +1,10 @@
 'use client'
-import type { ComponentProps, ReactElement } from 'react'
-import type { StreamdownProps, StreamdownTranslations } from 'streamdown'
 import { dataAttr } from '@gedatou/cadenza-ui'
 import { cjk } from '@streamdown/cjk'
 import { code } from '@streamdown/code'
 import { math } from '@streamdown/math'
+import type { ComponentProps, ReactElement } from 'react'
+import type { StreamdownProps, StreamdownTranslations } from 'streamdown'
 import { Streamdown } from 'streamdown'
 
 export interface MarkdownProps {
@@ -32,7 +32,12 @@ function Anchor({ node: _node, ...props }: ComponentProps<'a'> & { node?: unknow
 const COMPONENTS: StreamdownProps['components'] = { a: Anchor }
 
 /** Product-grade Markdown: streamdown with code / math / CJK plugins and safe links. */
-export function Markdown({ content, streaming = false, translations, className }: MarkdownProps): ReactElement {
+export function Markdown({
+  content,
+  streaming = false,
+  translations,
+  className,
+}: MarkdownProps): ReactElement {
   return (
     // streamdown spaces blocks with `space-y-4` on its root, but in streaming mode
     // every block sits in a `display: contents` wrapper that margins cannot reach —

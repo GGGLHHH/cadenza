@@ -1,5 +1,6 @@
 import type { Separator as SeparatorPrimitive } from '@base-ui/react/separator'
 import type { ComponentProps } from 'react'
+
 import { Separator } from '#primitives/separator'
 
 /**

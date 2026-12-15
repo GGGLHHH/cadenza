@@ -1,6 +1,7 @@
 'use client'
 
 import type { ReactElement, ReactNode } from 'react'
+
 import SpotlightCard from '@/components/reactbits/SpotlightCard'
 import { cn } from '@/lib/utils'
 
@@ -18,7 +19,10 @@ import { cn } from '@/lib/utils'
  */
 const SPOTLIGHT = 'var(--home-spotlight)' as `rgba(${number}, ${number}, ${number}, ${number})`
 
-export function HomeCard({ className, children }: {
+export function HomeCard({
+  className,
+  children,
+}: {
   className?: string
   children: ReactNode
 }): ReactElement {

@@ -12,7 +12,7 @@ export type TimeGranularity = 'minute' | 'second'
  * Localized tokens (`p`, `pp`) are not decoded — spell the format out.
  */
 export function granularityOf(format: string): TimeGranularity {
-  return /s/.test(format.replace(/'[^']*'/g, '')) ? 'second' : 'minute'
+  return format.replaceAll(/'[^']*'/g, '').includes('s') ? 'second' : 'minute'
 }
 
 /**
@@ -41,9 +41,11 @@ export function secondsOfDay(date: Date): number {
  */
 export function isTimeAllowed(date: Date, { max, min, minuteStep = 1 }: TimeConstraints): boolean {
   const seconds = secondsOfDay(date)
-  return (min === undefined || seconds >= secondsOfDay(min))
-    && (max === undefined || seconds <= secondsOfDay(max))
-    && date.getMinutes() % minuteStep === 0
+  return (
+    (min === undefined || seconds >= secondsOfDay(min)) &&
+    (max === undefined || seconds <= secondsOfDay(max)) &&
+    date.getMinutes() % minuteStep === 0
+  )
 }
 
 export interface TimeConstraints {

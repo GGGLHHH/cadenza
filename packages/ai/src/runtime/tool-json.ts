@@ -7,12 +7,10 @@ import { parsePartialJSON } from '@tanstack/ai/client'
  * `toolInput` wants an object and drops it.
  */
 export function parseToolJson(value: unknown): unknown {
-  if (typeof value !== 'string')
-    return value
+  if (typeof value !== 'string') return value
   try {
     return parsePartialJSON(value) ?? value
-  }
-  catch {
+  } catch {
     return value
   }
 }
