@@ -5,7 +5,7 @@
       "skillPath": "skills/tsdown/SKILL.md",
       "source": "tsdown",
       "sourceType": "node_modules",
-      "version": "0.23.8"
+      "version": "0.23.10"
     },
     "zod": {
       "computedHash": "0dda8a9c32affa99f4981924798d7399f0f5bd3ecc37910cfc4b05f260f442cd",
