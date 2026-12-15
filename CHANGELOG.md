@@ -2,6 +2,21 @@
 
 All packages of this repository share one version. Each section is written at release time from the commits since the previous tag, by `pnpm release` (see bump.config.ts).
 
+## v0.12.1
+
+[compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.12.0...v0.12.1)
+
+### 🩹 Fixes
+
+- **ai:** Move to katex 0.19 for the prototype pollution advisory ([faf12f9](https://github.com/GGGLHHH/cadenza/commit/faf12f9))
+
+### 📦 Build
+
+- Move from eslint to oxlint with strict rules ([5dd2b1b](https://github.com/GGGLHHH/cadenza/commit/5dd2b1b))
+- **deps:** Bump skills to 1.11.0 for the tar advisories ([d016746](https://github.com/GGGLHHH/cadenza/commit/d016746))
+- **deps:** Bump the december updates ([a417c88](https://github.com/GGGLHHH/cadenza/commit/a417c88))
+- **docs:** Move to fumadocs-mdx 16 ([443617e](https://github.com/GGGLHHH/cadenza/commit/443617e))
+
 ## v0.12.0
 
 [compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.11.2...v0.12.0)
