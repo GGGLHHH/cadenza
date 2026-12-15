@@ -21,6 +21,7 @@ packages/ui/               @gedatou/cadenza-ui，tsdown 按模块输出（unbund
 packages/utils/            @gedatou/cadenza-utils，useControllableState / resolveRenderChildren
 packages/form/             @gedatou/cadenza-form，TanStack Form 门面
 packages/ai/               @gedatou/cadenza-ai，TanStack AI 门面 + 会话视图
+packages/oxc/              @gedatou/cadenza-oxc，共用的 oxlint / oxfmt / tsconfig 配置，不构建，源文件直接发布
 docs/                      Next.js + fumadocs（headless，自绘外壳），MDX 里直接跑 React demo
 ```
 
@@ -90,7 +91,7 @@ basereact 的入口闭包一个字节没变；`ai` 的子入口已经按 provide
 | `pnpm test`        | vitest（jsdom + Testing Library），含 primitives 哈希校验 |
 | `pnpm test -u`     | 接受新哈希，`shadcn add -o` 之后跑      |
 | `pnpm typecheck`   | 各包 tsc（ui / utils / form + docs） |
-| `pnpm lint`        | oxlint（规则和关掉的原因见 `oxlint.config.ts`）；先 `pnpm build`，类型感知规则要读各包的 dist |
+| `pnpm lint`        | oxlint（共用规则和关掉的原因见 `packages/oxc/oxlint.js`，本仓库特有的见 `oxlint.config.ts`）；先 `pnpm build`，类型感知规则要读各包的 dist |
 | `pnpm fmt` / `pnpm fmt:check` | oxfmt 格式化 / 只检查      |
 | `pnpm fix`         | oxlint 自动修复 + 格式化；修完跑 `pnpm typecheck` |
 | `pnpm size`        | 体积预算：各包 dist 的 JS 大小对比 `scripts/size-budget.json` |

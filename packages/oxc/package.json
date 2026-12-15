@@ -1,0 +1,71 @@
+{
+  "name": "@gedatou/cadenza-oxc",
+  "type": "module",
+  "version": "0.12.1",
+  "description": "Shared Oxlint, Oxfmt and TypeScript configuration",
+  "license": "MIT",
+  "homepage": "https://cadenza-ui-docs.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GGGLHHH/cadenza.git",
+    "directory": "packages/oxc"
+  },
+  "bugs": "https://github.com/GGGLHHH/cadenza/issues",
+  "keywords": [
+    "oxlint",
+    "oxfmt",
+    "tsconfig"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./oxlint": {
+      "types": "./types/oxlint.d.ts",
+      "default": "./oxlint.js"
+    },
+    "./oxlint-app": {
+      "types": "./types/oxlint-app.d.ts",
+      "default": "./oxlint-app.js"
+    },
+    "./oxfmt": {
+      "types": "./types/oxfmt.d.ts",
+      "default": "./oxfmt.js"
+    },
+    "./tsconfig": "./tsconfig.base.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.js",
+    "types",
+    "tsconfig.base.json"
+  ],
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "oxfmt": "catalog:cli",
+    "oxlint": "catalog:cli",
+    "oxlint-tsgolint": "catalog:cli",
+    "tailwindcss": ">=4",
+    "typescript": ">=6"
+  },
+  "dependencies": {
+    "@eslint-react/eslint-plugin": "catalog:cli",
+    "@tanstack/eslint-plugin-query": "catalog:cli",
+    "@tanstack/eslint-plugin-router": "catalog:cli",
+    "eslint": "catalog:cli",
+    "eslint-plugin-antfu": "catalog:cli",
+    "eslint-plugin-better-tailwindcss": "catalog:cli",
+    "eslint-plugin-regexp": "catalog:cli"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:types",
+    "oxfmt": "catalog:cli",
+    "oxlint": "catalog:cli",
+    "oxlint-tsgolint": "catalog:cli",
+    "tailwindcss": "catalog:ui",
+    "typescript": "catalog:cli"
+  }
+}

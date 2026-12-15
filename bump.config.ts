@@ -26,6 +26,7 @@ export default defineConfig({
     'packages/ai/package.json',
     'packages/form/package.json',
     'packages/icons/package.json',
+    'packages/oxc/package.json',
     'packages/ui/package.json',
     'packages/utils/package.json',
   ],
