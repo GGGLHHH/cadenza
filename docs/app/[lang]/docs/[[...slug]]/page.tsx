@@ -51,7 +51,7 @@ export default async function Page(props: {
 
   const dict = getDictionary(params.lang)
   const doc = page.data
-  const Content = doc.body
+  const { body: Content, toc } = await doc.load()
   const neighbours = findNeighbour(source.getPageTree(params.lang), page.url)
 
   return (
@@ -159,7 +159,7 @@ export default async function Page(props: {
         "
       >
         <div className="shrink-0 block-8" />
-        <DocsTableOfContents toc={doc.toc} />
+        <DocsTableOfContents toc={toc} />
       </div>
     </div>
   )

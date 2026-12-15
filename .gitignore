@@ -17,6 +17,5 @@ node_modules
 .claude/skills/tsdown
 temp
 .next
-.source
 next-env.d.ts
 *.tsbuildinfo

@@ -66,7 +66,7 @@ catalogs:
     '@types/mdx': ^2.0.14
     '@upstash/vector': ^1.2.6
     fumadocs-core: ^16.20.6
-    fumadocs-mdx: ^15.6.6
+    fumadocs-mdx: ^16.1.2
     next: ^16.5.1
     ogl: ^1.0.11
     rehype-pretty-code: ^0.14.6
