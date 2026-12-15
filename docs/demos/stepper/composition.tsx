@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Stepper,
   StepperDescription,
@@ -8,6 +7,7 @@ import {
   StepperTitle,
   StepperTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const steps = [
   { step: 1, title: 'Account', description: 'Fill in basic details' },

@@ -1,5 +1,3 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   InfiniteCombobox,
   InfiniteSelectEmpty,
@@ -7,7 +5,10 @@ import {
   InfiniteSelectNoMore,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption } from '../lib/people'
 import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 
@@ -21,7 +22,7 @@ import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 const PAGE_SIZE = 16
 const TOTAL = PAGE_SIZE * 3
 
-function ThreePages({ label, children }: { label: string, children?: ReactElement }): ReactElement {
+function ThreePages({ label, children }: { label: string; children?: ReactElement }): ReactElement {
   const state = useInfiniteComboboxState()
   const list = useFakeInfiniteList(state.queryValue, { pageSize: PAGE_SIZE, limit: TOTAL })
 

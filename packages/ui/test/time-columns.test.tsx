@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+
 import { TimeColumns } from '../src/components/time-columns'
 
 // A fixed value with a non-today date proves picks keep the date.
@@ -72,7 +73,9 @@ describe('time-columns', () => {
 
   it('offers only multiples of minuteStep', () => {
     render(<TimeColumns minuteStep={15} />)
-    const labels = within(column('Minutes')).getAllByRole('radio').map(radio => radio.textContent)
+    const labels = within(column('Minutes'))
+      .getAllByRole('radio')
+      .map(radio => radio.textContent)
     expect(labels).toEqual(['00', '15', '30', '45'])
   })
 
@@ -109,14 +112,21 @@ describe('time-columns', () => {
   })
 
   it('honours cancel(): a cancelled pick never reaches the state', async () => {
-    render(<TimeColumns defaultValue={AUG_16_0930} onValueChange={(_value, details) => details.cancel()} />)
+    render(
+      <TimeColumns
+        defaultValue={AUG_16_0930}
+        onValueChange={(_value, details) => details.cancel()}
+      />,
+    )
     const user = userEvent.setup()
     await user.click(option('Hours', '14'))
     expect(option('Hours', '09').getAttribute('aria-checked')).toBe('true')
   })
 
   it('takes its accessible names from labels', () => {
-    render(<TimeColumns granularity="second" labels={{ hours: '时', minutes: '分', seconds: '秒' }} />)
+    render(
+      <TimeColumns granularity="second" labels={{ hours: '时', minutes: '分', seconds: '秒' }} />,
+    )
     expect(column('时')).not.toBeNull()
     expect(column('分')).not.toBeNull()
     expect(column('秒')).not.toBeNull()

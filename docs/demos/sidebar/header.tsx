@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { ChevronDownIcon } from '@gedatou/cadenza-icons'
 import {
   DropdownMenu,
@@ -14,6 +13,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 // shadcn's sidebar-header example: a workspace switcher in the header — a
@@ -28,13 +29,14 @@ export default function SidebarHeaderDemo(): ReactElement {
               <SidebarMenuItem>
                 <DropdownMenu>
                   <DropdownMenuTrigger
-                    render={(
-                      <SidebarMenuButton className="
+                    render={
+                      <SidebarMenuButton
+                        className="
                         data-popup-open:bg-sidebar-accent
                         data-popup-open:text-sidebar-accent-foreground
                       "
                       />
-                    )}
+                    }
                   >
                     Select Workspace
                     <ChevronDownIcon className="ms-auto" />

@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { DatePicker } from '@gedatou/cadenza-ui'
 import { isValid, parse } from 'date-fns'
+import type { ReactElement } from 'react'
 
 // inputToValue swaps only the parser: display still follows format while
 // typing accepts several spellings. Try "2026/8/1", "2026-8-1" or
@@ -12,8 +12,7 @@ function parseLoose(text: string): Date | null {
   const trimmed = text.trim()
   for (const format of FORMATS) {
     const parsed = parse(trimmed, format, new Date())
-    if (isValid(parsed))
-      return parsed
+    if (isValid(parsed)) return parsed
   }
   return null
 }

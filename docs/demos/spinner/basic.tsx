@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Spinner } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Size and colour both come from className; defaults to size-4 and
 // inherits the text colour

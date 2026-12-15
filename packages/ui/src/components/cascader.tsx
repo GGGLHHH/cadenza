@@ -1,17 +1,28 @@
 'use client'
 
-import type { ComponentProps, ReactElement, ReactNode, RefObject } from 'react'
-import type { ChangeEventDetails } from '#lib/change-event-details'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { Menu as MenuPrimitive } from '@animate-ui/react/primitives/base-ui/menu'
 import { ChevronRightIcon, ChevronUpDownIcon, XIcon } from '@gedatou/cadenza-icons'
 import { useControllableState } from '@gedatou/cadenza-utils'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { createContext, Fragment, use, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { ComponentProps, ReactElement, ReactNode, RefObject } from 'react'
+import {
+  createContext,
+  Fragment,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { findComposedPart } from '#lib/find-part'
 import { isOwnLabelPress, LABEL_PRESS_REASONS } from '#lib/own-label-press'
 import { cn, dataAttr } from '#lib/utils'
+
 import { IndicatorCheck } from '../icons/indicator-check'
 import { LoadingOverlay } from './loading-overlay'
 import { ScrollArea } from './scroll-area'
@@ -141,12 +152,12 @@ export interface CascaderProps {
    * resolution. Optional only when `loadItems` is present (the first level
    * then loads through `loadItems([])`).
    */
-  'items'?: CascaderNode[]
+  items?: CascaderNode[]
   /** The selected path, root to leaf. `null` when nothing is selected; `undefined` renders uncontrolled. */
-  'value'?: string[] | null
-  'defaultValue'?: string[] | null
+  value?: string[] | null
+  defaultValue?: string[] | null
   /** `eventDetails.cancel()` rejects the change — a `CascaderClear` press included. */
-  'onValueChange'?: (value: string[] | null, eventDetails: CascaderChangeEventDetails) => void
+  onValueChange?: (value: string[] | null, eventDetails: CascaderChangeEventDetails) => void
   /**
    * Loads one page of a lazy branch's children. Called with the branch's path
    * (`[]` for the first level) when its panel opens uncached, and again with
@@ -154,40 +165,40 @@ export interface CascaderProps {
    * cached for the component's lifetime; a rejection marks the panel
    * `data-error` and is retried when the panel next opens.
    */
-  'loadItems'?: (path: string[], details: { page: number }) => Promise<CascaderNode[] | CascaderPage>
-  'open'?: boolean
-  'defaultOpen'?: boolean
-  'onOpenChange'?: (open: boolean, eventDetails: MenuPrimitive.Root.ChangeEventDetails) => void
-  'onOpenChangeComplete'?: (open: boolean) => void
-  'actionsRef'?: MenuPrimitive.Root.Props['actionsRef']
-  'disabled'?: boolean
+  loadItems?: (path: string[], details: { page: number }) => Promise<CascaderNode[] | CascaderPage>
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean, eventDetails: MenuPrimitive.Root.ChangeEventDetails) => void
+  onOpenChangeComplete?: (open: boolean) => void
+  actionsRef?: MenuPrimitive.Root.Props['actionsRef']
+  disabled?: boolean
   /** Locks page scroll and blocks outside interaction while open. The seam default is `false`; Base UI menus default to modal. */
-  'modal'?: boolean
+  modal?: boolean
   /** Form field name: one hidden input per selected path segment, in order. Nothing renders while empty. */
-  'name'?: string
+  name?: string
   /**
    * The clear affordance's master switch, default ON: the default compositions
    * render a `CascaderClear` and an explicitly composed one works —
    * `clearable={false}` removes it everywhere.
    */
-  'clearable'?: boolean
+  clearable?: boolean
   /**
    * Render every panel through a fixed-row-height virtual window — for levels
    * with thousands of nodes. Menu has no upstream virtualization, so typeahead
    * and Home/End only see the mounted window; arrow-key walking is unaffected.
    */
-  'virtualized'?: boolean
+  virtualized?: boolean
   /** Fixed row height (px) the virtual window is measured with. Only read under `virtualized`. */
-  'rowHeight'?: number
+  rowHeight?: number
   /** Every panel's scroll viewport is capped at this height (px) — the InfiniteSelect default. */
-  'maxListHeight'?: number
+  maxListHeight?: number
   /** Placeholder for the default compositions' `CascaderValue`. Ignored once you write the trigger's children. */
-  'placeholder'?: string
+  placeholder?: string
   /** Forwarded to the default composition's trigger for a `FieldLabel htmlFor`. Ignored once you write your own trigger. */
-  'id'?: string
+  id?: string
   /** Accessible name for the default composition's trigger — the no-visible-label case. Ignored once you write your own trigger. */
   'aria-label'?: string
-  'children'?: ReactNode
+  children?: ReactNode
 }
 
 /** What the seam remembers about one lazy panel, keyed by its JSON path. */
@@ -243,13 +254,14 @@ interface CascaderContextValue {
 }
 
 const CascaderContext = createContext<CascaderContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  CascaderContext.displayName = 'CascaderContext'
+if (process.env.NODE_ENV !== 'production') CascaderContext.displayName = 'CascaderContext'
 
 function useCascaderContext(): CascaderContextValue {
   const context = use(CascaderContext)
   if (context === null)
-    throw new Error('cadenza-ui: CascaderContext is missing. Cascader parts must be placed within <Cascader>.')
+    throw new Error(
+      'cadenza-ui: CascaderContext is missing. Cascader parts must be placed within <Cascader>.',
+    )
   return context
 }
 
@@ -315,10 +327,12 @@ export function Cascader({
     fallback: null,
   })
 
-  const handleValueChange = (next: string[] | null, eventDetails: CascaderChangeEventDetails): void => {
+  const handleValueChange = (
+    next: string[] | null,
+    eventDetails: CascaderChangeEventDetails,
+  ): void => {
     onValueChange?.(next, eventDetails)
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
     setValue(next)
   }
   // The context's callbacks read through a ref so the memoised value does not
@@ -334,51 +348,58 @@ export function Cascader({
 
   const requestPage = useCallback((path: string[]): void => {
     const load = loadItemsRef.current
-    if (load === undefined)
-      return
+    if (load === undefined) return
     const key = JSON.stringify(path)
     const current = panelsRef.current.get(key)
-    if (current?.pending === true)
-      return
+    if (current?.pending === true) return
     const page = current?.nextPage ?? 0
     // Synchronous on purpose, panel-mount and echo effects included: the
     // pending latch must be visible before any concurrent caller re-checks,
     // or the same page fires twice. The real state lands async, below.
-    setPanels(prev => new Map(prev).set(key, {
-      items: current?.items ?? [],
-      nextPage: page,
-      // Carried through the fetch: zeroing it here would unmount the sentinel
-      // and flash the end-of-list rule while a page is still coming.
-      hasNextPage: current?.hasNextPage ?? false,
-      pending: true,
-      error: false,
-    }))
-    load(path, { page }).then((result) => {
-      const pageItems = Array.isArray(result) ? result : result.items
-      const hasNextPage = !Array.isArray(result) && result.hasNextPage === true
-      setPanels(prev => new Map(prev).set(key, {
-        items: page === 0 ? pageItems : [...(prev.get(key)?.items ?? []), ...pageItems],
-        nextPage: page + 1,
-        hasNextPage,
-        pending: false,
-        error: false,
-      }))
-    }, (error: unknown) => {
-      if (process.env.NODE_ENV !== 'production') {
-        console.error(
-          'cadenza-ui: Cascader `loadItems` rejected — the panel is marked data-error and retries when it next opens. '
-          + 'Handle errors inside the loader for richer UI.',
-          error,
-        )
-      }
-      setPanels(prev => new Map(prev).set(key, {
-        items: prev.get(key)?.items ?? [],
+    setPanels(prev =>
+      new Map(prev).set(key, {
+        items: current?.items ?? [],
         nextPage: page,
-        hasNextPage: false,
-        pending: false,
-        error: true,
-      }))
-    })
+        // Carried through the fetch: zeroing it here would unmount the sentinel
+        // and flash the end-of-list rule while a page is still coming.
+        hasNextPage: current?.hasNextPage ?? false,
+        pending: true,
+        error: false,
+      }),
+    )
+    load(path, { page }).then(
+      result => {
+        const pageItems = Array.isArray(result) ? result : result.items
+        const hasNextPage = !Array.isArray(result) && result.hasNextPage === true
+        setPanels(prev =>
+          new Map(prev).set(key, {
+            items: page === 0 ? pageItems : [...(prev.get(key)?.items ?? []), ...pageItems],
+            nextPage: page + 1,
+            hasNextPage,
+            pending: false,
+            error: false,
+          }),
+        )
+      },
+      (error: unknown) => {
+        if (process.env.NODE_ENV !== 'production') {
+          console.error(
+            'cadenza-ui: Cascader `loadItems` rejected — the panel is marked data-error and retries when it next opens. ' +
+              'Handle errors inside the loader for richer UI.',
+            error,
+          )
+        }
+        setPanels(prev =>
+          new Map(prev).set(key, {
+            items: prev.get(key)?.items ?? [],
+            nextPage: page,
+            hasNextPage: false,
+            pending: false,
+            error: true,
+          }),
+        )
+      },
+    )
   }, [])
 
   if (process.env.NODE_ENV !== 'production' && items === undefined && loadItems === undefined) {
@@ -414,8 +435,10 @@ export function Cascader({
     // wrong one is what this removes.
     if (!nextOpen && LABEL_PRESS_REASONS.has(eventDetails.reason)) {
       const target = eventDetails.event.target
-      if (isOwnLabelPress(eventDetails.event, triggerRef.current)
-        || (target instanceof Node && containerRef.current?.contains(target) === true)) {
+      if (
+        isOwnLabelPress(eventDetails.event, triggerRef.current) ||
+        (target instanceof Node && containerRef.current?.contains(target) === true)
+      ) {
         eventDetails.cancel()
       }
     }
@@ -433,47 +456,61 @@ export function Cascader({
   // stops the walk: deep pages and stale values fall back to the raw
   // segment (CascaderValue's children can take display over from there).
   useEffect(() => {
-    if (!hasLoader || value === null)
-      return
+    if (!hasLoader || value === null) return
     const ancestors: string[] = []
     let staticNodes: CascaderNode[] | undefined = items
     for (const segment of value) {
       const key = JSON.stringify(ancestors)
       const nodes = staticNodes ?? panels.get(key)?.items
       if (nodes === undefined) {
-        if (panels.get(key) === undefined)
-          requestPage([...ancestors])
+        if (panels.get(key) === undefined) requestPage([...ancestors])
         return
       }
       const node = nodes.find(candidate => candidate.value === segment)
-      if (node === undefined || node.leaf === true)
-        return
+      if (node === undefined || node.leaf === true) return
       ancestors.push(segment)
       staticNodes = node.items
     }
   }, [hasLoader, value, items, panels, requestPage])
 
-  const context = useMemo<CascaderContextValue>(() => ({
-    items,
-    selectedPath: filled ? value : null,
-    selectedKey: filled ? JSON.stringify(value) : null,
-    labels: filled && value !== null ? resolveLabels(items, value, panels) : [],
-    filled,
-    disabled,
-    clearable,
-    placeholder,
-    panels,
-    hasLoader,
-    requestPage,
-    virtualized,
-    rowHeight,
-    maxListHeight,
-    onSelect: (key, eventDetails) =>
-      handleValueChangeRef.current(JSON.parse(key) as string[], eventDetails),
-    clear: event => handleValueChangeRef.current(null, createChangeEventDetails('clear-press', event)),
-    triggerRef,
-    containerRef,
-  }), [items, value, filled, disabled, clearable, placeholder, panels, hasLoader, requestPage, virtualized, rowHeight, maxListHeight])
+  const context = useMemo<CascaderContextValue>(
+    () => ({
+      items,
+      selectedPath: filled ? value : null,
+      selectedKey: filled ? JSON.stringify(value) : null,
+      labels: filled && value !== null ? resolveLabels(items, value, panels) : [],
+      filled,
+      disabled,
+      clearable,
+      placeholder,
+      panels,
+      hasLoader,
+      requestPage,
+      virtualized,
+      rowHeight,
+      maxListHeight,
+      onSelect: (key, eventDetails) =>
+        handleValueChangeRef.current(JSON.parse(key) as string[], eventDetails),
+      clear: event =>
+        handleValueChangeRef.current(null, createChangeEventDetails('clear-press', event)),
+      triggerRef,
+      containerRef,
+    }),
+    [
+      items,
+      value,
+      filled,
+      disabled,
+      clearable,
+      placeholder,
+      panels,
+      hasLoader,
+      requestPage,
+      virtualized,
+      rowHeight,
+      maxListHeight,
+    ],
+  )
 
   // Layered takeover: an unwritten part stays present by default. Children
   // replace the trigger side; the popup defaults in unless one is composed.
@@ -492,11 +529,12 @@ export function Cascader({
         {children ?? <CascaderTrigger aria-label={ariaLabel} id={id} />}
         {hasComposedPopup ? null : <CascaderPopup />}
       </MenuPrimitive.Root>
-      {name !== undefined && (value ?? []).map((segment, index) => (
-        // Positional identity is the point — a path submits in order.
-        // eslint-disable-next-line react/no-array-index-key
-        <input key={index} type="hidden" name={name} value={segment} disabled={disabled} />
-      ))}
+      {name !== undefined &&
+        (value ?? []).map((segment, index) => (
+          // Positional identity is the point — a path submits in order.
+          // eslint-disable-next-line react/no-array-index-key
+          <input key={index} type="hidden" name={name} value={segment} disabled={disabled} />
+        ))}
     </CascaderContext>
   )
 }
@@ -504,8 +542,9 @@ export function Cascader({
 // `handle`/`payload` are Menu-as-menu machinery the root does not surface.
 // No `RefAttributes` patch: Base UI's Props already carry the trigger's ref
 // (`HTMLButtonElement`), audited per the seam checklist.
-export type CascaderTriggerProps = Omit<MenuPrimitive.Trigger.Props, 'handle' | 'payload'>
-  & { size?: 'sm' | 'default' }
+export type CascaderTriggerProps = Omit<MenuPrimitive.Trigger.Props, 'handle' | 'payload'> & {
+  size?: 'sm' | 'default'
+}
 
 /**
  * The trigger — a real `<button>` styled like the Select trigger, chevron
@@ -515,7 +554,13 @@ export type CascaderTriggerProps = Omit<MenuPrimitive.Trigger.Props, 'handle' | 
  * sibling button overlaying the chevron's spot (a `<button>` may not nest
  * another).
  */
-export function CascaderTrigger({ children, className, ref, size = 'default', ...props }: CascaderTriggerProps): ReactElement {
+export function CascaderTrigger({
+  children,
+  className,
+  ref,
+  size = 'default',
+  ...props
+}: CascaderTriggerProps): ReactElement {
   const { filled, disabled, clearable, clear, triggerRef, containerRef } = useCascaderContext()
   const autoComposed = children === undefined
   const composedClearProps = autoComposed ? {} : findComposedPart(children, CascaderClear)
@@ -567,10 +612,8 @@ export function CascaderTrigger({ children, className, ref, size = 'default', ..
         // needs it to recognise presses on this control's own label.
         ref={(node: HTMLButtonElement | null) => {
           triggerRef.current = node
-          if (typeof ref === 'function')
-            ref(node)
-          else if (ref !== null && ref !== undefined)
-            ref.current = node
+          if (typeof ref === 'function') ref(node)
+          else if (ref !== null && ref !== undefined) ref.current = node
         }}
         {...props}
       >
@@ -582,10 +625,13 @@ export function CascaderTrigger({ children, className, ref, size = 'default', ..
       </MenuPrimitive.Trigger>
     </AnimateIcon>
   )
-  if (clearProps === undefined)
-    return trigger
+  if (clearProps === undefined) return trigger
   return (
-    <span className="relative inline-flex inline-fit" data-slot="cascader-trigger-container" ref={containerRef}>
+    <span
+      className="relative inline-flex inline-fit"
+      data-slot="cascader-trigger-container"
+      ref={containerRef}
+    >
       {trigger}
       {clearVisible && <CascaderClearOverlay {...clearProps} clear={clear} />}
     </span>
@@ -604,7 +650,12 @@ export type CascaderValueProps = Omit<ComponentProps<'span'>, 'children'> & {
  * `/`, or the placeholder. Labels resolve from the root's `items` (and loaded
  * panels); an unresolvable segment prints its raw value, SelectValue-style.
  */
-export function CascaderValue({ children, className, placeholder, ...props }: CascaderValueProps): ReactElement {
+export function CascaderValue({
+  children,
+  className,
+  placeholder,
+  ...props
+}: CascaderValueProps): ReactElement {
   const { filled, labels, selectedPath, placeholder: rootPlaceholder } = useCascaderContext()
   return (
     <span
@@ -613,11 +664,16 @@ export function CascaderValue({ children, className, placeholder, ...props }: Ca
       {...props}
     >
       {filled && selectedPath !== null
-        ? (children?.(labels, selectedPath) ?? labels.map((label, index) => (
+        ? (children?.(labels, selectedPath) ??
+          labels.map((label, index) => (
             // Positional identity again: labels are the path, in order.
             // eslint-disable-next-line react/no-array-index-key
             <Fragment key={index}>
-              {index > 0 && <span aria-hidden className="text-muted-foreground">/</span>}
+              {index > 0 && (
+                <span aria-hidden className="text-muted-foreground">
+                  /
+                </span>
+              )}
               {label}
             </Fragment>
           )))
@@ -657,22 +713,18 @@ function CascaderClearOverlay({
         aria-label={ariaLabel}
         data-slot="cascader-clear"
         type="button"
-        className={cn(
-          `
+        className={cn(`
             absolute inset-e-2 inset-bs-1/2 flex -translate-y-1/2 items-center
             justify-center rounded-sm text-muted-foreground outline-none
             hover:text-foreground
             focus-visible:ring-2 focus-visible:ring-ring/50
-          `,
-          className,
-        )}
+          `, className)}
         {...props}
         // After the spread: a caller listening for clicks must not silently
         // take clearing away.
-        onClick={(event) => {
+        onClick={event => {
           onClick?.(event)
-          if (!event.defaultPrevented)
-            clear(event.nativeEvent)
+          if (!event.defaultPrevented) clear(event.nativeEvent)
         }}
         // Base UI's own clear does exactly this, with the same one-line reason
         // (`ComboboxClear.js:96-98`, "Avoid stealing focus from the input"): a
@@ -682,7 +734,7 @@ function CascaderClearOverlay({
         // outside the popup's own elements and the dismissal machinery would
         // read a genuine focus-out. Cancelling the mousedown default is what
         // keeps a press on the control's own part from reading as leaving it.
-        onMouseDown={(event) => {
+        onMouseDown={event => {
           onMouseDown?.(event)
           event.preventDefault()
         }}
@@ -717,8 +769,8 @@ const itemClassName = `
 /** Every panel's scroll container — the sentinel's observer root and the virtualizer's scroll element (InfiniteSelect's anchor, verbatim). */
 const viewportSelector = '[data-slot="scroll-area-viewport"]'
 
-export type CascaderPopupProps = Omit<MenuPrimitive.Popup.Props, 'children'>
-  & Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
+export type CascaderPopupProps = Omit<MenuPrimitive.Popup.Props, 'children'> &
+  Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
 
 /**
  * Portal + Positioner + Popup in one part. Its content is the root's `items`
@@ -778,14 +830,19 @@ export function CascaderPopup({
  * shell: `data-loading`, `data-error` (retried on the next mount),
  * `data-empty`.
  */
-function CascaderPanel({ nodes, path }: { nodes: CascaderNode[] | undefined, path: string[] }): ReactElement {
+function CascaderPanel({
+  nodes,
+  path,
+}: {
+  nodes: CascaderNode[] | undefined
+  path: string[]
+}): ReactElement {
   const { panels, hasLoader, requestPage, virtualized, maxListHeight } = useCascaderContext()
   const key = JSON.stringify(path)
   const entry = panels.get(key)
   const lazy = nodes === undefined && hasLoader
   useEffect(() => {
-    if (lazy && (entry === undefined || (entry.error && !entry.pending)))
-      requestPage(path)
+    if (lazy && (entry === undefined || (entry.error && !entry.pending))) requestPage(path)
     // Mount-only per panel (deps exclude `entry`): a rejected load waits for
     // the next open instead of retrying in a loop.
     // eslint-disable-next-line react/exhaustive-deps
@@ -818,37 +875,35 @@ function CascaderPanel({ nodes, path }: { nodes: CascaderNode[] | undefined, pat
           viewportClassName="overscroll-contain"
           viewportStyle={{ maxHeight: maxListHeight }}
         >
-          <div
-            className={cn('flex flex-col p-1', virtualized && `
+          <div className={cn('flex flex-col p-1', virtualized && `
               relative block p-0
-            `)}
-            data-slot="cascader-list"
-          >
-            {virtualized
-              ? <CascaderVirtualRows nodes={effective} parentPath={path} />
-              : effective.map(node => <CascaderRow key={node.value} node={node} parentPath={path} />)}
+            `)} data-slot="cascader-list">
+            {virtualized ? (
+              <CascaderVirtualRows nodes={effective} parentPath={path} />
+            ) : (
+              effective.map(node => <CascaderRow key={node.value} node={node} parentPath={path} />)
+            )}
           </div>
-          {hasNextPage
-            ? (
-                <>
-                  <CascaderLoadMoreSentinel path={path} />
-                  {loadingMore && (
-                    <div
-                      className="
+          {hasNextPage ? (
+            <>
+              <CascaderLoadMoreSentinel path={path} />
+              {loadingMore && (
+                <div
+                  className="
                         flex items-center justify-center py-1.5 text-center
                         text-xs text-muted-foreground
                       "
-                      data-slot="cascader-load-more"
-                    >
-                      {/* A default, not an optional extra: without it the next
+                  data-slot="cascader-load-more"
+                >
+                  {/* A default, not an optional extra: without it the next
                           page would arrive with no feedback at all (the
                           InfiniteSelect rule). */}
-                      <Spinner aria-hidden className="block-3.5 inline-3.5" />
-                    </div>
-                  )}
-                </>
-              )
-            : paged && (
+                  <Spinner aria-hidden className="block-3.5 inline-3.5" />
+                </div>
+              )}
+            </>
+          ) : (
+            paged && (
               // Every page is in: the list visibly ends instead of just stopping.
               <div
                 className="
@@ -866,7 +921,8 @@ function CascaderPanel({ nodes, path }: { nodes: CascaderNode[] | undefined, pat
                   data-slot="cascader-no-more-rule"
                 />
               </div>
-            )}
+            )
+          )}
         </ScrollArea>
       )}
       <LoadingOverlay loading={loading} />
@@ -880,7 +936,13 @@ function CascaderPanel({ nodes, path }: { nodes: CascaderNode[] | undefined, pat
  * selected path open on mount (the popup remounts per open, so this is
  * per-reopen) and carry `data-selected`.
  */
-function CascaderRow({ node, parentPath }: { node: CascaderNode, parentPath: string[] }): ReactElement {
+function CascaderRow({
+  node,
+  parentPath,
+}: {
+  node: CascaderNode
+  parentPath: string[]
+}): ReactElement {
   const { selectedPath, hasLoader, virtualized } = useCascaderContext()
   const path = [...parentPath, node.value]
   const branch = node.items !== undefined || (hasLoader && node.leaf !== true)
@@ -909,8 +971,8 @@ function CascaderRow({ node, parentPath }: { node: CascaderNode, parentPath: str
       </MenuPrimitive.RadioItem>
     )
   }
-  const onSelectedPath = selectedPath !== null
-    && path.every((segment, index) => selectedPath[index] === segment)
+  const onSelectedPath =
+    selectedPath !== null && path.every((segment, index) => selectedPath[index] === segment)
   return (
     <MenuPrimitive.SubmenuRoot closeParentOnEsc defaultOpen={onSelectedPath}>
       {/* Hovering the row plays the chevron as the next level opens. */}
@@ -919,20 +981,14 @@ function CascaderRow({ node, parentPath }: { node: CascaderNode, parentPath: str
           data-selected={dataAttr(onSelectedPath)}
           data-slot="cascader-submenu-trigger"
           disabled={node.disabled}
-          className={cn(
-            itemClassName,
-            `
+          className={cn(itemClassName, `
               px-1.5 py-1
               data-popup-open:bg-accent data-popup-open:text-accent-foreground
               data-selected:font-medium
-            `,
-          )}
+            `)}
         >
           {node.label ?? node.value}
-          <ChevronRightIcon
-            aria-hidden
-            className="ms-auto text-muted-foreground"
-          />
+          <ChevronRightIcon aria-hidden className="ms-auto text-muted-foreground" />
         </MenuPrimitive.SubmenuTrigger>
       </AnimateIcon>
       <MenuPrimitive.Portal>
@@ -947,9 +1003,7 @@ function CascaderRow({ node, parentPath }: { node: CascaderNode, parentPath: str
             data-slot="cascader-submenu-popup"
             // Virtualized rows are absolutely positioned and give the panel no
             // intrinsic width, so the floor widens from 96px to 192px.
-            className={cn(popupClassName, virtualized
-              ? 'min-inline-48'
-              : `min-inline-24`)}
+            className={cn(popupClassName, virtualized ? 'min-inline-48' : `min-inline-24`)}
           >
             <CascaderPanel nodes={node.items} path={path} />
           </MenuPrimitive.Popup>
@@ -971,7 +1025,13 @@ function CascaderRow({ node, parentPath }: { node: CascaderNode, parentPath: str
  * focus drags the window along. Upgrade path: Base UI menu virtualization,
  * if it ever ships.
  */
-function CascaderVirtualRows({ nodes, parentPath }: { nodes: CascaderNode[], parentPath: string[] }): ReactElement {
+function CascaderVirtualRows({
+  nodes,
+  parentPath,
+}: {
+  nodes: CascaderNode[]
+  parentPath: string[]
+}): ReactElement {
   const { rowHeight, selectedPath, maxListHeight } = useCascaderContext()
   const containerRef = useRef<HTMLDivElement | null>(null)
   const virtualizer = useVirtualizer({
@@ -987,11 +1047,9 @@ function CascaderVirtualRows({ nodes, parentPath }: { nodes: CascaderNode[], par
   const level = parentPath.length
   useEffect(() => {
     const segment = selectedPath?.[level]
-    if (segment === undefined)
-      return
+    if (segment === undefined) return
     const index = nodes.findIndex(node => node.value === segment)
-    if (index >= 0)
-      virtualizer.scrollToIndex(index, { align: 'center' })
+    if (index >= 0) virtualizer.scrollToIndex(index, { align: 'center' })
     // Mount-only: this restores the reopen position, it must not fight the
     // user's scrolling afterwards.
     // eslint-disable-next-line react/exhaustive-deps
@@ -1038,16 +1096,16 @@ function CascaderLoadMoreSentinel({ path }: { path: string[] }): ReactElement {
   const nodeRef = useRef<HTMLDivElement | null>(null)
   useEffect(() => {
     const node = nodeRef.current
-    if (node === null)
-      return undefined
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some(entry => entry.isIntersecting))
-        return
-      const { panels, requestPage, path } = latestRef.current
-      const entry = panels.get(JSON.stringify(path))
-      if (entry !== undefined && !entry.pending && entry.hasNextPage)
-        requestPage(path)
-    }, { root: node.closest(viewportSelector), rootMargin: '0px 0px 100% 0px' })
+    if (node === null) return undefined
+    const observer = new IntersectionObserver(
+      entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return
+        const { panels, requestPage, path } = latestRef.current
+        const entry = panels.get(JSON.stringify(path))
+        if (entry !== undefined && !entry.pending && entry.hasNextPage) requestPage(path)
+      },
+      { root: node.closest(viewportSelector), rootMargin: '0px 0px 100% 0px' },
+    )
     observer.observe(node)
     return () => observer.disconnect()
   }, [])

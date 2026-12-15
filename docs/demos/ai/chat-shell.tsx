@@ -1,6 +1,11 @@
 'use client'
-import type { ChatClientState, ComposerProps, MultimodalContent, TranscriptProviderProps, UIMessage } from '@gedatou/cadenza-ai'
-import type { ReactElement, ReactNode } from 'react'
+import type {
+  ChatClientState,
+  ComposerProps,
+  MultimodalContent,
+  TranscriptProviderProps,
+  UIMessage,
+} from '@gedatou/cadenza-ai'
 import {
   Composer,
   ComposerSubmit,
@@ -18,6 +23,7 @@ import {
   useMessageKeys,
 } from '@gedatou/cadenza-ai'
 import { Button, cn, Kbd, MessageScrollerButton } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 
 // The slice of useChat() the shell reads. Structural rather than UseChatReturn
 // because that type is generic over the tool set (its `interrupts` differ per
@@ -54,7 +60,7 @@ export interface ChatShellProps {
   /** Let an empty draft go out — when the attachments strip carries the content. */
   allowEmpty?: boolean
   /** Edit-and-resend: the composer opens with `text` and Escape cancels. */
-  editing?: { id: string, text: string } | null
+  editing?: { id: string; text: string } | null
   onEditCancel?: () => void
   /** Default: `chat.sendMessage(text)`. */
   onCommit?: (text: string) => void | Promise<void>
@@ -91,9 +97,15 @@ export function ChatShell({
         {before}
         {/* Turn anchoring pins the sent message flush to the top (no peek of the previous row, as ChatGPT does); the jump-to-latest button shows whenever the reader is above the end. */}
         <Transcript anchorTurns={anchorTurns} previousPeek={0} after={<MessageScrollerButton />}>
-          {chat.messages.length === 0 && empty !== undefined && <TranscriptEmpty>{empty}</TranscriptEmpty>}
+          {chat.messages.length === 0 && empty !== undefined && (
+            <TranscriptEmpty>{empty}</TranscriptEmpty>
+          )}
           {chat.messages.map(message => (
-            <TranscriptMessage key={keyOf(message)} message={message} streaming={chat.status === 'streaming' && message === last}>
+            <TranscriptMessage
+              key={keyOf(message)}
+              message={message}
+              streaming={chat.status === 'streaming' && message === last}
+            >
               <TranscriptParts message={message} />
               {message.role === 'assistant' && renderActions !== undefined && (
                 <TranscriptActions>{renderActions(message)}</TranscriptActions>
@@ -105,7 +117,12 @@ export function ChatShell({
             <TranscriptError error={chat.error}>
               {chat.error.message}
               {chat.reload !== undefined && (
-                <Button className="ms-2" size="xs" variant="outline" onClick={() => void chat.reload?.()}>
+                <Button
+                  className="ms-2"
+                  size="xs"
+                  variant="outline"
+                  onClick={() => void chat.reload?.()}
+                >
                   Retry
                 </Button>
               )}
@@ -119,12 +136,13 @@ export function ChatShell({
           defaultValue={editing?.text}
           value={value}
           onValueChange={onValueChange}
-          onValueCommitted={(text) => {
-            void Promise.resolve(onCommit ? onCommit(text) : chat.sendMessage(text)).catch((error: unknown) => {
-              // A missing key rejects sendMessage while the client raises its prompt (the key dialog opens); the row stays with `chat.error` until the key lands.
-              if (!isByokError(error))
-                throw error
-            })
+          onValueCommitted={text => {
+            void Promise.resolve(onCommit ? onCommit(text) : chat.sendMessage(text)).catch(
+              (error: unknown) => {
+                // A missing key rejects sendMessage while the client raises its prompt (the key dialog opens); the row stays with `chat.error` until the key lands.
+                if (!isByokError(error)) throw error
+              },
+            )
           }}
           onStop={() => chat.stop()}
           onEditCancel={onEditCancel}
@@ -137,9 +155,7 @@ export function ChatShell({
           <ComposerToolbar>
             {toolbar}
             <span className="ms-auto text-xs text-muted-foreground">
-              <Kbd>↵</Kbd>
-              {' '}
-              send
+              <Kbd>↵</Kbd> send
             </span>
             <ComposerSubmit />
           </ComposerToolbar>

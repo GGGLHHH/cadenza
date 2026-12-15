@@ -1,8 +1,9 @@
 import type { SortDescriptor } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataTable } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useMemo, useState } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 import { personColumns } from './columns'
 
@@ -15,14 +16,12 @@ export default function SortDemo(): ReactElement {
   const items = useMemo(() => {
     const column = sort.column as keyof Person
     const sorted = [...PEOPLE.slice(0, 8)].sort((a, b) =>
-      String(a[column]).localeCompare(String(b[column]), undefined, { numeric: true }))
+      String(a[column]).localeCompare(String(b[column]), undefined, { numeric: true }),
+    )
     return sort.direction === 'descending' ? sorted.reverse() : sorted
   }, [sort])
 
-  const columns = useMemo(
-    () => personColumns.map(column => ({ ...column, sortable: true })),
-    [],
-  )
+  const columns = useMemo(() => personColumns.map(column => ({ ...column, sortable: true })), [])
 
   return (
     <DataTable<Person>

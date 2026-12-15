@@ -53,7 +53,9 @@ export function newThreadId(): string {
 }
 
 function sortThreads(threads: readonly ThreadMeta[]): ThreadMeta[] {
-  return [...threads].sort((a, b) => Number(a.archived) - Number(b.archived) || b.updatedAt - a.updatedAt)
+  return [...threads].sort(
+    (a, b) => Number(a.archived) - Number(b.archived) || b.updatedAt - a.updatedAt,
+  )
 }
 
 export function createThreadIndex(options: ThreadIndexOptions = {}): ThreadIndex {
@@ -65,13 +67,11 @@ export function createThreadIndex(options: ThreadIndexOptions = {}): ThreadIndex
   let sorted: readonly ThreadMeta[] = sortThreads(threads)
 
   function load(): ThreadMeta[] {
-    if (!local)
-      return []
+    if (!local) return []
     try {
       const raw = window.localStorage.getItem(key)
-      return raw === null ? [] : JSON.parse(raw) as ThreadMeta[]
-    }
-    catch {
+      return raw === null ? [] : (JSON.parse(raw) as ThreadMeta[])
+    } catch {
       return []
     }
   }
@@ -82,8 +82,7 @@ export function createThreadIndex(options: ThreadIndexOptions = {}): ThreadIndex
     if (local) {
       try {
         window.localStorage.setItem(key, JSON.stringify(next))
-      }
-      catch {
+      } catch {
         // Quota or private mode: the in-memory copy still serves this page.
       }
     }
@@ -99,9 +98,17 @@ export function createThreadIndex(options: ThreadIndexOptions = {}): ThreadIndex
     const existing = get(id)
     const next: ThreadMeta = existing
       ? { ...existing, ...patch, updatedAt: patch.updatedAt ?? now }
-      : { id, title: '', createdAt: now, updatedAt: now, messageCount: 0, preview: '', archived: false, ...patch }
-    if (!existing && tombstones.has(id))
-      return next
+      : {
+          id,
+          title: '',
+          createdAt: now,
+          updatedAt: now,
+          messageCount: 0,
+          preview: '',
+          archived: false,
+          ...patch,
+        }
+    if (!existing && tombstones.has(id)) return next
     commit(existing ? threads.map(t => (t.id === id ? next : t)) : [...threads, next])
     return next
   }
@@ -109,7 +116,7 @@ export function createThreadIndex(options: ThreadIndexOptions = {}): ThreadIndex
   return {
     list: () => sorted,
     get,
-    create: (init) => {
+    create: init => {
       const id = init?.id ?? newThreadId()
       tombstones.delete(id)
       return touch(id, init ?? {})
@@ -121,12 +128,12 @@ export function createThreadIndex(options: ThreadIndexOptions = {}): ThreadIndex
     archive: (id, archived) => {
       touch(id, { archived })
     },
-    remove: (id) => {
+    remove: id => {
       tombstones.add(id)
       commit(threads.filter(t => t.id !== id))
     },
     wasRemoved: id => tombstones.has(id),
-    subscribe: (listener) => {
+    subscribe: listener => {
       listeners.add(listener)
       const onStorage = (event: StorageEvent): void => {
         if (local && event.key === key) {
@@ -135,12 +142,10 @@ export function createThreadIndex(options: ThreadIndexOptions = {}): ThreadIndex
           listener()
         }
       }
-      if (local)
-        window.addEventListener('storage', onStorage)
+      if (local) window.addEventListener('storage', onStorage)
       return () => {
         listeners.delete(listener)
-        if (local)
-          window.removeEventListener('storage', onStorage)
+        if (local) window.removeEventListener('storage', onStorage)
       }
     },
   }
@@ -153,7 +158,12 @@ export function useThreadIndex(index: ThreadIndex): readonly ThreadMeta[] {
 }
 
 function textOf(message: UIMessage | undefined): string {
-  return message?.parts.map(p => (p.type === 'text' ? p.content : '')).join(' ').trim() ?? ''
+  return (
+    message?.parts
+      .map(p => (p.type === 'text' ? p.content : ''))
+      .join(' ')
+      .trim() ?? ''
+  )
 }
 
 /** Title from the first user message; truncated with an ellipsis past `max` characters. */
@@ -176,14 +186,17 @@ export interface ThreadPersistenceOptions {
   title?: false | ((messages: readonly UIMessage[]) => string)
 }
 
-export function threadPersistence(index: ThreadIndex, base: ChatClientPersistence, options: ThreadPersistenceOptions = {}): ChatClientPersistence {
+export function threadPersistence(
+  index: ThreadIndex,
+  base: ChatClientPersistence,
+  options: ThreadPersistenceOptions = {},
+): ChatClientPersistence {
   const derive = options.title === undefined ? threadTitleFrom : options.title
   return {
     getItem: id => (index.wasRemoved(id) ? null : base.getItem(id)),
     setItem: async (id, state: ChatPersistedState | UIMessage[]) => {
       // A chat still mounted on a deleted thread flushes once more; the deletion wins.
-      if (index.wasRemoved(id))
-        return
+      if (index.wasRemoved(id)) return
       await base.setItem(id, Array.isArray(state) ? { messages: state } : state)
       const messages = Array.isArray(state) ? state : state.messages
       const last = messages.at(-1)
@@ -194,7 +207,7 @@ export function threadPersistence(index: ThreadIndex, base: ChatClientPersistenc
         ...(own === '' && derive !== false ? { title: derive(messages) } : {}),
       })
     },
-    removeItem: async (id) => {
+    removeItem: async id => {
       await base.removeItem(id)
       index.remove(id)
     },
@@ -211,7 +224,10 @@ export interface ThreadDayGroup {
 const DAY = 24 * 60 * 60 * 1000
 
 /** Buckets by local calendar day of `updatedAt`; empty buckets are omitted. */
-export function groupThreadsByDay(threads: readonly ThreadMeta[], now = Date.now()): readonly ThreadDayGroup[] {
+export function groupThreadsByDay(
+  threads: readonly ThreadMeta[],
+  now = Date.now(),
+): readonly ThreadDayGroup[] {
   const today = new Date(now).toDateString()
   const yesterday = new Date(now - DAY).toDateString()
   const buckets: Record<ThreadDayLabel, ThreadMeta[]> = { today: [], yesterday: [], earlier: [] }

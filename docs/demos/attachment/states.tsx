@@ -1,6 +1,5 @@
-import type { AttachmentState } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { FileTextIcon, PlusIcon, TriangleAlertIcon } from '@gedatou/cadenza-icons'
+import type { AttachmentState } from '@gedatou/cadenza-ui'
 import {
   Attachment,
   AttachmentContent,
@@ -9,8 +8,9 @@ import {
   AttachmentTitle,
   Spinner,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
-const STATES: { state: AttachmentState, note: string }[] = [
+const STATES: { state: AttachmentState; note: string }[] = [
   { state: 'idle', note: 'Drop a file' },
   { state: 'uploading', note: '2.1 MB of 4.8 MB' },
   { state: 'processing', note: 'Extracting text' },

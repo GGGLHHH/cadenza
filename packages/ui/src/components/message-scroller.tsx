@@ -1,12 +1,11 @@
 'use client'
 
-import type { ComponentProps, ReactElement } from 'react'
-import type { ScrollAreaScrollbars } from './scroll-area'
-import type { ScrollFadeOptions } from './scroll-fade'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area'
 import { ArrowDownIcon } from '@gedatou/cadenza-icons'
 import { MessageScroller as MessageScrollerHeadless } from '@shadcn/react/message-scroller'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { Press } from '#lib/press'
 import { cn } from '#lib/utils'
 import {
@@ -16,7 +15,10 @@ import {
   MessageScrollerProvider,
   MessageScroller as MessageScrollerStyled,
 } from '#primitives/message-scroller'
+
+import type { ScrollAreaScrollbars } from './scroll-area'
 import { ScrollArea } from './scroll-area'
+import type { ScrollFadeOptions } from './scroll-fade'
 
 /**
  * The published MessageScroller family.
@@ -75,30 +77,32 @@ import { ScrollArea } from './scroll-area'
  */
 
 export type MessageScrollerProviderProps = ComponentProps<typeof MessageScrollerProvider>
-export type MessageScrollerViewportProps
-  = Omit<ComponentProps<typeof MessageScrollerHeadless.Viewport>, 'className'> & {
-    /**
-     * Unlike its siblings this one takes the function form too, because it no
-     * longer lands on a plain `<div>`: `cn` routes it to Base UI's viewport
-     * slot, which resolves it against `ScrollAreaViewportState` — `scrolling`,
-     * `hasOverflowX/Y` and the four overflow-edge flags.
-     */
-    className?: ScrollAreaPrimitive.Viewport.Props['className']
-    /**
-     * `ScrollArea`'s fade. By default only the mask: the fade shrinks and blurs
-     * a whole item by where its centre sits, so a message taller than the
-     * viewport would blur entirely — the lines being read included — once its
-     * centre crossed the top edge. Pass `true` for the full effect when
-     * messages stay short and nothing sits beside the transcript (anything
-     * that does turns the whole transcript into one item).
-     */
-    fade?: boolean | ScrollFadeOptions
-    /**
-     * Which scrollbars to render — `ScrollArea`'s vocabulary and its three
-     * values, since underneath this *is* a `ScrollArea`.
-     */
-    scrollbars?: ScrollAreaScrollbars
-  }
+export type MessageScrollerViewportProps = Omit<
+  ComponentProps<typeof MessageScrollerHeadless.Viewport>,
+  'className'
+> & {
+  /**
+   * Unlike its siblings this one takes the function form too, because it no
+   * longer lands on a plain `<div>`: `cn` routes it to Base UI's viewport
+   * slot, which resolves it against `ScrollAreaViewportState` — `scrolling`,
+   * `hasOverflowX/Y` and the four overflow-edge flags.
+   */
+  className?: ScrollAreaPrimitive.Viewport.Props['className']
+  /**
+   * `ScrollArea`'s fade. By default only the mask: the fade shrinks and blurs
+   * a whole item by where its centre sits, so a message taller than the
+   * viewport would blur entirely — the lines being read included — once its
+   * centre crossed the top edge. Pass `true` for the full effect when
+   * messages stay short and nothing sits beside the transcript (anything
+   * that does turns the whole transcript into one item).
+   */
+  fade?: boolean | ScrollFadeOptions
+  /**
+   * Which scrollbars to render — `ScrollArea`'s vocabulary and its three
+   * values, since underneath this *is* a `ScrollArea`.
+   */
+  scrollbars?: ScrollAreaScrollbars
+}
 export type MessageScrollerContentProps = ComponentProps<typeof MessageScrollerContent>
 export type MessageScrollerButtonProps = ComponentProps<typeof MessageScrollerButtonPrimitive>
 
@@ -151,8 +155,9 @@ export type MessageScrollerButtonDirection = NonNullable<MessageScrollerButtonPr
  * declares the shape but does not export it — this way it tracks upstream
  * instead of drifting from it.
  */
-export type MessageScrollerButtonState
-  = Parameters<Extract<NonNullable<MessageScrollerButtonProps['render']>, (...args: never[]) => unknown>>[1]
+export type MessageScrollerButtonState = Parameters<
+  Extract<NonNullable<MessageScrollerButtonProps['render']>, (...args: never[]) => unknown>
+>[1]
 
 /**
  * Presses like `Button` — animate-ui's spring. Its show/hide runs on the CSS
@@ -237,13 +242,13 @@ export function MessageScrollerViewport({
       // transcript would stop being a landmark. Before `{...props}`, so a
       // caller can still say otherwise. `aria-label` needs no such rescue:
       // Base UI writes none, so the scroller's own "Messages" survives.
-      viewportRender={(
+      viewportRender={
         <MessageScrollerHeadless.Viewport
           data-slot="message-scroller-viewport"
           role="region"
           {...props}
         />
-      )}
+      }
     >
       <ScrollAreaPrimitive.Content>{children}</ScrollAreaPrimitive.Content>
     </ScrollArea>

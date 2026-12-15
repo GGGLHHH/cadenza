@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import { defaultCatalog } from '../src/catalog'
 import { createByok } from '../src/runtime/byok'
 
@@ -20,7 +21,14 @@ describe('createByok storage', () => {
   })
 
   it('an explicit storage wins over persistent', () => {
-    const storage = { id: 'test', label: 'Test store', persistent: true, load: () => ({}), save: () => {}, clear: () => {} }
+    const storage = {
+      id: 'test',
+      label: 'Test store',
+      persistent: true,
+      load: () => ({}),
+      save: () => {},
+      clear: () => {},
+    }
     expect(createByok({ persistent: false, storage }).storage.label).toBe('Test store')
   })
 })

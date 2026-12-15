@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataTable, DataTableLoadingOverlay, Spinner } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 import { personColumns } from './columns'
 

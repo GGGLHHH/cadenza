@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Bubble, BubbleContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // align pins the bubble to one side of its container. In a real transcript
 // you set it on Message instead — the bubble reads the message's data-align

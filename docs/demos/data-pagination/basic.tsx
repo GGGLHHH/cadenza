@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { DataPagination } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Uncontrolled: defaultPage / defaultLimit, the component holds its own
 // state. The component itself ships zero copy -- the summary and the

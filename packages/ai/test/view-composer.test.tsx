@@ -1,7 +1,8 @@
-import type { ComposerProps } from '../src/view/composer'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+
+import type { ComposerProps } from '../src/view/composer'
 import { Composer, ComposerSubmit, ComposerTextarea, ComposerToolbar } from '../src/view/composer'
 import { Suggestions, SuggestionsItem } from '../src/view/suggestions'
 
@@ -11,12 +12,28 @@ function setup(props: Partial<React.ComponentProps<typeof Composer>> = {}) {
   const onFiles = vi.fn<NonNullable<ComposerProps['onFiles']>>()
   const onEditCancel = vi.fn<NonNullable<ComposerProps['onEditCancel']>>()
   const utils = render(
-    <Composer status="ready" onValueCommitted={onValueCommitted} onStop={onStop} onFiles={onFiles} onEditCancel={onEditCancel} {...props}>
+    <Composer
+      status="ready"
+      onValueCommitted={onValueCommitted}
+      onStop={onStop}
+      onFiles={onFiles}
+      onEditCancel={onEditCancel}
+      {...props}
+    >
       <ComposerTextarea placeholder="Say something" />
-      <ComposerToolbar><ComposerSubmit aria-label="Send" /></ComposerToolbar>
+      <ComposerToolbar>
+        <ComposerSubmit aria-label="Send" />
+      </ComposerToolbar>
     </Composer>,
   )
-  return { ...utils, onValueCommitted, onStop, onFiles, onEditCancel, textarea: screen.getByPlaceholderText<HTMLTextAreaElement>('Say something') }
+  return {
+    ...utils,
+    onValueCommitted,
+    onStop,
+    onFiles,
+    onEditCancel,
+    textarea: screen.getByPlaceholderText<HTMLTextAreaElement>('Say something'),
+  }
 }
 
 describe('composer', () => {
@@ -26,7 +43,9 @@ describe('composer', () => {
     await userEvent.keyboard('{Shift>}{Enter}{/Shift}')
     expect(onValueCommitted).not.toHaveBeenCalled()
     expect(textarea.value).toBe('hello\n')
-    textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, isComposing: true }))
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, isComposing: true }),
+    )
     expect(onValueCommitted).not.toHaveBeenCalled()
     await userEvent.keyboard('{Enter}')
     expect(onValueCommitted).toHaveBeenCalledTimes(1)
@@ -58,7 +77,11 @@ describe('composer', () => {
     const { onFiles, textarea } = setup()
     const file = new File(['x'], 'a.png', { type: 'image/png' })
     const form = textarea.closest('form')!
-    form.dispatchEvent(Object.assign(new Event('drop', { bubbles: true }), { dataTransfer: { files: [file], types: ['Files'] } }))
+    form.dispatchEvent(
+      Object.assign(new Event('drop', { bubbles: true }), {
+        dataTransfer: { files: [file], types: ['Files'] },
+      }),
+    )
     expect(onFiles.mock.calls[0][1].reason).toBe('drag')
     // user-event pastes into the active element; a paste lands on the textarea only once it has focus.
     textarea.focus()
@@ -76,8 +99,15 @@ describe('composer', () => {
 describe('suggestions', () => {
   it('routes the pressed value through the root callback', async () => {
     const onValueChange = vi.fn()
-    render(<Suggestions onValueChange={onValueChange}><SuggestionsItem value="Plan a rehearsal">Plan a rehearsal</SuggestionsItem></Suggestions>)
+    render(
+      <Suggestions onValueChange={onValueChange}>
+        <SuggestionsItem value="Plan a rehearsal">Plan a rehearsal</SuggestionsItem>
+      </Suggestions>,
+    )
     await userEvent.click(screen.getByText('Plan a rehearsal'))
-    expect(onValueChange).toHaveBeenCalledWith('Plan a rehearsal', expect.objectContaining({ reason: 'item-press' }))
+    expect(onValueChange).toHaveBeenCalledWith(
+      'Plan a rehearsal',
+      expect.objectContaining({ reason: 'item-press' }),
+    )
   })
 })

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Checkbox,
   Field,
@@ -7,7 +6,9 @@ import {
   FieldGroup,
   FieldLabel,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
 
 // Controlled: checked is the single source of truth, onCheckedChange writes
@@ -53,13 +54,16 @@ export default function ControlledDemo(): ReactElement {
           defaultChecked
           id="checkbox-controlled-sticky"
           onCheckedChange={(next, details) => {
-            if (!next)
-              details.cancel()
+            if (!next) details.cancel()
           }}
         />
         <FieldContent>
-          <FieldLabel htmlFor="checkbox-controlled-sticky">Hold the seat (cannot be unchecked)</FieldLabel>
-          <FieldDescription>Uncontrolled; cancel() blocks the internal state directly.</FieldDescription>
+          <FieldLabel htmlFor="checkbox-controlled-sticky">
+            Hold the seat (cannot be unchecked)
+          </FieldLabel>
+          <FieldDescription>
+            Uncontrolled; cancel() blocks the internal state directly.
+          </FieldDescription>
         </FieldContent>
       </Field>
     </FieldGroup>

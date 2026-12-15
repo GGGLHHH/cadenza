@@ -1,4 +1,3 @@
-import type { ReactElement, ReactNode } from 'react'
 import { ChevronRightIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
@@ -14,6 +13,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 
 export function NavMain({
   items,
@@ -34,42 +34,33 @@ export function NavMain({
       <SidebarGroupLabel>Platform</SidebarGroupLabel>
       <SidebarMenu>
         {items.map(item => (
-          <Collapsible
-            key={item.title}
-            defaultOpen={item.isActive}
-            render={<SidebarMenuItem />}
-          >
-            <SidebarMenuButton
-              tooltip={item.title}
-              render={<a href={item.url} />}
-            >
+          <Collapsible key={item.title} defaultOpen={item.isActive} render={<SidebarMenuItem />}>
+            <SidebarMenuButton tooltip={item.title} render={<a href={item.url} />}>
               {item.icon}
               <span>{item.title}</span>
             </SidebarMenuButton>
-            {(item.items?.length ?? 0) > 0
-              ? (
-                  <>
-                    <SidebarMenuAction
-                      render={<CollapsibleTrigger />}
-                      className="aria-expanded:rotate-90"
-                    >
-                      <ChevronRightIcon />
-                      <span className="sr-only">Toggle</span>
-                    </SidebarMenuAction>
-                    <CollapsiblePanel>
-                      <SidebarMenuSub>
-                        {item.items?.map(subItem => (
-                          <SidebarMenuSubItem key={subItem.title}>
-                            <SidebarMenuSubButton render={<a href={subItem.url} />}>
-                              <span>{subItem.title}</span>
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        ))}
-                      </SidebarMenuSub>
-                    </CollapsiblePanel>
-                  </>
-                )
-              : null}
+            {(item.items?.length ?? 0) > 0 ? (
+              <>
+                <SidebarMenuAction
+                  render={<CollapsibleTrigger />}
+                  className="aria-expanded:rotate-90"
+                >
+                  <ChevronRightIcon />
+                  <span className="sr-only">Toggle</span>
+                </SidebarMenuAction>
+                <CollapsiblePanel>
+                  <SidebarMenuSub>
+                    {item.items?.map(subItem => (
+                      <SidebarMenuSubItem key={subItem.title}>
+                        <SidebarMenuSubButton render={<a href={subItem.url} />}>
+                          <span>{subItem.title}</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </CollapsiblePanel>
+              </>
+            ) : null}
           </Collapsible>
         ))}
       </SidebarMenu>

@@ -1,7 +1,13 @@
-import type { ReactElement } from 'react'
-import { ComposerAttach, ComposerAttachments, useAttachmentDraft, useChat } from '@gedatou/cadenza-ai'
+import {
+  ComposerAttach,
+  ComposerAttachments,
+  useAttachmentDraft,
+  useChat,
+} from '@gedatou/cadenza-ai'
 import { echo } from '@gedatou/cadenza-ai/mock'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -19,13 +25,23 @@ function Body(): ReactElement {
     <ChatShell
       chat={chat}
       empty="Attach an image or a PDF — pick, drop or paste — then send."
-      attachments={<ComposerAttachments className="px-2" items={draft.items} onRemove={id => draft.remove(id)} />}
-      toolbar={<ComposerAttach accept={draft.accept} multiple onFiles={files => draft.add(files)} />}
+      attachments={
+        <ComposerAttachments
+          className="px-2"
+          items={draft.items}
+          onRemove={id => draft.remove(id)}
+        />
+      }
+      toolbar={
+        <ComposerAttach accept={draft.accept} multiple onFiles={files => draft.add(files)} />
+      }
       onFiles={files => draft.add(files)}
       allowEmpty={draft.items.length > 0}
-      onCommit={async (text) => {
+      onCommit={async text => {
         const parts = await draft.toParts()
-        await chat.sendMessage(parts.length > 0 ? { content: [{ type: 'text', content: text }, ...parts] } : text)
+        await chat.sendMessage(
+          parts.length > 0 ? { content: [{ type: 'text', content: text }, ...parts] } : text,
+        )
         draft.clear()
       }}
     />

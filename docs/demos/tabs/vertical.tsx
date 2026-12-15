@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // With orientation="vertical" the TabsList stacks on the left and panels
 // sit on the right; the arrow keys switch axes too (up/down moves between
@@ -16,16 +16,24 @@ export default function VerticalDemo(): ReactElement {
         <TabsTab value="settings">Settings</TabsTab>
       </TabsList>
       <TabsPanel className="flex-1 min-block-32" value="overview">
-        <p className="text-sm text-muted-foreground">Overall progress, member activity, and this week's key metrics at a glance.</p>
+        <p className="text-sm text-muted-foreground">
+          Overall progress, member activity, and this week's key metrics at a glance.
+        </p>
       </TabsPanel>
       <TabsPanel className="flex-1 min-block-32" value="analytics">
-        <p className="text-sm text-muted-foreground">Breakdowns of traffic sources, conversion funnels, and retention curves.</p>
+        <p className="text-sm text-muted-foreground">
+          Breakdowns of traffic sources, conversion funnels, and retention curves.
+        </p>
       </TabsPanel>
       <TabsPanel className="flex-1 min-block-32" value="reports">
-        <p className="text-sm text-muted-foreground">Weekly and monthly auto-generated reports, with export and subscription.</p>
+        <p className="text-sm text-muted-foreground">
+          Weekly and monthly auto-generated reports, with export and subscription.
+        </p>
       </TabsPanel>
       <TabsPanel className="flex-1 min-block-32" value="settings">
-        <p className="text-sm text-muted-foreground">Settings for project name, collaboration permissions, and notification rules.</p>
+        <p className="text-sm text-muted-foreground">
+          Settings for project name, collaboration permissions, and notification rules.
+        </p>
       </TabsPanel>
     </Tabs>
   )

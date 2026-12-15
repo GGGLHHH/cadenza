@@ -1,6 +1,7 @@
 // @vitest-environment node
 import type { AnyTool, TextOptions } from '@tanstack/ai'
 import { describe, expect, it } from 'vitest'
+
 import { deepseek, deepseekWebSearch } from '../src/providers/deepseek'
 
 // `mapOptionsToRequest` is protected on the class; the test reaches it structurally.
@@ -10,10 +11,18 @@ interface Mapper {
 
 const adapter = deepseek.create('deepseek-v4-flash', 'sk-x') as unknown as Mapper
 
-const getTime: AnyTool = { name: 'get_time', description: 'Current time', inputSchema: { type: 'object', properties: { tz: { type: 'string' } }, required: ['tz'] } }
+const getTime: AnyTool = {
+  name: 'get_time',
+  description: 'Current time',
+  inputSchema: { type: 'object', properties: { tz: { type: 'string' } }, required: ['tz'] },
+}
 
 function request(tools?: AnyTool[]): Record<string, unknown> {
-  return adapter.mapOptionsToRequest({ model: 'deepseek-v4-flash', messages: [{ role: 'user', content: 'hi' }], tools } as unknown as TextOptions)
+  return adapter.mapOptionsToRequest({
+    model: 'deepseek-v4-flash',
+    messages: [{ role: 'user', content: 'hi' }],
+    tools,
+  } as unknown as TextOptions)
 }
 
 describe('deepSeekResponsesAdapter', () => {
@@ -26,7 +35,10 @@ describe('deepSeekResponsesAdapter', () => {
   })
 
   it('mixes both in one request, and omits the key when there are none', () => {
-    expect(request([getTime, deepseekWebSearch()]).tools).toMatchObject([{ type: 'function', name: 'get_time' }, { type: 'web_search' }])
+    expect(request([getTime, deepseekWebSearch()]).tools).toMatchObject([
+      { type: 'function', name: 'get_time' },
+      { type: 'web_search' },
+    ])
     expect(request([])).not.toHaveProperty('tools')
     expect(request()).not.toHaveProperty('tools')
   })

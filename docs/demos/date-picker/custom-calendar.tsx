@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Calendar, DatePicker, DatePickerPopup } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The popup's function children receive the calendar props the seam has
 // already wired (mode/selected/onSelect/month/captionLayout...). Spread

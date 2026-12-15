@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react'
 import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
+
 import {
   MessageScroller,
   MessageScrollerContent,
@@ -28,7 +29,9 @@ function mount(viewportProps: Partial<Parameters<typeof MessageScrollerViewport>
       </MessageScroller>
     </MessageScrollerProvider>,
   )
-  const viewport = result.container.querySelector<HTMLElement>('[data-slot=message-scroller-viewport]')!
+  const viewport = result.container.querySelector<HTMLElement>(
+    '[data-slot=message-scroller-viewport]',
+  )!
   return { ...result, ref, viewport }
 }
 
@@ -62,11 +65,15 @@ describe('messageScrollerViewport', () => {
     // log must sit inside it, not beside it.
     const content = viewport.querySelector('[role=presentation]')
     expect(content).not.toBeNull()
-    expect(content!.contains(viewport.querySelector('[data-slot=message-scroller-content]'))).toBe(true)
+    expect(content!.contains(viewport.querySelector('[data-slot=message-scroller-content]'))).toBe(
+      true,
+    )
   })
 
   it('resolves a function className against the viewport state', () => {
-    const { viewport } = mount({ className: state => (state.scrolling ? 'is-scrolling' : 'is-still') })
+    const { viewport } = mount({
+      className: state => (state.scrolling ? 'is-scrolling' : 'is-still'),
+    })
     expect(viewport.className).toContain('is-still')
   })
 

@@ -1,8 +1,23 @@
 import type { UIMessage } from '@gedatou/cadenza-ai'
+import {
+  editAndResend,
+  messageText,
+  TranscriptAction,
+  useChat,
+  useStoredState,
+} from '@gedatou/cadenza-ai'
+import {
+  CopyIcon,
+  PencilIcon,
+  RefreshCwIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+  TrashIcon,
+  Volume2Icon,
+} from '@gedatou/cadenza-icons'
 import type { ReactElement } from 'react'
-import { editAndResend, messageText, TranscriptAction, useChat, useStoredState } from '@gedatou/cadenza-ai'
-import { CopyIcon, PencilIcon, RefreshCwIcon, ThumbsDownIcon, ThumbsUpIcon, TrashIcon, Volume2Icon } from '@gedatou/cadenza-icons'
 import { useState, useSyncExternalStore } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -24,17 +39,20 @@ const noSubscribe = (): (() => void) => () => {}
 function Body(): ReactElement {
   const [fetcher] = useState(() => mockFetcher(rehearsalScript()))
   const chat = useChat({ threadId: 'docs-actions', fetcher, tools: [getTime] })
-  const [editing, setEditing] = useState<{ id: string, text: string } | null>(null)
+  const [editing, setEditing] = useState<{ id: string; text: string } | null>(null)
   const [feedback, setFeedback] = useStoredState<Record<string, Verdict>>(FEEDBACK_KEY, {})
   // Server snapshot is false so the markup hydrates identically; the client
   // snapshot answers through.
-  const canSpeak = useSyncExternalStore(noSubscribe, () => 'speechSynthesis' in window, () => false)
+  const canSpeak = useSyncExternalStore(
+    noSubscribe,
+    () => 'speechSynthesis' in window,
+    () => false,
+  )
 
   const edit = (message: UIMessage): void => {
     const index = chat.messages.findIndex(m => m.id === message.id)
     const user = chat.messages.slice(0, index).findLast(m => m.role === 'user')
-    if (user)
-      setEditing({ id: user.id, text: messageText(user) })
+    if (user) setEditing({ id: user.id, text: messageText(user) })
   }
 
   const rate = (message: UIMessage, verdict: Verdict): void => {
@@ -53,7 +71,7 @@ function Body(): ReactElement {
       empty="Try: “Plan the programme.”"
       editing={editing}
       onEditCancel={() => setEditing(null)}
-      onCommit={async (text) => {
+      onCommit={async text => {
         if (editing === null) {
           await chat.sendMessage(text)
           return
@@ -64,7 +82,10 @@ function Body(): ReactElement {
       }}
       renderActions={message => (
         <>
-          <TranscriptAction aria-label="Copy" onClick={() => void navigator.clipboard.writeText(messageText(message))}>
+          <TranscriptAction
+            aria-label="Copy"
+            onClick={() => void navigator.clipboard.writeText(messageText(message))}
+          >
             <CopyIcon animateOnHover />
           </TranscriptAction>
           {message.id === chat.messages.at(-1)?.id && (
@@ -75,13 +96,25 @@ function Body(): ReactElement {
           <TranscriptAction aria-label="Edit" onClick={() => edit(message)}>
             <PencilIcon animateOnHover />
           </TranscriptAction>
-          <TranscriptAction aria-label="Good response" aria-pressed={feedback[message.id] === 'up'} onClick={() => rate(message, 'up')}>
+          <TranscriptAction
+            aria-label="Good response"
+            aria-pressed={feedback[message.id] === 'up'}
+            onClick={() => rate(message, 'up')}
+          >
             <ThumbsUpIcon animateOnHover />
           </TranscriptAction>
-          <TranscriptAction aria-label="Bad response" aria-pressed={feedback[message.id] === 'down'} onClick={() => rate(message, 'down')}>
+          <TranscriptAction
+            aria-label="Bad response"
+            aria-pressed={feedback[message.id] === 'down'}
+            onClick={() => rate(message, 'down')}
+          >
             <ThumbsDownIcon animateOnHover />
           </TranscriptAction>
-          <TranscriptAction aria-label="Read aloud" disabled={!canSpeak} onClick={() => speak(message)}>
+          <TranscriptAction
+            aria-label="Read aloud"
+            disabled={!canSpeak}
+            onClick={() => speak(message)}
+          >
             <Volume2Icon animateOnHover />
           </TranscriptAction>
           <TranscriptAction aria-label="Clear" onClick={() => chat.clear()}>
@@ -95,7 +128,10 @@ function Body(): ReactElement {
 
 export default function ActionsDemo(): ReactElement {
   return (
-    <ResettableDemo className="max-inline-2xl" onReset={() => localStorage.removeItem(FEEDBACK_KEY)}>
+    <ResettableDemo
+      className="max-inline-2xl"
+      onReset={() => localStorage.removeItem(FEEDBACK_KEY)}
+    >
       <Body />
     </ResettableDemo>
   )

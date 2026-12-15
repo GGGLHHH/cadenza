@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   Dialog,
@@ -11,6 +10,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 // Inner scroll: header and footer stay pinned, only the middle scrolls.
@@ -32,9 +33,7 @@ export default function ScrollInsideDemo(): ReactElement {
         <DialogHeader>
           <DialogTitle>Full roster</DialogTitle>
           <DialogDescription>
-            {ROSTER.length}
-            {' '}
-            people; header and footer stay put -- "Close" never leaves your sight.
+            {ROSTER.length} people; header and footer stay put -- "Close" never leaves your sight.
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
@@ -44,8 +43,7 @@ export default function ScrollInsideDemo(): ReactElement {
                 <span>
                   <span className="text-muted-foreground tabular-nums">
                     {String(index + 1).padStart(2, '0')}
-                  </span>
-                  {' '}
+                  </span>{' '}
                   {person.name}
                 </span>
                 <span className="text-muted-foreground">{person.role}</span>

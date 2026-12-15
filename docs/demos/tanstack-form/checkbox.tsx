@@ -1,10 +1,4 @@
-import type { ReactElement } from 'react'
-import {
-  fieldErrors,
-  fieldInvalidState,
-  formProps,
-  useForm,
-} from '@gedatou/cadenza-form'
+import { fieldErrors, fieldInvalidState, formProps, useForm } from '@gedatou/cadenza-form'
 import {
   Button,
   Checkbox,
@@ -16,6 +10,7 @@ import {
   FieldLegend,
   FieldSet,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -39,7 +34,8 @@ export default function CheckboxDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
+          <pre
+            className="
             mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
             inline-[320px]
           "
@@ -53,18 +49,19 @@ export default function CheckboxDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="tasks" mode="array">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <FieldSet data-invalid={invalid || undefined}>
-                <FieldLegend variant="label" required>Season tasks</FieldLegend>
-                <FieldDescription>You will be notified when a claimed task is updated.</FieldDescription>
+                <FieldLegend variant="label" required>
+                  Season tasks
+                </FieldLegend>
+                <FieldDescription>
+                  You will be notified when a claimed task is updated.
+                </FieldDescription>
                 <FieldGroup>
                   {TASKS.map(task => (
                     <Field key={task.id} orientation="horizontal">
@@ -74,19 +71,16 @@ export default function CheckboxDemo(): ReactElement {
                         checked={field.state.value.includes(task.id)}
                         aria-describedby={errorId}
                         aria-invalid={invalid}
-                        onCheckedChange={(checked) => {
+                        onCheckedChange={checked => {
                           if (checked) {
                             field.pushValue(task.id)
                             return
                           }
                           const index = field.state.value.indexOf(task.id)
-                          if (index > -1)
-                            void field.removeValue(index)
+                          if (index > -1) void field.removeValue(index)
                         }}
                       />
-                      <FieldLabel htmlFor={`tasks-${task.id}`}>
-                        {task.label}
-                      </FieldLabel>
+                      <FieldLabel htmlFor={`tasks-${task.id}`}>{task.label}</FieldLabel>
                     </Field>
                   ))}
                 </FieldGroup>

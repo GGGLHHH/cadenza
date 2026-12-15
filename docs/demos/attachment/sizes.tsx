@@ -1,6 +1,5 @@
-import type { AttachmentSize } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { FileTextIcon } from '@gedatou/cadenza-icons'
+import type { AttachmentSize } from '@gedatou/cadenza-ui'
 import {
   Attachment,
   AttachmentContent,
@@ -8,6 +7,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const SIZES: AttachmentSize[] = ['default', 'sm', 'xs']
 
@@ -15,7 +15,8 @@ const SIZES: AttachmentSize[] = ['default', 'sm', 'xs']
 // one for a composer strip, where the card is a chip rather than a card.
 export default function SizesDemo(): ReactElement {
   return (
-    <div className="
+    <div
+      className="
       mx-auto flex flex-col items-start gap-3 inline-full max-inline-sm
     "
     >

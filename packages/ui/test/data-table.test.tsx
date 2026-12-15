@@ -1,8 +1,9 @@
-import type { ReactElement } from 'react'
-import type { DataTableColumn } from '../src/components/data-table'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactElement } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
+
+import type { DataTableColumn } from '../src/components/data-table'
 import {
   DataTable,
   DataTableColumnsEmpty,
@@ -18,11 +19,7 @@ import {
   DataTableColumnsSelectItem,
   DataTableColumnsSelectList,
 } from '../src/components/data-table-columns-select'
-import {
-  SelectPopup,
-  SelectTrigger,
-  SelectValue,
-} from '../src/components/select'
+import { SelectPopup, SelectTrigger, SelectValue } from '../src/components/select'
 
 beforeAll(() => {
   // Base UI's ScrollArea polls viewport.getAnimations(), absent in jsdom.
@@ -46,8 +43,17 @@ beforeAll(() => {
   }
   // TanStack's measureElement falls back to getBoundingClientRect (jsdom has no
   // ResizeObserver); jsdom's all-zero rect would collapse every measured row.
-  Element.prototype.getBoundingClientRect = () =>
-    ({ x: 0, y: 0, top: 0, left: 0, bottom: 40, right: 800, width: 800, height: 40, toJSON: () => ({}) })
+  Element.prototype.getBoundingClientRect = () => ({
+    x: 0,
+    y: 0,
+    top: 0,
+    left: 0,
+    bottom: 40,
+    right: 800,
+    width: 800,
+    height: 40,
+    toJSON: () => ({}),
+  })
 })
 
 interface Person {
@@ -155,9 +161,9 @@ describe('dataTable state slots', () => {
     expect(screen.queryByText('No rows')).toBeNull()
     const card = document.querySelector('[data-slot="data-table"]')
     expect(card?.className).toContain('min-block-32')
-    expect(
-      card?.querySelector('[data-slot="loading-overlay"]')?.getAttribute('data-loading'),
-    ).toBe('')
+    expect(card?.querySelector('[data-slot="loading-overlay"]')?.getAttribute('data-loading')).toBe(
+      '',
+    )
   })
 
   it('keeps loaded rows under a frosted overlay on refresh — never the loading slot', () => {
@@ -254,10 +260,7 @@ describe('dataTable state slots', () => {
 describe('dataTable interactions', () => {
   it('fires onSortChange when a sortable header is pressed', async () => {
     const onSortChange = vi.fn()
-    const sortable: DataTableColumn<Person>[] = [
-      { ...columns[0], sortable: true },
-      columns[1],
-    ]
+    const sortable: DataTableColumn<Person>[] = [{ ...columns[0], sortable: true }, columns[1]]
     render(
       <DataTable
         aria-label="People"
@@ -273,7 +276,9 @@ describe('dataTable interactions', () => {
       { column: 'name', direction: 'ascending' },
       expect.objectContaining({ reason: 'sort-press' }),
     )
-    expect(screen.getByRole('columnheader', { name: 'Name' }).getAttribute('aria-sort')).toBe('none')
+    expect(screen.getByRole('columnheader', { name: 'Name' }).getAttribute('aria-sort')).toBe(
+      'none',
+    )
   })
 
   it('hands the row item (not the key) to onRowAction', async () => {
@@ -306,7 +311,14 @@ describe('dataTable interactions', () => {
 
   it('pinned columns: sticky offsets accumulate from each edge', () => {
     const pinnedColumns: DataTableColumn<Person>[] = [
-      { id: 'a', header: 'A', cell: person => person.name, rowHeader: true, width: 100, pinned: 'start' },
+      {
+        id: 'a',
+        header: 'A',
+        cell: person => person.name,
+        rowHeader: true,
+        width: 100,
+        pinned: 'start',
+      },
       { id: 'b', header: 'B', cell: person => person.role, width: 120, pinned: 'start' },
       { id: 'c', header: 'C', cell: person => person.id },
       { id: 'd', header: 'D', cell: person => person.id, width: 90, pinned: 'end' },
@@ -314,7 +326,11 @@ describe('dataTable interactions', () => {
     const { container } = render(
       <DataTable aria-label="People" columns={pinnedColumns} items={people.slice(0, 1)} />,
     )
-    const cells = [...container.querySelectorAll<HTMLElement>('[data-slot=data-table-row] [data-slot=table-cell], [data-slot=data-table-row] th')]
+    const cells = [
+      ...container.querySelectorAll<HTMLElement>(
+        '[data-slot=data-table-row] [data-slot=table-cell], [data-slot=data-table-row] th',
+      ),
+    ]
     expect(cells).toHaveLength(4)
     expect(cells[0].style.position).toBe('sticky')
     expect(cells[0].style.insetInlineStart).toBe('0px')
@@ -407,7 +423,7 @@ describe('dataTable interactions', () => {
     expect(screen.getByRole('rowheader', { name: 'Bach' })).not.toBeNull()
 
     await userEvent.click(checkboxes[1])
-    expect([...onSelectionChange.mock.calls[0][0] as Set<string>]).toEqual(['p1'])
+    expect([...(onSelectionChange.mock.calls[0][0] as Set<string>)]).toEqual(['p1'])
 
     await userEvent.click(checkboxes[0])
     expect(onSelectionChange.mock.lastCall![0]).toBe('all')
@@ -426,9 +442,7 @@ describe('dataTable interactions', () => {
     expect(screen.getAllByRole('checkbox')).toHaveLength(3)
     unmount()
 
-    render(
-      <DataTable aria-label="People" columns={columns} items={people} selectionColumn />,
-    )
+    render(<DataTable aria-label="People" columns={columns} items={people} selectionColumn />)
     expect(screen.queryAllByRole('checkbox')).toHaveLength(0)
   })
 
@@ -498,8 +512,8 @@ describe('dataTable interactions', () => {
       { id: 'p4', name: 'Mahler', role: 'Composer' },
       { id: 'p5', name: 'Ravel', role: 'Pianist' },
     ]
-    let latest: { items: Person[], ids: string[] } = { items: [], ids: [] }
-    function Harness({ items, value }: { items: Person[], value: string[] }): ReactElement {
+    let latest: { items: Person[]; ids: string[] } = { items: [], ids: [] }
+    function Harness({ items, value }: { items: Person[]; value: string[] }): ReactElement {
       return (
         <DataTable
           aria-label="People"
@@ -541,7 +555,10 @@ describe('dataTable interactions', () => {
       />,
     )
     await userEvent.click(screen.getAllByRole('checkbox')[0])
-    expect(onChange).toHaveBeenCalledWith(people[0], expect.objectContaining({ reason: 'item-press' }))
+    expect(onChange).toHaveBeenCalledWith(
+      people[0],
+      expect.objectContaining({ reason: 'item-press' }),
+    )
     await userEvent.click(screen.getAllByRole('checkbox')[0])
     expect(onChange).toHaveBeenLastCalledWith(null, expect.anything())
   })
@@ -550,8 +567,7 @@ describe('dataTable interactions', () => {
   // real accessor and watch what the table writes to it.
   const trackScrollTop = (container: HTMLElement, initial: number): { get: () => number } => {
     const viewport = container.querySelector<HTMLElement>('[data-slot="scroll-area-viewport"]')
-    if (viewport === null)
-      throw new Error('no viewport')
+    if (viewport === null) throw new Error('no viewport')
     let scrollTop = initial
     Object.defineProperty(viewport, 'scrollTop', {
       configurable: true,
@@ -691,7 +707,9 @@ describe('dataTableColumnsSelect', () => {
     await user.click(screen.getByRole('combobox'))
     const locked = await screen.findByRole('option', { name: 'Name' })
     expect(locked.getAttribute('aria-disabled')).toBe('true')
-    expect(screen.getByRole('option', { name: 'Role' }).getAttribute('aria-disabled')).not.toBe('true')
+    expect(screen.getByRole('option', { name: 'Role' }).getAttribute('aria-disabled')).not.toBe(
+      'true',
+    )
   })
 
   it('reports the remaining ids in column order when one is unchecked', async () => {
@@ -749,7 +767,9 @@ describe('dataTableColumnsSelect', () => {
 
   it('grows a grip per option only when a reorder callback is given', async () => {
     const user = userEvent.setup()
-    const { unmount } = render(<DataTableColumnsSelect aria-label="Columns" columns={pickerColumns} />)
+    const { unmount } = render(
+      <DataTableColumnsSelect aria-label="Columns" columns={pickerColumns} />,
+    )
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: 'Name' })
     expect(document.querySelectorAll('[role=option] .cursor-grab')).toHaveLength(0)
@@ -768,7 +788,7 @@ describe('dataTableColumnsSelect', () => {
     expect(document.querySelectorAll('[role=option] .cursor-grab')).toHaveLength(3)
   })
 
-  it('renders options in the caller\'s column order while no drag is in flight', async () => {
+  it("renders options in the caller's column order while no drag is in flight", async () => {
     const user = userEvent.setup()
     render(
       <DataTableColumnsSelect
@@ -779,19 +799,28 @@ describe('dataTableColumnsSelect', () => {
     )
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: 'Era' })
-    expect(screen.getAllByRole('option').map(option => option.textContent))
-      .toEqual(['Era', 'Name', 'Role'])
+    expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual([
+      'Era',
+      'Name',
+      'Role',
+    ])
   })
 
   it('keeps the grip out of the option name — it lives inside ItemText, which names the option', async () => {
     const user = userEvent.setup()
     render(
-      <DataTableColumnsSelect aria-label="Columns" columns={pickerColumns} onOrderCommitted={() => {}} />,
+      <DataTableColumnsSelect
+        aria-label="Columns"
+        columns={pickerColumns}
+        onOrderCommitted={() => {}}
+      />,
     )
     await user.click(screen.getByRole('combobox'))
     // Would read "Reorder role Role" if the grip carried a label.
     expect(await screen.findByRole('option', { name: 'Role' })).not.toBeNull()
-    expect(document.querySelector('[role=option] .cursor-grab')?.getAttribute('aria-hidden')).toBe('true')
+    expect(document.querySelector('[role=option] .cursor-grab')?.getAttribute('aria-hidden')).toBe(
+      'true',
+    )
   })
 
   it('the option and the drag target are one element, so selection still works with a grip', async () => {
@@ -858,10 +887,15 @@ describe('dataTableColumnsSelect', () => {
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: 'Name' })
     // Options come out in column order, decorated content and all.
-    expect(screen.getAllByRole('option').map(option => option.textContent))
-      .toEqual(['Name', 'Role', 'Era'])
+    expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual([
+      'Name',
+      'Role',
+      'Era',
+    ])
     // Grips are there (orderable), the locked column still greyed.
-    expect(document.querySelectorAll('[data-slot="data-table-columns-select-grip"]')).toHaveLength(3)
+    expect(document.querySelectorAll('[data-slot="data-table-columns-select-grip"]')).toHaveLength(
+      3,
+    )
     expect(screen.getByRole('option', { name: 'Name' }).getAttribute('aria-disabled')).toBe('true')
   })
 
@@ -869,7 +903,9 @@ describe('dataTableColumnsSelect', () => {
     const user = userEvent.setup()
     render(
       <DataTableColumnsSelect columns={pickerColumns} onOrderCommitted={() => {}}>
-        <SelectTrigger aria-label="Columns"><SelectValue /></SelectTrigger>
+        <SelectTrigger aria-label="Columns">
+          <SelectValue />
+        </SelectTrigger>
         <SelectPopup>
           <DataTableColumnsSelectList>
             {column => (
@@ -893,7 +929,9 @@ describe('dataTableColumnsSelect', () => {
     const user = userEvent.setup()
     render(
       <DataTableColumnsSelect columns={pickerColumns}>
-        <SelectTrigger aria-label="Columns"><SelectValue /></SelectTrigger>
+        <SelectTrigger aria-label="Columns">
+          <SelectValue />
+        </SelectTrigger>
         <SelectPopup>
           <DataTableColumnsSelectList>
             {column => (
@@ -908,7 +946,9 @@ describe('dataTableColumnsSelect', () => {
     )
     await user.click(screen.getByRole('combobox'))
     await screen.findByRole('option', { name: 'Name' })
-    expect(document.querySelectorAll('[data-slot="data-table-columns-select-grip"]')).toHaveLength(0)
+    expect(document.querySelectorAll('[data-slot="data-table-columns-select-grip"]')).toHaveLength(
+      0,
+    )
   })
 
   it('drives a DataTable through a plain filter — the table only ever renders what it is handed', () => {

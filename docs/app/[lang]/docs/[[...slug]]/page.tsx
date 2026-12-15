@@ -1,9 +1,10 @@
-import type { Metadata } from 'next'
-import type { ReactElement } from 'react'
 import { AnimateIcon, ArrowLeftIcon, ArrowRightIcon } from '@gedatou/cadenza-icons'
 import { findNeighbour } from 'fumadocs-core/page-tree'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import type { ReactElement } from 'react'
+
 import { DocsTableOfContents } from '@/components/docs-toc'
 import { getDictionary } from '@/lib/dictionary'
 import { source } from '@/lib/source'
@@ -13,18 +14,17 @@ export const revalidate = false
 export const dynamic = 'force-static'
 export const dynamicParams = false
 
-export function generateStaticParams(): { lang: string, slug?: string[] }[] {
+export function generateStaticParams(): { lang: string; slug?: string[] }[] {
   return source.generateParams()
 }
 
 export async function generateMetadata(props: {
-  params: Promise<{ lang: string, slug?: string[] }>
+  params: Promise<{ lang: string; slug?: string[] }>
 }): Promise<Metadata> {
   const params = await props.params
   const page = source.getPage(params.slug, params.lang)
 
-  if (!page)
-    notFound()
+  if (!page) notFound()
 
   return {
     title: page.data.title,
@@ -42,13 +42,12 @@ const NEIGHBOUR_LINK_CLASSNAME = `
 `
 
 export default async function Page(props: {
-  params: Promise<{ lang: string, slug?: string[] }>
+  params: Promise<{ lang: string; slug?: string[] }>
 }): Promise<ReactElement> {
   const params = await props.params
   const page = source.getPage(params.slug, params.lang)
 
-  if (!page)
-    notFound()
+  if (!page) notFound()
 
   const dict = getDictionary(params.lang)
   const doc = page.data
@@ -64,7 +63,8 @@ export default async function Page(props: {
       "
     >
       <div className="flex flex-1 flex-col min-inline-0">
-        <div className="
+        <div
+          className="
           mx-auto flex flex-1 flex-col gap-6 px-4 py-6 text-foreground
           inline-full max-inline-3xl min-inline-0
           md:px-0
@@ -73,20 +73,15 @@ export default async function Page(props: {
         >
           <div className="flex flex-col gap-2">
             <div className="flex items-start justify-between">
-              <h1 className="scroll-m-24 text-3xl font-semibold tracking-tight">
-                {doc.title}
-              </h1>
+              <h1 className="scroll-m-24 text-3xl font-semibold tracking-tight">{doc.title}</h1>
               <div className="flex items-center gap-2">
                 {neighbours.previous && (
                   <AnimateIcon animateOnHover asChild>
-                    <Link
-                      href={neighbours.previous.url}
-                      className={`
+                    <Link href={neighbours.previous.url} className={`
                         ${NEIGHBOUR_LINK_CLASSNAME}
                         block-8 inline-8
                         md:block-7 md:inline-7
-                      `}
-                    >
+                      `}>
                       <ArrowLeftIcon />
                       <span className="sr-only">{dict.pager.previous}</span>
                     </Link>
@@ -94,14 +89,11 @@ export default async function Page(props: {
                 )}
                 {neighbours.next && (
                   <AnimateIcon animateOnHover asChild>
-                    <Link
-                      href={neighbours.next.url}
-                      className={`
+                    <Link href={neighbours.next.url} className={`
                         ${NEIGHBOUR_LINK_CLASSNAME}
                         block-8 inline-8
                         md:block-7 md:inline-7
-                      `}
-                    >
+                      `}>
                       <span className="sr-only">{dict.pager.next}</span>
                       <ArrowRightIcon />
                     </Link>
@@ -110,7 +102,8 @@ export default async function Page(props: {
               </div>
             </div>
             {doc.description !== undefined && (
-              <p className="
+              <p
+                className="
                 text-base text-balance text-muted-foreground
                 md:max-inline-[80%]
               "
@@ -119,27 +112,26 @@ export default async function Page(props: {
               </p>
             )}
           </div>
-          <div className="
+          <div
+            className="
             typeset flex-1 pbe-16 inline-full
             sm:pbe-0
           "
           >
             <MDX components={mdxComponents} />
           </div>
-          <div className="
+          <div
+            className="
             hidden items-center gap-2 block-16 inline-full
             sm:flex
           "
           >
             {neighbours.previous && (
               <AnimateIcon animateOnHover asChild>
-                <Link
-                  href={neighbours.previous.url}
-                  className={`
+                <Link href={neighbours.previous.url} className={`
                     ${NEIGHBOUR_LINK_CLASSNAME}
                     px-3 block-8
-                  `}
-                >
+                  `}>
                   <ArrowLeftIcon />
                   {neighbours.previous.name}
                 </Link>
@@ -147,13 +139,10 @@ export default async function Page(props: {
             )}
             {neighbours.next && (
               <AnimateIcon animateOnHover asChild>
-                <Link
-                  href={neighbours.next.url}
-                  className={`
+                <Link href={neighbours.next.url} className={`
                     ${NEIGHBOUR_LINK_CLASSNAME}
                     ms-auto px-3 block-8
-                  `}
-                >
+                  `}>
                   {neighbours.next.name}
                   <ArrowRightIcon />
                 </Link>
@@ -162,7 +151,8 @@ export default async function Page(props: {
           </div>
         </div>
       </div>
-      <div className="
+      <div
+        className="
         sticky inset-bs-(--header-height) z-30 ms-auto hidden flex-col gap-4
         overflow-hidden pbe-8 block-[calc(100svh-var(--header-height)-2rem)]
         inline-64

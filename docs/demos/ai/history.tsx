@@ -1,9 +1,10 @@
 import type { UIMessage } from '@gedatou/cadenza-ai'
-import type { ReactElement } from 'react'
 import { useChat } from '@gedatou/cadenza-ai'
 import { echo } from '@gedatou/cadenza-ai/mock'
 import { Button } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { EARLIER, TRANSCRIPT } from '../message-scroller/transcript'
 import { ChatShell } from './chat-shell'
@@ -43,13 +44,18 @@ function Body(): ReactElement {
   return (
     <ChatShell
       chat={chat}
-      before={(
+      before={
         <div className="flex justify-center border-be p-2">
-          <Button size="sm" variant="ghost" disabled={exhausted || chat.status !== 'ready'} onClick={loadEarlier}>
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={exhausted || chat.status !== 'ready'}
+            onClick={loadEarlier}
+          >
             {exhausted ? 'Beginning of the conversation' : `Load earlier (${cursor} more)`}
           </Button>
         </div>
-      )}
+      }
     />
   )
 }

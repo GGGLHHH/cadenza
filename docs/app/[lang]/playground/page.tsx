@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
+
 import { PlaygroundApp } from '@/demos/ai/playground'
 import { getDictionary } from '@/lib/dictionary'
 import { i18n } from '@/lib/i18n'
@@ -20,7 +21,8 @@ export async function generateMetadata(props: {
 // transcript scrolls inside its own frame and the composer stays at the bottom.
 export default function PlaygroundPage(): ReactElement {
   return (
-    <div className="
+    <div
+      className="
       flex flex-col block-[calc(100svh-var(--header-height))] min-block-0
     "
     >

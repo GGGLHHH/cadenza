@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Button, Kbd } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Inside a Button the key just sits inline after the label; pointer events
 // are off on the key, so the whole button stays the click target

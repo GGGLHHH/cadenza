@@ -1,7 +1,8 @@
 'use client'
 
-import type { ReactElement } from 'react'
 import { Tooltip as TooltipPrimitive } from '@animate-ui/react/primitives/base-ui/tooltip'
+import type { ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
 
 /**
@@ -50,8 +51,8 @@ export type TooltipProviderProps = TooltipPrimitive.Provider.Props
 export type TooltipTriggerProps = TooltipPrimitive.Trigger.Props
 export type TooltipTriggerState = TooltipPrimitive.Trigger.State
 /** Popup props plus the four positioner knobs it forwards. */
-export type TooltipPopupProps = TooltipPrimitive.Popup.Props
-  & Pick<TooltipPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
+export type TooltipPopupProps = TooltipPrimitive.Popup.Props &
+  Pick<TooltipPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
 export type TooltipPopupState = TooltipPrimitive.Popup.State
 
 export function TooltipProvider({ delay = 0, ...props }: TooltipProviderProps): ReactElement {

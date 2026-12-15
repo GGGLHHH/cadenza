@@ -1,10 +1,6 @@
 import type { ComponentProps } from 'react'
-import {
-  Bubble,
-  BubbleContent,
-  BubbleGroup,
-  BubbleReactions,
-} from '#primitives/bubble'
+
+import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '#primitives/bubble'
 
 /**
  * The published Bubble family — the visible surface of a message.
@@ -54,9 +50,4 @@ export type BubbleAlign = NonNullable<BubbleProps['align']>
 /** Where the reactions strip pins itself on the bubble. */
 export type BubbleReactionsSide = NonNullable<BubbleReactionsProps['side']>
 
-export {
-  Bubble,
-  BubbleContent,
-  BubbleGroup,
-  BubbleReactions,
-}
+export { Bubble, BubbleContent, BubbleGroup, BubbleReactions }

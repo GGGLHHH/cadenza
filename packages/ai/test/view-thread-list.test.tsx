@@ -1,9 +1,18 @@
-import type { ReactElement } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactElement } from 'react'
 import { describe, expect, it, vi } from 'vitest'
+
 import { createThreadIndex } from '../src/runtime/threads'
-import { ThreadList, ThreadListDelete, ThreadListGroup, ThreadListGroupLabel, ThreadListItem, ThreadListNew, ThreadListRename } from '../src/view/thread-list'
+import {
+  ThreadList,
+  ThreadListDelete,
+  ThreadListGroup,
+  ThreadListGroupLabel,
+  ThreadListItem,
+  ThreadListNew,
+  ThreadListRename,
+} from '../src/view/thread-list'
 
 function setup() {
   const index = createThreadIndex({ storage: 'memory' })
@@ -36,7 +45,10 @@ describe('threadList', () => {
     expect(rows[0].hasAttribute('data-active')).toBe(true)
     expect(rows[0].getAttribute('aria-current')).toBe('page')
     await userEvent.click(screen.getByText('Beta'))
-    expect(onValueChange).toHaveBeenCalledWith('b', expect.objectContaining({ reason: 'item-press' }))
+    expect(onValueChange).toHaveBeenCalledWith(
+      'b',
+      expect.objectContaining({ reason: 'item-press' }),
+    )
   })
   it('renames inline: Enter commits, Escape cancels', async () => {
     const { index, rerender, ui } = setup()
@@ -56,7 +68,10 @@ describe('threadList', () => {
     expect(index.get('b')).toBeUndefined()
     await userEvent.click(screen.getByText('New'))
     expect(index.list()).toHaveLength(2)
-    expect(onValueChange).toHaveBeenLastCalledWith(expect.any(String), expect.objectContaining({ reason: 'item-press' }))
+    expect(onValueChange).toHaveBeenLastCalledWith(
+      expect.any(String),
+      expect.objectContaining({ reason: 'item-press' }),
+    )
   })
 })
 
@@ -66,7 +81,13 @@ describe('threadList untitled', () => {
     const named = index.create({ title: 'Named' })
     const blank = index.create()
     render(
-      <ThreadList index={index} threads={index.list()} untitled="New chat" value={named.id} onValueChange={() => {}} />,
+      <ThreadList
+        index={index}
+        threads={index.list()}
+        untitled="New chat"
+        value={named.id}
+        onValueChange={() => {}}
+      />,
     )
     expect(screen.getByText('Named')).toBeTruthy()
     expect(screen.getByText('New chat')).toBeTruthy()

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldLabel, Switch } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Same family as Checkbox: the id lands on the hidden <input>, and one htmlFor
 // provides both the name and "press the text to toggle"

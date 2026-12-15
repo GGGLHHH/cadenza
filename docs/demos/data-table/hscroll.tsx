@@ -1,7 +1,8 @@
 import type { DataTableColumn } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataTable } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 
 const ERAS = ['Baroque', 'Classical', 'Romantic', 'Modern']
@@ -14,8 +15,18 @@ const columns: DataTableColumn<Person>[] = [
   { id: 'role', header: 'Role', cell: person => person.role, width: 130 },
   { id: 'born', header: 'Born', cell: person => person.born, width: 110 },
   { id: 'era', header: 'Era', cell: person => ERAS[person.born % ERAS.length], width: 110 },
-  { id: 'active', header: 'Active years', cell: person => `${person.born + 20}–${person.born + 60}`, width: 150 },
-  { id: 'label', header: 'Record label', cell: person => LABELS[person.works % LABELS.length], width: 150 },
+  {
+    id: 'active',
+    header: 'Active years',
+    cell: person => `${person.born + 20}–${person.born + 60}`,
+    width: 150,
+  },
+  {
+    id: 'label',
+    header: 'Record label',
+    cell: person => LABELS[person.works % LABELS.length],
+    width: 150,
+  },
   { id: 'works', header: 'Works', cell: person => person.works, width: 110 },
 ]
 

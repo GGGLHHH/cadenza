@@ -1,8 +1,8 @@
 import type { BubbleVariant } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Bubble, BubbleContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
-const VARIANTS: { variant: BubbleVariant, text: string }[] = [
+const VARIANTS: { variant: BubbleVariant; text: string }[] = [
   { variant: 'default', text: 'Where does the interval go, if we make that change?' },
   { variant: 'secondary', text: 'After La Mer — it is the longest work of the evening.' },
   { variant: 'muted', text: 'And the winds get a real rest before the Firebird.' },

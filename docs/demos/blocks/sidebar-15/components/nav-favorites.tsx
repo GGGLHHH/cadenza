@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   EllipsisIcon,
   LinkIcon,
@@ -20,6 +19,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 export function NavFavorites({
   favorites,
@@ -43,12 +43,7 @@ export function NavFavorites({
             </SidebarMenuButton>
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={(
-                  <SidebarMenuAction
-                    showOnHover
-                    className="aria-expanded:bg-muted"
-                  />
-                )}
+                render={<SidebarMenuAction showOnHover className="aria-expanded:bg-muted" />}
               >
                 <EllipsisIcon />
                 <span className="sr-only">More</span>

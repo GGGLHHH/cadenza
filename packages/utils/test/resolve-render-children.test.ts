@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+
 import { resolveRenderChildren } from '../src/resolve-render-children'
 
 describe('resolveRenderChildren', () => {

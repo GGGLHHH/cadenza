@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Bubble, BubbleContent, BubbleGroup } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 const LINES = [
   'Two cellists short for that week.',

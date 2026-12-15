@@ -1,7 +1,7 @@
 import type { DatePickerChangeEventDetails } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { DatePicker } from '@gedatou/cadenza-ui'
 import { format } from 'date-fns'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // The controlled trio + details.reason: typing, picking a day, and
@@ -22,8 +22,7 @@ export default function ControlledDemo(): ReactElement {
         }}
       />
       <p className="text-sm text-muted-foreground">
-        Value:
-        {' '}
+        Value:{' '}
         {/* Deterministic formatting: toLocaleDateString breaks hydration when SSR and browser locales differ */}
         {value === null ? 'empty' : format(value, 'yyyy-MM-dd')}
         {' · last reason: '}

@@ -1,4 +1,3 @@
-import type { ComponentProps, ElementType, ReactElement } from 'react'
 import {
   AudioLinesIcon,
   BadgeCheckIcon,
@@ -57,7 +56,9 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ElementType, ReactElement } from 'react'
 import { useState } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 // This is sample data.
@@ -207,7 +208,7 @@ function TeamSwitcher({
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={(
+            render={
               <SidebarMenuButton
                 size="lg"
                 className="
@@ -215,9 +216,10 @@ function TeamSwitcher({
                   data-popup-open:text-sidebar-accent-foreground
                 "
               />
-            )}
+            }
           >
-            <div className="
+            <div
+              className="
               flex aspect-square items-center justify-center rounded-lg
               bg-sidebar-primary text-sidebar-primary-foreground block-8
               inline-8
@@ -247,7 +249,8 @@ function TeamSwitcher({
                   onClick={() => setActiveTeam(team)}
                   className="gap-2 p-2"
                 >
-                  <div className="
+                  <div
+                    className="
                     flex items-center justify-center rounded-md border block-6
                     inline-6
                   "
@@ -255,26 +258,22 @@ function TeamSwitcher({
                     <team.logo className="shrink-0 block-3.5 inline-3.5" />
                   </div>
                   {team.name}
-                  <DropdownMenuShortcut>
-                    ⌘
-                    {index + 1}
-                  </DropdownMenuShortcut>
+                  <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem className="gap-2 p-2">
-                <div className="
+                <div
+                  className="
                   flex items-center justify-center rounded-md border
                   bg-transparent block-6 inline-6
                 "
                 >
                   <PlusIcon className="block-4 inline-4" />
                 </div>
-                <div className="font-medium text-muted-foreground">
-                  Add team
-                </div>
+                <div className="font-medium text-muted-foreground">Add team</div>
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuPopup>
@@ -303,18 +302,13 @@ function NavMain({
       <SidebarGroupLabel>Platform</SidebarGroupLabel>
       <SidebarMenu>
         {items.map(item => (
-          <Collapsible
-            key={item.title}
-            defaultOpen={item.isActive}
-            className="group/collapsible"
-          >
+          <Collapsible key={item.title} defaultOpen={item.isActive} className="group/collapsible">
             <SidebarMenuItem>
-              <CollapsibleTrigger
-                render={<SidebarMenuButton tooltip={item.title} />}
-              >
+              <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
                 {item.icon !== undefined && <item.icon animateOnHover />}
                 <span>{item.title}</span>
-                <ChevronRightIcon className="
+                <ChevronRightIcon
+                  className="
                   ms-auto transition-transform duration-200
                   group-data-open/collapsible:rotate-90
                 "
@@ -414,7 +408,7 @@ function NavUser({
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={(
+            render={
               <SidebarMenuButton
                 size="lg"
                 className="
@@ -422,7 +416,7 @@ function NavUser({
                   data-popup-open:text-sidebar-accent-foreground
                 "
               />
-            )}
+            }
           >
             <Avatar className="rounded-lg block-8 inline-8">
               <AvatarImage src={user.avatar} alt={user.name} />
@@ -442,7 +436,8 @@ function NavUser({
           >
             <DropdownMenuGroup>
               <DropdownMenuGroupLabel className="p-0 font-normal">
-                <div className="
+                <div
+                  className="
                   flex items-center gap-2 px-1 py-1.5 text-start text-sm
                 "
                 >
@@ -496,9 +491,7 @@ function NavUser({
 // shadcn's sidebar-demo example: the full app sidebar collapsing to icons —
 // a team switcher, collapsible nav, a projects group with per-item dropdowns,
 // and a user menu in the footer.
-export default function SidebarAppDemo({
-  ...props
-}: ComponentProps<typeof Sidebar>): ReactElement {
+export default function SidebarAppDemo({ ...props }: ComponentProps<typeof Sidebar>): ReactElement {
   return (
     <SidebarFrame>
       <SidebarProvider>
@@ -516,7 +509,8 @@ export default function SidebarAppDemo({
           <SidebarRail />
         </Sidebar>
         <SidebarInset>
-          <header className="
+          <header
+            className="
             flex shrink-0 items-center gap-2 transition-[width,height]
             ease-linear block-16
             group-has-data-[collapsible=icon]/sidebar-wrapper:block-12

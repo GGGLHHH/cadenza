@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { expect, it } from 'vitest'
+
 import { LoadingOverlay } from '../src'
 
 it('stays mounted but invisible at rest, so the exit can animate', () => {

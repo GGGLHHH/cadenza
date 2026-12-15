@@ -1,5 +1,3 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import {
   Button,
   createDialogHandle,
@@ -12,6 +10,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 
 // One handle wires three triggers to the same dialog -- the triggers need

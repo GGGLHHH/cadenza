@@ -1,8 +1,9 @@
-import type { TabsProps } from '../src/components/tabs'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
+
+import type { TabsProps } from '../src/components/tabs'
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '../src/components/tabs'
 
 function renderDashboard(props: Omit<TabsProps, 'children'> = {}): void {
@@ -22,21 +23,31 @@ function renderDashboard(props: Omit<TabsProps, 'children'> = {}): void {
 
 beforeAll(() => {
   // animate-ui's list and panels observe size changes; jsdom has no ResizeObserver.
-  vi.stubGlobal('ResizeObserver', class {
-    observe(): void {}
-    unobserve(): void {}
-    disconnect(): void {}
-  })
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe(): void {}
+      unobserve(): void {}
+      disconnect(): void {}
+    },
+  )
 })
 
 describe('tabs', () => {
   it('builds a tab set from data with a plain map', () => {
     // Base UI has no collection API — a computed tab set is ordinary JSX.
-    const items = [{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }]
+    const items = [
+      { id: 'a', title: 'A' },
+      { id: 'b', title: 'B' },
+    ]
     render(
       <Tabs defaultValue="a">
         <TabsList aria-label="动态集合">
-          {items.map(item => <TabsTab key={item.id} value={item.id}>{item.title}</TabsTab>)}
+          {items.map(item => (
+            <TabsTab key={item.id} value={item.id}>
+              {item.title}
+            </TabsTab>
+          ))}
         </TabsList>
         <TabsPanel value="a">A 面板</TabsPanel>
         <TabsPanel value="b">B 面板</TabsPanel>
@@ -103,7 +114,9 @@ describe('tabs', () => {
       <Tabs defaultValue="overview" onValueChange={onValueChange}>
         <TabsList aria-label="项目仪表盘">
           <TabsTab value="overview">概览</TabsTab>
-          <TabsTab disabled value="reports">报告</TabsTab>
+          <TabsTab disabled value="reports">
+            报告
+          </TabsTab>
         </TabsList>
         <TabsPanel value="overview">概览面板</TabsPanel>
         <TabsPanel value="reports">报告面板</TabsPanel>
@@ -139,8 +152,18 @@ describe('tabs', () => {
     render(
       <Tabs defaultValue="analytics">
         <TabsList aria-label="t">
-          <TabsTab className={({ active }) => active ? 'underline' : 'line-through'} value="overview">概览</TabsTab>
-          <TabsTab className={({ active }) => active ? 'underline' : 'line-through'} value="analytics">分析</TabsTab>
+          <TabsTab
+            className={({ active }) => (active ? 'underline' : 'line-through')}
+            value="overview"
+          >
+            概览
+          </TabsTab>
+          <TabsTab
+            className={({ active }) => (active ? 'underline' : 'line-through')}
+            value="analytics"
+          >
+            分析
+          </TabsTab>
         </TabsList>
         <TabsPanel value="analytics">分析面板</TabsPanel>
       </Tabs>,
@@ -154,7 +177,7 @@ describe('tabs animation (animate-ui)', () => {
   // The sliding indicator clones the selected tab's computed box look, which
   // jsdom never paints (no stylesheet), so the automatic one is
   // browser-verified. What is testable here is the seam's own contract.
-  it('a composed TabsIndicator is Base UI\'s, inside the tablist, with the caller\'s class', () => {
+  it("a composed TabsIndicator is Base UI's, inside the tablist, with the caller's class", () => {
     render(
       <Tabs defaultValue="a">
         <TabsList aria-label="自己的">
@@ -193,8 +216,12 @@ describe('tabs animation (animate-ui)', () => {
           <TabsTab value="a">A</TabsTab>
           <TabsTab value="b">B</TabsTab>
         </TabsList>
-        <TabsPanel animated={false} value="a">甲</TabsPanel>
-        <TabsPanel animated={false} value="b">乙</TabsPanel>
+        <TabsPanel animated={false} value="a">
+          甲
+        </TabsPanel>
+        <TabsPanel animated={false} value="b">
+          乙
+        </TabsPanel>
       </Tabs>,
     )
     await userEvent.click(screen.getByRole('tab', { name: 'B' }))
@@ -220,7 +247,9 @@ describe('tabs animation (animate-ui)', () => {
     )
     const list = screen.getByRole('tablist', { name: '纵向' })
     expect(list.getAttribute('aria-orientation')).toBe('vertical')
-    expect(document.querySelector('[data-slot="tabs"]')?.getAttribute('data-orientation')).toBe('vertical')
+    expect(document.querySelector('[data-slot="tabs"]')?.getAttribute('data-orientation')).toBe(
+      'vertical',
+    )
 
     await user.click(screen.getByRole('tab', { name: 'A' }))
     await user.keyboard('{ArrowDown}')

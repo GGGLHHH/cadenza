@@ -1,7 +1,8 @@
+import { Radio as AnimatedRadio } from '@animate-ui/react/primitives/base-ui/radio'
 import type { Radio } from '@base-ui/react/radio'
 import type { RadioGroup as RadioGroupBase } from '@base-ui/react/radio-group'
 import type { ReactElement } from 'react'
-import { Radio as AnimatedRadio } from '@animate-ui/react/primitives/base-ui/radio'
+
 import { usePressEcho } from '#lib/press'
 import { cn } from '#lib/utils'
 import { RadioGroup as RadioGroupPrimitive } from '#primitives/radio-group'
@@ -80,16 +81,25 @@ const ITEM = `
   data-checked:text-primary-foreground dark:data-checked:bg-primary
 `
 
-export function RadioGroupItem<Value = string>({ className, ...props }: RadioGroupItemProps<Value>): ReactElement {
+export function RadioGroupItem<Value = string>({
+  className,
+  ...props
+}: RadioGroupItemProps<Value>): ReactElement {
   // A too-short press (a trackpad tap) still shows; see `usePressEcho`.
   const echo = usePressEcho('radio-group-item')
   return (
-    <AnimatedRadio.Root<Value> data-slot="radio-group-item" className={cn(ITEM, className)} {...echo} {...props}>
+    <AnimatedRadio.Root<Value>
+      data-slot="radio-group-item"
+      className={cn(ITEM, className)}
+      {...echo}
+      {...props}
+    >
       <AnimatedRadio.Indicator
         data-slot="radio-group-indicator"
         className="flex items-center justify-center block-4 inline-4"
       >
-        <span className="
+        <span
+          className="
           absolute inset-s-1/2 inset-bs-1/2 -translate-1/2 rounded-full
           bg-primary-foreground block-2 inline-2
         "

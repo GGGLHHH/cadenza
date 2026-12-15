@@ -1,13 +1,10 @@
-import type { SearchFieldSubmitEventDetails } from '../src/components/search-field'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+
 import { InputGroup, InputGroupAddon } from '../src/components/input-group'
-import {
-  SearchField,
-  SearchFieldClear,
-  SearchFieldInput,
-} from '../src/components/search-field'
+import type { SearchFieldSubmitEventDetails } from '../src/components/search-field'
+import { SearchField, SearchFieldClear, SearchFieldInput } from '../src/components/search-field'
 
 // Real timers throughout: faking them deadlocks the press and focus machinery
 // under userEvent, which schedules its own. Timing is made deterministic by the
@@ -51,22 +48,19 @@ describe('searchField', () => {
       'rav',
       expect.objectContaining({ reason: 'input-change' }),
     )
-    await waitFor(() => expect(onQueryValueChange).toHaveBeenCalledWith(
-      'rav',
-      expect.objectContaining({ reason: 'input-change' }),
-    ))
+    await waitFor(() =>
+      expect(onQueryValueChange).toHaveBeenCalledWith(
+        'rav',
+        expect.objectContaining({ reason: 'input-change' }),
+      ),
+    )
     // Three keystrokes, one query: the intermediate values were debounced away.
     expect(onQueryValueChange).toHaveBeenCalledTimes(1)
   })
 
   it('cancel() on the details rejects the change — the input never updates', async () => {
     const user = userEvent.setup()
-    render(
-      <SearchField
-        aria-label="搜索"
-        onValueChange={(_value, details) => details.cancel()}
-      />,
-    )
+    render(<SearchField aria-label="搜索" onValueChange={(_value, details) => details.cancel()} />)
 
     await user.type(screen.getByRole('searchbox'), 'r')
     expect(screen.getByRole('searchbox')).toHaveProperty('value', '')
@@ -91,7 +85,11 @@ describe('searchField', () => {
     )
 
     rerender(
-      <SearchField aria-label="搜索" debounceMs={SETTLES} onQueryValueChange={onQueryValueChange} />,
+      <SearchField
+        aria-label="搜索"
+        debounceMs={SETTLES}
+        onQueryValueChange={onQueryValueChange}
+      />,
     )
     await user.type(screen.getByRole('searchbox'), 'a')
     await new Promise(resolve => setTimeout(resolve, SETTLES * 5))
@@ -103,15 +101,23 @@ describe('searchField', () => {
     const user = userEvent.setup()
     const onQueryValueChange = vi.fn()
     render(
-      <SearchField aria-label="搜索" debounceMs={SETTLES} onQueryValueChange={onQueryValueChange} />,
+      <SearchField
+        aria-label="搜索"
+        debounceMs={SETTLES}
+        onQueryValueChange={onQueryValueChange}
+      />,
     )
 
     await user.type(screen.getByRole('searchbox'), '  ravel  ')
-    await waitFor(() => expect(onQueryValueChange).toHaveBeenLastCalledWith('ravel', expect.anything()))
+    await waitFor(() =>
+      expect(onQueryValueChange).toHaveBeenLastCalledWith('ravel', expect.anything()),
+    )
 
     await user.clear(screen.getByRole('searchbox'))
     await user.type(screen.getByRole('searchbox'), '   ')
-    await waitFor(() => expect(onQueryValueChange).toHaveBeenLastCalledWith(undefined, expect.anything()))
+    await waitFor(() =>
+      expect(onQueryValueChange).toHaveBeenLastCalledWith(undefined, expect.anything()),
+    )
   })
 
   it('clears through the button without waiting for the debounce', async () => {
@@ -145,7 +151,7 @@ describe('searchField', () => {
     expect(screen.getByRole('searchbox')).toHaveProperty('value', '')
   })
 
-  it('keeps the input on InputGroup\'s control slot, which is what draws the focus ring', () => {
+  it("keeps the input on InputGroup's control slot, which is what draws the focus ring", () => {
     // `has-[[data-slot=input-group-control]:focus-visible]` on the group is how
     // the ring is drawn. The primitive spreads props after the attribute, so any
     // data-slot passed down here replaces the contract value and the ring dies
@@ -188,11 +194,17 @@ describe('searchField', () => {
     )
 
     await user.click(screen.getByRole('button', { name: 'Clear search' }))
-    expect(onValueChange).toHaveBeenLastCalledWith('', expect.objectContaining({ reason: 'clear-press' }))
+    expect(onValueChange).toHaveBeenLastCalledWith(
+      '',
+      expect.objectContaining({ reason: 'clear-press' }),
+    )
 
     await user.type(screen.getByRole('searchbox'), 'x')
     await user.keyboard('{Escape}')
-    expect(onValueChange).toHaveBeenLastCalledWith('', expect.objectContaining({ reason: 'escape-key' }))
+    expect(onValueChange).toHaveBeenLastCalledWith(
+      '',
+      expect.objectContaining({ reason: 'escape-key' }),
+    )
   })
 
   it('publishes its state as data attributes — the root is a plain div', () => {
@@ -308,7 +320,7 @@ describe('searchField', () => {
   // The field's text runs through the input's own onChange. Wired before the
   // spread it would be replaced by any caller listening in, freezing the input
   // on its controlled value — so it is chained after, like onKeyDown.
-  it('a caller onChange listens in without severing the field\'s own wiring', async () => {
+  it("a caller onChange listens in without severing the field's own wiring", async () => {
     const user = userEvent.setup()
     const onValueChange = vi.fn()
     const spy = vi.fn()
@@ -319,11 +331,14 @@ describe('searchField', () => {
     )
     await user.type(screen.getByRole('searchbox'), 'ab')
     expect(spy).toHaveBeenCalled()
-    expect(onValueChange).toHaveBeenLastCalledWith('ab', expect.objectContaining({ reason: 'input-change' }))
+    expect(onValueChange).toHaveBeenLastCalledWith(
+      'ab',
+      expect.objectContaining({ reason: 'input-change' }),
+    )
     expect(screen.getByRole('searchbox')).toHaveProperty('value', 'ab')
   })
 
-  it('clearable={false} leaves Escape-to-clear alone — that is the input\'s own semantic', async () => {
+  it("clearable={false} leaves Escape-to-clear alone — that is the input's own semantic", async () => {
     const user = userEvent.setup()
     render(<SearchField aria-label="搜索" clearable={false} defaultValue="ravel" />)
     await user.click(screen.getByRole('searchbox'))

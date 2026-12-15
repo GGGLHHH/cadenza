@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Field,
   FieldContent,
@@ -8,6 +7,7 @@ import {
   InputGroup,
   InputGroupInput,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // responsive: stacked when narrow, side-by-side when wide. The breakpoint
 // watches FieldGroup's container width (@container query), not the viewport.

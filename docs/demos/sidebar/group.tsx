@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { MessageCircleQuestionIcon, SendIcon } from '@gedatou/cadenza-icons'
 import {
   Sidebar,
@@ -11,6 +10,8 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 // shadcn's sidebar-group example: a labelled SidebarGroup holding a menu.

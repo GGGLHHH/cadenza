@@ -1,6 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+
 import {
   DateTimePicker,
   DateTimePickerCancel,
@@ -34,7 +35,9 @@ async function clickDay(day: string): Promise<void> {
 }
 
 function option(columnName: string, label: string): HTMLElement {
-  return within(screen.getByRole('radiogroup', { name: columnName })).getByRole('radio', { name: label })
+  return within(screen.getByRole('radiogroup', { name: columnName })).getByRole('radio', {
+    name: label,
+  })
 }
 
 async function pick(columnName: string, label: string): Promise<void> {
@@ -43,7 +46,9 @@ async function pick(columnName: string, label: string): Promise<void> {
 }
 
 function dayButton(day: string): HTMLButtonElement {
-  return within(queryCalendar() as HTMLElement).getByText(day).closest('button') as HTMLButtonElement
+  return within(queryCalendar() as HTMLElement)
+    .getByText(day)
+    .closest('button') as HTMLButtonElement
 }
 
 describe('date-time-picker', () => {
@@ -65,13 +70,17 @@ describe('date-time-picker', () => {
     const user = userEvent.setup()
     await user.type(getInput(), '2026-08-20 14:45')
     const [value, details] = onValueChange.mock.lastCall as [Date, { reason: string }]
-    expect([value.getMonth(), value.getDate(), value.getHours(), value.getMinutes()]).toEqual([7, 20, 14, 45])
+    expect([value.getMonth(), value.getDate(), value.getHours(), value.getMinutes()]).toEqual([
+      7, 20, 14, 45,
+    ])
     expect(details.reason).toBe('input-change')
   })
 
   it('reverts unparseable text on leaving, and clears on an emptied field with reason input-clear', async () => {
     const onValueChange = vi.fn()
-    render(<DateTimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />)
+    render(
+      <DateTimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />,
+    )
     const user = userEvent.setup()
     await user.clear(getInput())
     await user.type(getInput(), 'soon')
@@ -88,7 +97,9 @@ describe('date-time-picker', () => {
 
   it('a day pick keeps the time, a time pick keeps the day, and neither closes the popup', async () => {
     const onValueChange = vi.fn()
-    render(<DateTimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />)
+    render(
+      <DateTimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />,
+    )
     await openPopup()
     await clickDay('20')
     expect(getInput().value).toBe('2026-08-20 09:30')
@@ -126,7 +137,14 @@ describe('date-time-picker', () => {
     expect(hidden.value).toBe('')
     rerender(<DateTimePicker aria-label="时间" name="at" value={AUG_16_0930} />)
     expect(hidden.value).toBe('2026-08-16T09:30')
-    rerender(<DateTimePicker aria-label="时间" format="yyyy-MM-dd HH:mm:ss" name="at" value={new Date(2026, 7, 16, 9, 30, 15)} />)
+    rerender(
+      <DateTimePicker
+        aria-label="时间"
+        format="yyyy-MM-dd HH:mm:ss"
+        name="at"
+        value={new Date(2026, 7, 16, 9, 30, 15)}
+      />,
+    )
     expect(hidden.value).toBe('2026-08-16T09:30:15')
   })
 
@@ -134,7 +152,9 @@ describe('date-time-picker', () => {
     const MAX = new Date(2026, 7, 20, 14, 23, 47)
 
     it('disables the days past the bound and, on the boundary day, the times past it', async () => {
-      render(<DateTimePicker aria-label="时间" defaultValue={new Date(2026, 7, 20, 9, 0)} max={MAX} />)
+      render(
+        <DateTimePicker aria-label="时间" defaultValue={new Date(2026, 7, 20, 9, 0)} max={MAX} />,
+      )
       await openPopup()
       expect(dayButton('21').disabled).toBe(true)
       expect(dayButton('20').disabled).toBe(false)
@@ -150,13 +170,22 @@ describe('date-time-picker', () => {
 
     it('a day pick that would cross the bound lands on it instead', async () => {
       const onValueChange = vi.fn()
-      render(<DateTimePicker aria-label="时间" defaultValue={new Date(2026, 7, 16, 20, 0)} max={MAX} onValueChange={onValueChange} />)
+      render(
+        <DateTimePicker
+          aria-label="时间"
+          defaultValue={new Date(2026, 7, 16, 20, 0)}
+          max={MAX}
+          onValueChange={onValueChange}
+        />,
+      )
       await openPopup()
       await clickDay('20')
       const [value] = onValueChange.mock.lastCall as [Date]
       // 20:00 on the 20th is past max: it lands on 14:23 — max, floored onto
       // the minute grid the columns offer.
-      expect([value.getDate(), value.getHours(), value.getMinutes(), value.getSeconds()]).toEqual([20, 14, 23, 0])
+      expect([value.getDate(), value.getHours(), value.getMinutes(), value.getSeconds()]).toEqual([
+        20, 14, 23, 0,
+      ])
     })
 
     it('rejects typed values outside the bounds, on disabled days, or off the minute step', async () => {

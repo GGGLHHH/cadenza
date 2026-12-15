@@ -1,9 +1,11 @@
 'use client'
-import type { ButtonProps, EmptyProps, MessageAlign, MessageScrollerDefaultScrollPosition, MessageScrollerViewportProps } from '@gedatou/cadenza-ui'
-import type { ChatClientState, ChatInterrupt, UIMessage } from '@tanstack/ai-client'
-import type { ToolCallPart, ToolResultPart } from '@tanstack/ai/client'
-import type { MemoExoticComponent, ReactElement, ReactNode } from 'react'
-import type { AnyToolApprovalInterrupt } from '../runtime/renderers'
+import type {
+  ButtonProps,
+  EmptyProps,
+  MessageAlign,
+  MessageScrollerDefaultScrollPosition,
+  MessageScrollerViewportProps,
+} from '@gedatou/cadenza-ui'
 import {
   Bubble,
   BubbleContent,
@@ -22,8 +24,13 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@gedatou/cadenza-ui'
+import type { ChatClientState, ChatInterrupt, UIMessage } from '@tanstack/ai-client'
+import type { ToolCallPart, ToolResultPart } from '@tanstack/ai/client'
+import type { MemoExoticComponent, ReactElement, ReactNode } from 'react'
 import { Children, createContext, isValidElement, memo, use, useMemo } from 'react'
+
 import { isThinkingComplete, sourcesOf } from '../runtime/messages'
+import type { AnyToolApprovalInterrupt } from '../runtime/renderers'
 import { usePartRenderers } from '../runtime/renderers'
 import { ApprovalActions, ApprovalApprove, ApprovalDeny } from './approval'
 import { Markdown } from './markdown'
@@ -50,8 +57,7 @@ export interface TranscriptContextValue {
 }
 
 const TranscriptContext = createContext<TranscriptContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  TranscriptContext.displayName = 'TranscriptContext'
+if (process.env.NODE_ENV !== 'production') TranscriptContext.displayName = 'TranscriptContext'
 
 export interface TranscriptProviderProps {
   status: ChatClientState
@@ -62,15 +68,24 @@ export interface TranscriptProviderProps {
 const NO_INTERRUPTS: readonly TranscriptInterrupt[] = []
 
 /** Hands `useChat()`'s run state to every Transcript part below it. */
-export function TranscriptProvider({ status, interrupts = NO_INTERRUPTS, children }: TranscriptProviderProps): ReactElement {
-  const value = useMemo<TranscriptContextValue>(() => ({ status, interrupts }), [status, interrupts])
+export function TranscriptProvider({
+  status,
+  interrupts = NO_INTERRUPTS,
+  children,
+}: TranscriptProviderProps): ReactElement {
+  const value = useMemo<TranscriptContextValue>(
+    () => ({ status, interrupts }),
+    [status, interrupts],
+  )
   return <TranscriptContext value={value}>{children}</TranscriptContext>
 }
 
 export function useTranscript(): TranscriptContextValue {
   const value = use(TranscriptContext)
   if (value === null)
-    throw new Error('cadenza-ai: TranscriptContext is missing. Transcript parts must be placed within <TranscriptProvider>.')
+    throw new Error(
+      'cadenza-ai: TranscriptContext is missing. Transcript parts must be placed within <TranscriptProvider>.',
+    )
   return value
 }
 
@@ -78,7 +93,10 @@ export function useTranscript(): TranscriptContextValue {
 /* Transcript                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export interface TranscriptProps extends Omit<MessageScrollerViewportProps, 'className' | 'children'> {
+export interface TranscriptProps extends Omit<
+  MessageScrollerViewportProps,
+  'className' | 'children'
+> {
   children: ReactNode
   /** Follow new messages while the reader is at the end. Default true. */
   autoScroll?: boolean
@@ -108,7 +126,10 @@ interface TranscriptFrameContextValue {
   anchorId: string | null
 }
 
-const TranscriptFrameContext = createContext<TranscriptFrameContextValue>({ anchorTurns: true, anchorId: null })
+const TranscriptFrameContext = createContext<TranscriptFrameContextValue>({
+  anchorTurns: true,
+  anchorId: null,
+})
 if (process.env.NODE_ENV !== 'production')
   TranscriptFrameContext.displayName = 'TranscriptFrameContext'
 
@@ -119,7 +140,16 @@ function providerExecuted(part: ToolCallPart): boolean {
 }
 
 /** The scrolling frame: `MessageScroller` with the house viewport, one row per `TranscriptMessage`. */
-export function Transcript({ children, autoScroll = true, defaultScrollPosition = 'end', anchorTurns = true, previousPeek, after, className, ...viewport }: TranscriptProps): ReactElement {
+export function Transcript({
+  children,
+  autoScroll = true,
+  defaultScrollPosition = 'end',
+  anchorTurns = true,
+  previousPeek,
+  after,
+  className,
+  ...viewport
+}: TranscriptProps): ReactElement {
   useTranscript()
   // Only the latest user message is an anchor. The scroller treats every anchor
   // it has not scrolled to as a pending target, and on a content change that
@@ -135,10 +165,17 @@ export function Transcript({ children, autoScroll = true, defaultScrollPosition 
     }
     return id
   }, [children])
-  const frame = useMemo<TranscriptFrameContextValue>(() => ({ anchorTurns, anchorId }), [anchorTurns, anchorId])
+  const frame = useMemo<TranscriptFrameContextValue>(
+    () => ({ anchorTurns, anchorId }),
+    [anchorTurns, anchorId],
+  )
   return (
     <TranscriptFrameContext value={frame}>
-      <MessageScrollerProvider autoScroll={autoScroll} defaultScrollPosition={defaultScrollPosition} scrollPreviousItemPeek={previousPeek}>
+      <MessageScrollerProvider
+        autoScroll={autoScroll}
+        defaultScrollPosition={defaultScrollPosition}
+        scrollPreviousItemPeek={previousPeek}
+      >
         <MessageScroller
           data-slot="transcript"
           className={cn(`relative flex flex-1 flex-col min-block-0`, className)}
@@ -154,11 +191,10 @@ export function Transcript({ children, autoScroll = true, defaultScrollPosition 
             already hands tables and code fences. `!` because the wrapper's
             width is an inline style.
           */}
-          <MessageScrollerViewport
-            {...viewport}
-            className="*:[[role=presentation]]:min-inline-0!"
-          >
-            <MessageScrollerContent className="flex flex-col gap-6 p-4">{children}</MessageScrollerContent>
+          <MessageScrollerViewport {...viewport} className="*:[[role=presentation]]:min-inline-0!">
+            <MessageScrollerContent className="flex flex-col gap-6 p-4">
+              {children}
+            </MessageScrollerContent>
           </MessageScrollerViewport>
           {after}
         </MessageScroller>
@@ -187,7 +223,13 @@ export interface TranscriptMessageState {
   streaming: boolean
 }
 
-function TranscriptMessageImpl({ message, align, streaming = false, children, className }: TranscriptMessageProps): ReactElement {
+function TranscriptMessageImpl({
+  message,
+  align,
+  streaming = false,
+  children,
+  className,
+}: TranscriptMessageProps): ReactElement {
   const user = message.role === 'user'
   const { anchorTurns, anchorId } = use(TranscriptFrameContext)
   // Falls back to every user row when the frame could not see the rows (they were not direct children).
@@ -195,11 +237,9 @@ function TranscriptMessageImpl({ message, align, streaming = false, children, cl
   const parts: ReactNode[] = []
   const actions: ReactNode[] = []
   // eslint-disable-next-line react/no-children-for-each -- lift contract: a TranscriptActions child moves from the bubble to the footer
-  Children.forEach(children, (child) => {
-    if (isValidElement(child) && child.type === TranscriptActions)
-      actions.push(child)
-    else if (child !== null && child !== undefined && child !== false)
-      parts.push(child)
+  Children.forEach(children, child => {
+    if (isValidElement(child) && child.type === TranscriptActions) actions.push(child)
+    else if (child !== null && child !== undefined && child !== false) parts.push(child)
   })
   return (
     <MessageScrollerItem
@@ -221,11 +261,11 @@ function TranscriptMessageImpl({ message, align, streaming = false, children, cl
               not widen as the text behind it streams in — so those rows take the full width up front. */}
           <Bubble
             variant={user ? 'muted' : 'ghost'}
-            className={user
-              ? undefined
-              : `min-inline-full`}
+            className={user ? undefined : `min-inline-full`}
           >
-            <BubbleContent className={user ? undefined : 'min-inline-full'}>{parts.length > 0 ? parts : <TranscriptParts message={message} />}</BubbleContent>
+            <BubbleContent className={user ? undefined : 'min-inline-full'}>
+              {parts.length > 0 ? parts : <TranscriptParts message={message} />}
+            </BubbleContent>
           </Bubble>
           {actions}
         </MessageContent>
@@ -235,9 +275,9 @@ function TranscriptMessageImpl({ message, align, streaming = false, children, cl
 }
 
 /** One row. Memoised so a streaming row re-renders alone. */
-export const TranscriptMessage: MemoExoticComponent<typeof TranscriptMessageImpl> = memo(TranscriptMessageImpl)
-if (process.env.NODE_ENV !== 'production')
-  TranscriptMessage.displayName = 'TranscriptMessage'
+export const TranscriptMessage: MemoExoticComponent<typeof TranscriptMessageImpl> =
+  memo(TranscriptMessageImpl)
+if (process.env.NODE_ENV !== 'production') TranscriptMessage.displayName = 'TranscriptMessage'
 
 /* -------------------------------------------------------------------------- */
 /* TranscriptParts                                                             */
@@ -259,8 +299,7 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
   const results = useMemo(() => {
     const map = new Map<string, ToolResultPart>()
     for (const part of message.parts) {
-      if (part.type === 'tool-result')
-        map.set(part.toolCallId, part)
+      if (part.type === 'tool-result') map.set(part.toolCallId, part)
     }
     return map
   }, [message.parts])
@@ -271,19 +310,21 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
     const interrupt = interrupts.filter(isApproval).find(i => i.toolCallId === part.id)
     const streaming = status === 'streaming' && index === lastIndex
     const custom = renderers.toolCall?.[part.name] ?? renderers.toolCall?.default
-    if (custom)
-      return custom({ part, result, interrupt, streaming })
+    if (custom) return custom({ part, result, interrupt, streaming })
     // Only a live interrupt can be answered: an `approval-requested` part without one (history
     // restored after a reload) has nothing left to resume, so it shows no buttons.
-    const approval: ReactNode = part.state === 'approval-requested' && interrupt
-      ? (
-          <ApprovalActions interrupt={interrupt}>
-            <ApprovalApprove>{labels.approve}</ApprovalApprove>
-            <ApprovalDeny>{labels.deny}</ApprovalDeny>
-          </ApprovalActions>
-        )
-      : null
-    return <ToolCallCard part={part} result={result} interrupt={interrupt} streaming={streaming}>{approval}</ToolCallCard>
+    const approval: ReactNode =
+      part.state === 'approval-requested' && interrupt ? (
+        <ApprovalActions interrupt={interrupt}>
+          <ApprovalApprove>{labels.approve}</ApprovalApprove>
+          <ApprovalDeny>{labels.deny}</ApprovalDeny>
+        </ApprovalActions>
+      ) : null
+    return (
+      <ToolCallCard part={part} result={result} interrupt={interrupt} streaming={streaming}>
+        {approval}
+      </ToolCallCard>
+    )
   }
 
   /**
@@ -294,8 +335,7 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
    */
   const walkedResults = (from: number, to: number): ReactNode[] => {
     const render = renderers.toolResult
-    if (!render)
-      return []
+    if (!render) return []
     const out: ReactNode[] = []
     for (let i = from; i < to; i += 1) {
       const part = message.parts[i]
@@ -323,8 +363,7 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
       if (providerExecuted(part) || ownsCard(part)) {
         nodes.push(<div key={part.id}>{renderTool(part, index)}</div>)
         let next = index + 1
-        while (next <= lastIndex && message.parts[next].type === 'tool-result')
-          next += 1
+        while (next <= lastIndex && message.parts[next].type === 'tool-result') next += 1
         nodes.push(...walkedResults(index + 1, next))
         index = next
         continue
@@ -335,24 +374,24 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
       while (cursor <= lastIndex) {
         const next = message.parts[cursor]
         if (next.type === 'tool-call') {
-          if (providerExecuted(next) || ownsCard(next))
-            break
+          if (providerExecuted(next) || ownsCard(next)) break
           run.push([next, cursor])
-        }
-        else if (next.type !== 'tool-result') {
+        } else if (next.type !== 'tool-result') {
           break
         }
         cursor += 1
       }
       const cards = run.map(([p, i]) => <div key={p.id}>{renderTool(p, i)}</div>)
-      nodes.push(run.length > 1
-        ? (
-            <ToolCallGroup key={`group-${index}`} count={run.length}>
-              <ToolCallGroupTrigger>{labels.toolGroup(run.length)}</ToolCallGroupTrigger>
-              {cards}
-            </ToolCallGroup>
-          )
-        : cards[0])
+      nodes.push(
+        run.length > 1 ? (
+          <ToolCallGroup key={`group-${index}`} count={run.length}>
+            <ToolCallGroupTrigger>{labels.toolGroup(run.length)}</ToolCallGroupTrigger>
+            {cards}
+          </ToolCallGroup>
+        ) : (
+          cards[0]
+        ),
+      )
       nodes.push(...walkedResults(index, cursor))
       index = cursor
       continue
@@ -361,56 +400,84 @@ export function TranscriptParts({ message, className }: TranscriptPartsProps): R
     switch (part.type) {
       case 'text': {
         const streaming = status === 'streaming' && index === lastIndex
-        nodes.push(<div key={key}>{renderers.text ? renderers.text({ part, message, streaming }) : <Markdown content={part.content} streaming={streaming} />}</div>)
+        nodes.push(
+          <div key={key}>
+            {renderers.text ? (
+              renderers.text({ part, message, streaming })
+            ) : (
+              <Markdown content={part.content} streaming={streaming} />
+            )}
+          </div>,
+        )
         break
       }
       case 'thinking': {
         const complete = isThinkingComplete(message, index, status)
         // Reasoning times itself from mount; the label is copy, the seconds are its data.
-        nodes.push((
+        nodes.push(
           <div key={key}>
-            {renderers.thinking
-              ? renderers.thinking({ part, complete })
-              : (
-                  <Reasoning content={part.content} complete={complete}>
-                    {complete ? labels.thought : labels.thinking}
-                  </Reasoning>
-                )}
-          </div>
-        ))
+            {renderers.thinking ? (
+              renderers.thinking({ part, complete })
+            ) : (
+              <Reasoning content={part.content} complete={complete}>
+                {complete ? labels.thought : labels.thinking}
+              </Reasoning>
+            )}
+          </div>,
+        )
         break
       }
       case 'tool-result':
-        if (renderers.toolResult)
-          nodes.push(<div key={key}>{renderers.toolResult({ part })}</div>)
+        if (renderers.toolResult) nodes.push(<div key={key}>{renderers.toolResult({ part })}</div>)
         break
       case 'image':
-        nodes.push(<div key={key}>{renderers.image ? renderers.image({ part, message }) : <MediaPart part={part} />}</div>)
+        nodes.push(
+          <div key={key}>
+            {renderers.image ? renderers.image({ part, message }) : <MediaPart part={part} />}
+          </div>,
+        )
         break
       case 'audio':
-        nodes.push(<div key={key}>{renderers.audio ? renderers.audio({ part, message }) : <MediaPart part={part} />}</div>)
+        nodes.push(
+          <div key={key}>
+            {renderers.audio ? renderers.audio({ part, message }) : <MediaPart part={part} />}
+          </div>,
+        )
         break
       case 'video':
-        nodes.push(<div key={key}>{renderers.video ? renderers.video({ part, message }) : <MediaPart part={part} />}</div>)
+        nodes.push(
+          <div key={key}>
+            {renderers.video ? renderers.video({ part, message }) : <MediaPart part={part} />}
+          </div>,
+        )
         break
       case 'document':
-        nodes.push(<div key={key}>{renderers.document ? renderers.document({ part, message }) : <MediaPart part={part} />}</div>)
+        nodes.push(
+          <div key={key}>
+            {renderers.document ? renderers.document({ part, message }) : <MediaPart part={part} />}
+          </div>,
+        )
         break
       case 'structured-output':
-        nodes.push(<div key={key}>{renderers.structuredOutput ? renderers.structuredOutput({ part }) : <StructuredOutput part={part} />}</div>)
+        nodes.push(
+          <div key={key}>
+            {renderers.structuredOutput ? (
+              renderers.structuredOutput({ part })
+            ) : (
+              <StructuredOutput part={part} />
+            )}
+          </div>,
+        )
         break
       case 'ui-resource':
-        if (renderers.uiResource)
-          nodes.push(<div key={key}>{renderers.uiResource({ part })}</div>)
+        if (renderers.uiResource) nodes.push(<div key={key}>{renderers.uiResource({ part })}</div>)
         break
       // What an activity or a child run means is the app's to say, so neither has a built-in view.
       case 'activity':
-        if (renderers.activity)
-          nodes.push(<div key={key}>{renderers.activity({ part })}</div>)
+        if (renderers.activity) nodes.push(<div key={key}>{renderers.activity({ part })}</div>)
         break
       case 'subagent':
-        if (renderers.subagent)
-          nodes.push(<div key={key}>{renderers.subagent({ part })}</div>)
+        if (renderers.subagent) nodes.push(<div key={key}>{renderers.subagent({ part })}</div>)
         break
       default:
         break
@@ -461,7 +528,15 @@ export function TranscriptActions({ children, className }: TranscriptActionsProp
 export type TranscriptActionProps = ButtonProps
 
 export function TranscriptAction({ className, ...props }: TranscriptActionProps): ReactElement {
-  return <Button variant="ghost" size="icon-xs" data-slot="transcript-action" className={className} {...props} />
+  return (
+    <Button
+      variant="ghost"
+      size="icon-xs"
+      data-slot="transcript-action"
+      className={className}
+      {...props}
+    />
+  )
 }
 
 export type TranscriptEmptyProps = EmptyProps
@@ -490,7 +565,11 @@ export interface TranscriptErrorProps {
   className?: string
 }
 
-export function TranscriptError({ error, children, className }: TranscriptErrorProps): ReactElement {
+export function TranscriptError({
+  error,
+  children,
+  className,
+}: TranscriptErrorProps): ReactElement {
   const code = (error as { code?: unknown }).code
   return (
     <div

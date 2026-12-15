@@ -1,4 +1,5 @@
 import { createFromSource } from 'fumadocs-core/search/server'
+
 import { source } from '@/lib/source'
 
 // loader 带 i18n 后索引按语言隔离,client 用 locale 过滤;

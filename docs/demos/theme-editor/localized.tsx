@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { ThemeEditor } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // 一体化工具组件的文案通道:平铺的 *Label 字符串 props,默认英文,
 // 逐条传译文即可整体换语言;分组标题跟着 groups 数据走

@@ -1,7 +1,9 @@
-import type { ReactElement } from 'react'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
+
+import type { ReactElement } from 'react'
+
 import { CodeScrollArea } from '@/components/code-scroll-area'
 import { CopyButton } from '@/components/copy-button'
 import { highlightCode } from '@/lib/highlight-code'
@@ -24,9 +26,7 @@ export async function ComponentSource({
   const file = path.join(process.cwd(), 'demos', `${name}.tsx`)
   const code = (await fs.readFile(file, 'utf-8')).trimEnd()
 
-  const display = maxLines === undefined
-    ? code
-    : code.split('\n').slice(0, maxLines).join('\n')
+  const display = maxLines === undefined ? code : code.split('\n').slice(0, maxLines).join('\n')
   const highlighted = await highlightCode(display)
 
   return (

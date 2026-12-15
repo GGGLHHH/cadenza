@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import { ScrollArea } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 // orientation="horizontal" renders only the horizontal scrollbar;
@@ -17,9 +18,7 @@ export default function HorizontalDemo(): ReactElement {
             key={person.id}
           >
             <span>{person.name}</span>
-            <figcaption className="text-xs text-muted-foreground">
-              {person.role}
-            </figcaption>
+            <figcaption className="text-xs text-muted-foreground">{person.role}</figcaption>
           </figure>
         ))}
       </div>

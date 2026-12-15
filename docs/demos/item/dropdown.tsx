@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, EllipsisIcon, FileMusicIcon } from '@gedatou/cadenza-icons'
 import {
   Button,
@@ -13,6 +12,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // ItemActions hosts a DropdownMenu: the trigger renders through a ghost icon
 // Button so the row keeps a single overflow affordance.
@@ -30,7 +30,9 @@ export default function DropdownDemo(): ReactElement {
         <ItemActions>
           <DropdownMenu>
             <AnimateIcon animateOnHover asChild>
-              <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="More" />}>
+              <DropdownMenuTrigger
+                render={<Button variant="ghost" size="icon-sm" aria-label="More" />}
+              >
                 <EllipsisIcon />
               </DropdownMenuTrigger>
             </AnimateIcon>

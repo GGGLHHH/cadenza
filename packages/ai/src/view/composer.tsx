@@ -1,10 +1,20 @@
 'use client'
-import type { ButtonProps, ChangeEventDetails, GenericEventDetails, InputGroupAddonProps, InputGroupButtonProps, InputGroupTextareaProps } from '@gedatou/cadenza-ui'
-import type { ChatClientState } from '@tanstack/ai-client'
-import type { AudioPart } from '@tanstack/ai/client'
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import type { DraftAttachment } from '../runtime/attachments'
-import { AnimateIcon, ArrowUpIcon, MicIcon, PaperclipIcon, StopIcon, XIcon } from '@gedatou/cadenza-icons'
+import {
+  AnimateIcon,
+  ArrowUpIcon,
+  MicIcon,
+  PaperclipIcon,
+  StopIcon,
+  XIcon,
+} from '@gedatou/cadenza-icons'
+import type {
+  ButtonProps,
+  ChangeEventDetails,
+  GenericEventDetails,
+  InputGroupAddonProps,
+  InputGroupButtonProps,
+  InputGroupTextareaProps,
+} from '@gedatou/cadenza-ui'
 import {
   Attachment,
   AttachmentAction,
@@ -24,8 +34,13 @@ import {
   InputGroupTextarea,
 } from '@gedatou/cadenza-ui'
 import { useControllableState } from '@gedatou/cadenza-utils'
+import type { ChatClientState } from '@tanstack/ai-client'
 import { useAudioRecorder } from '@tanstack/ai-react'
+import type { AudioPart } from '@tanstack/ai/client'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { createContext, use, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+
+import type { DraftAttachment } from '../runtime/attachments'
 
 export type ComposerSubmitReason = 'keyboard' | 'none'
 export type ComposerChangeEventDetails = ChangeEventDetails<'input-change' | 'none'>
@@ -43,7 +58,10 @@ export interface ComposerState {
 // commit and change callbacks carry `(value, details)` instead, so the native
 // names are omitted rather than intersected. `value` / `defaultValue` are
 // re-declared as the draft text.
-export interface ComposerProps extends Omit<ComponentProps<'form'>, 'onSubmit' | 'onChange' | 'defaultValue' | 'value'> {
+export interface ComposerProps extends Omit<
+  ComponentProps<'form'>,
+  'onSubmit' | 'onChange' | 'defaultValue' | 'value'
+> {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string, details: ComposerChangeEventDetails) => void
@@ -79,13 +97,14 @@ interface ComposerContextValue {
 }
 
 const ComposerContext = createContext<ComposerContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  ComposerContext.displayName = 'ComposerContext'
+if (process.env.NODE_ENV !== 'production') ComposerContext.displayName = 'ComposerContext'
 
 export function useComposer(): ComposerContextValue {
   const context = use(ComposerContext)
   if (context === null)
-    throw new Error('cadenza-ai: ComposerContext is missing. Composer parts must be placed within <Composer>.')
+    throw new Error(
+      'cadenza-ai: ComposerContext is missing. Composer parts must be placed within <Composer>.',
+    )
   return context
 }
 
@@ -118,19 +137,45 @@ export function Composer({
   value: valueProp,
   ...props
 }: ComposerProps): ReactElement {
-  const [value, setValueState] = useControllableState({ value: valueProp, defaultValue, fallback: '' })
+  const [value, setValueState] = useControllableState({
+    value: valueProp,
+    defaultValue,
+    fallback: '',
+  })
   const [dragging, setDragging] = useState(false)
 
   // Read through refs so the memoised context never chases handler identity.
-  const latestRef = useRef({ value, disabled, editing, status, allowEmpty, onValueChange, onValueCommitted, onStop, onEditCancel })
-  latestRef.current = { value, disabled, editing, status, allowEmpty, onValueChange, onValueCommitted, onStop, onEditCancel }
+  const latestRef = useRef({
+    value,
+    disabled,
+    editing,
+    status,
+    allowEmpty,
+    onValueChange,
+    onValueCommitted,
+    onStop,
+    onEditCancel,
+  })
+  latestRef.current = {
+    value,
+    disabled,
+    editing,
+    status,
+    allowEmpty,
+    onValueChange,
+    onValueCommitted,
+    onStop,
+    onEditCancel,
+  }
   const committable = allowEmpty || value.trim() !== ''
 
   const context = useMemo<ComposerContextValue>(() => {
-    const setValue = (next: string, details: ComposerChangeEventDetails = createChangeEventDetails('none')): void => {
+    const setValue = (
+      next: string,
+      details: ComposerChangeEventDetails = createChangeEventDetails('none'),
+    ): void => {
       latestRef.current.onValueChange?.(next, details)
-      if (details.isCanceled)
-        return
+      if (details.isCanceled) return
       setValueState(next)
     }
     return {
@@ -140,16 +185,15 @@ export function Composer({
       editing,
       disabled,
       committable,
-      submit: (details) => {
+      submit: details => {
         const text = latestRef.current.value
         if (latestRef.current.disabled || (!latestRef.current.allowEmpty && text.trim() === ''))
           return
         latestRef.current.onValueCommitted(text, details)
         setValue('')
       },
-      stop: (details) => {
-        if (isBusy(latestRef.current.status))
-          latestRef.current.onStop?.(details)
+      stop: details => {
+        if (isBusy(latestRef.current.status)) latestRef.current.onStop?.(details)
       },
       cancelEdit: details => latestRef.current.onEditCancel?.(details),
     }
@@ -166,43 +210,37 @@ export function Composer({
         data-dragging={dataAttr(dragging)}
         data-editing={dataAttr(editing)}
         {...props}
-        onSubmit={(event) => {
+        onSubmit={event => {
           event.preventDefault()
           context.submit(createGenericEventDetails('none', event.nativeEvent))
         }}
-        onDragOver={(event) => {
+        onDragOver={event => {
           onDragOver?.(event)
-          if (event.defaultPrevented || !onFiles)
-            return
+          if (event.defaultPrevented || !onFiles) return
           event.preventDefault()
           setDragging(true)
         }}
-        onDragLeave={(event) => {
+        onDragLeave={event => {
           onDragLeave?.(event)
           // `dragleave` also fires every time the pointer crosses into a
           // descendant, so clearing unconditionally strobed `data-dragging`
           // for the whole drag. Only a pointer that really left the form counts.
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-            setDragging(false)
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false)
         }}
-        onDrop={(event) => {
+        onDrop={event => {
           onDrop?.(event)
           setDragging(false)
-          if (event.defaultPrevented || !onFiles)
-            return
+          if (event.defaultPrevented || !onFiles) return
           const files = Array.from(event.dataTransfer.files)
-          if (files.length === 0)
-            return
+          if (files.length === 0) return
           event.preventDefault()
           onFiles(files, createGenericEventDetails('drag', event.nativeEvent))
         }}
-        onPaste={(event) => {
+        onPaste={event => {
           onPaste?.(event)
-          if (event.defaultPrevented || !onFiles)
-            return
+          if (event.defaultPrevented || !onFiles) return
           const files = Array.from(event.clipboardData.files)
-          if (files.length === 0)
-            return
+          if (files.length === 0) return
           event.preventDefault()
           onFiles(files, createGenericEventDetails('input-paste', event.nativeEvent))
         }}
@@ -216,7 +254,12 @@ export function Composer({
 export type ComposerTextareaProps = InputGroupTextareaProps
 
 /** The draft text. Enter commits, Shift+Enter breaks a line, IME composition is left alone, Escape cancels or stops. */
-export function ComposerTextarea({ className, onChange, onKeyDown, ...props }: ComposerTextareaProps): ReactElement {
+export function ComposerTextarea({
+  className,
+  onChange,
+  onKeyDown,
+  ...props
+}: ComposerTextareaProps): ReactElement {
   const { value, setValue, editing, disabled, submit, stop, cancelEdit } = useComposer()
   return (
     <InputGroupTextarea
@@ -226,24 +269,21 @@ export function ComposerTextarea({ className, onChange, onKeyDown, ...props }: C
       rows={1}
       {...props}
       value={value}
-      onChange={(event) => {
+      onChange={event => {
         onChange?.(event)
         if (!event.defaultPrevented)
           setValue(event.target.value, createChangeEventDetails('input-change', event.nativeEvent))
       }}
-      onKeyDown={(event) => {
+      onKeyDown={event => {
         onKeyDown?.(event)
         if (event.defaultPrevented || event.nativeEvent.isComposing || event.key === 'Process')
           return
         if (event.key === 'Enter' && !event.shiftKey) {
           event.preventDefault()
           submit(createGenericEventDetails('keyboard', event.nativeEvent))
-        }
-        else if (event.key === 'Escape') {
-          if (editing)
-            cancelEdit(createGenericEventDetails('escape-key', event.nativeEvent))
-          else
-            stop(createGenericEventDetails('escape-key', event.nativeEvent))
+        } else if (event.key === 'Escape') {
+          if (editing) cancelEdit(createGenericEventDetails('escape-key', event.nativeEvent))
+          else stop(createGenericEventDetails('escape-key', event.nativeEvent))
         }
       }}
     />
@@ -272,10 +312,9 @@ export function ComposerSubmit({ children, ...props }: ComposerSubmitProps): Rea
           size="icon-sm"
           type="button"
           {...props}
-          onClick={(event) => {
+          onClick={event => {
             props.onClick?.(event)
-            if (!event.defaultPrevented)
-              stop(createGenericEventDetails('none', event.nativeEvent))
+            if (!event.defaultPrevented) stop(createGenericEventDetails('none', event.nativeEvent))
           }}
         >
           {children ?? <StopIcon />}
@@ -306,22 +345,34 @@ export interface ComposerAttachmentsProps {
 }
 
 /** The pending-attachments strip; `state` maps straight onto `Attachment`'s. Renders nothing while empty. */
-export function ComposerAttachments({ items, onRemove, className }: ComposerAttachmentsProps): ReactElement | null {
-  if (items.length === 0)
-    return null
+export function ComposerAttachments({
+  items,
+  onRemove,
+  className,
+}: ComposerAttachmentsProps): ReactElement | null {
+  if (items.length === 0) return null
   return (
     <AttachmentGroup className={className} data-slot="composer-attachments">
       {items.map(item => (
         <Attachment key={item.id} size="sm" state={item.state}>
           <AttachmentMedia variant={item.previewUrl === undefined ? 'icon' : 'image'}>
-            {item.previewUrl === undefined ? <PaperclipIcon animate /> : <img alt="" src={item.previewUrl} />}
+            {item.previewUrl === undefined ? (
+              <PaperclipIcon animate />
+            ) : (
+              <img alt="" src={item.previewUrl} />
+            )}
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>{item.name}</AttachmentTitle>
           </AttachmentContent>
           <AttachmentActions>
             <AnimateIcon animateOnHover asChild>
-              <AttachmentAction aria-label="Remove" onClick={event => onRemove(item.id, createGenericEventDetails('none', event.nativeEvent))}>
+              <AttachmentAction
+                aria-label="Remove"
+                onClick={event =>
+                  onRemove(item.id, createGenericEventDetails('none', event.nativeEvent))
+                }
+              >
                 <XIcon />
               </AttachmentAction>
             </AnimateIcon>
@@ -339,7 +390,14 @@ export type ComposerAttachProps = InputGroupButtonProps & {
 }
 
 /** Opens the file picker; the chosen files go to `onFiles`. */
-export function ComposerAttach({ accept, children, multiple = true, onClick, onFiles, ...props }: ComposerAttachProps): ReactElement {
+export function ComposerAttach({
+  accept,
+  children,
+  multiple = true,
+  onClick,
+  onFiles,
+  ...props
+}: ComposerAttachProps): ReactElement {
   const inputRef = useRef<HTMLInputElement>(null)
   const { disabled } = useComposer()
   return (
@@ -351,7 +409,7 @@ export function ComposerAttach({ accept, children, multiple = true, onClick, onF
         ref={inputRef}
         tabIndex={-1}
         type="file"
-        onChange={(event) => {
+        onChange={event => {
           const files = Array.from(event.target.files ?? [])
           event.target.value = ''
           if (files.length > 0)
@@ -365,10 +423,9 @@ export function ComposerAttach({ accept, children, multiple = true, onClick, onF
           disabled={disabled}
           size="icon-xs"
           {...props}
-          onClick={(event) => {
+          onClick={event => {
             onClick?.(event)
-            if (!event.defaultPrevented)
-              inputRef.current?.click()
+            if (!event.defaultPrevented) inputRef.current?.click()
           }}
         >
           {children ?? <PaperclipIcon />}
@@ -385,13 +442,22 @@ export type ComposerDictateProps = InputGroupButtonProps & {
 const noSubscribe = (): (() => void) => () => {}
 
 /** Press to record, press again to stop; the finished recording's audio part goes to `onRecording`. */
-export function ComposerDictate({ children, onClick, onRecording, ...props }: ComposerDictateProps): ReactElement {
+export function ComposerDictate({
+  children,
+  onClick,
+  onRecording,
+  ...props
+}: ComposerDictateProps): ReactElement {
   const { disabled } = useComposer()
   const recorder = useAudioRecorder()
   // Recording support is a browser fact the server cannot know: render the
   // button disabled on the server and during hydration, then let the client's
   // answer through — the way useSyncExternalStore keeps both trees identical.
-  const supported = useSyncExternalStore(noSubscribe, () => recorder.isSupported, () => false)
+  const supported = useSyncExternalStore(
+    noSubscribe,
+    () => recorder.isSupported,
+    () => false,
+  )
   return (
     <AnimateIcon animateOnHover asChild>
       <InputGroupButton
@@ -402,17 +468,22 @@ export function ComposerDictate({ children, onClick, onRecording, ...props }: Co
         disabled={disabled || !supported}
         size="icon-xs"
         {...props}
-        onClick={(event) => {
+        onClick={event => {
           onClick?.(event)
-          if (event.defaultPrevented)
-            return
+          if (event.defaultPrevented) return
           // A denied microphone prompt rejects. Swallowed here rather than left to
           // `void`, which turns it into an unhandled rejection — the recorder's own
           // state is what the UI reads, and it stays not-recording either way.
           if (recorder.isRecording)
-            recorder.stop().then(recording => onRecording(recording.part, createGenericEventDetails('imperative-action', event.nativeEvent)), () => {})
-          else
-            recorder.start().catch(() => {})
+            recorder.stop().then(
+              recording =>
+                onRecording(
+                  recording.part,
+                  createGenericEventDetails('imperative-action', event.nativeEvent),
+                ),
+              () => {},
+            )
+          else recorder.start().catch(() => {})
         }}
       >
         {children ?? <MicIcon />}

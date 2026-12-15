@@ -1,10 +1,10 @@
 'use client'
 
 import type { UseScrollFadeOptions } from '@animate-ui/react/primitives/effects/scroll-fade'
-import type { ReactElement } from 'react'
 import { useScrollFade } from '@animate-ui/react/primitives/effects/scroll-fade'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
+import type { ReactElement } from 'react'
 import { useRef } from 'react'
 
 export type ScrollFadeOrientation = 'vertical' | 'horizontal' | 'both'
@@ -14,12 +14,16 @@ export type ScrollFadeOrientation = 'vertical' | 'horizontal' | 'both'
  * an item nearing the edge scales down (0.03), `blur` its blur in px (4),
  * `transition` how an edge settles when the content resizes.
  */
-export type ScrollFadeOptions = Pick<UseScrollFadeOptions, 'blur' | 'shrink' | 'size' | 'transition'>
+export type ScrollFadeOptions = Pick<
+  UseScrollFadeOptions,
+  'blur' | 'shrink' | 'size' | 'transition'
+>
 
-export type ScrollFadeProps = useRender.ComponentProps<'div'> & ScrollFadeOptions & {
-  /** Which axes scroll and fade. The element mirrors it as `data-orientation`. */
-  orientation?: ScrollFadeOrientation
-}
+export type ScrollFadeProps = useRender.ComponentProps<'div'> &
+  ScrollFadeOptions & {
+    /** Which axes scroll and fade. The element mirrors it as `data-orientation`. */
+    orientation?: ScrollFadeOrientation
+  }
 
 const OVERFLOW = {
   both: { overflow: 'auto' },
@@ -50,7 +54,11 @@ export function ScrollFade({
   const fadeRef = useRef<HTMLDivElement>(null)
   useScrollFade(fadeRef, { blur, orientation, shrink, size, transition })
   // Props rather than `state`, so a caller's `data-slot` (DialogBody's) wins.
-  const own = { 'data-orientation': orientation, 'data-slot': 'scroll-fade', 'style': OVERFLOW[orientation] }
+  const own = {
+    'data-orientation': orientation,
+    'data-slot': 'scroll-fade',
+    style: OVERFLOW[orientation],
+  }
   return useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>(own, props),

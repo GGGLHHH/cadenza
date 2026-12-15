@@ -1,6 +1,6 @@
 import type { CascaderNode } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Cascader } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Virtualization: each panel renders through a fixed row-height virtual
 // window (rowHeight, default 32), so tens of thousands of children never
@@ -28,5 +28,7 @@ const CATEGORIES: CascaderNode[] = [
 ]
 
 export default function VirtualizedDemo(): ReactElement {
-  return <Cascader aria-label="Category" items={CATEGORIES} placeholder="Select an item" virtualized />
+  return (
+    <Cascader aria-label="Category" items={CATEGORIES} placeholder="Select an item" virtualized />
+  )
 }

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The three sizes; the fallback text and the badge follow data-size
 export default function SizeDemo(): ReactElement {

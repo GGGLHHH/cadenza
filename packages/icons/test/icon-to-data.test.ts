@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import { iconDataFile } from '../scripts/icon-to-data.mjs'
 
 // A made-up icon in the shape animate-ui's registry serves them: a driven
@@ -64,14 +65,16 @@ describe('iconDataFile', () => {
   it('turns an icon module into shapes, kept animations and helpers', () => {
     const { exportName, text } = iconDataFile('sample', SOURCE)
     expect(exportName).toBe('SampleIcon')
-    expect(text.startsWith('\'use client\'')).toBe(true)
-    expect(text).toContain('import type { Variants } from \'motion/react\'')
+    expect(text.startsWith("'use client'")).toBe(true)
+    expect(text).toContain("import type { Variants } from 'motion/react'")
     expect(text).toContain('const SPIN = 90;')
-    expect(text).toContain('export type SampleIconProps = IconProps<keyof typeof animations & string>')
     expect(text).toContain(
-      '["g", {  }, "group", [["circle", { cx: 12, cy: 12, r: "2" }, { variants: "dot" }]]],\n'
-      + '  ["path", { d: "M4 4h16" }, null],\n'
-      + '], animations, { svg: true })',
+      'export type SampleIconProps = IconProps<keyof typeof animations & string>',
+    )
+    expect(text).toContain(
+      '["g", {  }, "group", [["circle", { cx: 12, cy: 12, r: "2" }, { variants: "dot" }]]],\n' +
+        '  ["path", { d: "M4 4h16" }, null],\n' +
+        '], animations, { svg: true })',
     )
   })
 
@@ -81,7 +84,14 @@ describe('iconDataFile', () => {
   })
 
   it('refuses anything outside the template', () => {
-    expect(() => iconDataFile('sample', SOURCE.replace('<path d="M4 4h16" />', '<text>A</text>'))).toThrow(/unsupported element <text>/)
-    expect(() => iconDataFile('sample', SOURCE.replace('import * as React from \'react\';', 'import x from \'lodash\';'))).toThrow(/imports lodash/)
+    expect(() =>
+      iconDataFile('sample', SOURCE.replace('<path d="M4 4h16" />', '<text>A</text>')),
+    ).toThrow(/unsupported element <text>/)
+    expect(() =>
+      iconDataFile(
+        'sample',
+        SOURCE.replace("import * as React from 'react';", "import x from 'lodash';"),
+      ),
+    ).toThrow(/imports lodash/)
   })
 })

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { EllipsisIcon } from '@gedatou/cadenza-icons'
 import {
   Button,
@@ -31,6 +30,8 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 // shadcn's sidebar-floating-example: `variant="floating"` — the panel sits
@@ -192,34 +193,31 @@ export default function SidebarFloatingExample(): ReactElement {
                   <DropdownMenu key={item.title}>
                     <SidebarMenuItem>
                       <DropdownMenuTrigger
-                        render={(
-                          <SidebarMenuButton className="
+                        render={
+                          <SidebarMenuButton
+                            className="
                             data-popup-open:bg-sidebar-accent
                             data-popup-open:text-sidebar-accent-foreground
                           "
                           />
-                        )}
+                        }
                       >
-                        {item.title}
-                        {' '}
-                        <EllipsisIcon className="ms-auto" />
+                        {item.title} <EllipsisIcon className="ms-auto" />
                       </DropdownMenuTrigger>
-                      {item.items.length
-                        ? (
-                            <DropdownMenuPopup side="right" align="start">
-                              <DropdownMenuGroup>
-                                {item.items.map(subItem => (
-                                  <DropdownMenuItem
-                                    render={<a href={subItem.url} />}
-                                    key={subItem.title}
-                                  >
-                                    {subItem.title}
-                                  </DropdownMenuItem>
-                                ))}
-                              </DropdownMenuGroup>
-                            </DropdownMenuPopup>
-                          )
-                        : null}
+                      {item.items.length ? (
+                        <DropdownMenuPopup side="right" align="start">
+                          <DropdownMenuGroup>
+                            {item.items.map(subItem => (
+                              <DropdownMenuItem
+                                render={<a href={subItem.url} />}
+                                key={subItem.title}
+                              >
+                                {subItem.title}
+                              </DropdownMenuItem>
+                            ))}
+                          </DropdownMenuGroup>
+                        </DropdownMenuPopup>
+                      ) : null}
                     </SidebarMenuItem>
                   </DropdownMenu>
                 ))}
@@ -230,9 +228,7 @@ export default function SidebarFloatingExample(): ReactElement {
             <SidebarGroup>
               <Card size="sm" className="-mx-2">
                 <CardHeader>
-                  <CardTitle className="text-sm">
-                    Subscribe to our newsletter
-                  </CardTitle>
+                  <CardTitle className="text-sm">Subscribe to our newsletter</CardTitle>
                   <CardDescription>
                     Opt-in to receive updates and news about the sidebar.
                   </CardDescription>
@@ -259,14 +255,16 @@ export default function SidebarFloatingExample(): ReactElement {
           <SidebarRail />
         </Sidebar>
         <SidebarInset>
-          <header className="
+          <header
+            className="
             flex shrink-0 items-center gap-2 border-be px-4 block-16
           "
           >
             <SidebarTrigger className="-ms-1" />
           </header>
           <div className="flex flex-1 flex-col gap-4 p-4">
-            <div className="
+            <div
+              className="
               grid auto-rows-min gap-4
               md:grid-cols-3
             "
@@ -275,7 +273,8 @@ export default function SidebarFloatingExample(): ReactElement {
               <div className="aspect-video rounded-xl bg-muted/50" />
               <div className="aspect-video rounded-xl bg-muted/50" />
             </div>
-            <div className="
+            <div
+              className="
               flex-1 rounded-xl bg-muted/50 min-block-screen
               md:min-block-min
             "

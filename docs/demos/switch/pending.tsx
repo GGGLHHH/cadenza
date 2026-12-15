@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldLabel, Switch } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // pending = the action side (same word as Button): after flipping, wait for
@@ -15,7 +15,7 @@ export default function PendingDemo(): ReactElement {
         checked={checked}
         id="sync"
         pending={pending}
-        onCheckedChange={(next) => {
+        onCheckedChange={next => {
           setPending(true)
           setTimeout(() => {
             setChecked(next)

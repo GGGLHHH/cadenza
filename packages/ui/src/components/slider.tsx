@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import { Slider as SliderPrimitive } from '@animate-ui/react/primitives/base-ui/slider'
+import type { ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
 
 // `children` is omitted, not inherited: this file writes the whole inside
@@ -7,8 +8,10 @@ import { cn } from '#lib/utils'
 // always beat a spread's `props.children` — so an inherited `children` would
 // have type-checked and then vanished without a warning. Style the parts
 // through their `data-slot`s instead.
-export type SliderProps<Value extends number | readonly number[] = number>
-  = Omit<SliderPrimitive.Root.Props<Value>, 'children'>
+export type SliderProps<Value extends number | readonly number[] = number> = Omit<
+  SliderPrimitive.Root.Props<Value>,
+  'children'
+>
 export type SliderState = SliderPrimitive.Root.State
 /** `onValueChange`'s second argument. Cancelable. */
 export type SliderChangeEventDetails = SliderPrimitive.Root.ChangeEventDetails
@@ -75,37 +78,22 @@ export function Slider<Value extends number | readonly number[] = number>({
   const thumbCount = Array.isArray(inPlay) ? inPlay.length : 1
 
   return (
-    <SliderPrimitive.Root
-      className={cn(`
+    <SliderPrimitive.Root className={cn(`
         data-horizontal:inline-full
         data-vertical:block-full
-      `, className)}
-      data-slot="slider"
-      defaultValue={defaultValue}
-      max={max}
-      min={min}
-      thumbAlignment="edge"
-      value={value}
-      {...props}
-    >
-      <SliderPrimitive.Control
-        data-slot="slider-control"
-        className={`
+      `, className)} data-slot="slider" defaultValue={defaultValue} max={max} min={min} thumbAlignment="edge" value={value} {...props}>
+      <SliderPrimitive.Control data-slot="slider-control" className={`
           relative flex touch-none items-center select-none inline-full
           data-dragging:cursor-grabbing
           data-disabled:opacity-50
           data-vertical:flex-col data-vertical:block-full
           data-vertical:inline-auto data-vertical:min-block-40
-        `}
-      >
-        <SliderPrimitive.Track
-          className={`
+        `}>
+        <SliderPrimitive.Track className={`
             relative grow overflow-hidden rounded-full bg-muted select-none
             data-horizontal:block-1 data-horizontal:inline-full
             data-vertical:block-full data-vertical:inline-1
-          `}
-          data-slot="slider-track"
-        >
+          `} data-slot="slider-track">
           <SliderPrimitive.Indicator
             className="
               bg-primary select-none
@@ -127,8 +115,7 @@ export function Slider<Value extends number | readonly number[] = number>({
           // dimming comes from the Control's `data-disabled:opacity-50` above,
           // and the blocked cursor from the library-wide disabled rule in
           // `styles.css` — which is unlayered, so it outranks `cursor-grab`.
-          <SliderPrimitive.Thumb
-            className={`
+          <SliderPrimitive.Thumb className={`
               relative block shrink-0 cursor-grab rounded-full border
               border-ring bg-white ring-ring/50 transition-[color,box-shadow]
               select-none block-3 inline-3
@@ -137,10 +124,7 @@ export function Slider<Value extends number | readonly number[] = number>({
               focus-visible:ring-3 focus-visible:outline-hidden
               active:ring-3
               data-dragging:cursor-grabbing
-            `}
-            data-slot="slider-thumb"
-            key={index}
-          />
+            `} data-slot="slider-thumb" key={index} />
         ))}
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>

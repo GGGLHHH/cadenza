@@ -1,9 +1,10 @@
 'use client'
-import type { ReactElement, ReactNode } from 'react'
-import type { Model, TokenUsage } from '../catalog/types'
 import { cn, Progress, Tooltip, TooltipPopup, TooltipTrigger } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 import { useId, useMemo } from 'react'
+
 import { estimateCost } from '../catalog/cost'
+import type { Model, TokenUsage } from '../catalog/types'
 import { usageMetrics } from '../catalog/usage-metrics'
 
 /** The row labels of the detail tooltip. Override through `labels` (the `ByokKeyDialog` route: this part has no renderer registry to read from). */
@@ -60,7 +61,11 @@ export interface ContextUsageState {
   ratio: number | undefined
 }
 
-const USD = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 4 })
+const USD = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 4,
+})
 const PERCENT = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 })
 
 /**
@@ -69,7 +74,13 @@ const PERCENT = new Intl.NumberFormat('en-US', { style: 'percent', maximumFracti
  * The whole thing is the tooltip's trigger; `data-ratio` (two decimals) is
  * the bar's value for styling from outside.
  */
-export function ContextUsage({ model, usage, labels: labelsProp, children, className }: ContextUsageProps): ReactElement {
+export function ContextUsage({
+  model,
+  usage,
+  labels: labelsProp,
+  children,
+  className,
+}: ContextUsageProps): ReactElement {
   const labels = useMemo(() => ({ ...DEFAULT_CONTEXT_USAGE_LABELS, ...labelsProp }), [labelsProp])
   const id = useId()
   const window = model?.contextWindow
@@ -79,20 +90,12 @@ export function ContextUsage({ model, usage, labels: labelsProp, children, class
   const metrics = useMemo(() => usageMetrics(usage, model), [usage, model])
   return (
     <Tooltip>
-      <TooltipTrigger
-        data-slot="context-usage"
-        data-ratio={ratio?.toFixed(2)}
-        className={cn(`
+      <TooltipTrigger data-slot="context-usage" data-ratio={ratio?.toFixed(2)} className={cn(`
           inline-flex items-center gap-2 text-xs text-muted-foreground
           tabular-nums
-        `, className)}
-      >
+        `, className)}>
         {ratio !== undefined && (
-          <Progress
-            value={Math.min(ratio, 1) * 100}
-            aria-labelledby={id}
-            className="inline-16"
-          />
+          <Progress value={Math.min(ratio, 1) * 100} aria-labelledby={id} className="inline-16" />
         )}
         <span id={id}>
           <span data-slot="context-usage-tokens">{usage.promptTokens}</span>

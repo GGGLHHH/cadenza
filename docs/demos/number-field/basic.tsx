@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldLabel, NumberField } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Default composition: omit children and you get minus / input / plus;
 // Base UI routes the root id to the real input, so FieldLabel htmlFor

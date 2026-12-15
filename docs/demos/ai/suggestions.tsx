@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { Suggestions, SuggestionsItem, useChat } from '@gedatou/cadenza-ai'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -16,18 +17,20 @@ function Body(): ReactElement {
   return (
     <ChatShell
       chat={chat}
-      empty={(
+      empty={
         <Suggestions
-          onValueChange={(value) => {
+          onValueChange={value => {
             void chat.sendMessage(value)
           }}
         >
           <SuggestionsItem value="Plan the programme">Plan the programme</SuggestionsItem>
-          <SuggestionsItem value="Show the programme as a table">Show it as a table</SuggestionsItem>
+          <SuggestionsItem value="Show the programme as a table">
+            Show it as a table
+          </SuggestionsItem>
           <SuggestionsItem value="How many minutes of music?">How many minutes?</SuggestionsItem>
           <SuggestionsItem value="Give me the running order as code">As code</SuggestionsItem>
         </Suggestions>
-      )}
+      }
     />
   )
 }

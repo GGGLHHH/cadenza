@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import { ScrollArea } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 // `fade` masks each edge not yet scrolled to and shrinks and blurs the
@@ -9,10 +10,7 @@ import { PEOPLE } from '../lib/people'
 // scrolling element and cannot dodge the mask)
 export default function ScrollFadeDemo(): ReactElement {
   return (
-    <ScrollArea
-      className="rounded-xl border block-64 inline-72"
-      fade
-    >
+    <ScrollArea className="rounded-xl border block-64 inline-72" fade>
       <ul className="flex flex-col gap-1 p-4 text-sm">
         {PEOPLE.slice(0, 40).map(person => (
           <li className="flex justify-between gap-4" key={person.id}>

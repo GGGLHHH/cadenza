@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Bubble, BubbleContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Bubble is the surface; BubbleContent is what carries the padding, the
 // rounding and the colour. A bubble with no content part renders nothing

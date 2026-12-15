@@ -1,7 +1,13 @@
-import type { ReactElement } from 'react'
-import { ComposerAttachments, ComposerDictate, useAttachmentDraft, useChat } from '@gedatou/cadenza-ai'
+import {
+  ComposerAttachments,
+  ComposerDictate,
+  useAttachmentDraft,
+  useChat,
+} from '@gedatou/cadenza-ai'
 import { echo } from '@gedatou/cadenza-ai/mock'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -19,12 +25,20 @@ function Body(): ReactElement {
       chat={chat}
       placeholder="Add a note to the recording…"
       empty="Press the microphone, speak, press it again to stop; the recording lands above the draft. Then send."
-      attachments={<ComposerAttachments className="px-2" items={draft.items} onRemove={id => draft.remove(id)} />}
+      attachments={
+        <ComposerAttachments
+          className="px-2"
+          items={draft.items}
+          onRemove={id => draft.remove(id)}
+        />
+      }
       toolbar={<ComposerDictate onRecording={part => draft.add([part])} />}
       allowEmpty={draft.items.length > 0}
-      onCommit={async (text) => {
+      onCommit={async text => {
         const parts = await draft.toParts()
-        await chat.sendMessage(parts.length > 0 ? { content: [{ type: 'text', content: text }, ...parts] } : text)
+        await chat.sendMessage(
+          parts.length > 0 ? { content: [{ type: 'text', content: text }, ...parts] } : text,
+        )
         draft.clear()
       }}
     />

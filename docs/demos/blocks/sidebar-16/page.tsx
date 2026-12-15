@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import { SidebarInset, SidebarProvider } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../../lib/sidebar-frame'
 import { AppSidebar } from './components/app-sidebar'
 import { SiteHeader } from './components/site-header'
@@ -17,7 +18,8 @@ export default function SidebarBlock16(): ReactElement {
             <AppSidebar />
             <SidebarInset>
               <div className="flex flex-1 flex-col gap-4 p-4">
-                <div className="
+                <div
+                  className="
                   grid auto-rows-min gap-4
                   md:grid-cols-3
                 "
@@ -26,7 +28,8 @@ export default function SidebarBlock16(): ReactElement {
                   <div className="aspect-video rounded-xl bg-muted/50" />
                   <div className="aspect-video rounded-xl bg-muted/50" />
                 </div>
-                <div className="
+                <div
+                  className="
                   flex-1 rounded-xl bg-muted/50 min-block-screen
                   md:min-block-min
                 "

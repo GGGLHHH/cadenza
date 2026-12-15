@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import { PlusIcon } from '@gedatou/cadenza-icons'
 import {
   Sidebar,
@@ -11,6 +10,8 @@ import {
   SidebarRail,
   SidebarSeparator,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { Calendars } from './calendars'
 import { DatePicker } from './date-picker'
 import { NavUser } from './nav-user'

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   MessageScroller,
@@ -9,6 +8,8 @@ import {
   MessageScrollerViewport,
   useMessageScrollerScrollable,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { MessageRow } from './message-row'
 import { useFakeChat } from './transcript'
@@ -24,12 +25,7 @@ function StreamingBody(): ReactElement {
     <MessageScrollerProvider autoScroll>
       <div className="flex flex-col gap-3 block-96">
         <div className="flex items-center gap-3">
-          <Button
-            disabled={streaming}
-            size="sm"
-            variant="secondary"
-            onClick={sendNext}
-          >
+          <Button disabled={streaming} size="sm" variant="secondary" onClick={sendNext}>
             {streaming ? 'Streaming…' : 'Stream a reply'}
           </Button>
           <FollowState streaming={streaming} />

@@ -1,8 +1,21 @@
 import type { Modality, Provider } from '@gedatou/cadenza-ai'
-import type { ComponentType, ReactElement } from 'react'
-import { defaultCatalog, modelRef, parseModelRef, supportedThinkingLevels } from '@gedatou/cadenza-ai'
-import { BrainIcon, FileTextIcon, ImageIcon, MicIcon, TypeIcon, VideoIcon } from '@gedatou/cadenza-icons'
+import {
+  defaultCatalog,
+  modelRef,
+  parseModelRef,
+  supportedThinkingLevels,
+} from '@gedatou/cadenza-ai'
+import {
+  BrainIcon,
+  FileTextIcon,
+  ImageIcon,
+  MicIcon,
+  TypeIcon,
+  VideoIcon,
+} from '@gedatou/cadenza-icons'
 import { Badge } from '@gedatou/cadenza-ui'
+import type { ComponentType, ReactElement } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 
 // Proves the catalog is plain data: every provider and model of
@@ -16,12 +29,18 @@ const local: Provider = {
   byok: null,
   keyRequired: false,
   runtime: 'local',
-  models: [{ id: 'llama3.3', name: 'Llama 3.3', provider: 'local', input: ['text'], reasoning: false }],
+  models: [
+    { id: 'llama3.3', name: 'Llama 3.3', provider: 'local', input: ['text'], reasoning: false },
+  ],
 }
 const catalog = defaultCatalog.withProvider(local)
 
 // Typed by the props used below: each icon's `animation` names its own set.
-type ModalityIcon = ComponentType<{ 'animateOnHover'?: boolean, 'aria-label'?: string, 'className'?: string }>
+type ModalityIcon = ComponentType<{
+  animateOnHover?: boolean
+  'aria-label'?: string
+  className?: string
+}>
 
 const MODALITY: Record<Modality, [ModalityIcon, string]> = {
   text: [TypeIcon, 'Text'],
@@ -39,7 +58,8 @@ function CatalogTable(): ReactElement {
     <div className="flex flex-col gap-3">
       <div className="overflow-auto rounded-xl border max-block-120">
         <table className="text-sm inline-full">
-          <thead className="
+          <thead
+            className="
             sticky inset-bs-0 bg-background text-xs text-muted-foreground
           "
           >
@@ -97,7 +117,7 @@ function ProviderRows({ provider }: { provider: Provider }): ReactElement {
           </td>
           <td className="p-2">
             <span className="flex items-center gap-1 text-muted-foreground">
-              {model.input.map((modality) => {
+              {model.input.map(modality => {
                 const [ModalityIcon, label] = MODALITY[modality]
                 return (
                   <ModalityIcon
@@ -113,7 +133,9 @@ function ProviderRows({ provider }: { provider: Provider }): ReactElement {
           <td className="p-2">
             <span className="flex flex-wrap gap-1">
               {supportedThinkingLevels(model).map(level => (
-                <Badge key={level} variant={level === 'off' ? 'outline' : 'secondary'}>{level}</Badge>
+                <Badge key={level} variant={level === 'off' ? 'outline' : 'secondary'}>
+                  {level}
+                </Badge>
               ))}
             </span>
           </td>

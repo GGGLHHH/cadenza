@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+
 import { Field, FieldLabel } from '../src/components/field'
 import { Switch } from '../src/components/switch'
 
@@ -27,7 +28,9 @@ it('mirrors the shadcn size onto data-size for the thumb to read', () => {
 
 it('pending keeps the switch focusable but inert, a spinner turning inside the thumb', async () => {
   const onCheckedChange = vi.fn()
-  const { container } = render(<Switch aria-label="同步" pending onCheckedChange={onCheckedChange} />)
+  const { container } = render(
+    <Switch aria-label="同步" pending onCheckedChange={onCheckedChange} />,
+  )
   const track = screen.getByRole('switch', { name: '同步' })
   // Says so, and the caller cannot half-set the pair.
   expect(track.getAttribute('aria-busy')).toBe('true')

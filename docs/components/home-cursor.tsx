@@ -1,6 +1,7 @@
 'use client'
 
 import type { ReactElement } from 'react'
+
 import SplashCursor from '@/components/reactbits/SplashCursor'
 import { useMediaQuery } from '@/lib/use-media-query'
 
@@ -22,8 +23,7 @@ export function HomeCursor(): ReactElement | null {
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const finePointer = useMediaQuery('(pointer: fine)')
 
-  if (reduced || !finePointer)
-    return null
+  if (reduced || !finePointer) return null
 
   return (
     <SplashCursor

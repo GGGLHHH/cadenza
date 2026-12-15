@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   createFormHook,
   fieldControlProps,
@@ -16,6 +15,7 @@ import {
   FieldLabel,
   Input,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -42,9 +42,7 @@ function TextField({ label, description, placeholder }: TextFieldProps): ReactEl
         onBlur={field.handleBlur}
         onChange={event => field.handleChange(event.target.value)}
       />
-      {description !== undefined && (
-        <FieldDescription>{description}</FieldDescription>
-      )}
+      {description !== undefined && <FieldDescription>{description}</FieldDescription>}
       <FieldError id={errorId} errors={fieldErrors(field)} />
     </Field>
   )
@@ -64,7 +62,8 @@ export default function CreateFormHookDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
+          <pre
+            className="
             mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
             inline-[320px]
           "
@@ -78,10 +77,7 @@ export default function CreateFormHookDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.AppField name="displayName">
           {field => (
@@ -93,7 +89,9 @@ export default function CreateFormHookDemo(): ReactElement {
           )}
         </form.AppField>
         <form.AppField name="motto">
-          {field => <field.TextField label="Motto" placeholder="Sing in tune before singing loud" />}
+          {field => (
+            <field.TextField label="Motto" placeholder="Sing in tune before singing loud" />
+          )}
         </form.AppField>
         <Field orientation="horizontal">
           <Button type="submit">Save</Button>

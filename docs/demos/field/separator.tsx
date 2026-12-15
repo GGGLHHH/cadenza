@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Field,
   FieldGroup,
@@ -7,6 +6,7 @@ import {
   InputGroup,
   InputGroupInput,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // FieldSeparator divides two sections; with children, the text sits centred
 // on the divider line

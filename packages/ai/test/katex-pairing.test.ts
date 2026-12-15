@@ -2,6 +2,7 @@
 import { readFileSync, realpathSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
+
 import { describe, expect, it } from 'vitest'
 
 // styles.css imports katex/dist/katex.min.css from this package's own katex dependency. The
@@ -13,7 +14,9 @@ const fromThisPackage = createRequire(import.meta.url)
 // Through the real path: starting from the symlink, Node walks up into this package's own
 // node_modules and finds our katex again, not the one @streamdown/math resolves.
 const fromStreamdownMath = createRequire(
-  realpathSync(fileURLToPath(new URL('../node_modules/@streamdown/math/package.json', import.meta.url))),
+  realpathSync(
+    fileURLToPath(new URL('../node_modules/@streamdown/math/package.json', import.meta.url)),
+  ),
 )
 
 /** The range a caret keeps a version in: the minor for 0.x, the major from 1.0 on. */

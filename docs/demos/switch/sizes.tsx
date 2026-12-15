@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldLabel, Switch } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // size is a shadcn addition, not Base UI's: it mirrors to data-size on the
 // root element, and the track and thumb both take their dimensions from it

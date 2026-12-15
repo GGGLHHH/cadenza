@@ -1,7 +1,7 @@
 import type { TimePickerChangeEventDetails } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { TimePicker } from '@gedatou/cadenza-ui'
 import { format } from 'date-fns'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // The controlled trio + details.reason: typing, picking in the columns and
@@ -23,9 +23,7 @@ export default function ControlledDemo(): ReactElement {
         }}
       />
       <p className="text-sm text-muted-foreground">
-        Value:
-        {' '}
-        {value === null ? 'empty' : format(value, 'yyyy-MM-dd HH:mm')}
+        Value: {value === null ? 'empty' : format(value, 'yyyy-MM-dd HH:mm')}
         {' · last reason: '}
         {reason}
       </p>

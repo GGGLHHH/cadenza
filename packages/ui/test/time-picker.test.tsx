@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+
 import { Field, FieldLabel } from '../src/components/field'
 import {
   TimePicker,
@@ -53,9 +54,11 @@ describe('time-picker', () => {
     expect(getInput().value).toBe('14:05')
   })
 
-  it('commits a typed time as soon as it parses, keeping the value\'s date', async () => {
+  it("commits a typed time as soon as it parses, keeping the value's date", async () => {
     const onValueChange = vi.fn()
-    render(<TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />)
+    render(
+      <TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />,
+    )
     const user = userEvent.setup()
     await user.clear(getInput())
     await user.type(getInput(), '14:45')
@@ -94,7 +97,9 @@ describe('time-picker', () => {
 
   it('clears the value when the text is emptied and the field is left, with reason input-clear', async () => {
     const onValueChange = vi.fn()
-    render(<TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />)
+    render(
+      <TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />,
+    )
     const user = userEvent.setup()
     await user.clear(getInput())
     await user.tab()
@@ -105,7 +110,9 @@ describe('time-picker', () => {
 
   it('commits picks with reason item-press and keeps the popup open across them', async () => {
     const onValueChange = vi.fn()
-    render(<TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />)
+    render(
+      <TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />,
+    )
     await openPopup()
     await pick('Hours', '14')
     expect(getInput().value).toBe('14:30')
@@ -140,7 +147,9 @@ describe('time-picker', () => {
 
   it('clears the value from the clear button with reason clear-press', async () => {
     const onValueChange = vi.fn()
-    render(<TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />)
+    render(
+      <TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} />,
+    )
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Clear time' }))
     const [value, details] = onValueChange.mock.lastCall as [Date | null, { reason: string }]
@@ -160,7 +169,14 @@ describe('time-picker', () => {
     expect(hidden.value).toBe('')
     rerender(<TimePicker aria-label="时间" name="at" value={AUG_16_0930} />)
     expect(hidden.value).toBe('09:30')
-    rerender(<TimePicker aria-label="时间" format="HH:mm:ss" name="at" value={new Date(2026, 7, 16, 9, 30, 15)} />)
+    rerender(
+      <TimePicker
+        aria-label="时间"
+        format="HH:mm:ss"
+        name="at"
+        value={new Date(2026, 7, 16, 9, 30, 15)}
+      />,
+    )
     expect(hidden.value).toBe('09:30:15')
   })
 
@@ -251,7 +267,9 @@ describe('time-picker', () => {
     await user.type(getInput(), '1415')
     const [value] = onValueChange.mock.lastCall as [Date]
     // The custom parser's date (2000-01-01) is not taken: only its time is.
-    expect([value.getFullYear(), value.getDate(), value.getHours(), value.getMinutes()]).toEqual([2026, 16, 14, 15])
+    expect([value.getFullYear(), value.getDate(), value.getHours(), value.getMinutes()]).toEqual([
+      2026, 16, 14, 15,
+    ])
     await user.keyboard('{Escape}')
     await user.tab()
     expect(getInput().value).toBe('14:15')
@@ -271,16 +289,25 @@ describe('time-picker', () => {
   })
 
   describe('footer / confirm mode', () => {
-    function renderWithFooter(props: Partial<Parameters<typeof TimePicker>[0]> = {}): ReturnType<typeof vi.fn> {
+    function renderWithFooter(
+      props: Partial<Parameters<typeof TimePicker>[0]> = {},
+    ): ReturnType<typeof vi.fn> {
       const onValueChange = vi.fn()
       render(
-        <TimePicker aria-label="时间" defaultValue={AUG_16_0930} onValueChange={onValueChange} {...props}>
+        <TimePicker
+          aria-label="时间"
+          defaultValue={AUG_16_0930}
+          onValueChange={onValueChange}
+          {...props}
+        >
           {({ defaultChildren }) => (
             <>
               {defaultChildren}
               <TimePickerPopup>
                 <TimePickerFooter>
-                  <TimePickerFooterClear className="me-auto" variant="ghost">清除</TimePickerFooterClear>
+                  <TimePickerFooterClear className="me-auto" variant="ghost">
+                    清除
+                  </TimePickerFooterClear>
                   <TimePickerCancel variant="outline">取消</TimePickerCancel>
                   <TimePickerClose>确定</TimePickerClose>
                 </TimePickerFooter>

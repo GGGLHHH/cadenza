@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+
 import { defineConfig } from 'tsdown'
 
 const RE_USE_CLIENT = /^\s*(['"])use client\1/
@@ -37,9 +38,8 @@ export default defineConfig([
     publint: true,
     outputOptions: {
       banner: ({ fileName, isEntry, facadeModuleId }) => {
-        if (isEntry || facadeModuleId === null || !fileName.endsWith('.mjs'))
-          return ''
-        return RE_USE_CLIENT.test(readFileSync(facadeModuleId, 'utf8')) ? '' : '\'use client\''
+        if (isEntry || facadeModuleId === null || !fileName.endsWith('.mjs')) return ''
+        return RE_USE_CLIENT.test(readFileSync(facadeModuleId, 'utf8')) ? '' : "'use client'"
       },
     },
     hooks: {
@@ -47,7 +47,13 @@ export default defineConfig([
       // server component. If a tsdown / rolldown upgrade changes how banners behave, fail here.
       'build:done': ({ chunks }) => {
         const bare = chunks
-          .filter(chunk => chunk.type === 'chunk' && !chunk.isEntry && chunk.fileName.endsWith('.mjs') && !RE_USE_CLIENT.test(chunk.code))
+          .filter(
+            chunk =>
+              chunk.type === 'chunk' &&
+              !chunk.isEntry &&
+              chunk.fileName.endsWith('.mjs') &&
+              !RE_USE_CLIENT.test(chunk.code),
+          )
           .map(chunk => chunk.fileName)
         if (bare.length > 0)
           throw new Error(`dist modules missing 'use client': ${bare.join(', ')}`)

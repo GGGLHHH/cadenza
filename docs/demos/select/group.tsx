@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Select,
   SelectGroup,
@@ -9,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // SelectLabel titles a group, not the control — the control's label lives on
 // the Field side. SelectSeparator works between groups and between items

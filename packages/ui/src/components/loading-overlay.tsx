@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactElement } from 'react'
+
 import { cn, dataAttr } from '#lib/utils'
+
 import { Spinner } from './spinner'
 
 export interface LoadingOverlayProps extends ComponentProps<'div'> {
@@ -54,9 +56,7 @@ export function LoadingOverlay({
           duration-150
           motion-reduce:transition-none
         `,
-        loading
-          ? 'cursor-wait opacity-100'
-          : `pointer-events-none invisible opacity-0`,
+        loading ? 'cursor-wait opacity-100' : `pointer-events-none invisible opacity-0`,
         className,
       )}
       {...props}

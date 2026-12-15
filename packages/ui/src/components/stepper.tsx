@@ -1,12 +1,14 @@
 'use client'
 
-import type { ComponentProps, CSSProperties, ReactElement } from 'react'
-import type { ChangeEventDetails } from '#lib/change-event-details'
 import { CheckIcon } from '@gedatou/cadenza-icons'
 import { useControllableState } from '@gedatou/cadenza-utils'
+import type { ComponentProps, CSSProperties, ReactElement } from 'react'
 import { createContext, use, useCallback, useEffect, useMemo, useRef } from 'react'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { cn, dataAttr } from '#lib/utils'
+
 import { Spinner } from './spinner'
 
 /**
@@ -62,13 +64,14 @@ interface StepperContextValue {
 }
 
 const StepperContext = createContext<StepperContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  StepperContext.displayName = 'StepperContext'
+if (process.env.NODE_ENV !== 'production') StepperContext.displayName = 'StepperContext'
 
 function useStepperContext(): StepperContextValue {
   const context = use(StepperContext)
   if (context === null)
-    throw new Error('cadenza-ui: StepperContext is missing. Stepper parts must be placed within <Stepper>.')
+    throw new Error(
+      'cadenza-ui: StepperContext is missing. Stepper parts must be placed within <Stepper>.',
+    )
   return context
 }
 
@@ -81,13 +84,14 @@ interface StepperItemContextValue {
 }
 
 const StepperItemContext = createContext<StepperItemContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  StepperItemContext.displayName = 'StepperItemContext'
+if (process.env.NODE_ENV !== 'production') StepperItemContext.displayName = 'StepperItemContext'
 
 function useStepperItemContext(): StepperItemContextValue {
   const context = use(StepperItemContext)
   if (context === null)
-    throw new Error('cadenza-ui: StepperItemContext is missing. StepperItem parts must be placed within <StepperItem>.')
+    throw new Error(
+      'cadenza-ui: StepperItemContext is missing. StepperItem parts must be placed within <StepperItem>.',
+    )
   return context
 }
 
@@ -150,8 +154,7 @@ export function Stepper({
   const setValue = useCallback(
     (next: number, eventDetails: StepperChangeEventDetails) => {
       onValueChange?.(next, eventDetails)
-      if (!eventDetails.isCanceled)
-        setActiveStep(next)
+      if (!eventDetails.isCanceled) setActiveStep(next)
     },
     [onValueChange, setActiveStep],
   )
@@ -172,32 +175,28 @@ export function Stepper({
     [activeStep, setValue],
   )
 
-  const defaultChildren = steps === undefined
-    ? null
-    : Array.from({ length: steps }, (_, index) => {
-        const step = index + 1
-        return (
-          <StepperItem className="not-last:flex-1" key={step} loading={loading} step={step}>
-            <StepperTrigger>
-              <StepperIndicator />
-            </StepperTrigger>
-            {step < steps && <StepperSeparator />}
-          </StepperItem>
-        )
-      })
+  const defaultChildren =
+    steps === undefined
+      ? null
+      : Array.from({ length: steps }, (_, index) => {
+          const step = index + 1
+          return (
+            <StepperItem className="not-last:flex-1" key={step} loading={loading} step={step}>
+              <StepperTrigger>
+                <StepperIndicator />
+              </StepperTrigger>
+              {step < steps && <StepperSeparator />}
+            </StepperItem>
+          )
+        })
 
   return (
     <StepperContext value={context}>
-      <div
-        className={cn(`
+      <div className={cn(`
           group/stepper inline-flex
           data-horizontal:inline-full
           data-vertical:flex-col
-        `, className)}
-        data-orientation={orientation}
-        data-slot="stepper"
-        {...props}
-      >
+        `, className)} data-orientation={orientation} data-slot="stepper" {...props}>
         {children ?? defaultChildren}
       </div>
     </StepperContext>
@@ -221,13 +220,16 @@ export function StepperItem({
 }: StepperItemProps): ReactElement {
   const { activeStep, previousStep } = useStepperContext()
   const active = activeStep === step
-  const context = useMemo<StepperItemContextValue>(() => ({
-    step,
-    active,
-    completed: completed || activeStep > step,
-    disabled,
-    loading: loading && active,
-  }), [active, activeStep, completed, disabled, loading, step])
+  const context = useMemo<StepperItemContextValue>(
+    () => ({
+      step,
+      active,
+      completed: completed || activeStep > step,
+      disabled,
+      loading: loading && active,
+    }),
+    [active, activeStep, completed, disabled, loading, step],
+  )
 
   // The cascade schedule (see the family JSDoc): delay = distance from the
   // wave's origin. The ring counts full steps; the line counts from its entry
@@ -254,12 +256,14 @@ export function StepperItem({
         data-slot="stepper-item"
         // Merged, not replaced: the variables are this part's wiring, the rest
         // of the style object stays the caller's.
-        style={{
-          '--stepper-beat': `${Math.round(beat)}ms`,
-          '--stepper-ring-delay': `${ringDelay}ms`,
-          '--stepper-line-delay': `${lineDelay}ms`,
-          ...style,
-        } as CSSProperties}
+        style={
+          {
+            '--stepper-beat': `${Math.round(beat)}ms`,
+            '--stepper-ring-delay': `${ringDelay}ms`,
+            '--stepper-line-delay': `${lineDelay}ms`,
+            ...style,
+          } as CSSProperties
+        }
         {...props}
       />
     </StepperItemContext>
@@ -271,7 +275,11 @@ export function StepperItem({
  * (`reason: 'trigger-press'`), and it carries `aria-current="step"` while
  * active. A real `<button type="button">`, disabled with its item.
  */
-export function StepperTrigger({ className, onClick, ...props }: StepperTriggerProps): ReactElement {
+export function StepperTrigger({
+  className,
+  onClick,
+  ...props
+}: StepperTriggerProps): ReactElement {
   const { setValue } = useStepperContext()
   const item = useStepperItemContext()
   return (
@@ -289,7 +297,7 @@ export function StepperTrigger({ className, onClick, ...props }: StepperTriggerP
       {...props}
       // Chained after the spread: a caller listening for clicks must not
       // silently take the step change away; preventDefault opts out.
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
         if (!event.defaultPrevented)
           setValue(item.step, createChangeEventDetails('trigger-press', event.nativeEvent))
@@ -310,11 +318,14 @@ export function StepperTrigger({ className, onClick, ...props }: StepperTriggerP
  * it, and on the way back everything waits its mirrored turn — no per-state
  * delays, the distance already encodes the direction.
  */
-export function StepperIndicator({ children, className, ...props }: StepperIndicatorProps): ReactElement {
+export function StepperIndicator({
+  children,
+  className,
+  ...props
+}: StepperIndicatorProps): ReactElement {
   const item = useStepperItemContext()
   return (
-    <span
-      className={cn(`
+    <span className={cn(`
         relative flex shrink-0 items-center justify-center rounded-full bg-muted
         text-xs font-medium text-muted-foreground transition-colors
         [transition-delay:var(--stepper-ring-delay)] duration-(--stepper-beat)
@@ -324,35 +335,24 @@ export function StepperIndicator({ children, className, ...props }: StepperIndic
         group-data-active/stepper-item:bg-primary
         group-data-active/stepper-item:text-primary-foreground
         motion-reduce:transition-none
-      `, className)}
-      data-slot="stepper-indicator"
-      {...props}
-    >
+      `, className)} data-slot="stepper-indicator" {...props}>
       {/* The number mirrors the checkmark's timing so the swap stays one
           gesture in both directions (the checkmark overlays it meanwhile). */}
-      <span
-        className={`
+      <span className={`
           transition-transform [transition-delay:var(--stepper-ring-delay)]
           duration-(--stepper-beat)
           group-data-completed/stepper-item:scale-0
           group-data-loading/stepper-item:scale-0
           motion-reduce:transition-none
-        `}
-      >
-        {children ?? item.step}
-      </span>
+        `}>{children ?? item.step}</span>
       {/* animate-ui's check plays once as the step completes, and stays drawn. */}
-      <CheckIcon
-        animate={item.completed}
-        aria-hidden
-        className={`
+      <CheckIcon animate={item.completed} aria-hidden className={`
           absolute scale-0 transition-transform
           [transition-delay:var(--stepper-ring-delay)] duration-(--stepper-beat)
           block-4 inline-4
           group-data-completed/stepper-item:scale-100
           motion-reduce:transition-none
-        `}
-      />
+        `} />
       {/* aria-hidden: the loading announcement is the caller's (spinner.tsx JSDoc). */}
       {item.loading && <Spinner aria-hidden className="absolute" />}
     </span>
@@ -371,20 +371,14 @@ export function StepperIndicator({ children, className, ...props }: StepperIndic
  */
 export function StepperSeparator({ className, ...props }: StepperSeparatorProps): ReactElement {
   return (
-    <div
-      aria-hidden
-      className={cn(`
+    <div aria-hidden className={cn(`
         relative m-0.5 bg-muted
         group-data-horizontal/stepper:flex-1
         group-data-horizontal/stepper:block-0.5
         group-data-vertical/stepper:block-12
         group-data-vertical/stepper:inline-0.5
-      `, className)}
-      data-slot="stepper-separator"
-      {...props}
-    >
-      <span
-        className={`
+      `, className)} data-slot="stepper-separator" {...props}>
+      <span className={`
           absolute inset-0 origin-left scale-0 bg-primary transition-transform
           [transition-delay:var(--stepper-line-delay)] duration-(--stepper-beat)
           ease-out
@@ -392,18 +386,25 @@ export function StepperSeparator({ className, ...props }: StepperSeparatorProps)
           group-data-vertical/stepper:origin-top
           motion-reduce:transition-none
           rtl:origin-right
-        `}
-      />
+        `} />
     </div>
   )
 }
 
 /** The step's name. */
 export function StepperTitle({ className, ...props }: StepperTitleProps): ReactElement {
-  return <h3 className={cn('text-sm font-medium', className)} data-slot="stepper-title" {...props} />
+  return (
+    <h3 className={cn('text-sm font-medium', className)} data-slot="stepper-title" {...props} />
+  )
 }
 
 /** The step's supporting line. */
 export function StepperDescription({ className, ...props }: StepperDescriptionProps): ReactElement {
-  return <p className={cn('text-sm text-muted-foreground', className)} data-slot="stepper-description" {...props} />
+  return (
+    <p
+      className={cn('text-sm text-muted-foreground', className)}
+      data-slot="stepper-description"
+      {...props}
+    />
+  )
 }

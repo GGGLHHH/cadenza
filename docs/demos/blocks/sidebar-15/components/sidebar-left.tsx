@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import {
   AudioLinesIcon,
   BlocksIcon,
@@ -12,12 +11,9 @@ import {
   TerminalIcon,
   Trash2Icon,
 } from '@gedatou/cadenza-icons'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarRail,
-} from '@gedatou/cadenza-ui'
+import { Sidebar, SidebarContent, SidebarHeader, SidebarRail } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { NavFavorites } from './nav-favorites'
 import { NavMain } from './nav-main'
 import { NavSecondary } from './nav-secondary'
@@ -29,23 +25,17 @@ const data = {
   teams: [
     {
       name: 'Acme Inc',
-      logo: (
-        <TerminalIcon />
-      ),
+      logo: <TerminalIcon />,
       plan: 'Enterprise',
     },
     {
       name: 'Acme Corp.',
-      logo: (
-        <AudioLinesIcon />
-      ),
+      logo: <AudioLinesIcon />,
       plan: 'Startup',
     },
     {
       name: 'Evil Corp.',
-      logo: (
-        <TerminalIcon />
-      ),
+      logo: <TerminalIcon />,
       plan: 'Free',
     },
   ],
@@ -53,31 +43,23 @@ const data = {
     {
       title: 'Search',
       url: '#',
-      icon: (
-        <SearchIcon animateOnHover />
-      ),
+      icon: <SearchIcon animateOnHover />,
     },
     {
       title: 'Ask AI',
       url: '#',
-      icon: (
-        <SparklesIcon animateOnHover />
-      ),
+      icon: <SparklesIcon animateOnHover />,
     },
     {
       title: 'Home',
       url: '#',
-      icon: (
-        <HouseIcon animateOnHover />
-      ),
+      icon: <HouseIcon animateOnHover />,
       isActive: true,
     },
     {
       title: 'Inbox',
       url: '#',
-      icon: (
-        <InboxIcon animateOnHover />
-      ),
+      icon: <InboxIcon animateOnHover />,
       badge: '10',
     },
   ],
@@ -85,37 +67,27 @@ const data = {
     {
       title: 'Calendar',
       url: '#',
-      icon: (
-        <CalendarIcon animateOnHover />
-      ),
+      icon: <CalendarIcon animateOnHover />,
     },
     {
       title: 'Settings',
       url: '#',
-      icon: (
-        <SlidersHorizontalIcon animateOnHover />
-      ),
+      icon: <SlidersHorizontalIcon animateOnHover />,
     },
     {
       title: 'Templates',
       url: '#',
-      icon: (
-        <BlocksIcon animateOnHover />
-      ),
+      icon: <BlocksIcon animateOnHover />,
     },
     {
       title: 'Trash',
       url: '#',
-      icon: (
-        <Trash2Icon animateOnHover />
-      ),
+      icon: <Trash2Icon animateOnHover />,
     },
     {
       title: 'Help',
       url: '#',
-      icon: (
-        <MessageCircleQuestionIcon animateOnHover />
-      ),
+      icon: <MessageCircleQuestionIcon animateOnHover />,
     },
   ],
   favorites: [
@@ -279,9 +251,7 @@ const data = {
   ],
 }
 
-export function SidebarLeft({
-  ...props
-}: ComponentProps<typeof Sidebar>): ReactElement {
+export function SidebarLeft({ ...props }: ComponentProps<typeof Sidebar>): ReactElement {
   return (
     <Sidebar className="border-e-0" {...props}>
       <SidebarHeader>

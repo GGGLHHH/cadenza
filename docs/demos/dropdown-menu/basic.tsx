@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   DropdownMenu,
@@ -9,15 +8,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Basic composition: groups + group labels + separators. GroupLabel titles a
 // group, not the control.
 export default function BasicDemo(): ReactElement {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
-        My account
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>My account</DropdownMenuTrigger>
       <DropdownMenuPopup>
         <DropdownMenuGroup>
           <DropdownMenuGroupLabel>Account</DropdownMenuGroupLabel>

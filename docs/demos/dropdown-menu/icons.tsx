@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, CopyIcon, PencilIcon, ShareIcon, StarIcon } from '@gedatou/cadenza-icons'
 import {
   Button,
@@ -8,15 +7,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Icons go straight into the item — item styles already size and space a
 // leading svg.
 export default function IconsDemo(): ReactElement {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
-        Actions
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>Actions</DropdownMenuTrigger>
       <DropdownMenuPopup>
         <AnimateIcon animateOnHover asChild>
           <DropdownMenuItem>

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Bubble,
   BubbleContent,
@@ -15,7 +14,9 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { Fragment, useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { GROUP_TRANSCRIPT, JOINER_LINES, JOINERS } from './transcript'
 
@@ -59,11 +60,7 @@ function GroupChatBody(): ReactElement {
                     scrollAnchor
                   >
                     <Marker variant="separator">
-                      <MarkerContent>
-                        {person}
-                        {' '}
-                        joined the chat
-                      </MarkerContent>
+                      <MarkerContent>{person} joined the chat</MarkerContent>
                     </Marker>
                   </MessageScrollerItem>
                   <MessageScrollerItem messageId={`${person}-first`}>
@@ -82,7 +79,7 @@ function GroupChatBody(): ReactElement {
 
 // Everyone is a peer here, so every row aligns start and carries a name —
 // that is what MessageHeader is for.
-function GroupBubble({ content, sender }: { content: string, sender: string }): ReactElement {
+function GroupBubble({ content, sender }: { content: string; sender: string }): ReactElement {
   return (
     <Message align="start">
       <MessageContent>

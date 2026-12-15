@@ -1,11 +1,19 @@
 import type { BoundInterrupts, UIMessage } from '@tanstack/ai-client'
-import type { TranscriptProviderProps } from '../src/view/transcript'
 import { toolDefinition } from '@tanstack/ai/client'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+
 import { PartRenderersProvider } from '../src/runtime/renderers'
-import { Transcript, TranscriptActions, TranscriptError, TranscriptMessage, TranscriptParts, TranscriptProvider } from '../src/view/transcript'
+import type { TranscriptProviderProps } from '../src/view/transcript'
+import {
+  Transcript,
+  TranscriptActions,
+  TranscriptError,
+  TranscriptMessage,
+  TranscriptParts,
+  TranscriptProvider,
+} from '../src/view/transcript'
 
 const user = { id: 'u1', role: 'user', parts: [{ type: 'text', content: 'Hi' }] } as UIMessage
 const assistant = {
@@ -13,20 +21,38 @@ const assistant = {
   role: 'assistant',
   parts: [
     { type: 'thinking', content: 'hmm' },
-    { type: 'tool-call', id: 'c1', name: 'get_weather', arguments: '{}', state: 'complete', output: { c: 1 } },
+    {
+      type: 'tool-call',
+      id: 'c1',
+      name: 'get_weather',
+      arguments: '{}',
+      state: 'complete',
+      output: { c: 1 },
+    },
     { type: 'text', content: '**Bold**' },
   ],
 } as UIMessage
 
 // Type-level: what useChat({ tools: [move] }).interrupts holds must flow into the provider untouched.
-const _move = toolDefinition({ name: 'move', description: 'Move a work', inputSchema: { type: 'object', additionalProperties: true }, needsApproval: true })
+const _move = toolDefinition({
+  name: 'move',
+  description: 'Move a work',
+  inputSchema: { type: 'object', additionalProperties: true },
+  needsApproval: true,
+})
 const typed = [] as unknown as BoundInterrupts<[typeof _move]>
 const accepted: TranscriptProviderProps['interrupts'] = typed
 void accepted
 
 describe('transcript', () => {
   it('throws the branded error outside a provider', () => {
-    expect(() => render(<Transcript><div /></Transcript>)).toThrow(/cadenza-ai: TranscriptContext is missing/)
+    expect(() =>
+      render(
+        <Transcript>
+          <div />
+        </Transcript>,
+      ),
+    ).toThrow(/cadenza-ai: TranscriptContext is missing/)
   })
 
   it('renders rows with role attributes, dispatches parts, and hides actions while streaming', () => {
@@ -36,7 +62,9 @@ describe('transcript', () => {
           <TranscriptMessage message={user} />
           <TranscriptMessage message={assistant}>
             <TranscriptParts message={assistant} />
-            <TranscriptActions><button type="button">Copy</button></TranscriptActions>
+            <TranscriptActions>
+              <button type="button">Copy</button>
+            </TranscriptActions>
           </TranscriptMessage>
         </Transcript>
       </TranscriptProvider>,
@@ -51,53 +79,78 @@ describe('transcript', () => {
     expect(container.querySelector('[data-slot=markdown]')).not.toBeNull()
     // the toolbar is lifted out of the bubble into the message footer
     expect(rows[1].querySelector('[data-slot=bubble] [data-slot=transcript-actions]')).toBeNull()
-    expect(container.querySelector('[data-slot=transcript-actions]')?.hasAttribute('data-hidden')).toBe(false)
+    expect(
+      container.querySelector('[data-slot=transcript-actions]')?.hasAttribute('data-hidden'),
+    ).toBe(false)
     rerender(
       <TranscriptProvider status="streaming">
         <Transcript>
           <TranscriptMessage message={assistant} streaming>
-            <TranscriptActions><button type="button">Copy</button></TranscriptActions>
+            <TranscriptActions>
+              <button type="button">Copy</button>
+            </TranscriptActions>
           </TranscriptMessage>
         </Transcript>
       </TranscriptProvider>,
     )
-    expect(container.querySelector('[data-slot=transcript-actions]')?.hasAttribute('data-hidden')).toBe(true)
-    expect(container.querySelector('[data-slot=transcript-message]')?.hasAttribute('data-streaming')).toBe(true)
+    expect(
+      container.querySelector('[data-slot=transcript-actions]')?.hasAttribute('data-hidden'),
+    ).toBe(true)
+    expect(
+      container.querySelector('[data-slot=transcript-message]')?.hasAttribute('data-streaming'),
+    ).toBe(true)
   })
 
   it('lays a call with its own renderer out flat, and folds only the built-in cards', async () => {
-    const parts = (names: string[]): UIMessage => ({
-      id: 'a2',
-      role: 'assistant',
-      parts: names.flatMap((name, i) => [
-        { type: 'tool-call', id: `c${i}`, name, arguments: '{}', state: 'complete' },
-        { type: 'tool-result', toolCallId: `c${i}`, content: '1' },
-      ]),
-    }) as UIMessage
-    const show = (message: UIMessage, toolCall: Parameters<typeof PartRenderersProvider>[0]['renderers']): HTMLElement => render(
-      <TranscriptProvider status="ready">
-        <PartRenderersProvider renderers={toolCall}>
-          <Transcript><TranscriptMessage message={message} /></Transcript>
-        </PartRenderersProvider>
-      </TranscriptProvider>,
-    ).container
+    const parts = (names: string[]): UIMessage =>
+      ({
+        id: 'a2',
+        role: 'assistant',
+        parts: names.flatMap((name, i) => [
+          { type: 'tool-call', id: `c${i}`, name, arguments: '{}', state: 'complete' },
+          { type: 'tool-result', toolCallId: `c${i}`, content: '1' },
+        ]),
+      }) as UIMessage
+    const show = (
+      message: UIMessage,
+      toolCall: Parameters<typeof PartRenderersProvider>[0]['renderers'],
+    ): HTMLElement =>
+      render(
+        <TranscriptProvider status="ready">
+          <PartRenderersProvider renderers={toolCall}>
+            <Transcript>
+              <TranscriptMessage message={message} />
+            </Transcript>
+          </PartRenderersProvider>
+        </TranscriptProvider>,
+      ).container
 
     // A named renderer is a card the caller built to be read: never folded, and it
     // breaks the run, so the lone built-in card after it does not group either.
-    const own = show(parts(['book', 'b']), { toolCall: { book: () => <i data-testid="booking">booked</i> } })
+    const own = show(parts(['book', 'b']), {
+      toolCall: { book: () => <i data-testid="booking">booked</i> },
+    })
     expect(own.querySelector('[data-slot=tool-call-group]')).toBeNull()
     expect(screen.getByTestId('booking').textContent).toBe('booked')
 
     // The `default` fallback stands in for the built-in card, so a run of it still folds.
-    const fallback = show(parts(['a', 'b']), { toolCall: { default: () => <i data-testid="fallback">f</i> } })
-    expect(fallback.querySelector('[data-slot=tool-call-group]')?.getAttribute('data-count')).toBe('2')
+    const fallback = show(parts(['a', 'b']), {
+      toolCall: { default: () => <i data-testid="fallback">f</i> },
+    })
+    expect(fallback.querySelector('[data-slot=tool-call-group]')?.getAttribute('data-count')).toBe(
+      '2',
+    )
     await userEvent.click(screen.getByText('Ran 2 tools'))
     expect(screen.getAllByTestId('fallback')).toHaveLength(2)
   })
 
   it('transcriptError exposes the code', () => {
     const err = Object.assign(new Error('Stopped'), { code: 'aborted' })
-    const { container } = render(<TranscriptProvider status="error"><TranscriptError error={err}>Stopped</TranscriptError></TranscriptProvider>)
+    const { container } = render(
+      <TranscriptProvider status="error">
+        <TranscriptError error={err}>Stopped</TranscriptError>
+      </TranscriptProvider>,
+    )
     const el = container.querySelector('[data-slot=transcript-error]')!
     expect(el.getAttribute('role')).toBe('alert')
     expect(el.getAttribute('data-code')).toBe('aborted')
@@ -106,10 +159,18 @@ describe('transcript', () => {
 
 describe('transcript frame', () => {
   const user: UIMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', content: 'hi' }] }
-  const assistant: UIMessage = { id: 'a1', role: 'assistant', parts: [{ type: 'text', content: 'hello' }] }
+  const assistant: UIMessage = {
+    id: 'a1',
+    role: 'assistant',
+    parts: [{ type: 'text', content: 'hello' }],
+  }
 
   it('anchors only the latest user turn by default, and none when anchorTurns is false', () => {
-    const earlier: UIMessage = { id: 'u0', role: 'user', parts: [{ type: 'text', content: 'earlier' }] }
+    const earlier: UIMessage = {
+      id: 'u0',
+      role: 'user',
+      parts: [{ type: 'text', content: 'earlier' }],
+    }
     const { unmount } = render(
       <TranscriptProvider status="ready">
         <Transcript>
@@ -119,9 +180,13 @@ describe('transcript frame', () => {
         </Transcript>
       </TranscriptProvider>,
     )
-    const anchors = Array.from(document.querySelectorAll('[data-scroll-anchor=true]')).map(e => e.getAttribute('data-message-id'))
+    const anchors = Array.from(document.querySelectorAll('[data-scroll-anchor=true]')).map(e =>
+      e.getAttribute('data-message-id'),
+    )
     expect(anchors).toEqual(['u1'])
-    expect(document.querySelector('[data-role=assistant]')?.getAttribute('data-scroll-anchor')).toBe('false')
+    expect(
+      document.querySelector('[data-role=assistant]')?.getAttribute('data-scroll-anchor'),
+    ).toBe('false')
     unmount()
     render(
       <TranscriptProvider status="ready">
@@ -130,7 +195,9 @@ describe('transcript frame', () => {
         </Transcript>
       </TranscriptProvider>,
     )
-    expect(document.querySelector('[data-role=user]')?.getAttribute('data-scroll-anchor')).toBe('false')
+    expect(document.querySelector('[data-role=user]')?.getAttribute('data-scroll-anchor')).toBe(
+      'false',
+    )
   })
 
   it('renders after beside the viewport, outside the log', () => {
@@ -156,13 +223,14 @@ describe('transcript frame', () => {
       output: {},
       ...(providerExecuted === true ? { metadata: { providerExecuted: true } } : {}),
     })
-    const show = (parts: unknown[]): HTMLElement => render(
-      <TranscriptProvider status="ready">
-        <Transcript>
-          <TranscriptMessage message={{ id: 'a', role: 'assistant', parts } as UIMessage} />
-        </Transcript>
-      </TranscriptProvider>,
-    ).container
+    const show = (parts: unknown[]): HTMLElement =>
+      render(
+        <TranscriptProvider status="ready">
+          <Transcript>
+            <TranscriptMessage message={{ id: 'a', role: 'assistant', parts } as UIMessage} />
+          </Transcript>
+        </TranscriptProvider>,
+      ).container
 
     // Two calls the app ran: still one group, per spec G6.
     const grouped = show([call('c1', 'get_time'), call('c2', 'get_weather')])
@@ -200,7 +268,14 @@ describe('transcript frame', () => {
       id: 'a2',
       role: 'assistant',
       parts: [
-        { type: 'tool-call', id: 'c1', name: 'a', arguments: '{}', state: 'complete', output: { ok: 1 } },
+        {
+          type: 'tool-call',
+          id: 'c1',
+          name: 'a',
+          arguments: '{}',
+          state: 'complete',
+          output: { ok: 1 },
+        },
         { type: 'tool-result', toolCallId: 'c1', name: 'a', content: '{"ok":1}' },
         { type: 'text', content: 'done' },
       ],

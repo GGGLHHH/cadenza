@@ -1,7 +1,8 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataTable } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 import { personColumns } from './columns'
 
@@ -24,9 +25,7 @@ export default function MultiSelectionDemo(): ReactElement {
         value={ids}
       />
       <p className="text-sm text-muted-foreground">
-        {ids.length}
-        {' '}
-        rows selected
+        {ids.length} rows selected
         {lastOpened !== undefined && `, last opened: ${lastOpened}`}
       </p>
     </div>

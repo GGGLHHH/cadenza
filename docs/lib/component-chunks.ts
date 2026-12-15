@@ -1,5 +1,5 @@
-import type { Locale } from './i18n'
 import { headingId } from './heading-id'
+import type { Locale } from './i18n'
 import { localizedHref } from './i18n'
 
 /** What the index stores next to each vector; the search tool hands it back verbatim. */
@@ -46,17 +46,24 @@ export function chunkComponentPage(source: string, slug: string, locale: Locale)
   // Every chunk opens with the page title, the section, and the page's one-line description:
   // the title is English on both locales, so the description is what anchors a zh section
   // ("按钮…") to a zh question about buttons. The intro chunk is the description itself.
-  const label = (heading: string): string => (heading === '' ? title : `${title} — ${heading}\n${description}`)
+  const label = (heading: string): string =>
+    heading === '' ? title : `${title} — ${heading}\n${description}`
   // The label rides along in every chunk, so the body's budget is what is left after it
   const budget = (heading: string): number => MAX_CHUNK_CHARS - label(heading).length - 2
 
   const push = (heading: string, anchor: string | undefined, bodyText: string): void => {
     const base = `${locale}:${slug}#${anchor ?? ''}`
     let id = base
-    for (let n = 2; seen.has(id); n++)
-      id = `${base}-${n}`
+    for (let n = 2; seen.has(id); n++) id = `${base}-${n}`
     seen.add(id)
-    chunks.push({ id, slug, title, heading, url: anchor === undefined ? page : `${page}#${anchor}`, text: `${label(heading)}\n\n${bodyText}` })
+    chunks.push({
+      id,
+      slug,
+      title,
+      heading,
+      url: anchor === undefined ? page : `${page}#${anchor}`,
+      text: `${label(heading)}\n\n${bodyText}`,
+    })
   }
 
   for (const part of splitLong([description, '', ...intro.lines].join('\n'), budget('')))
@@ -66,8 +73,7 @@ export function chunkComponentPage(source: string, slug: string, locale: Locale)
     const anchor = headingId(section.heading)
     const parts = splitLong(section.lines.join('\n'), budget(section.heading))
     if (parts.length <= 1) {
-      for (const part of parts)
-        push(section.heading, anchor, part)
+      for (const part of parts) push(section.heading, anchor, part)
       continue
     }
     const [lead, ...subs] = splitSections(section.lines, '### ')
@@ -83,20 +89,24 @@ export function chunkComponentPage(source: string, slug: string, locale: Locale)
   return chunks
 }
 
-function splitFrontmatter(source: string): { title: string, description: string, body: string } {
+function splitFrontmatter(source: string): { title: string; description: string; body: string } {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(source)
   const frontmatter = match?.[1] ?? ''
   const field = (name: string): string => {
     const raw = new RegExp(`^${name}:\\s*(.*)$`, 'm').exec(frontmatter)?.[1]?.trim() ?? ''
     return raw.replace(/^(["'])(.*)\1$/, '$2')
   }
-  return { title: field('title'), description: field('description'), body: match ? source.slice(match[0].length) : source }
+  return {
+    title: field('title'),
+    description: field('description'),
+    body: match ? source.slice(match[0].length) : source,
+  }
 }
 
 /** Drop JSX lines outside code fences; inside a fence everything is example code and stays. */
 function stripJsx(lines: string[]): string[] {
   let fenced = false
-  return lines.filter((line) => {
+  return lines.filter(line => {
     if (/^\s*```/.test(line)) {
       fenced = !fenced
       return true
@@ -110,8 +120,7 @@ function splitSections(lines: string[], marker: string): [Section, ...Section[]]
   const sections: [Section, ...Section[]] = [{ heading: '', lines: [] }]
   let fenced = false
   for (const line of lines) {
-    if (/^\s*```/.test(line))
-      fenced = !fenced
+    if (/^\s*```/.test(line)) fenced = !fenced
     if (!fenced && line.startsWith(marker)) {
       sections.push({ heading: line.slice(marker.length).trim(), lines: [] })
       continue
@@ -124,8 +133,7 @@ function splitSections(lines: string[], marker: string): [Section, ...Section[]]
 /** Paragraph-wise packing under `limit`; a single oversized paragraph is sliced hard. */
 function splitLong(text: string, limit: number): string[] {
   const trimmed = text.replace(/\n{3,}/g, '\n\n').trim()
-  if (trimmed.length <= limit)
-    return trimmed === '' ? [] : [trimmed]
+  if (trimmed.length <= limit) return trimmed === '' ? [] : [trimmed]
   const parts: string[] = []
   let current = ''
   for (const paragraph of trimmed.split('\n\n')) {
@@ -134,19 +142,17 @@ function splitLong(text: string, limit: number): string[] {
       current = ''
     }
     if (paragraph.length > limit) {
-      for (let i = 0; i < paragraph.length; i += limit)
-        parts.push(paragraph.slice(i, i + limit))
+      for (let i = 0; i < paragraph.length; i += limit) parts.push(paragraph.slice(i, i + limit))
       continue
     }
     current = current === '' ? paragraph : `${current}\n\n${paragraph}`
   }
-  if (current !== '')
-    parts.push(current)
+  if (current !== '') parts.push(current)
   return parts
 }
 
 /** Frontmatter `title` / `description` of any docs page. */
-export function pageMeta(source: string): { title: string, description: string } {
+export function pageMeta(source: string): { title: string; description: string } {
   const { title, description } = splitFrontmatter(source)
   return { title, description }
 }
@@ -164,16 +170,12 @@ export function previewRefs(source: string): PreviewRef[] {
   let heading = ''
   let fenced = false
   for (const line of source.split('\n')) {
-    if (/^\s*```/.test(line))
-      fenced = !fenced
-    if (fenced)
-      continue
+    if (/^\s*```/.test(line)) fenced = !fenced
+    if (fenced) continue
     const h = /^#{2,3} (.+)$/.exec(line)
-    if (h)
-      heading = h[1].trim()
+    if (h) heading = h[1].trim()
     const preview = /<ComponentPreview\b[^>]*\sname="([^"]+)"/.exec(line)
-    if (preview)
-      refs.push({ name: preview[1], heading })
+    if (preview) refs.push({ name: preview[1], heading })
   }
   return refs
 }
@@ -183,7 +185,12 @@ export function previewRefs(source: string): PreviewRef[] {
  * show it, so "the source of the pending demo" lands on the same page anchor the
  * reader would open. Long demos split by blank line like any other section.
  */
-export function chunkDemoSource(source: string, key: string, locale: Locale, page: { title: string, heading: string, url: string }): ComponentChunk[] {
+export function chunkDemoSource(
+  source: string,
+  key: string,
+  locale: Locale,
+  page: { title: string; heading: string; url: string },
+): ComponentChunk[] {
   const heading = page.heading === '' ? `demo ${key}` : `demo ${key} · ${page.heading}`
   const label = `${page.title} — ${heading}`
   const parts = splitLong(source, MAX_CHUNK_CHARS - label.length - 2)
@@ -203,7 +210,12 @@ export function chunkDemoSource(source: string, key: string, locale: Locale, pag
  * Filed under the file stem (`button` for `components/button.tsx`), which is
  * the same slug the Button page and its demos use.
  */
-export function chunkSourceFile(source: string, relPath: string, locale: Locale, fileUrl: string): ComponentChunk[] {
+export function chunkSourceFile(
+  source: string,
+  relPath: string,
+  locale: Locale,
+  fileUrl: string,
+): ComponentChunk[] {
   const stem = relPath.slice(relPath.lastIndexOf('/') + 1).replace(/\.tsx?$/, '')
   // The label names the thing in both languages the questions come in — "源码 / source" is what
   // a "how is X implemented" question carries — and leaves room for six-digit line numbers
@@ -214,8 +226,7 @@ export function chunkSourceFile(source: string, relPath: string, locale: Locale,
   let buffer: string[] = []
   let length = 0
   const flush = (end: number): void => {
-    if (buffer.length === 0)
-      return
+    if (buffer.length === 0) return
     chunks.push({
       id: `${locale}:src/${relPath}#L${start}`,
       slug: stem,
@@ -232,22 +243,17 @@ export function chunkSourceFile(source: string, relPath: string, locale: Locale,
   let block: string[] = []
   const takeBlock = (endLine: number): void => {
     const size = block.join('\n').length + 1
-    if (length > 0 && length + size > budget)
-      flush(blockStart - 1)
-    if (buffer.length === 0)
-      start = blockStart
+    if (length > 0 && length + size > budget) flush(blockStart - 1)
+    if (buffer.length === 0) start = blockStart
     if (size > budget) {
       // One block over budget (a very long JSDoc or a big table of variants): split it by lines
       for (const line of block) {
-        if (length + line.length + 1 > budget && buffer.length > 0)
-          flush(start + buffer.length - 1)
-        if (buffer.length === 0)
-          start = blockStart + block.indexOf(line)
+        if (length + line.length + 1 > budget && buffer.length > 0) flush(start + buffer.length - 1)
+        if (buffer.length === 0) start = blockStart + block.indexOf(line)
         buffer.push(line)
         length += line.length + 1
       }
-    }
-    else {
+    } else {
       buffer.push(...block)
       length += size
     }
@@ -257,8 +263,7 @@ export function chunkSourceFile(source: string, relPath: string, locale: Locale,
   lines.forEach((line, i) => {
     const lineNo = i + 1
     if (line.trim() === '') {
-      if (block.length > 0)
-        takeBlock(lineNo - 1)
+      if (block.length > 0) takeBlock(lineNo - 1)
       blockStart = lineNo + 1
       if (buffer.length > 0) {
         buffer.push('')
@@ -266,12 +271,10 @@ export function chunkSourceFile(source: string, relPath: string, locale: Locale,
       }
       return
     }
-    if (block.length === 0)
-      blockStart = lineNo
+    if (block.length === 0) blockStart = lineNo
     block.push(line)
   })
-  if (block.length > 0)
-    takeBlock(lines.length)
+  if (block.length > 0) takeBlock(lines.length)
   flush(lines.length)
   return chunks
 }

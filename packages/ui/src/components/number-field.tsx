@@ -1,7 +1,8 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { NumberField as NumberFieldPrimitive } from '@base-ui/react/number-field'
 import { MinusIcon, PlusIcon } from '@gedatou/cadenza-icons'
+import type { ReactElement } from 'react'
+
 import { cn } from '#lib/utils'
 
 export interface NumberFieldProps extends NumberFieldPrimitive.Root.Props {
@@ -65,30 +66,26 @@ export function NumberField({
       className={cn('inline-full', className)}
       {...props}
     >
-      {composed
-        ? children
-        : (
-            <NumberFieldGroup>
-              <NumberFieldDecrement />
-              <NumberFieldInput
-                aria-label={ariaLabel}
-                aria-labelledby={ariaLabelledBy}
-                placeholder={placeholder}
-              />
-              <NumberFieldIncrement />
-            </NumberFieldGroup>
-          )}
+      {composed ? (
+        children
+      ) : (
+        <NumberFieldGroup>
+          <NumberFieldDecrement />
+          <NumberFieldInput
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledBy}
+            placeholder={placeholder}
+          />
+          <NumberFieldIncrement />
+        </NumberFieldGroup>
+      )}
     </NumberFieldPrimitive.Root>
   )
 }
 
 /** 一行式的组框:边框、圆角、焦点环与 invalid 环都画在这里。 */
 export function NumberFieldGroup({ className, ...props }: NumberFieldGroupProps): ReactElement {
-  return (
-    <NumberFieldPrimitive.Group
-      data-slot="number-field-group"
-      className={cn(
-        `
+  return <NumberFieldPrimitive.Group data-slot="number-field-group" className={cn(`
           flex items-center overflow-hidden rounded-lg border border-input
           transition-colors outline-none block-8 inline-full min-inline-0
           has-aria-invalid:border-destructive has-aria-invalid:ring-3
@@ -101,31 +98,17 @@ export function NumberFieldGroup({ className, ...props }: NumberFieldGroupProps)
           dark:has-aria-invalid:ring-destructive/40
           data-disabled:bg-input/50 data-disabled:opacity-50
           dark:data-disabled:bg-input/80
-        `,
-        className,
-      )}
-      {...props}
-    />
-  )
+        `, className)} {...props} />
 }
 
 /** 中间的真输入框:无自有边框,环由组框统一画。 */
 export function NumberFieldInput({ className, ...props }: NumberFieldInputProps): ReactElement {
-  return (
-    <NumberFieldPrimitive.Input
-      data-slot="number-field-input"
-      className={cn(
-        `
+  return <NumberFieldPrimitive.Input data-slot="number-field-input" className={cn(`
           flex-1 bg-transparent px-2.5 py-1 text-center text-base
           transition-colors outline-none block-full inline-full min-inline-0
           placeholder:text-muted-foreground
           md:text-sm
-        `,
-        className,
-      )}
-      {...props}
-    />
-  )
+        `, className)} {...props} />
 }
 
 const stepperClassName = `
@@ -137,7 +120,11 @@ const stepperClassName = `
 `
 
 /** 减号步进钮。不写 children 就渲染默认的减号图标。 */
-export function NumberFieldDecrement({ children, className, ...props }: NumberFieldDecrementProps): ReactElement {
+export function NumberFieldDecrement({
+  children,
+  className,
+  ...props
+}: NumberFieldDecrementProps): ReactElement {
   return (
     <AnimateIcon animateOnHover asChild>
       <NumberFieldPrimitive.Decrement
@@ -152,7 +139,11 @@ export function NumberFieldDecrement({ children, className, ...props }: NumberFi
 }
 
 /** 加号步进钮。不写 children 就渲染默认的加号图标。 */
-export function NumberFieldIncrement({ children, className, ...props }: NumberFieldIncrementProps): ReactElement {
+export function NumberFieldIncrement({
+  children,
+  className,
+  ...props
+}: NumberFieldIncrementProps): ReactElement {
   return (
     <AnimateIcon animateOnHover asChild>
       <NumberFieldPrimitive.Increment

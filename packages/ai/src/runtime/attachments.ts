@@ -9,23 +9,22 @@ export type AttachmentKind = 'image' | 'audio' | 'video' | 'document'
 export type AttachmentState = 'idle' | 'uploading' | 'done' | 'error'
 
 const DOCUMENT_MIMES = new Set(['application/pdf', 'text/plain', 'text/markdown'])
-const EXTENSION_MIME: Record<string, string> = { pdf: 'application/pdf', md: 'text/markdown', txt: 'text/plain' }
+const EXTENSION_MIME: Record<string, string> = {
+  pdf: 'application/pdf',
+  md: 'text/markdown',
+  txt: 'text/plain',
+}
 
 export function attachmentKindOf(mimeType: string): AttachmentKind | undefined {
-  if (mimeType.startsWith('image/'))
-    return 'image'
-  if (mimeType.startsWith('audio/'))
-    return 'audio'
-  if (mimeType.startsWith('video/'))
-    return 'video'
-  if (DOCUMENT_MIMES.has(mimeType))
-    return 'document'
+  if (mimeType.startsWith('image/')) return 'image'
+  if (mimeType.startsWith('audio/')) return 'audio'
+  if (mimeType.startsWith('video/')) return 'video'
+  if (DOCUMENT_MIMES.has(mimeType)) return 'document'
   return undefined
 }
 
 function mimeOf(file: File): string {
-  if (file.type !== '')
-    return file.type
+  if (file.type !== '') return file.type
   const ext = file.name.split('.').pop()?.toLowerCase() ?? ''
   return EXTENSION_MIME[ext] ?? ''
 }
@@ -40,14 +39,19 @@ function toBase64(file: File): Promise<string> {
 }
 
 /** Inline a file as a `data` content part; rejects unsupported types and oversize files. */
-export async function fileToContentPart(file: File, options: { maxBytes?: number } = {}): Promise<ContentPart> {
+export async function fileToContentPart(
+  file: File,
+  options: { maxBytes?: number } = {},
+): Promise<ContentPart> {
   const maxBytes = options.maxBytes ?? DEFAULT_MAX_ATTACHMENT_BYTES
   if (file.size > maxBytes)
     throw new Error(`cadenza-ai: "${file.name}" exceeds the ${maxBytes} byte attachment limit.`)
   const mimeType = mimeOf(file)
   const kind = attachmentKindOf(mimeType)
   if (!kind)
-    throw new Error(`cadenza-ai: "${file.name}" (${mimeType || 'unknown type'}) is not an accepted attachment.`)
+    throw new Error(
+      `cadenza-ai: "${file.name}" (${mimeType || 'unknown type'}) is not an accepted attachment.`,
+    )
   const value = await toBase64(file)
   return { type: kind, source: { type: 'data', value, mimeType } }
 }
@@ -99,8 +103,7 @@ function nextId(): string {
 }
 
 function revoke(item: DraftAttachment): void {
-  if (item.previewUrl !== undefined)
-    URL.revokeObjectURL(item.previewUrl)
+  if (item.previewUrl !== undefined) URL.revokeObjectURL(item.previewUrl)
 }
 
 /** The composer's pending attachments, before they become parts of a sent message. */
@@ -114,28 +117,44 @@ export function useAttachmentDraft(options: UseAttachmentDraftOptions = {}): Att
   const itemsRef = useRef(items)
   itemsRef.current = items
 
-  const add = useCallback((incoming: ReadonlyArray<File | ContentPart>): void => {
-    const next: DraftAttachment[] = incoming.map((entry) => {
-      if (entry instanceof File) {
-        const mimeType = mimeOf(entry)
-        const kind = attachmentKindOf(mimeType)
-        const base = { id: nextId(), name: entry.name, mimeType, size: entry.size, file: entry }
-        if (!kind || !kinds.includes(kind))
-          return { ...base, kind: kind ?? 'document', state: 'error', error: 'unsupported' }
-        if (entry.size > maxBytes)
-          return { ...base, kind, state: 'error', error: 'too-large' }
-        return { ...base, kind, state: 'idle', previewUrl: kind === 'image' ? URL.createObjectURL(entry) : undefined }
-      }
-      // A ready-made part goes through the same `accept` gate a picked file does.
-      // Without it the recorder's audio slipped past an image-only composer while
-      // the identical audio *file* was rejected — a half-enforced trust boundary.
-      const kind = entry.type === 'text' ? undefined : entry.type
-      const ok = kind !== undefined && kinds.includes(kind)
-      const mimeType = entry.type === 'text' ? 'text/plain' : entry.source.mimeType ?? ''
-      return { id: nextId(), kind: kind ?? 'document', state: ok ? 'done' : 'error', name: kind ?? 'text', mimeType, size: 0, part: entry, ...(ok ? {} : { error: 'unsupported' }) }
-    })
-    setItems(current => [...current, ...next])
-  }, [kinds, maxBytes])
+  const add = useCallback(
+    (incoming: ReadonlyArray<File | ContentPart>): void => {
+      const next: DraftAttachment[] = incoming.map(entry => {
+        if (entry instanceof File) {
+          const mimeType = mimeOf(entry)
+          const kind = attachmentKindOf(mimeType)
+          const base = { id: nextId(), name: entry.name, mimeType, size: entry.size, file: entry }
+          if (!kind || !kinds.includes(kind))
+            return { ...base, kind: kind ?? 'document', state: 'error', error: 'unsupported' }
+          if (entry.size > maxBytes) return { ...base, kind, state: 'error', error: 'too-large' }
+          return {
+            ...base,
+            kind,
+            state: 'idle',
+            previewUrl: kind === 'image' ? URL.createObjectURL(entry) : undefined,
+          }
+        }
+        // A ready-made part goes through the same `accept` gate a picked file does.
+        // Without it the recorder's audio slipped past an image-only composer while
+        // the identical audio *file* was rejected — a half-enforced trust boundary.
+        const kind = entry.type === 'text' ? undefined : entry.type
+        const ok = kind !== undefined && kinds.includes(kind)
+        const mimeType = entry.type === 'text' ? 'text/plain' : (entry.source.mimeType ?? '')
+        return {
+          id: nextId(),
+          kind: kind ?? 'document',
+          state: ok ? 'done' : 'error',
+          name: kind ?? 'text',
+          mimeType,
+          size: 0,
+          part: entry,
+          ...(ok ? {} : { error: 'unsupported' }),
+        }
+      })
+      setItems(current => [...current, ...next])
+    },
+    [kinds, maxBytes],
+  )
 
   // Revoking is a side effect, so it happens here and not inside the updater —
   // React may run an updater more than once or throw its result away, and a
@@ -156,12 +175,17 @@ export function useAttachmentDraft(options: UseAttachmentDraftOptions = {}): Att
   useEffect(() => () => itemsRef.current.forEach(revoke), [])
 
   const toParts = useCallback(async (): Promise<ContentPart[]> => {
-    return Promise.all(itemsRef.current
-      .filter(i => i.state !== 'error')
-      .map(i => (i.part ? Promise.resolve(i.part) : fileToContentPart(i.file!, { maxBytes }))))
+    return Promise.all(
+      itemsRef.current
+        .filter(i => i.state !== 'error')
+        .map(i => (i.part ? Promise.resolve(i.part) : fileToContentPart(i.file!, { maxBytes }))),
+    )
   }, [maxBytes])
 
   const accept = useMemo(() => kinds.flatMap(k => ACCEPT[k]).join(','), [kinds])
 
-  return useMemo(() => ({ items, add, remove, clear, toParts, accept }), [items, add, remove, clear, toParts, accept])
+  return useMemo(
+    () => ({ items, add, remove, clear, toParts, accept }),
+    [items, add, remove, clear, toParts, accept],
+  )
 }

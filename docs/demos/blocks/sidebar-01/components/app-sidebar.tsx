@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import {
   Sidebar,
   SidebarContent,
@@ -11,6 +10,8 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { SearchForm } from './search-form'
 import { VersionSwitcher } from './version-switcher'
 
@@ -149,10 +150,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
   return (
     <Sidebar {...props}>
       <SidebarHeader>
-        <VersionSwitcher
-          versions={data.versions}
-          defaultVersion={data.versions[0]}
-        />
+        <VersionSwitcher versions={data.versions} defaultVersion={data.versions[0]} />
         <SearchForm />
       </SidebarHeader>
       <SidebarContent>
@@ -163,10 +161,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
               <SidebarMenu>
                 {item.items.map(item => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton
-                      isActive={item.isActive}
-                      render={<a href={item.url} />}
-                    >
+                    <SidebarMenuButton isActive={item.isActive} render={<a href={item.url} />}>
                       {item.title}
                     </SidebarMenuButton>
                   </SidebarMenuItem>

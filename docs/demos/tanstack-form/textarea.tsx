@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   fieldControlProps,
   fieldErrors,
@@ -15,6 +14,7 @@ import {
   FieldLabel,
   Textarea,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -33,7 +33,8 @@ export default function TextareaDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
+          <pre
+            className="
             mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
             inline-[320px]
           "
@@ -47,13 +48,10 @@ export default function TextareaDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="about">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field data-invalid={invalid || undefined}>
@@ -66,9 +64,7 @@ export default function TextareaDemo(): ReactElement {
                   onBlur={field.handleBlur}
                   onChange={event => field.handleChange(event.target.value)}
                 />
-                <FieldDescription>
-                  Used to personalize your rehearsal schedule.
-                </FieldDescription>
+                <FieldDescription>Used to personalize your rehearsal schedule.</FieldDescription>
                 <FieldError id={errorId} errors={fieldErrors(field)} />
               </Field>
             )

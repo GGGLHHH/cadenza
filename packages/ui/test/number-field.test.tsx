@@ -1,10 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
-import {
-  NumberField,
-  NumberFieldGroup,
-  NumberFieldInput,
-} from '../src/components/number-field'
+
+import { NumberField, NumberFieldGroup, NumberFieldInput } from '../src/components/number-field'
 
 it('默认组合:不写 children 就有 减号/输入框/加号,步进走上游协议', () => {
   const onValueChange = vi.fn()
@@ -48,7 +45,9 @@ it('组合让位:写了 children 就不再渲染默认步进钮', () => {
 })
 
 it('表单序列化:有 name 才渲染隐藏 input', () => {
-  const { container, rerender } = render(<NumberField aria-label="数量" defaultValue={3} name="qty" />)
+  const { container, rerender } = render(
+    <NumberField aria-label="数量" defaultValue={3} name="qty" />,
+  )
   const hidden = container.querySelector('input[name="qty"]')
   expect(hidden).not.toBeNull()
 

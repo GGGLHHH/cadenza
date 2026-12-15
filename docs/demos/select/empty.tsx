@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   Select,
@@ -8,13 +7,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
-interface Piece { id: string, title: string }
+interface Piece {
+  id: string
+  title: string
+}
 
 const PIECES: Piece[] = [
   { id: 'gaspard', title: 'Gaspard de la nuit' },
-  { id: 'jeux', title: 'Jeux d\'eau' },
+  { id: 'jeux', title: "Jeux d'eau" },
 ]
 
 // SelectEmpty sits alongside the options and shows itself automatically when
@@ -34,7 +37,9 @@ export default function EmptyDemo(): ReactElement {
         <SelectPopup>
           <SelectEmpty>No pieces to choose from yet</SelectEmpty>
           {pieces.map(piece => (
-            <SelectItem key={piece.id} value={piece.id}>{piece.title}</SelectItem>
+            <SelectItem key={piece.id} value={piece.id}>
+              {piece.title}
+            </SelectItem>
           ))}
         </SelectPopup>
       </Select>

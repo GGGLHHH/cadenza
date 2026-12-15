@@ -1,9 +1,10 @@
 'use client'
 import type { ChangeEventDetails, CollapsibleChangeEventDetails } from '@gedatou/cadenza-ui'
-import type { ReactElement, ReactNode } from 'react'
-import type { Source } from '../runtime/messages'
 import { cn, Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@gedatou/cadenza-ui'
 import { useControllableState } from '@gedatou/cadenza-utils'
+import type { ReactElement, ReactNode } from 'react'
+
+import type { Source } from '../runtime/messages'
 
 export type SourcesChangeEventDetails = CollapsibleChangeEventDetails | ChangeEventDetails<'none'>
 
@@ -19,8 +20,19 @@ export interface SourcesProps {
 }
 
 /** The links a provider-executed search returned (spec T12), folded behind a trigger. */
-export function Sources({ sources, children, open: openProp, defaultOpen, onOpenChange, className }: SourcesProps): ReactElement {
-  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, fallback: false })
+export function Sources({
+  sources,
+  children,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
+  className,
+}: SourcesProps): ReactElement {
+  const [open, setOpen] = useControllableState({
+    value: openProp,
+    defaultValue: defaultOpen,
+    fallback: false,
+  })
   return (
     <Collapsible
       data-slot="sources"
@@ -28,15 +40,11 @@ export function Sources({ sources, children, open: openProp, defaultOpen, onOpen
       open={open}
       onOpenChange={(next, details) => {
         onOpenChange?.(next, details)
-        if (!details.isCanceled)
-          setOpen(next)
+        if (!details.isCanceled) setOpen(next)
       }}
       className={cn('flex flex-col text-sm', className)}
     >
-      <CollapsibleTrigger
-        data-slot="sources-trigger"
-        className="text-muted-foreground"
-      >
+      <CollapsibleTrigger data-slot="sources-trigger" className="text-muted-foreground">
         {children}
       </CollapsibleTrigger>
       <CollapsiblePanel>
@@ -52,9 +60,7 @@ export function Sources({ sources, children, open: openProp, defaultOpen, onOpen
                 {source.title ?? source.url}
               </a>
               {source.snippet !== undefined && (
-                <p className="text-muted-foreground">
-                  {source.snippet}
-                </p>
+                <p className="text-muted-foreground">{source.snippet}</p>
               )}
             </li>
           ))}

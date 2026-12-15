@@ -1,9 +1,19 @@
 'use client'
 import type { ChangeEventDetails, CollapsibleChangeEventDetails } from '@gedatou/cadenza-ui'
-import type { ReactElement, ReactNode } from 'react'
-import { cn, Collapsible, CollapsiblePanel, CollapsibleTrigger, createChangeEventDetails, dataAttr, Marker, MarkerContent } from '@gedatou/cadenza-ui'
+import {
+  cn,
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+  createChangeEventDetails,
+  dataAttr,
+  Marker,
+  MarkerContent,
+} from '@gedatou/cadenza-ui'
 import { useControllableState } from '@gedatou/cadenza-utils'
+import type { ReactElement, ReactNode } from 'react'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
+
 import { Markdown } from './markdown'
 
 /** `trigger-press` from the user, `none` for the automatic collapse on completion. */
@@ -37,10 +47,23 @@ function elapsedSeconds(complete: boolean, startedAt: number): number | undefine
  * A thinking block: open while streaming (shimmering trigger), folds itself
  * once when `complete` flips — unless the user has already toggled it by hand.
  */
-export function Reasoning({ content, complete, startedAt: startedAtProp, open: openProp, defaultOpen, onOpenChange, children, className }: ReasoningProps): ReactElement {
+export function Reasoning({
+  content,
+  complete,
+  startedAt: startedAtProp,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
+  children,
+  className,
+}: ReasoningProps): ReactElement {
   // `!complete` only seeds the very first render (fallback, not defaultValue):
   // the state hook warns when an uncontrolled default changes after mount.
-  const [open, setOpenState] = useControllableState({ value: openProp, defaultValue: defaultOpen, fallback: !complete })
+  const [open, setOpenState] = useControllableState({
+    value: openProp,
+    defaultValue: defaultOpen,
+    fallback: !complete,
+  })
   const manualRef = useRef(false)
   const completeRef = useRef(complete)
   // The part mounts when it arrives, so mount time is when thinking started.
@@ -51,21 +74,18 @@ export function Reasoning({ content, complete, startedAt: startedAtProp, open: o
 
   const setOpen = (next: boolean, details: ReasoningChangeEventDetails): void => {
     onOpenChange?.(next, details)
-    if (details.isCanceled)
-      return
+    if (details.isCanceled) return
     setOpenState(next)
   }
 
   const onComplete = useEffectEvent(() => {
     setSeconds(elapsedSeconds(true, startedAt))
-    if (!manualRef.current)
-      setOpen(false, createChangeEventDetails('none'))
+    if (!manualRef.current) setOpen(false, createChangeEventDetails('none'))
   })
   useEffect(() => {
     const was = completeRef.current
     completeRef.current = complete
-    if (complete && !was)
-      onComplete()
+    if (complete && !was) onComplete()
   }, [complete])
 
   return (
@@ -84,15 +104,13 @@ export function Reasoning({ content, complete, startedAt: startedAtProp, open: o
       className={cn('flex flex-col', className)}
     >
       {/* Marker gives the row its look; the trigger stays a real <button> for keyboard and aria-expanded. */}
-      <CollapsibleTrigger data-slot="reasoning-trigger" render={<Marker render={<button type="button" />} />}>
+      <CollapsibleTrigger
+        data-slot="reasoning-trigger"
+        render={<Marker render={<button type="button" />} />}
+      >
         <MarkerContent className={complete ? undefined : 'shimmer'}>
           {children}
-          {seconds !== undefined && (
-            <span data-slot="reasoning-duration">
-              {seconds}
-              s
-            </span>
-          )}
+          {seconds !== undefined && <span data-slot="reasoning-duration">{seconds}s</span>}
         </MarkerContent>
       </CollapsibleTrigger>
       {/* Mounted from the start so the panel is measured after Markdown has settled — see `ToolCallCard`. */}

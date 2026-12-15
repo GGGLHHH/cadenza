@@ -1,8 +1,9 @@
 import type { CompatibleApi } from '@tanstack/ai-openai/compatible'
-import type { Model } from '../catalog/types'
-import type { ProviderPreset } from '../server/preset'
 import { openaiCompatibleText } from '@tanstack/ai-openai/compatible'
 import { defineByokProvider } from '@tanstack/ai/byok'
+
+import type { Model } from '../catalog/types'
+import type { ProviderPreset } from '../server/preset'
 import { definePreset } from '../server/preset'
 import { openaiCompatibleThinking } from '../server/thinking'
 
@@ -28,12 +29,25 @@ export interface OpenAICompatibleConfig {
 }
 
 /** `GET {baseURL}/models` (Bearer key) → `data[].id`; catalog metadata wins when the id is known. */
-async function discoverCompatibleModels(config: OpenAICompatibleConfig, key: string | null): Promise<Model[]> {
-  const res = await fetch(`${config.baseURL.replace(/\/$/, '')}/models`, { headers: key !== null ? { authorization: `Bearer ${key}` } : {} })
-  if (!res.ok)
-    throw new Error(`${config.label} answered ${res.status}`)
-  const json = await res.json() as { data?: Array<{ id: string }> }
-  return (json.data ?? []).map(({ id }) => config.models.find(m => m.id === id) ?? { id, name: id, provider: config.id, input: ['text'], reasoning: false })
+async function discoverCompatibleModels(
+  config: OpenAICompatibleConfig,
+  key: string | null,
+): Promise<Model[]> {
+  const res = await fetch(`${config.baseURL.replace(/\/$/, '')}/models`, {
+    headers: key !== null ? { authorization: `Bearer ${key}` } : {},
+  })
+  if (!res.ok) throw new Error(`${config.label} answered ${res.status}`)
+  const json = (await res.json()) as { data?: Array<{ id: string }> }
+  return (json.data ?? []).map(
+    ({ id }) =>
+      config.models.find(m => m.id === id) ?? {
+        id,
+        name: id,
+        provider: config.id,
+        input: ['text'],
+        reasoning: false,
+      },
+  )
 }
 
 /**
@@ -49,7 +63,13 @@ export function openaiCompatiblePreset(config: OpenAICompatibleConfig): Provider
     keyRequired: true,
     runtime: 'node',
     models: config.models,
-    create: (model, key) => openaiCompatibleText(model, { baseURL: config.baseURL, apiKey: key ?? '', name: config.name ?? config.id, api: config.api }),
+    create: (model, key) =>
+      openaiCompatibleText(model, {
+        baseURL: config.baseURL,
+        apiKey: key ?? '',
+        name: config.name ?? config.id,
+        api: config.api,
+      }),
     thinking: config.thinking ?? openaiCompatibleThinking,
     discoverModels: key => discoverCompatibleModels(config, key),
   })

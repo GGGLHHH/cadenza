@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { LinkButton } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A link dressed as a button: has href, can be disabled. When disabled the
 // href is removed entirely; the dimming relies on data-disabled
@@ -10,7 +10,11 @@ export default function LinkDemo(): ReactElement {
       <LinkButton href="https://base-ui.com/react/overview/quick-start" target="_blank">
         Base UI docs
       </LinkButton>
-      <LinkButton href="https://base-ui.com/react/overview/quick-start" target="_blank" variant="outline">
+      <LinkButton
+        href="https://base-ui.com/react/overview/quick-start"
+        target="_blank"
+        variant="outline"
+      >
         Outline
       </LinkButton>
       <LinkButton href="https://base-ui.com/react/overview/quick-start" disabled>

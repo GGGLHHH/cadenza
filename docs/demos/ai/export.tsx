@@ -1,7 +1,8 @@
-import type { ReactElement } from 'react'
 import { messagesToMarkdown, useChat } from '@gedatou/cadenza-ai'
 import { Button, Textarea } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -21,22 +22,39 @@ function Body(): ReactElement {
       <ChatShell
         chat={chat}
         empty="Try: “Plan the programme.”, then export."
-        toolbar={(
+        toolbar={
           <>
-            <Button size="xs" variant="outline" disabled={empty} onClick={() => setOut(messagesToMarkdown(chat.messages, { title: 'Rehearsal plan' }))}>
+            <Button
+              size="xs"
+              variant="outline"
+              disabled={empty}
+              onClick={() => setOut(messagesToMarkdown(chat.messages, { title: 'Rehearsal plan' }))}
+            >
               Export Markdown
             </Button>
-            <Button size="xs" variant="outline" disabled={empty} onClick={() => setOut(JSON.stringify(chat.messages, null, 2))}>
+            <Button
+              size="xs"
+              variant="outline"
+              disabled={empty}
+              onClick={() => setOut(JSON.stringify(chat.messages, null, 2))}
+            >
               Export JSON
             </Button>
             <Button size="xs" variant="outline" disabled={empty} onClick={() => chat.clear()}>
               Clear
             </Button>
-            <Button size="xs" variant="outline" disabled={!out.startsWith('[')} onClick={() => chat.setMessages(JSON.parse(out) as Parameters<typeof chat.setMessages>[0])}>
+            <Button
+              size="xs"
+              variant="outline"
+              disabled={!out.startsWith('[')}
+              onClick={() =>
+                chat.setMessages(JSON.parse(out) as Parameters<typeof chat.setMessages>[0])
+              }
+            >
               Import JSON
             </Button>
           </>
-        )}
+        }
       />
       <Textarea
         aria-label="Export"

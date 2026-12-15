@@ -1,6 +1,6 @@
 import type { NumberFieldChangeEventDetails } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldLabel, NumberField } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // The controlled trio: value / onValueChange(value, details); clearing the
@@ -24,12 +24,7 @@ export default function ControlledDemo(): ReactElement {
         }}
       />
       <FieldDescription>
-        Current value:
-        {' '}
-        {value === null ? 'null (cleared)' : value}
-        , last change reason:
-        {' '}
-        {reason}
+        Current value: {value === null ? 'null (cleared)' : value}, last change reason: {reason}
       </FieldDescription>
     </Field>
   )

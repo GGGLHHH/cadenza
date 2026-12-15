@@ -1,11 +1,18 @@
-import type { ButtonHTMLAttributes, ChangeEvent, ComponentProps, ReactElement } from 'react'
-import type { DropdownProps } from 'react-day-picker'
 import { AnimateIcon } from '@animate-ui/react/icons'
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from '@gedatou/cadenza-icons'
+import {
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+} from '@gedatou/cadenza-icons'
+import type { ButtonHTMLAttributes, ChangeEvent, ComponentProps, ReactElement } from 'react'
 import { useMemo, useRef } from 'react'
+import type { DropdownProps } from 'react-day-picker'
 import { defaultDateLib } from 'react-day-picker'
+
 import { cn } from '#lib/utils'
 import { CalendarDayButton, Calendar as CalendarPrimitive } from '#primitives/calendar'
+
 import { Select, SelectItem, SelectPopup, SelectTrigger } from './select'
 
 /**
@@ -53,8 +60,19 @@ export type CalendarDayButtonProps = ComponentProps<typeof CalendarDayButton>
  */
 // The vendored chevrons, as animate-ui's animated ones (the vendored part
 // renders Tabler icons and is byte-pinned; its `components` map lets ours in).
-function CalendarChevron({ className, orientation }: { className?: string, orientation?: 'up' | 'down' | 'left' | 'right' }): ReactElement {
-  const Chevron = { down: ChevronDownIcon, left: ChevronLeftIcon, right: ChevronRightIcon, up: ChevronUpIcon }[orientation ?? 'down']
+function CalendarChevron({
+  className,
+  orientation,
+}: {
+  className?: string
+  orientation?: 'up' | 'down' | 'left' | 'right'
+}): ReactElement {
+  const Chevron = {
+    down: ChevronDownIcon,
+    left: ChevronLeftIcon,
+    right: ChevronRightIcon,
+    up: ChevronUpIcon,
+  }[orientation ?? 'down']
   return <Chevron aria-hidden className={cn('block-4 inline-4', className)} />
 }
 
@@ -83,9 +101,8 @@ function CalendarNavDropdown({
       disabled={disabled}
       items={options?.map(({ label, value }) => ({ label, value }))}
       value={Number(value)}
-      onValueChange={(next) => {
-        if (next === null)
-          return
+      onValueChange={next => {
+        if (next === null) return
         onChange?.({ target: { value: String(next) } } as ChangeEvent<HTMLSelectElement>)
       }}
     >
@@ -146,7 +163,9 @@ function CalendarNavDropdown({
           for a stable component map. */}
       <SelectPopup finalFocus={() => triggerRef.current}>
         {options?.map(({ disabled, label, value }) => (
-          <SelectItem disabled={disabled} key={value} value={value}>{label}</SelectItem>
+          <SelectItem disabled={disabled} key={value} value={value}>
+            {label}
+          </SelectItem>
         ))}
       </SelectPopup>
     </Select>

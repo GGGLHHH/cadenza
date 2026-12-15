@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A status dot at the bottom right; className recolours it
 export default function BadgeDemo(): ReactElement {
@@ -12,7 +12,8 @@ export default function BadgeDemo(): ReactElement {
       </Avatar>
       <Avatar>
         <AvatarFallback>ER</AvatarFallback>
-        <AvatarBadge className="
+        <AvatarBadge
+          className="
           bg-green-600
           dark:bg-green-800
         "

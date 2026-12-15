@@ -1,10 +1,4 @@
-import type { ReactElement } from 'react'
-import {
-  fieldErrors,
-  fieldInvalidState,
-  formProps,
-  useForm,
-} from '@gedatou/cadenza-form'
+import { fieldErrors, fieldInvalidState, formProps, useForm } from '@gedatou/cadenza-form'
 import {
   Button,
   Field,
@@ -18,6 +12,7 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
@@ -41,7 +36,8 @@ export default function NumberFieldDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
+          <pre
+            className="
             mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
             inline-[320px]
           "
@@ -55,13 +51,10 @@ export default function NumberFieldDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="copies">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field data-invalid={invalid || undefined}>

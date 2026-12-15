@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Kbd, KbdGroup } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // KbdGroup lays keys of one shortcut out inline with a small gap; the group
 // itself is a <kbd> too, so the whole chord reads as one keyboard input

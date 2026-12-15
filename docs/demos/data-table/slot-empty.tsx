@@ -1,11 +1,7 @@
+import { DataTable, DataTableEmpty, DataTableError, DataTableRetry } from '@gedatou/cadenza-ui'
 import type { ReactElement } from 'react'
+
 import type { Person } from '../lib/people'
-import {
-  DataTable,
-  DataTableEmpty,
-  DataTableError,
-  DataTableRetry,
-} from '@gedatou/cadenza-ui'
 import { personColumns } from './columns'
 
 // Slots render by state and are mutually exclusive: with items empty

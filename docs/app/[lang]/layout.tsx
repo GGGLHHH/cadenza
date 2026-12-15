@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
-import type { ReactElement, ReactNode } from 'react'
 import { Geist, Geist_Mono } from 'next/font/google'
+import type { ReactElement, ReactNode } from 'react'
+
 import { SiteHeader } from '@/components/site-header'
 import { Toaster } from '@/components/sonner'
 import { ThemeProvider } from '@/components/theme-provider'
 import { htmlLang, i18n } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
+
 import '@/app/globals.css'
 
 const geistSans = Geist({
@@ -31,7 +33,10 @@ export function generateStaticParams(): { lang: string }[] {
   return i18n.languages.map(lang => ({ lang }))
 }
 
-export default async function RootLayout({ params, children }: {
+export default async function RootLayout({
+  params,
+  children,
+}: {
   params: Promise<{ lang: string }>
   children: ReactNode
 }): Promise<ReactElement> {
@@ -40,11 +45,7 @@ export default async function RootLayout({ params, children }: {
     <html
       lang={htmlLang(lang)}
       suppressHydrationWarning
-      className={cn(
-        geistSans.variable,
-        geistMono.variable,
-        '[--header-height:--spacing(14)]',
-      )}
+      className={cn(geistSans.variable, geistMono.variable, '[--header-height:--spacing(14)]')}
     >
       <body className="bg-background font-sans antialiased min-block-svh">
         <ThemeProvider>

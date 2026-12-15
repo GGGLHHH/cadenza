@@ -1,6 +1,11 @@
-import type { Model } from '../src/catalog/types'
 import { describe, expect, it } from 'vitest'
-import { clampThinkingLevel, supportedThinkingLevels, THINKING_LEVELS } from '../src/catalog/thinking'
+
+import {
+  clampThinkingLevel,
+  supportedThinkingLevels,
+  THINKING_LEVELS,
+} from '../src/catalog/thinking'
+import type { Model } from '../src/catalog/types'
 
 const base: Model = { id: 'm', name: 'm', provider: 'p', input: ['text'], reasoning: true }
 

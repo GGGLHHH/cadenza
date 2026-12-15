@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import {
   BookOpenIcon,
   BotIcon,
@@ -19,6 +18,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { NavMain } from './nav-main'
 import { NavProjects } from './nav-projects'
 import { NavSecondary } from './nav-secondary'
@@ -155,7 +156,8 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<a href="#" />}>
-              <div className="
+              <div
+                className="
                 flex aspect-square items-center justify-center rounded-lg
                 bg-sidebar-primary text-sidebar-primary-foreground block-8
                 inline-8

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   DropdownMenu,
@@ -10,6 +9,7 @@ import {
   DropdownMenuSubmenuTrigger,
   DropdownMenuTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Submenu: nest the Submenu trio inside Popup. Hover or ArrowRight expands it,
 // and moving diagonally into the panel keeps focus (Base UI's built-in
@@ -17,9 +17,7 @@ import {
 export default function SubmenuDemo(): ReactElement {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
-        File
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>File</DropdownMenuTrigger>
       <DropdownMenuPopup>
         <DropdownMenuItem>Rename</DropdownMenuItem>
         <DropdownMenuItem>Move to…</DropdownMenuItem>

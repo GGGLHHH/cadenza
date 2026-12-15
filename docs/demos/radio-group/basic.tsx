@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Field,
   FieldLabel,
@@ -7,6 +6,7 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The value lives on the group (name/defaultValue); each item carries only
 // its own value. Two naming jobs: items are handled automatically by

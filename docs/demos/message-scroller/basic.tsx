@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   Input,
@@ -9,7 +8,9 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { MessageRow } from './message-row'
 import { useFakeChat } from './transcript'
@@ -24,10 +25,9 @@ function BasicChat(): ReactElement {
   return (
     <form
       className="flex flex-col gap-3 block-96"
-      onSubmit={(event) => {
+      onSubmit={event => {
         event.preventDefault()
-        if (draft.trim() === '')
-          return
+        if (draft.trim() === '') return
         send(draft.trim())
         setDraft('')
       }}

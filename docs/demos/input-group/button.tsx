@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, ArrowRightIcon, CopyIcon } from '@gedatou/cadenza-icons'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Trailing buttons: InputGroupButton wraps Base UI's Button underneath.
@@ -11,7 +11,11 @@ export default function ButtonDemo(): ReactElement {
   return (
     <div className="flex flex-col gap-3 inline-full max-inline-sm">
       <InputGroup>
-        <InputGroupInput aria-label="Invite link" defaultValue="https://cadenza.dev/invite/8f2a" readOnly />
+        <InputGroupInput
+          aria-label="Invite link"
+          defaultValue="https://cadenza.dev/invite/8f2a"
+          readOnly
+        />
         <InputGroupAddon align="inline-end">
           <AnimateIcon animateOnHover asChild>
             <InputGroupButton
@@ -28,7 +32,11 @@ export default function ButtonDemo(): ReactElement {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput aria-label="Subscription email" placeholder="Subscribe to updates" type="email" />
+        <InputGroupInput
+          aria-label="Subscription email"
+          placeholder="Subscribe to updates"
+          type="email"
+        />
         <InputGroupAddon align="inline-end">
           <AnimateIcon animateOnHover asChild>
             <InputGroupButton variant="default">

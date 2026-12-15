@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { ColorPicker, Field, FieldLabel } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A box-only control: the visible label goes not through children but
 // through Field + FieldLabel htmlFor -- the id lands on the trigger

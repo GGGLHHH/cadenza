@@ -1,8 +1,9 @@
 'use client'
 import type { ByokClient, KeyringStorage } from '@tanstack/ai-client/byok'
-import type { Catalog, Provider } from '../catalog/types'
 import { defaultByokStorage, defineByok, memoryStorage } from '@tanstack/ai-client/byok'
 import { useEffect, useState } from 'react'
+
+import type { Catalog, Provider } from '../catalog/types'
 
 export interface CreateByokOptions {
   /**
@@ -31,9 +32,10 @@ export function isByokError(error: unknown): boolean {
 
 /** A `ByokClient` with the house defaults, ready for `useChat({ byok })`. */
 export function createByok(options: CreateByokOptions = {}): ByokClient {
-  const byok = defineByok({ storage: options.storage ?? (options.persistent ? defaultByokStorage() : memoryStorage()) })
-  if (options.catalog)
-    byok.setServerCoverage(keylessCoverage(options.catalog))
+  const byok = defineByok({
+    storage: options.storage ?? (options.persistent ? defaultByokStorage() : memoryStorage()),
+  })
+  if (options.catalog) byok.setServerCoverage(keylessCoverage(options.catalog))
   return byok
 }
 
@@ -53,25 +55,30 @@ interface CatalogResponse {
  * `prepare()` stops asking for keys the server already holds.
  */
 export function useServerCoverage(byok: ByokClient, url = '/api/ai/catalog'): ServerCoverage {
-  const [state, setState] = useState<ServerCoverage>({ coverage: undefined, providers: undefined, error: undefined })
+  const [state, setState] = useState<ServerCoverage>({
+    coverage: undefined,
+    providers: undefined,
+    error: undefined,
+  })
   useEffect(() => {
     let cancelled = false
     const controller = new AbortController()
     fetch(url, { signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok)
-          throw new Error(`cadenza-ai: ${url} answered ${res.status}`)
+      .then(async res => {
+        if (!res.ok) throw new Error(`cadenza-ai: ${url} answered ${res.status}`)
         return res.json() as Promise<CatalogResponse>
       })
-      .then((json) => {
-        if (cancelled)
-          return
+      .then(json => {
+        if (cancelled) return
         byok.setServerCoverage(json.coverage)
         setState({ coverage: json.coverage, providers: json.providers, error: undefined })
       })
       .catch((error: unknown) => {
         if (!cancelled)
-          setState(s => ({ ...s, error: error instanceof Error ? error : new Error(String(error)) }))
+          setState(s => ({
+            ...s,
+            error: error instanceof Error ? error : new Error(String(error)),
+          }))
       })
     return () => {
       cancelled = true

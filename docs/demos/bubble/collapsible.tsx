@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Bubble,
   BubbleContent,
@@ -6,6 +5,7 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Bubble ships no "show more" of its own — long content composes with
@@ -21,17 +21,18 @@ export default function CollapsibleDemo(): ReactElement {
         <BubbleContent>
           <Collapsible open={open} onOpenChange={setOpen}>
             <p>
-              Ravel, Pavane pour une infante défunte — six minutes. Debussy,
-              La Mer — twenty-four minutes.
+              Ravel, Pavane pour une infante défunte — six minutes. Debussy, La Mer — twenty-four
+              minutes.
             </p>
             <CollapsiblePanel>
               <p className="mbs-2">
-                Interval — twenty minutes. Stravinsky, Firebird Suite —
-                twenty-one minutes. Seventy-one minutes in total, and a curtain
-                down comfortably before ten if you start on time.
+                Interval — twenty minutes. Stravinsky, Firebird Suite — twenty-one minutes.
+                Seventy-one minutes in total, and a curtain down comfortably before ten if you start
+                on time.
               </p>
             </CollapsiblePanel>
-            <CollapsibleTrigger className="
+            <CollapsibleTrigger
+              className="
               mbs-2 text-xs font-medium underline underline-offset-2
             "
             >

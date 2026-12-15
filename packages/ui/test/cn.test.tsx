@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+
 import { InputGroup, InputGroupInput } from '../src/components/input-group'
 import { cn } from '../src/lib/utils'
 
@@ -12,7 +13,7 @@ describe('cn', () => {
   })
 
   it('composes a function className instead of dropping it', () => {
-    const result = cn('flex p-2', ({ isOn }: { isOn: boolean }) => isOn ? 'p-4' : 'p-1')
+    const result = cn('flex p-2', ({ isOn }: { isOn: boolean }) => (isOn ? 'p-4' : 'p-1'))
     expect(result).toBeTypeOf('function')
     const resolve = result as (values: unknown) => string
     expect(resolve({ isOn: true })).toBe('flex p-4')
@@ -39,7 +40,7 @@ describe('cn', () => {
       <InputGroup>
         <InputGroupInput
           aria-label="查询"
-          className={({ disabled }) => disabled ? 'opacity-25' : 'opacity-75'}
+          className={({ disabled }) => (disabled ? 'opacity-25' : 'opacity-75')}
           disabled
         />
       </InputGroup>,

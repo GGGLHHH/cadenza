@@ -1,4 +1,3 @@
-import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from 'react'
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -7,6 +6,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@gedatou/cadenza-ui'
+import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from 'react'
 
 export function NavSecondary({
   items,

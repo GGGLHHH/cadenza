@@ -1,5 +1,6 @@
-import type { Provider } from '../types'
 import { defineByokProvider } from '@tanstack/ai/byok'
+
+import type { Provider } from '../types'
 import { gemini } from './gemini'
 
 // sourceVersion: @tanstack/ai-vertex 0.2.4 (no model-meta.ts; models mirror @tanstack/ai-gemini 0.26.3 model-meta.ts)

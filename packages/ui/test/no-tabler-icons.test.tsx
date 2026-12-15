@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { render } from '@testing-library/react'
+import type { ReactElement } from 'react'
 import { expect, it } from 'vitest'
+
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -43,15 +44,23 @@ const TABLER = 'svg.tabler-icon:not(.animate-ui-icon-path)'
 
 const otp = (
   <InputOTP aria-label="验证码" key="o" maxLength={2}>
-    <InputOTPGroup><InputOTPSlot index={0} /></InputOTPGroup>
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+    </InputOTPGroup>
     <InputOTPSeparator />
-    <InputOTPGroup><InputOTPSlot index={1} /></InputOTPGroup>
+    <InputOTPGroup>
+      <InputOTPSlot index={1} />
+    </InputOTPGroup>
   </InputOTP>
 )
 const select = (
   <Select defaultOpen defaultValue="a" items={[{ label: 'A', value: 'a' }]} key="sel">
-    <SelectTrigger aria-label="选项"><SelectValue /></SelectTrigger>
-    <SelectPopup><SelectItem value="a">A</SelectItem></SelectPopup>
+    <SelectTrigger aria-label="选项">
+      <SelectValue />
+    </SelectTrigger>
+    <SelectPopup>
+      <SelectItem value="a">A</SelectItem>
+    </SelectPopup>
   </Select>
 )
 const breadcrumb = (
@@ -66,17 +75,39 @@ const breadcrumb = (
 const cases: [string, ReactElement][] = [
   ['Breadcrumb', breadcrumb],
   ['Calendar', <Calendar key="c" mode="single" month={new Date(2026, 7, 1)} />],
-  ['Calendar dropdown', <Calendar captionLayout="dropdown" key="cd" mode="single" month={new Date(2026, 7, 1)} />],
+  [
+    'Calendar dropdown',
+    <Calendar captionLayout="dropdown" key="cd" mode="single" month={new Date(2026, 7, 1)} />,
+  ],
   ['Checkbox', <Checkbox aria-label="同意" defaultChecked key="cb" />],
   ['DataPagination', <DataPagination key="p" total={100} />],
   ['DatePicker', <DatePicker aria-label="日期" defaultValue={new Date(2026, 7, 16)} key="dp" />],
-  ['Dialog', <Dialog defaultOpen key="d"><DialogPopup><DialogTitle>标题</DialogTitle></DialogPopup></Dialog>],
+  [
+    'Dialog',
+    <Dialog defaultOpen key="d">
+      <DialogPopup>
+        <DialogTitle>标题</DialogTitle>
+      </DialogPopup>
+    </Dialog>,
+  ],
   ['InputOTP', otp],
-  ['MessageScrollerButton', <MessageScrollerProvider key="m"><MessageScroller><MessageScrollerButton /></MessageScroller></MessageScrollerProvider>],
+  [
+    'MessageScrollerButton',
+    <MessageScrollerProvider key="m">
+      <MessageScroller>
+        <MessageScrollerButton />
+      </MessageScroller>
+    </MessageScrollerProvider>,
+  ],
   ['NumberField', <NumberField aria-label="数量" defaultValue={1} key="n" />],
   ['SearchField', <SearchField aria-label="搜索" defaultValue="x" key="s" />],
   ['Select', select],
-  ['SidebarTrigger', <SidebarProvider key="sb"><SidebarTrigger /></SidebarProvider>],
+  [
+    'SidebarTrigger',
+    <SidebarProvider key="sb">
+      <SidebarTrigger />
+    </SidebarProvider>,
+  ],
   ['Spinner', <Spinner key="sp" />],
 ]
 

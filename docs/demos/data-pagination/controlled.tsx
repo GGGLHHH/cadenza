@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { DataPagination } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 // Controlled: page / limit are lifted out of the component, and the data
@@ -28,7 +29,7 @@ export default function ControlledDemo(): ReactElement {
         rowsPerPageLabel="Per page"
         summary={({ total }) => `${total} items`}
         total={PEOPLE.length}
-        onLimitChange={(next) => {
+        onLimitChange={next => {
           setLimit(next)
           setPage(1)
         }}

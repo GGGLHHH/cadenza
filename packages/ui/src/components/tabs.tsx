@@ -1,8 +1,9 @@
 'use client'
 
+import { Tabs as AnimatedTabs } from '@animate-ui/react/primitives/base-ui/tabs'
 import type { VariantProps } from 'class-variance-authority'
 import type { ReactElement } from 'react'
-import { Tabs as AnimatedTabs } from '@animate-ui/react/primitives/base-ui/tabs'
+
 import { cn } from '#lib/utils'
 import { tabsListVariants } from '#primitives/tabs'
 
@@ -29,15 +30,16 @@ import { tabsListVariants } from '#primitives/tabs'
  * supply the classes only.
  */
 export type TabsProps = AnimatedTabs.Root.Props
-export type TabsListProps = AnimatedTabs.List.Props & VariantProps<typeof tabsListVariants> & {
-  /**
-   * animate-ui's sliding indicator is present by default — it is this
-   * library's tabs look. `indicator={false}` removes it and the tabs paint
-   * their own selected state again. A composed `TabsIndicator` also turns it
-   * off.
-   */
-  indicator?: boolean
-}
+export type TabsListProps = AnimatedTabs.List.Props &
+  VariantProps<typeof tabsListVariants> & {
+    /**
+     * animate-ui's sliding indicator is present by default — it is this
+     * library's tabs look. `indicator={false}` removes it and the tabs paint
+     * their own selected state again. A composed `TabsIndicator` also turns it
+     * off.
+     */
+    indicator?: boolean
+  }
 export type TabsTabProps = AnimatedTabs.Tab.Props
 export type TabsIndicatorProps = AnimatedTabs.Indicator.Props
 export type TabsPanelProps = AnimatedTabs.Panel.Props & {
@@ -59,16 +61,10 @@ export type TabsPanelProps = AnimatedTabs.Panel.Props & {
  * attribute.
  */
 export function Tabs({ className, ...props }: TabsProps): ReactElement {
-  return (
-    <AnimatedTabs.Root
-      className={cn(`
+  return <AnimatedTabs.Root className={cn(`
         group/tabs flex gap-2
         data-horizontal:flex-col
-      `, className)}
-      data-slot="tabs"
-      {...props}
-    />
-  )
+      `, className)} data-slot="tabs" {...props} />
 }
 
 /**
@@ -76,7 +72,13 @@ export function Tabs({ className, ...props }: TabsProps): ReactElement {
  * renders the sliding indicator itself (two states: default present;
  * `indicator={false}` or a composed `TabsIndicator` → gone).
  */
-export function TabsList({ children, className, indicator = true, variant = 'default', ...props }: TabsListProps): ReactElement {
+export function TabsList({
+  children,
+  className,
+  indicator = true,
+  variant = 'default',
+  ...props
+}: TabsListProps): ReactElement {
   return (
     <AnimatedTabs.List
       data-slot="tabs-list"
@@ -148,7 +150,13 @@ const TAB_CLASSNAME = [
 
 /** Base UI's `Tabs.Tab`: `value` pairs it with a `TabsPanel`, plus `disabled`. */
 export function TabsTab({ className, ...props }: TabsTabProps): ReactElement {
-  return <AnimatedTabs.Tab data-slot="tabs-trigger" className={cn(...TAB_CLASSNAME, className)} {...props} />
+  return (
+    <AnimatedTabs.Tab
+      data-slot="tabs-trigger"
+      className={cn(...TAB_CLASSNAME, className)}
+      {...props}
+    />
+  )
 }
 
 const INSTANT = { duration: 0 }

@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, LayoutGridIcon, ListIcon, TableIcon } from '@gedatou/cadenza-icons'
 import { ToggleGroup, ToggleGroupItem } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // orientation="vertical": the group stacks and the arrow keys switch to
 // ↑ / ↓ at the same time -- focus any item and press up/down to verify.
@@ -8,12 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from '@gedatou/cadenza-ui'
 // vertical, but the keyboard still moved with ← / →)
 export default function VerticalDemo(): ReactElement {
   return (
-    <ToggleGroup
-      aria-label="View"
-      defaultValue={['list']}
-      orientation="vertical"
-      variant="outline"
-    >
+    <ToggleGroup aria-label="View" defaultValue={['list']} orientation="vertical" variant="outline">
       <AnimateIcon animateOnHover asChild>
         <ToggleGroupItem value="list">
           <ListIcon />

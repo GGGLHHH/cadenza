@@ -15,7 +15,7 @@ export interface ChatMessage {
 const THREAD: [string, string][] = [
   [
     'We need an opening piece for the October concert. Something short that settles the hall, and it has to leave room for the Stravinsky after the interval.',
-    'Ravel\'s Pavane pour une infante défunte runs about six minutes and settles a hall better than almost anything else in the repertoire. It asks nothing of the brass, which gives them time to warm properly before the Rite, and its harmonic language sits close enough to Debussy that the whole first half reads as one idea rather than three unrelated pieces stapled together. It is also the one piece on the shortlist the section already knows, which given a single rehearsal is worth more than any argument about programming.',
+    "Ravel's Pavane pour une infante défunte runs about six minutes and settles a hall better than almost anything else in the repertoire. It asks nothing of the brass, which gives them time to warm properly before the Rite, and its harmonic language sits close enough to Debussy that the whole first half reads as one idea rather than three unrelated pieces stapled together. It is also the one piece on the shortlist the section already knows, which given a single rehearsal is worth more than any argument about programming.",
   ],
   [
     'Does that actually leave room for the Rite, or are we going to run past ten again like we did in March?',
@@ -72,12 +72,42 @@ export interface GroupMessage {
 }
 
 export const GROUP_TRANSCRIPT: GroupMessage[] = [
-  { id: 'g-0', sender: 'Ines', content: 'Sectionals tomorrow are at three, not four — the hall swapped us with the choir. Strings in the main room, winds upstairs.' },
-  { id: 'g-1', sender: 'Tomas', content: 'That clashes with the instrument delivery. Someone has to be downstairs at three to sign for the timpani or they take them back to the depot.' },
-  { id: 'g-2', sender: 'Ines', content: 'I can sign for them. Start without me and I will come up once the crates are in — it should not take more than ten minutes.' },
-  { id: 'g-3', sender: 'Tomas', content: 'Works. I will take the first run-through of the Debussy so the winds are not standing around waiting for a downbeat.' },
-  { id: 'g-4', sender: 'Ines', content: 'Perfect. And can someone check whether the second harp is still tuned? It was left on stage overnight after the recording session.' },
-  { id: 'g-5', sender: 'Tomas', content: 'I will look before we start. If it has drifted badly there is no time to fix it tomorrow, so we would need to know tonight rather than at three.' },
+  {
+    id: 'g-0',
+    sender: 'Ines',
+    content:
+      'Sectionals tomorrow are at three, not four — the hall swapped us with the choir. Strings in the main room, winds upstairs.',
+  },
+  {
+    id: 'g-1',
+    sender: 'Tomas',
+    content:
+      'That clashes with the instrument delivery. Someone has to be downstairs at three to sign for the timpani or they take them back to the depot.',
+  },
+  {
+    id: 'g-2',
+    sender: 'Ines',
+    content:
+      'I can sign for them. Start without me and I will come up once the crates are in — it should not take more than ten minutes.',
+  },
+  {
+    id: 'g-3',
+    sender: 'Tomas',
+    content:
+      'Works. I will take the first run-through of the Debussy so the winds are not standing around waiting for a downbeat.',
+  },
+  {
+    id: 'g-4',
+    sender: 'Ines',
+    content:
+      'Perfect. And can someone check whether the second harp is still tuned? It was left on stage overnight after the recording session.',
+  },
+  {
+    id: 'g-5',
+    sender: 'Tomas',
+    content:
+      'I will look before we start. If it has drifted badly there is no time to fix it tomorrow, so we would need to know tonight rather than at three.',
+  },
 ]
 
 /** The people the group-chat demo can drop into the room, in order. */
@@ -85,8 +115,10 @@ export const JOINERS = ['Marcus', 'Rocky', 'Yuki'] as const
 
 /** What each of them says once they arrive. */
 export const JOINER_LINES: Record<string, string> = {
-  Marcus: 'Just caught up on the thread. I can cover the timpani delivery if Ines would rather start the sectional on time — I am in the building from two anyway.',
-  Rocky: 'Second harp was fine when I locked up, but the room got cold overnight. Worth ten minutes with a tuner before anyone plays on it.',
+  Marcus:
+    'Just caught up on the thread. I can cover the timpani delivery if Ines would rather start the sectional on time — I am in the building from two anyway.',
+  Rocky:
+    'Second harp was fine when I locked up, but the room got cold overnight. Worth ten minutes with a tuner before anyone plays on it.',
   Yuki: 'I can bring the tuner. Also: the choir left their risers on stage left, so we have less room than the seating plan assumes.',
 }
 
@@ -139,44 +171,47 @@ export function useFakeChat(
 
   useEffect(() => () => window.clearInterval(timerRef.current), [])
 
-  const send = useCallback((text: string) => {
-    // One reply at a time. A second send mid-stream would clear the running
-    // interval and leave the first reply frozen mid-sentence — which a reader
-    // of the docs would take for a scroller bug.
-    if (timerRef.current !== undefined)
-      return
-    const turn = sentRef.current++
-    const replyId = `sent-${turn}-assistant`
-    const words = (replies[turn % replies.length] ?? '').split(' ')
+  const send = useCallback(
+    (text: string) => {
+      // One reply at a time. A second send mid-stream would clear the running
+      // interval and leave the first reply frozen mid-sentence — which a reader
+      // of the docs would take for a scroller bug.
+      if (timerRef.current !== undefined) return
+      const turn = sentRef.current++
+      const replyId = `sent-${turn}-assistant`
+      const words = (replies[turn % replies.length] ?? '').split(' ')
 
-    setMessages(current => [
-      ...current,
-      { id: `sent-${turn}-user`, role: 'user', content: text },
-      { id: replyId, role: 'assistant', content: '' },
-    ])
-    setStreaming(true)
+      setMessages(current => [
+        ...current,
+        { id: `sent-${turn}-user`, role: 'user', content: text },
+        { id: replyId, role: 'assistant', content: '' },
+      ])
+      setStreaming(true)
 
-    let word = 0
-    timerRef.current = window.setInterval(() => {
-      if (word >= words.length) {
-        window.clearInterval(timerRef.current)
-        timerRef.current = undefined
-        setStreaming(false)
-        return
-      }
-      const next = words[word++]
-      setMessages(current => current.map(message => (
-        message.id === replyId
-          ? { ...message, content: `${message.content}${message.content ? ' ' : ''}${next}` }
-          : message
-      )))
-    }, 45)
-  }, [replies])
+      let word = 0
+      timerRef.current = window.setInterval(() => {
+        if (word >= words.length) {
+          window.clearInterval(timerRef.current)
+          timerRef.current = undefined
+          setStreaming(false)
+          return
+        }
+        const next = words[word++]
+        setMessages(current =>
+          current.map(message =>
+            message.id === replyId
+              ? { ...message, content: `${message.content}${message.content ? ' ' : ''}${next}` }
+              : message,
+          ),
+        )
+      }, 45)
+    },
+    [replies],
+  )
 
   const sendNext = useCallback(() => {
     const prompt = PROMPTS[sentRef.current % PROMPTS.length]
-    if (prompt !== undefined)
-      send(prompt)
+    if (prompt !== undefined) send(prompt)
   }, [send])
 
   return { messages, streaming, send, sendNext }

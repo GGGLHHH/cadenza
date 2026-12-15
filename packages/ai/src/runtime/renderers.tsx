@@ -2,7 +2,18 @@
 // `ActivityPart` and `SubagentPart` are only on the `@tanstack/ai` root; type-only, so the browser bundle never touches the server package.
 import type { ActivityPart, SubagentPart } from '@tanstack/ai'
 import type { InterruptItemStatus, UIMessage } from '@tanstack/ai-client'
-import type { AudioPart, DocumentPart, ImagePart, StructuredOutputPart, TextPart, ThinkingPart, ToolCallPart, ToolResultPart, UIResourcePart, VideoPart } from '@tanstack/ai/client'
+import type {
+  AudioPart,
+  DocumentPart,
+  ImagePart,
+  StructuredOutputPart,
+  TextPart,
+  ThinkingPart,
+  ToolCallPart,
+  ToolResultPart,
+  UIResourcePart,
+  VideoPart,
+} from '@tanstack/ai/client'
 import type { ReactElement, ReactNode } from 'react'
 import { createContext, use, useMemo } from 'react'
 
@@ -88,15 +99,15 @@ export type ToolRenderer = (props: ToolRendererProps) => ReactNode
 
 /** Per-part-type overrides; anything omitted falls back to the built-in renderer. */
 export interface PartRenderers {
-  text?: (props: { part: TextPart, message: UIMessage, streaming: boolean }) => ReactNode
-  thinking?: (props: { part: ThinkingPart, complete: boolean }) => ReactNode
+  text?: (props: { part: TextPart; message: UIMessage; streaming: boolean }) => ReactNode
+  thinking?: (props: { part: ThinkingPart; complete: boolean }) => ReactNode
   /** Keyed by tool name; `default` catches the rest. */
   toolCall?: { default?: ToolRenderer } & Record<string, ToolRenderer | undefined>
   toolResult?: (props: { part: ToolResultPart }) => ReactNode
-  image?: (props: { part: ImagePart, message: UIMessage }) => ReactNode
-  audio?: (props: { part: AudioPart, message: UIMessage }) => ReactNode
-  video?: (props: { part: VideoPart, message: UIMessage }) => ReactNode
-  document?: (props: { part: DocumentPart, message: UIMessage }) => ReactNode
+  image?: (props: { part: ImagePart; message: UIMessage }) => ReactNode
+  audio?: (props: { part: AudioPart; message: UIMessage }) => ReactNode
+  video?: (props: { part: VideoPart; message: UIMessage }) => ReactNode
+  document?: (props: { part: DocumentPart; message: UIMessage }) => ReactNode
   structuredOutput?: (props: { part: StructuredOutputPart }) => ReactNode
   uiResource?: (props: { part: UIResourcePart }) => ReactNode
   /** A frontend-only AG-UI activity (a sandbox status, say). No built-in view: it renders only when this is set. */
@@ -119,8 +130,7 @@ const DEFAULT_VALUE: PartRenderersContextValue = { renderers: {}, labels: DEFAUL
 
 // Optional context: reading it without a provider yields the complete defaults.
 const PartRenderersContext = createContext<PartRenderersContextValue>(DEFAULT_VALUE)
-if (process.env.NODE_ENV !== 'production')
-  PartRenderersContext.displayName = 'PartRenderersContext'
+if (process.env.NODE_ENV !== 'production') PartRenderersContext.displayName = 'PartRenderersContext'
 
 export interface PartRenderersProviderProps {
   renderers?: PartRenderers
@@ -128,24 +138,31 @@ export interface PartRenderersProviderProps {
   children: ReactNode
 }
 
-export function PartRenderersProvider({ renderers, labels, children }: PartRenderersProviderProps): ReactElement {
+export function PartRenderersProvider({
+  renderers,
+  labels,
+  children,
+}: PartRenderersProviderProps): ReactElement {
   const parent = use(PartRenderersContext)
   // Both halves merge with the parent. Replacing `renderers` wholesale meant a
   // nested provider customising one part type silently dropped every renderer
   // the outer one registered; `toolCall` merges a level deeper still, since it
   // is keyed by tool name and two providers may each own different tools.
-  const value = useMemo<PartRenderersContextValue>(() => ({
-    renderers: renderers
-      ? {
-          ...parent.renderers,
-          ...renderers,
-          ...(parent.renderers.toolCall ?? renderers.toolCall
-            ? { toolCall: { ...parent.renderers.toolCall, ...renderers.toolCall } }
-            : {}),
-        }
-      : parent.renderers,
-    labels: labels ? { ...parent.labels, ...labels } : parent.labels,
-  }), [renderers, labels, parent])
+  const value = useMemo<PartRenderersContextValue>(
+    () => ({
+      renderers: renderers
+        ? {
+            ...parent.renderers,
+            ...renderers,
+            ...((parent.renderers.toolCall ?? renderers.toolCall)
+              ? { toolCall: { ...parent.renderers.toolCall, ...renderers.toolCall } }
+              : {}),
+          }
+        : parent.renderers,
+      labels: labels ? { ...parent.labels, ...labels } : parent.labels,
+    }),
+    [renderers, labels, parent],
+  )
   return <PartRenderersContext value={value}>{children}</PartRenderersContext>
 }
 

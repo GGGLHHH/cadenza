@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import Link from 'next/link'
+import type { ReactElement } from 'react'
+
 import { CopyButton } from '@/components/copy-button'
 import { HomeBackdrop } from '@/components/home-backdrop'
 import { HomeCard } from '@/components/home-card'
@@ -36,7 +37,8 @@ export default async function Home(props: {
   const t = getDictionary(lang).home
 
   return (
-    <div className="
+    <div
+      className="
       relative mx-auto flex flex-col gap-16 overflow-x-clip px-4 pbs-16 pbe-24
       inline-full max-inline-275
       lg:px-8
@@ -46,43 +48,37 @@ export default async function Home(props: {
       <HomeCursor />
 
       <section className="flex flex-col items-center gap-5 text-center">
-        <span className="
+        <span
+          className="
           rounded-full border px-3 py-1 text-xs font-medium
           text-muted-foreground
         "
         >
           {t.eyebrow}
         </span>
-        <h1 className="
+        <h1
+          className="
           text-4xl font-semibold tracking-tight text-balance
           sm:text-5xl
         "
         >
           Cadenza
         </h1>
-        <p className="text-lg text-balance text-muted-foreground max-inline-2xl">
-          {t.tagline}
-        </p>
-        <p className="text-sm text-balance text-muted-foreground max-inline-xl">
-          {t.lede}
-        </p>
+        <p className="text-lg text-balance text-muted-foreground max-inline-2xl">{t.tagline}</p>
+        <p className="text-sm text-balance text-muted-foreground max-inline-xl">{t.lede}</p>
         <div className="mbs-2">
           <HomeCta />
         </div>
       </section>
 
       <section className="mx-auto inline-full max-inline-xl">
-        <h2 className="text-center text-sm font-medium text-muted-foreground">
-          {t.install}
-        </h2>
+        <h2 className="text-center text-sm font-medium text-muted-foreground">{t.install}</h2>
         {/* 站内代码块的既有外观(bg-code / 圆角 / 复制按钮锚点)全在这个 data 属性上 */}
         <figure data-rehype-pretty-code-figure="">
           <CopyButton value={INSTALL} />
           <pre className="px-4 py-3.5 font-mono">{INSTALL}</pre>
         </figure>
-        <p className="mbs-3 text-center text-xs text-muted-foreground">
-          {t.installNote}
-        </p>
+        <p className="mbs-3 text-center text-xs text-muted-foreground">{t.installNote}</p>
       </section>
 
       <section className="flex flex-col gap-6">
@@ -90,16 +86,14 @@ export default async function Home(props: {
           <h2 className="text-xl font-semibold tracking-tight">{t.showcase}</h2>
           <p className="text-sm text-muted-foreground">{t.showcaseNote}</p>
         </div>
-        <div className="
+        <div
+          className="
           grid gap-4
           sm:grid-cols-2
         "
         >
           {SHOWCASE.map(item => (
-            <HomeCard
-              key={item.name}
-              className="flex flex-col gap-4 p-6"
-            >
+            <HomeCard key={item.name} className="flex flex-col gap-4 p-6">
               <Link
                 href={localizedHref(lang, item.href)}
                 className="
@@ -119,20 +113,16 @@ export default async function Home(props: {
 
       <section className="flex flex-col gap-6">
         <h2 className="text-xl font-semibold tracking-tight">{t.features}</h2>
-        <div className="
+        <div
+          className="
           grid gap-4
           sm:grid-cols-2
         "
         >
           {t.featureList.map(feature => (
-            <HomeCard
-              key={feature.title}
-              className="flex flex-col gap-2 p-6"
-            >
+            <HomeCard key={feature.title} className="flex flex-col gap-2 p-6">
               <h3 className="text-sm font-semibold">{feature.title}</h3>
-              <p className="text-sm/relaxed text-muted-foreground">
-                {feature.body}
-              </p>
+              <p className="text-sm/relaxed text-muted-foreground">{feature.body}</p>
             </HomeCard>
           ))}
         </div>

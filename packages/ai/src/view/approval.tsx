@@ -1,9 +1,10 @@
 'use client'
 import type { ButtonProps } from '@gedatou/cadenza-ui'
-import type { ReactElement, ReactNode } from 'react'
-import type { AnyToolApprovalInterrupt } from '../runtime/renderers'
 import { Button, dataAttr } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 import { createContext, use, useMemo, useState } from 'react'
+
+import type { AnyToolApprovalInterrupt } from '../runtime/renderers'
 
 interface ApprovalContextValue {
   interrupt: AnyToolApprovalInterrupt
@@ -12,13 +13,14 @@ interface ApprovalContextValue {
 }
 
 const ApprovalContext = createContext<ApprovalContextValue | undefined>(undefined)
-if (process.env.NODE_ENV !== 'production')
-  ApprovalContext.displayName = 'ApprovalContext'
+if (process.env.NODE_ENV !== 'production') ApprovalContext.displayName = 'ApprovalContext'
 
 function useApprovalContext(): ApprovalContextValue {
   const context = use(ApprovalContext)
   if (context === undefined)
-    throw new Error('cadenza-ai: ApprovalContext is missing. Approval parts must be placed within <ApprovalActions>.')
+    throw new Error(
+      'cadenza-ai: ApprovalContext is missing. Approval parts must be placed within <ApprovalActions>.',
+    )
   return context
 }
 
@@ -34,10 +36,17 @@ export interface ApprovalActionsProps {
  * both buttons disable once `interrupt.status` leaves `pending`. The choice
  * lands on the row as `data-approved` / `data-denied`.
  */
-export function ApprovalActions({ interrupt, children, className }: ApprovalActionsProps): ReactElement {
+export function ApprovalActions({
+  interrupt,
+  children,
+  className,
+}: ApprovalActionsProps): ReactElement {
   const [choice, setChoice] = useState<boolean | undefined>(undefined)
   const responded = interrupt.status !== 'pending'
-  const value = useMemo<ApprovalContextValue>(() => ({ interrupt, responded, choose: setChoice }), [interrupt, responded])
+  const value = useMemo<ApprovalContextValue>(
+    () => ({ interrupt, responded, choose: setChoice }),
+    [interrupt, responded],
+  )
   return (
     <ApprovalContext value={value}>
       <div
@@ -58,7 +67,12 @@ export type ApprovalApproveProps = ButtonProps & {
   editedArgs?: unknown
 }
 
-export function ApprovalApprove({ editedArgs, disabled, onClick, ...props }: ApprovalApproveProps): ReactElement {
+export function ApprovalApprove({
+  editedArgs,
+  disabled,
+  onClick,
+  ...props
+}: ApprovalApproveProps): ReactElement {
   const { interrupt, responded, choose } = useApprovalContext()
   return (
     <Button
@@ -66,10 +80,9 @@ export function ApprovalApprove({ editedArgs, disabled, onClick, ...props }: App
       size="sm"
       {...props}
       disabled={disabled || responded}
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
-        if (event.defaultPrevented)
-          return
+        if (event.defaultPrevented) return
         choose(true)
         interrupt.resolveInterrupt(true, { editedArgs })
       }}
@@ -88,10 +101,9 @@ export function ApprovalDeny({ disabled, onClick, ...props }: ApprovalDenyProps)
       variant="outline"
       {...props}
       disabled={disabled || responded}
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
-        if (event.defaultPrevented)
-          return
+        if (event.defaultPrevented) return
         choose(false)
         interrupt.resolveInterrupt(false)
       }}

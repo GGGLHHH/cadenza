@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Button, LoadingOverlay } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Pure overlay: drop it into a relative parent and it fills the same box by
@@ -10,7 +10,8 @@ export default function BasicDemo(): ReactElement {
   const [loading, setLoading] = useState(true)
   return (
     <div className="flex flex-col items-start gap-3">
-      <div className="
+      <div
+        className="
         relative overflow-hidden rounded-xl border p-4 inline-full max-inline-sm
       "
       >

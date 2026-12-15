@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import { ScrollArea } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 // Vertical by default; scrollbars appear only on hover / while

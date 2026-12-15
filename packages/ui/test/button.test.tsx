@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+
 import { Button, buttonVariants, LinkButton } from '../src'
 import { cn } from '../src/lib/utils'
 
@@ -25,7 +26,11 @@ it('className overrides the variant class', () => {
 
 it('shows the pending spinner and swallows clicks while pending', async () => {
   const onClick = vi.fn()
-  render(<Button pending onClick={onClick}>保存</Button>)
+  render(
+    <Button pending onClick={onClick}>
+      保存
+    </Button>,
+  )
   const button = screen.getByRole('button')
   // Focusable but inert: aria-disabled rather than the disabled attribute, so
   // focus does not evaporate mid-action. Clicks stop firing either way.
@@ -43,7 +48,11 @@ it('a pending submit button stops submitting', () => {
   expect(screen.getByRole('button').getAttribute('type')).toBe('submit')
   // Not `type="submit"` while pending, or Enter in a sibling input would submit
   // the form this button is already busy submitting.
-  rerender(<Button pending type="submit">保存</Button>)
+  rerender(
+    <Button pending type="submit">
+      保存
+    </Button>,
+  )
   expect(screen.getByRole('button').getAttribute('type')).toBe('button')
 })
 
@@ -75,7 +84,9 @@ it('frosts the label in place — covered and melted, never replaced', () => {
   expect(label?.className).toContain('group-data-pending/button:blur-[2px]')
   // The spinner pairs with the background-toned scrim — currentColor would
   // camouflage it against the veiled label underneath.
-  expect(button.querySelector('[data-slot="spinner"]')?.getAttribute('class')).toContain('text-foreground')
+  expect(button.querySelector('[data-slot="spinner"]')?.getAttribute('class')).toContain(
+    'text-foreground',
+  )
   // Button-scale physics, pinned so it never regresses: a backdrop kernel
   // sampling up to the button's silhouette smears edge halos — so the scrim
   // is flat and the host's overflow clip does ALL the shaping (verified in a
@@ -95,7 +106,11 @@ it('keeps the machinery mounted while the prop is in play, so the exit can anima
 })
 
 it('strips href from a disabled LinkButton and dims it — :disabled never fires on a link', () => {
-  render(<LinkButton disabled href="https://example.com">文档</LinkButton>)
+  render(
+    <LinkButton disabled href="https://example.com">
+      文档
+    </LinkButton>,
+  )
   const link = screen.getByText('文档')
   expect(link.tagName).toBe('A')
   // No href: aria-disabled alone still leaves a link openable from the context
@@ -112,7 +127,11 @@ function RouterLink({ to, ...props }: { to: string } & Record<string, unknown>) 
 }
 
 it('renders a router link through render, still announcing as a link', () => {
-  render(<LinkButton render={<RouterLink to="/exports/new" />} variant="outline">新建</LinkButton>)
+  render(
+    <LinkButton render={<RouterLink to="/exports/new" />} variant="outline">
+      新建
+    </LinkButton>,
+  )
   const link = screen.getByRole('link', { name: '新建' })
   expect(link.getAttribute('href')).toBe('#/exports/new')
   expect(link.hasAttribute('data-router-link')).toBe(true)
@@ -120,7 +139,11 @@ it('renders a router link through render, still announcing as a link', () => {
 })
 
 it('falls back to the inert <a> when a router LinkButton is disabled', () => {
-  render(<LinkButton disabled render={<RouterLink to="/exports/new" />}>新建</LinkButton>)
+  render(
+    <LinkButton disabled render={<RouterLink to="/exports/new" />}>
+      新建
+    </LinkButton>,
+  )
   const link = screen.getByText('新建')
   expect(link.tagName).toBe('A')
   expect(link.hasAttribute('href')).toBe(false)
@@ -138,12 +161,16 @@ it('fires onClick and stays silent when disabled', async () => {
   await userEvent.click(screen.getByRole('button'))
   expect(onClick).toHaveBeenCalledTimes(1)
 
-  rerender(<Button disabled onClick={onClick}>Save</Button>)
+  rerender(
+    <Button disabled onClick={onClick}>
+      Save
+    </Button>,
+  )
   await userEvent.click(screen.getByRole('button'))
   expect(onClick).toHaveBeenCalledTimes(1)
 })
 
-it('keeps its data-slot under animate-ui\'s press, which writes its own', () => {
+it("keeps its data-slot under animate-ui's press, which writes its own", () => {
   // animate-ui's slot spreads `data-slot="button"` over the child's; a part
   // that names itself (a dialog's close, say) would turn back into "button".
   render(

@@ -1,7 +1,9 @@
-import type { ReactElement } from 'react'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
+
+import type { ReactElement } from 'react'
+
 import { ComponentPreviewTabs } from '@/components/component-preview-tabs'
 import { ComponentSource } from '@/components/component-source'
 import { DemoRenderer } from '@/demos'
@@ -15,7 +17,12 @@ export async function BlockPreview({ name }: { name: string }): Promise<ReactEle
   const dir = path.join(process.cwd(), 'demos', name)
   const files = (await fs.readdir(dir, { recursive: true }))
     .filter(file => file.endsWith('.tsx'))
-    .map(file => file.replace(/\.tsx$/, '').split(path.sep).join('/'))
+    .map(file =>
+      file
+        .replace(/\.tsx$/, '')
+        .split(path.sep)
+        .join('/'),
+    )
     // 入口在前,其余按路径
     .sort((a, b) => Number(b === 'page') - Number(a === 'page') || a.localeCompare(b))
 
@@ -24,11 +31,12 @@ export async function BlockPreview({ name }: { name: string }): Promise<ReactEle
       align="stretch"
       previewClassName="p-0! block-auto"
       component={<DemoRenderer name={name} />}
-      source={(
+      source={
         <div className="flex flex-col">
           {files.map(file => (
             <div key={file}>
-              <div className="
+              <div
+                className="
                 border-bs bg-muted/40 px-4 py-2 font-mono text-xs
                 text-muted-foreground
               "
@@ -39,7 +47,7 @@ export async function BlockPreview({ name }: { name: string }): Promise<ReactEle
             </div>
           ))}
         </div>
-      )}
+      }
       sourcePreview={<ComponentSource name={`${name}/page`} maxLines={3} />}
     />
   )

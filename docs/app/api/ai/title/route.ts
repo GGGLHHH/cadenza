@@ -20,5 +20,19 @@ import { createTitleHandler } from '@gedatou/cadenza-ai/server'
 export const maxDuration = 60
 
 export const { POST } = createTitleHandler({
-  providers: [openai, anthropic, gemini, openrouter, grok, groq, mistral, vercelGateway, llmgateway, bedrock, vertex, ollama, deepseek],
+  providers: [
+    openai,
+    anthropic,
+    gemini,
+    openrouter,
+    grok,
+    groq,
+    mistral,
+    vercelGateway,
+    llmgateway,
+    bedrock,
+    vertex,
+    ollama,
+    deepseek,
+  ],
 })

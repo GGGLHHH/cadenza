@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Select } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // pending = the save round-trip after picking: the trigger stays focusable but
@@ -23,7 +23,7 @@ export default function PendingDemo(): ReactElement {
       items={VOICES}
       pending={pending}
       value={value}
-      onValueChange={(next) => {
+      onValueChange={next => {
         setPending(true)
         setTimeout(() => {
           setValue(next)

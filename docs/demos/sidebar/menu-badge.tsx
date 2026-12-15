@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   ChartColumnIcon,
   FrameIcon,
@@ -18,6 +17,8 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 const projects = [

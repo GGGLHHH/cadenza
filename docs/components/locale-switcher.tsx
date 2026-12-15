@@ -1,8 +1,9 @@
 'use client'
 
-import type { ReactElement } from 'react'
 import Link from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
+import type { ReactElement } from 'react'
+
 import { getDictionary } from '@/lib/dictionary'
 
 // 判语言用 useParams(rewrite 后的路由参数),算目标 URL 用 usePathname

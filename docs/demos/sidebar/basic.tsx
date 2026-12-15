@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   CalendarIcon,
   ChevronRightIcon,
@@ -37,6 +36,8 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 const PROJECTS = ['Design system', 'Marketing site', 'Mobile app']
@@ -54,7 +55,8 @@ export default function SidebarDemo(): ReactElement {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg">
-                  <div className="
+                  <div
+                    className="
                     flex aspect-square items-center justify-center rounded-md
                     bg-sidebar-primary text-sidebar-primary-foreground block-8
                     inline-8
@@ -99,7 +101,8 @@ export default function SidebarDemo(): ReactElement {
                   <CollapsibleTrigger render={<SidebarMenuButton tooltip="Settings" />}>
                     <SettingsIcon animateOnHover />
                     <span>Settings</span>
-                    <ChevronRightIcon className="
+                    <ChevronRightIcon
+                      className="
                       ms-auto transition-transform duration-350
                       ease-[cubic-bezier(0.215,0.61,0.355,1)]
                       group-data-open/collapsible:rotate-90

@@ -1,6 +1,5 @@
 import type { ChatFetcher, ChatFetcherInput, ChatFetcherOptions } from '@tanstack/ai-client'
 import type { Interrupt, RunAgentResumeItem, StreamChunk, UIMessage } from '@tanstack/ai/client'
-import type { Step } from './steps'
 import {
   canonicalInterruptJson,
   digestInterruptJson,
@@ -11,6 +10,8 @@ import {
   INTERRUPT_BINDING_VERSION,
   normalizeApprovalSchema,
 } from '@tanstack/ai/client'
+
+import type { Step } from './steps'
 import { text } from './steps'
 
 export interface ScriptContext {
@@ -30,7 +31,9 @@ export interface ScriptContext {
   signal: AbortSignal
 }
 
-export type Script = (ctx: ScriptContext) => Step[] | Iterable<Step> | AsyncIterable<Step> | Promise<Step[]> | Response
+export type Script = (
+  ctx: ScriptContext,
+) => Step[] | Iterable<Step> | AsyncIterable<Step> | Promise<Step[]> | Response
 
 export interface ScriptedOptions {
   /** Delay between chunks in ms; `'instant'` skips the timers. Default 24. */
@@ -50,7 +53,12 @@ export interface ScriptedOptions {
 }
 
 type Chunking = NonNullable<ScriptedOptions['chunk']>
-interface Pending { name: string, toolCallId: string, input: unknown, client: boolean }
+interface Pending {
+  name: string
+  toolCallId: string
+  input: unknown
+  client: boolean
+}
 type Usage = Extract<Step, { kind: 'usage' }>['usage']
 type UsageDetails = Extract<Step, { kind: 'usage' }>['details']
 type FinishReason = NonNullable<Extract<Step, { kind: 'finish' }>['finishReason']>
@@ -68,8 +76,7 @@ export function scripted(script: Script, options: ScriptedOptions = {}): ChatFet
   return async (input: ChatFetcherInput, { signal }: ChatFetcherOptions) => {
     const ctx = toContext(input, signal, turn++)
     const out = await script(ctx)
-    if (out instanceof Response)
-      return out
+    if (out instanceof Response) return out
     const chunks = run(ctx, out, options)
     return options.sse ? toSseResponse(chunks, signal) : chunks
   }
@@ -82,53 +89,61 @@ function toSseResponse(chunks: AsyncIterable<StreamChunk>, signal: AbortSignal):
     async start(controller) {
       try {
         for await (const chunk of chunks) {
-          if (signal.aborted)
-            break
+          if (signal.aborted) break
           controller.enqueue(encoder.encode(`data: ${JSON.stringify(chunk)}\n\n`))
         }
-      }
-      catch (error) {
+      } catch (error) {
         controller.error(error)
         return
       }
       controller.close()
     },
   })
-  return new Response(body, { status: 200, headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' } })
+  return new Response(body, {
+    status: 200,
+    headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' },
+  })
 }
 
 /** Turn n answers with `turns[n]`; past the end the last entry repeats. */
 export function sequence(turns: Array<Step[] | Script>): Script {
-  return (ctx) => {
+  return ctx => {
     const t = turns[Math.min(ctx.turn, turns.length - 1)] ?? []
     return typeof t === 'function' ? t(ctx) : t
   }
 }
 
-export type RespondRule = [match: RegExp | string | ((ctx: ScriptContext) => boolean), reply: Step[] | Script]
+export type RespondRule = [
+  match: RegExp | string | ((ctx: ScriptContext) => boolean),
+  reply: Step[] | Script,
+]
 
 /** Pick the first rule whose matcher hits `lastUserText`; otherwise `fallback` (default: `echo()`). */
 export function respond(rules: RespondRule[], fallback: Step[] | Script = echo()): Script {
-  return (ctx) => {
-    const hit = rules.find(([match]) => typeof match === 'function'
-      ? match(ctx)
-      : typeof match === 'string' ? ctx.lastUserText.includes(match) : match.test(ctx.lastUserText))
+  return ctx => {
+    const hit = rules.find(([match]) =>
+      typeof match === 'function'
+        ? match(ctx)
+        : typeof match === 'string'
+          ? ctx.lastUserText.includes(match)
+          : match.test(ctx.lastUserText),
+    )
     const reply = hit ? hit[1] : fallback
     return typeof reply === 'function' ? reply(ctx) : reply
   }
 }
 
 /** Repeat the last user message, listing attachment MIME types and `data.model` when present. */
-export function echo(options: Pick<Extract<Step, { kind: 'text' }>, 'chunk' | 'pace'> = {}): Script {
-  return (ctx) => {
+export function echo(
+  options: Pick<Extract<Step, { kind: 'text' }>, 'chunk' | 'pace'> = {},
+): Script {
+  return ctx => {
     const mimes = (ctx.lastUser?.parts ?? [])
-      .map(p => 'source' in p ? p.source.mimeType : undefined)
+      .map(p => ('source' in p ? p.source.mimeType : undefined))
       .filter((m): m is string => typeof m === 'string')
     const lines = [ctx.lastUserText]
-    if (mimes.length > 0)
-      lines.push(`Attachments: ${mimes.join(', ')}`)
-    if (typeof ctx.data.model === 'string')
-      lines.push(`Model: ${ctx.data.model}`)
+    if (mimes.length > 0) lines.push(`Attachments: ${mimes.join(', ')}`)
+    if (typeof ctx.data.model === 'string') lines.push(`Model: ${ctx.data.model}`)
     return [text(lines.join('\n\n'), options)]
   }
 }
@@ -136,7 +151,9 @@ export function echo(options: Pick<Extract<Step, { kind: 'text' }>, 'chunk' | 'p
 /** A 401 the client turns into `byok.request(provider, 'missing')`. Return it from a script. */
 export function byokMissing(provider: string): Response {
   return new Response(
-    JSON.stringify({ error: { type: 'byok_missing', provider, message: `Missing ${provider} API key` } }),
+    JSON.stringify({
+      error: { type: 'byok_missing', provider, message: `Missing ${provider} API key` },
+    }),
     { status: 401, headers: { 'content-type': 'application/json' } },
   )
 }
@@ -150,11 +167,19 @@ export interface ApprovalDecision {
 /** The user's decision for `tool(name, input, { approval: true })` from the previous run, if resolved. */
 export function approvalOf(ctx: ScriptContext, toolCallId: string): ApprovalDecision | undefined {
   const payload: unknown = resolved(ctx, `approval_${toolCallId}`)?.payload
-  if (typeof payload === 'boolean')
-    return { approved: payload }
-  if (typeof payload === 'object' && payload !== null && 'approved' in payload && typeof payload.approved === 'boolean') {
+  if (typeof payload === 'boolean') return { approved: payload }
+  if (
+    typeof payload === 'object' &&
+    payload !== null &&
+    'approved' in payload &&
+    typeof payload.approved === 'boolean'
+  ) {
     const { approved, editedArgs, payload: extra } = payload as ApprovalDecision
-    return { approved, ...(editedArgs !== undefined && { editedArgs }), ...(extra !== undefined && { payload: extra }) }
+    return {
+      approved,
+      ...(editedArgs !== undefined && { editedArgs }),
+      ...(extra !== undefined && { payload: extra }),
+    }
   }
   return undefined
 }
@@ -173,7 +198,7 @@ function toContext(input: ChatFetcherInput, signal: AbortSignal, turn: number): 
   return {
     messages: input.messages,
     lastUser,
-    lastUserText: lastUser?.parts.map(p => p.type === 'text' ? p.content : '').join('') ?? '',
+    lastUserText: lastUser?.parts.map(p => (p.type === 'text' ? p.content : '')).join('') ?? '',
     data: input.data ?? {},
     threadId: input.threadId,
     runId: input.runId,
@@ -185,9 +210,8 @@ function toContext(input: ChatFetcherInput, signal: AbortSignal, turn: number): 
 }
 
 function wait(signal: AbortSignal, ms: number): Promise<void> {
-  if (ms <= 0 || signal.aborted)
-    return Promise.resolve()
-  return new Promise((resolve) => {
+  if (ms <= 0 || signal.aborted) return Promise.resolve()
+  return new Promise(resolve => {
     let timer: ReturnType<typeof setTimeout> | undefined
     const done = (): void => {
       clearTimeout(timer)
@@ -200,20 +224,21 @@ function wait(signal: AbortSignal, ms: number): Promise<void> {
 }
 
 function split(content: string, chunk: Chunking): string[] {
-  if (chunk === 'char')
-    return Array.from(content)
-  if (chunk === 'word')
-    return content.match(/\S+\s*|\s+/g) ?? []
+  if (chunk === 'char') return Array.from(content)
+  if (chunk === 'word') return content.match(/\S+\s*|\s+/g) ?? []
   const size = Math.max(1, Math.floor(chunk))
   const out: string[] = []
-  for (let i = 0; i < content.length; i += size)
-    out.push(content.slice(i, i + size))
+  for (let i = 0; i < content.length; i += size) out.push(content.slice(i, i + size))
   return out
 }
 
-async function* run(ctx: ScriptContext, steps: Iterable<Step> | AsyncIterable<Step>, options: ScriptedOptions): AsyncGenerator<StreamChunk, void, undefined> {
+async function* run(
+  ctx: ScriptContext,
+  steps: Iterable<Step> | AsyncIterable<Step>,
+  options: ScriptedOptions,
+): AsyncGenerator<StreamChunk, void, undefined> {
   const { signal, threadId, runId, parentRunId } = ctx
-  const pace = options.pace === 'instant' ? 0 : options.pace ?? DEFAULT_PACE
+  const pace = options.pace === 'instant' ? 0 : (options.pace ?? DEFAULT_PACE)
   const chunking = options.chunk ?? 'word'
   const messageId = options.messageId?.() ?? generateMessageId()
   const pending: Pending[] = []
@@ -222,22 +247,29 @@ async function* run(ctx: ScriptContext, steps: Iterable<Step> | AsyncIterable<St
   let runUsageDetails: UsageDetails
   let finishReason: FinishReason | undefined
 
-  yield { type: EventType.RUN_STARTED, threadId, runId, ...(parentRunId !== undefined && { parentRunId }) }
+  yield {
+    type: EventType.RUN_STARTED,
+    threadId,
+    runId,
+    ...(parentRunId !== undefined && { parentRunId }),
+  }
 
   // Slices content and paces every slice; returns false once aborted.
-  async function* deltas(content: string, chunk: Chunking | undefined, stepPace: number | undefined): AsyncGenerator<string, boolean, undefined> {
+  async function* deltas(
+    content: string,
+    chunk: Chunking | undefined,
+    stepPace: number | undefined,
+  ): AsyncGenerator<string, boolean, undefined> {
     for (const delta of split(content, chunk ?? chunking)) {
       await wait(signal, stepPace ?? pace)
-      if (signal.aborted)
-        return false
+      if (signal.aborted) return false
       yield delta
     }
     return true
   }
 
   for await (const step of steps) {
-    if (signal.aborted)
-      return
+    if (signal.aborted) return
     switch (step.kind) {
       case 'text': {
         if (!textStarted) {
@@ -257,28 +289,49 @@ async function* run(ctx: ScriptContext, steps: Iterable<Step> | AsyncIterable<St
           yield { type: EventType.REASONING_MESSAGE_CONTENT, messageId: stepId, delta }
         yield { type: EventType.REASONING_MESSAGE_END, messageId: stepId }
         if (step.signature !== undefined)
-          yield { type: EventType.REASONING_ENCRYPTED_VALUE, subtype: 'message', entityId: stepId, encryptedValue: step.signature }
+          yield {
+            type: EventType.REASONING_ENCRYPTED_VALUE,
+            subtype: 'message',
+            entityId: stepId,
+            encryptedValue: step.signature,
+          }
         yield { type: EventType.REASONING_END, messageId: stepId }
         break
       }
       case 'tool': {
         const toolCallId = step.toolCallId ?? options.toolCallId?.() ?? generateMessageId()
-        const metadata = step.providerExecuted ? { ...step.metadata, providerExecuted: true } : step.metadata
-        yield { type: EventType.TOOL_CALL_START, toolCallId, toolCallName: step.name, parentMessageId: messageId, ...(metadata && { metadata }) }
+        const metadata = step.providerExecuted
+          ? { ...step.metadata, providerExecuted: true }
+          : step.metadata
+        yield {
+          type: EventType.TOOL_CALL_START,
+          toolCallId,
+          toolCallName: step.name,
+          parentMessageId: messageId,
+          ...(metadata && { metadata }),
+        }
         const args = JSON.stringify(step.input ?? {})
         const argsChunk = step.argsChunk ?? options.argsChunk
         for (const delta of argsChunk !== undefined ? split(args, argsChunk) : [args]) {
           await wait(signal, pace)
-          if (signal.aborted)
-            return
+          if (signal.aborted) return
           yield { type: EventType.TOOL_CALL_ARGS, toolCallId, delta }
         }
         yield { type: EventType.TOOL_CALL_END, toolCallId, input: step.input }
         if (step.approval || step.client) {
-          pending.push({ name: step.name, toolCallId, input: step.input, client: Boolean(step.client) })
+          pending.push({
+            name: step.name,
+            toolCallId,
+            input: step.input,
+            client: Boolean(step.client),
+          })
           break
         }
-        yield toolResult(toolCallId, step.error !== undefined ? { error: step.error } : step.output, step.error !== undefined)
+        yield toolResult(
+          toolCallId,
+          step.error !== undefined ? { error: step.error } : step.output,
+          step.error !== undefined,
+        )
         break
       }
       case 'tool-result':
@@ -296,7 +349,11 @@ async function* run(ctx: ScriptContext, steps: Iterable<Step> | AsyncIterable<St
         }
         for await (const delta of deltas(raw, step.chunk ?? 8, undefined))
           yield { type: EventType.TEXT_MESSAGE_CONTENT, messageId, delta }
-        yield { type: EventType.CUSTOM, name: 'structured-output.complete', value: { object: step.object, raw } }
+        yield {
+          type: EventType.CUSTOM,
+          name: 'structured-output.complete',
+          value: { object: step.object, raw },
+        }
         break
       }
       case 'usage':
@@ -304,7 +361,11 @@ async function* run(ctx: ScriptContext, steps: Iterable<Step> | AsyncIterable<St
         runUsageDetails = step.details
         break
       case 'error':
-        yield { type: EventType.RUN_ERROR, message: step.message, ...(step.code !== undefined && { code: step.code }) }
+        yield {
+          type: EventType.RUN_ERROR,
+          message: step.message,
+          ...(step.code !== undefined && { code: step.code }),
+        }
         return
       case 'sleep':
         await wait(signal, step.ms)
@@ -313,18 +374,21 @@ async function* run(ctx: ScriptContext, steps: Iterable<Step> | AsyncIterable<St
         finishReason = step.finishReason
         break
     }
-    if (signal.aborted)
-      return
+    if (signal.aborted) return
   }
 
-  if (textStarted)
-    yield { type: EventType.TEXT_MESSAGE_END, messageId }
+  if (textStarted) yield { type: EventType.TEXT_MESSAGE_END, messageId }
   if (pending.length > 0) {
     yield {
       type: EventType.RUN_FINISHED,
       threadId,
       runId,
-      outcome: { type: 'interrupt', interrupts: pending.map(p => p.client ? clientToolInterrupt(runId, p) : approvalInterrupt(runId, p)) },
+      outcome: {
+        type: 'interrupt',
+        interrupts: pending.map(p =>
+          p.client ? clientToolInterrupt(runId, p) : approvalInterrupt(runId, p),
+        ),
+      },
       metadata: { tanstack: { finishReason: 'tool_calls' } },
     }
     return
@@ -334,10 +398,17 @@ async function* run(ctx: ScriptContext, steps: Iterable<Step> | AsyncIterable<St
     threadId,
     runId,
     // AG-UI `usage[]`; the client rebuilds it into TokenUsage and reads `totalTokens` verbatim
-    ...(runUsage && { usage: [{ ...runUsage, totalTokens: runUsage.inputTokens + runUsage.outputTokens }] }),
+    ...(runUsage && {
+      usage: [{ ...runUsage, totalTokens: runUsage.inputTokens + runUsage.outputTokens }],
+    }),
     // Everything with no spec field rides `metadata.tanstack.usage`, which is
     // exactly where `toSpecTokenUsage` puts it and where `fromSpecTokenUsage` looks.
-    metadata: { tanstack: { finishReason: finishReason ?? 'stop', ...(runUsageDetails ? { usage: runUsageDetails } : {}) } },
+    metadata: {
+      tanstack: {
+        finishReason: finishReason ?? 'stop',
+        ...(runUsageDetails ? { usage: runUsageDetails } : {}),
+      },
+    },
   }
 }
 

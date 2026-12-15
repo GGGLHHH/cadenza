@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import {
   AudioLinesIcon,
   BlocksIcon,
@@ -12,12 +11,9 @@ import {
   TerminalIcon,
   Trash2Icon,
 } from '@gedatou/cadenza-icons'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarRail,
-} from '@gedatou/cadenza-ui'
+import { Sidebar, SidebarContent, SidebarHeader, SidebarRail } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
+
 import { NavFavorites } from './nav-favorites'
 import { NavMain } from './nav-main'
 import { NavSecondary } from './nav-secondary'

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -9,6 +8,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../../lib/sidebar-frame'
 import { SidebarLeft } from './components/sidebar-left'
 import { SidebarRight } from './components/sidebar-right'
@@ -21,7 +22,8 @@ export default function SidebarBlock15(): ReactElement {
       <SidebarProvider>
         <SidebarLeft />
         <SidebarInset>
-          <header className="
+          <header
+            className="
             sticky inset-bs-0 flex shrink-0 items-center gap-2 bg-background
             block-14
           "
@@ -47,11 +49,13 @@ export default function SidebarBlock15(): ReactElement {
             </div>
           </header>
           <div className="flex flex-1 flex-col gap-4 p-4">
-            <div className="
+            <div
+              className="
               mx-auto rounded-xl bg-muted/50 block-24 inline-full max-inline-3xl
             "
             />
-            <div className="
+            <div
+              className="
               mx-auto rounded-xl bg-muted/50 block-screen inline-full
               max-inline-3xl
             "

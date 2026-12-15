@@ -1,9 +1,5 @@
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@gedatou/cadenza-ui'
 import type { ReactElement, ReactNode } from 'react'
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '@gedatou/cadenza-ui'
 
 export function NavMain({
   items,
@@ -19,10 +15,7 @@ export function NavMain({
     <SidebarMenu>
       {items.map(item => (
         <SidebarMenuItem key={item.title}>
-          <SidebarMenuButton
-            isActive={item.isActive}
-            render={<a href={item.url} />}
-          >
+          <SidebarMenuButton isActive={item.isActive} render={<a href={item.url} />}>
             {item.icon}
             <span>{item.title}</span>
           </SidebarMenuButton>

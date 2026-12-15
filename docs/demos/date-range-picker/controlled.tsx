@@ -1,7 +1,7 @@
 import type { DateRange } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { DateRangePicker } from '@gedatou/cadenza-ui'
 import { format } from 'date-fns'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // The controlled value is { from?, to? } | null: both ends are optional --

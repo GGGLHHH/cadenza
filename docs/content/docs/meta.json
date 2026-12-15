@@ -1,11 +1,3 @@
 {
-  "pages": [
-    "index",
-    "themes",
-    "components",
-    "blocks",
-    "forms",
-    "ai",
-    "utils"
-  ]
+  "pages": ["index", "themes", "components", "blocks", "forms", "ai", "utils"]
 }

@@ -1,10 +1,14 @@
-import type { Person } from './people'
 import { useCallback, useEffect, useRef, useState } from 'react'
+
+import type { Person } from './people'
 import { fetchPeoplePage } from './people'
 
 // Data adapter: offset pagination. In a real project this is usually
 // react-query's useQuery.
-export function usePersonPage(page: number, limit: number): {
+export function usePersonPage(
+  page: number,
+  limit: number,
+): {
   items: Person[]
   total: number
   isLoading: boolean
@@ -20,8 +24,7 @@ export function usePersonPage(page: number, limit: number): {
     const requestId = ++requestIdRef.current
     setIsLoading(true)
     const result = await fetchPeoplePage({ page, limit })
-    if (requestId !== requestIdRef.current)
-      return
+    if (requestId !== requestIdRef.current) return
     setItems(result.items)
     setTotal(result.total)
     setIsLoading(false)

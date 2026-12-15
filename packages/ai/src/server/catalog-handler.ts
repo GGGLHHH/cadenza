@@ -1,10 +1,11 @@
-import type { Provider } from '../catalog/types'
-import type { ProviderPreset } from './preset'
 import { getByokKey } from '@tanstack/ai/byok/server'
+
+import type { Provider } from '../catalog/types'
 import { ollamaHostAllowed } from './ollama-host'
+import type { ProviderPreset } from './preset'
 
 function hasEnv(...names: string[]): boolean {
-  return names.some((n) => {
+  return names.some(n => {
     const v = process.env[n]
     return v !== undefined && v !== ''
   })
@@ -13,16 +14,22 @@ function hasEnv(...names: string[]): boolean {
 /** Whether the server can run this provider without a browser-supplied key. */
 function covered(p: ProviderPreset): boolean {
   if (!p.keyRequired) {
-    if (p.id !== 'vertex')
-      return true
+    if (p.id !== 'vertex') return true
     // Vertex: an explicit API key, or ADC with a project + location.
-    return hasEnv('GOOGLE_VERTEX_API_KEY') || (hasEnv('GOOGLE_CLOUD_PROJECT', 'GOOGLE_VERTEX_PROJECT') && hasEnv('GOOGLE_CLOUD_LOCATION', 'GOOGLE_VERTEX_LOCATION'))
+    return (
+      hasEnv('GOOGLE_VERTEX_API_KEY') ||
+      (hasEnv('GOOGLE_CLOUD_PROJECT', 'GOOGLE_VERTEX_PROJECT') &&
+        hasEnv('GOOGLE_CLOUD_LOCATION', 'GOOGLE_VERTEX_LOCATION'))
+    )
   }
   return hasEnv(...(p.byok?.env ?? []))
 }
 
 function json(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json' },
+  })
 }
 
 /**
@@ -40,15 +47,17 @@ export interface CatalogHandlerOptions {
   ollamaHosts?: readonly string[]
 }
 
-export function createCatalogHandler(presets: readonly ProviderPreset[], options: CatalogHandlerOptions = {}): { GET: (request: Request) => Promise<Response> } {
+export function createCatalogHandler(
+  presets: readonly ProviderPreset[],
+  options: CatalogHandlerOptions = {},
+): { GET: (request: Request) => Promise<Response> } {
   return {
     GET: async (request: Request): Promise<Response> => {
       const url = new URL(request.url)
       if (url.searchParams.get('refresh') === '1') {
         const id = url.searchParams.get('provider')
         const preset = presets.find(p => p.id === id)
-        if (!preset)
-          return json(400, { error: { type: 'unknown_provider' } })
+        if (!preset) return json(400, { error: { type: 'unknown_provider' } })
         if (!preset.discoverModels)
           return json(400, { error: { type: 'discover_unsupported', provider: preset.id } })
         const key = preset.byok ? getByokKey(request, preset.byok) : null
@@ -60,13 +69,14 @@ export function createCatalogHandler(presets: readonly ProviderPreset[], options
           return json(400, { error: { type: 'host_not_allowed', provider: preset.id } })
         try {
           return Response.json({ provider: preset.id, models: await preset.discoverModels(key) })
-        }
-        catch {
+        } catch {
           // The upstream message may echo the host / key; only the type leaves the server.
           return json(502, { error: { type: 'discover_failed', provider: preset.id } })
         }
       }
-      const providers: Provider[] = presets.map(({ create: _c, thinking: _t, discoverModels: _d, ...rest }) => rest)
+      const providers: Provider[] = presets.map(
+        ({ create: _c, thinking: _t, discoverModels: _d, ...rest }) => rest,
+      )
       const coverage = Object.fromEntries(presets.map(p => [p.id, covered(p)]))
       return Response.json({ providers, coverage, generatedAt: new Date().toISOString() })
     },

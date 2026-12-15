@@ -1,8 +1,14 @@
-import type { ReactElement } from 'react'
-import { AlertDialog, AlertDialogClose, AlertDialogPopup, AlertDialogTitle } from '@gedatou/cadenza-ui'
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from '@gedatou/cadenza-ui'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactElement } from 'react'
 import { describe, expect, it, vi } from 'vitest'
+
 import { createThreadIndex } from '../src/runtime/threads'
 import { ThreadList, ThreadListDelete, ThreadListItem } from '../src/view/thread-list'
 
@@ -19,7 +25,9 @@ function Fixture({ onDelete }: { onDelete: () => void }): ReactElement {
         <AlertDialog open>
           <AlertDialogPopup>
             <AlertDialogTitle>Delete?</AlertDialogTitle>
-            <AlertDialogClose render={<ThreadListDelete onClick={onDelete} />}>Delete</AlertDialogClose>
+            <AlertDialogClose render={<ThreadListDelete onClick={onDelete} />}>
+              Delete
+            </AlertDialogClose>
           </AlertDialogPopup>
         </AlertDialog>
         <span data-testid="count">{index.list().length}</span>

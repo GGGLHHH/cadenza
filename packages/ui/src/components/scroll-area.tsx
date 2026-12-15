@@ -1,11 +1,13 @@
 'use client'
 
-import type { ReactElement, Ref } from 'react'
-import type { ScrollFadeOptions } from './scroll-fade'
 import { useScrollFade } from '@animate-ui/react/primitives/effects/scroll-fade'
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area'
+import type { ReactElement, Ref } from 'react'
 import { useRef } from 'react'
+
 import { cn } from '#lib/utils'
+
+import type { ScrollFadeOptions } from './scroll-fade'
 
 /**
  * Scrollbar visibility: `hover` (the default) reveals it while the pointer is
@@ -83,22 +85,17 @@ export function ScrollArea({
         // Claimed, not taken: the caller's ref still gets the element.
         ref={(node: HTMLDivElement | null) => {
           fadeRef.current = node
-          if (typeof viewportRef === 'function')
-            return viewportRef(node)
-          if (viewportRef !== null && viewportRef !== undefined)
-            viewportRef.current = node
+          if (typeof viewportRef === 'function') return viewportRef(node)
+          if (viewportRef !== null && viewportRef !== undefined) viewportRef.current = node
         }}
         render={viewportRender}
         style={viewportStyle}
-        className={cn(
-          `
+        className={cn(`
             rounded-[inherit] transition-[color,box-shadow] outline-none
             block-full inline-full
             focus-visible:ring-3 focus-visible:ring-ring/50
             focus-visible:outline-1
-          `,
-          viewportClassName,
-        )}
+          `, viewportClassName)}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -145,16 +142,13 @@ export function ScrollAreaScrollbar({
       data-slot="scroll-area-scrollbar"
       data-orientation={orientation}
       orientation={orientation}
-      className={cn(
-        `
+      className={cn(`
           flex touch-none p-px transition-colors select-none
           data-horizontal:flex-col data-horizontal:border-bs
           data-horizontal:border-bs-transparent data-horizontal:block-2.5
           data-vertical:border-s data-vertical:border-s-transparent
           data-vertical:block-full data-vertical:inline-2.5
-        `,
-        className,
-      )}
+        `, className)}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb

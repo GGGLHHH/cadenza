@@ -1,10 +1,4 @@
-import type { ReactElement, ReactNode } from 'react'
-import {
-  EllipsisIcon,
-  FolderIcon,
-  ShareIcon,
-  Trash2Icon,
-} from '@gedatou/cadenza-icons'
+import { EllipsisIcon, FolderIcon, ShareIcon, Trash2Icon } from '@gedatou/cadenza-icons'
 import {
   DropdownMenu,
   DropdownMenuItem,
@@ -19,6 +13,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 
 export function NavProjects({
   projects,
@@ -42,12 +37,7 @@ export function NavProjects({
             </SidebarMenuButton>
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={(
-                  <SidebarMenuAction
-                    showOnHover
-                    className="aria-expanded:bg-muted"
-                  />
-                )}
+                render={<SidebarMenuAction showOnHover className="aria-expanded:bg-muted" />}
               >
                 <EllipsisIcon />
                 <span className="sr-only">More</span>

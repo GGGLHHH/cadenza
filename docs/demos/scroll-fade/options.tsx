@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import { ScrollFade } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 const ROWS = PEOPLE.slice(0, 40)
@@ -14,15 +15,15 @@ export default function OptionsDemo(): ReactElement {
         { label: 'size={56} shrink={0.06} blur={6}', options: { size: 56, shrink: 0.06, blur: 6 } },
       ].map(({ label, options }) => (
         <figure className="flex flex-col gap-2" key={label}>
-          <ScrollFade
-            className="no-scrollbar rounded-xl border block-64 inline-60"
-            {...options}
-          >
+          <ScrollFade className="no-scrollbar rounded-xl border block-64 inline-60" {...options}>
             <ul className="flex flex-col gap-1 p-4 text-sm">
-              {ROWS.map(person => <li key={person.id}>{person.name}</li>)}
+              {ROWS.map(person => (
+                <li key={person.id}>{person.name}</li>
+              ))}
             </ul>
           </ScrollFade>
-          <figcaption className="
+          <figcaption
+            className="
             text-center font-mono text-xs text-muted-foreground
           "
           >

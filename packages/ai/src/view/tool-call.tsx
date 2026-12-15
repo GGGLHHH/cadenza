@@ -1,12 +1,25 @@
 'use client'
-import type { ChangeEventDetails, CollapsibleChangeEventDetails, CollapsibleTriggerProps } from '@gedatou/cadenza-ui'
+import { CheckIcon, ClockIcon, XIcon } from '@gedatou/cadenza-icons'
+import type {
+  ChangeEventDetails,
+  CollapsibleChangeEventDetails,
+  CollapsibleTriggerProps,
+} from '@gedatou/cadenza-ui'
+import {
+  cn,
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+  createChangeEventDetails,
+  dataAttr,
+  Spinner,
+} from '@gedatou/cadenza-ui'
+import { useControllableState } from '@gedatou/cadenza-utils'
 import type { ToolCallPart, ToolResultPart } from '@tanstack/ai/client'
 import type { ReactElement, ReactNode } from 'react'
-import type { AnyToolApprovalInterrupt } from '../runtime/renderers'
-import { CheckIcon, ClockIcon, XIcon } from '@gedatou/cadenza-icons'
-import { cn, Collapsible, CollapsiblePanel, CollapsibleTrigger, createChangeEventDetails, dataAttr, Spinner } from '@gedatou/cadenza-ui'
-import { useControllableState } from '@gedatou/cadenza-utils'
 import { Children, useEffect, useEffectEvent, useRef } from 'react'
+
+import type { AnyToolApprovalInterrupt } from '../runtime/renderers'
 import { usePartRenderers } from '../runtime/renderers'
 import { parseToolJson } from '../runtime/tool-json'
 import { Markdown } from './markdown'
@@ -20,13 +33,22 @@ interface OpenProps {
   onOpenChange?: (open: boolean, details: ToolCallChangeEventDetails) => void
 }
 
-function useOpen({ open, defaultOpen, onOpenChange }: OpenProps, fallback = false): [boolean, (next: boolean, details: ToolCallChangeEventDetails) => void] {
-  const [value, setValue] = useControllableState({ value: open, defaultValue: defaultOpen, fallback })
-  return [value, (next, details) => {
-    onOpenChange?.(next, details)
-    if (!details.isCanceled)
-      setValue(next)
-  }]
+function useOpen(
+  { open, defaultOpen, onOpenChange }: OpenProps,
+  fallback = false,
+): [boolean, (next: boolean, details: ToolCallChangeEventDetails) => void] {
+  const [value, setValue] = useControllableState({
+    value: open,
+    defaultValue: defaultOpen,
+    fallback,
+  })
+  return [
+    value,
+    (next, details) => {
+      onOpenChange?.(next, details)
+      if (!details.isCanceled) setValue(next)
+    },
+  ]
 }
 
 export interface ToolCallCardProps extends OpenProps {
@@ -60,10 +82,23 @@ function jsonBlock(value: unknown): string {
  * words), body = the JSON input and output as Markdown code blocks, then
  * `children`.
  */
-export function ToolCallCard({ part, result, interrupt: _interrupt, streaming = false, open: openProp, defaultOpen, onOpenChange, children, className }: ToolCallCardProps): ReactElement {
+export function ToolCallCard({
+  part,
+  result,
+  interrupt: _interrupt,
+  streaming = false,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
+  children,
+  className,
+}: ToolCallCardProps): ReactElement {
   const { labels } = usePartRenderers()
   const state: ToolCallCardState = {
-    pending: part.state === 'awaiting-input' || part.state === 'input-streaming' || part.state === 'input-complete',
+    pending:
+      part.state === 'awaiting-input' ||
+      part.state === 'input-streaming' ||
+      part.state === 'input-complete',
     approvalRequested: part.state === 'approval-requested',
     approvalResponded: part.state === 'approval-responded',
     complete: part.state === 'complete',
@@ -71,18 +106,19 @@ export function ToolCallCard({ part, result, interrupt: _interrupt, streaming = 
   }
   // A call waiting on the user opens itself (its approve / deny row lives in
   // the body) — once, and not over a reader who already folded it by hand.
-  const [open, setOpen] = useOpen({ open: openProp, defaultOpen, onOpenChange }, state.approvalRequested)
+  const [open, setOpen] = useOpen(
+    { open: openProp, defaultOpen, onOpenChange },
+    state.approvalRequested,
+  )
   const manualRef = useRef(false)
   const requestedRef = useRef(state.approvalRequested)
   const openForApproval = useEffectEvent(() => {
-    if (!manualRef.current)
-      setOpen(true, createChangeEventDetails('none'))
+    if (!manualRef.current) setOpen(true, createChangeEventDetails('none'))
   })
   useEffect(() => {
     const was = requestedRef.current
     requestedRef.current = state.approvalRequested
-    if (state.approvalRequested && !was)
-      openForApproval()
+    if (state.approvalRequested && !was) openForApproval()
   }, [state.approvalRequested])
   // The header shows the state as an icon; the words go to assistive tech through `PartLabels`.
   const stateLabel = state.error
@@ -92,8 +128,12 @@ export function ToolCallCard({ part, result, interrupt: _interrupt, streaming = 
       : state.approvalRequested
         ? labels.toolApprovalRequested
         : state.approvalResponded
-          ? (part.approval?.approved === false ? labels.toolDenied : labels.toolApproved)
-          : part.state === 'input-complete' ? labels.toolRunning : labels.toolPending
+          ? part.approval?.approved === false
+            ? labels.toolDenied
+            : labels.toolApproved
+          : part.state === 'input-complete'
+            ? labels.toolRunning
+            : labels.toolPending
   const input = part.input ?? (part.arguments === '' ? undefined : parseToolJson(part.arguments))
   const output: unknown = part.output ?? result?.content
   const error = result?.error
@@ -121,39 +161,19 @@ export function ToolCallCard({ part, result, interrupt: _interrupt, streaming = 
           hover:bg-muted/50
         "
       >
-        <span
-          data-slot="tool-call-name"
-          className="flex-1 truncate font-mono min-inline-0"
-        >
+        <span data-slot="tool-call-name" className="flex-1 truncate font-mono min-inline-0">
           {part.name}
         </span>
-        <span className="sr-only" data-slot="tool-call-state">{stateLabel}</span>
-        {state.pending && (
-          <Spinner
-            aria-hidden
-            className="block-[1em] inline-[1em]"
-          />
-        )}
+        <span className="sr-only" data-slot="tool-call-state">
+          {stateLabel}
+        </span>
+        {state.pending && <Spinner aria-hidden className="block-[1em] inline-[1em]" />}
         {state.approvalRequested && (
-          <ClockIcon
-            animate
-            aria-hidden
-            className="block-[1em] inline-[1em]"
-          />
+          <ClockIcon animate aria-hidden className="block-[1em] inline-[1em]" />
         )}
-        {state.complete && (
-          <CheckIcon
-            animate
-            aria-hidden
-            className="block-[1em] inline-[1em]"
-          />
-        )}
+        {state.complete && <CheckIcon animate aria-hidden className="block-[1em] inline-[1em]" />}
         {state.error && (
-          <XIcon
-            animate
-            aria-hidden
-            className="text-destructive block-[1em] inline-[1em]"
-          />
+          <XIcon animate aria-hidden className="text-destructive block-[1em] inline-[1em]" />
         )}
       </CollapsibleTrigger>
       {/*
@@ -168,13 +188,12 @@ export function ToolCallCard({ part, result, interrupt: _interrupt, streaming = 
       */}
       <CollapsiblePanel keepMounted>
         <div className="flex flex-col gap-2 border-bs px-3 py-2">
-          {input !== undefined && <Markdown content={jsonBlock(input)} streaming={state.pending && streaming} />}
+          {input !== undefined && (
+            <Markdown content={jsonBlock(input)} streaming={state.pending && streaming} />
+          )}
           {output !== undefined && <Markdown content={jsonBlock(parseToolJson(output))} />}
           {error !== undefined && (
-            <p
-              data-slot="tool-call-error"
-              className="text-destructive"
-            >
+            <p data-slot="tool-call-error" className="text-destructive">
               {error}
             </p>
           )}
@@ -196,7 +215,10 @@ export interface ToolCallGroupProps extends OpenProps {
 export type ToolCallGroupTriggerProps = CollapsibleTriggerProps
 
 /** The group's title — a `CollapsibleTrigger`, wording from the caller. */
-export function ToolCallGroupTrigger({ className, ...props }: ToolCallGroupTriggerProps): ReactElement {
+export function ToolCallGroupTrigger({
+  className,
+  ...props
+}: ToolCallGroupTriggerProps): ReactElement {
   return (
     <CollapsibleTrigger
       data-slot="tool-call-group-trigger"
@@ -211,7 +233,14 @@ export function ToolCallGroupTrigger({ className, ...props }: ToolCallGroupTrigg
  * `DialogTrigger`: the first child is the `ToolCallGroupTrigger`, the rest
  * go into the panel.
  */
-export function ToolCallGroup({ count, children, open: openProp, defaultOpen, onOpenChange, className }: ToolCallGroupProps): ReactElement {
+export function ToolCallGroup({
+  count,
+  children,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
+  className,
+}: ToolCallGroupProps): ReactElement {
   const [open, setOpen] = useOpen({ open: openProp, defaultOpen, onOpenChange })
   // eslint-disable-next-line react/no-children-to-array -- position contract (DialogTrigger style): the first child is the trigger
   const [trigger, ...body] = Children.toArray(children)

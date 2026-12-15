@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, ReplyIcon, SmileIcon } from '@gedatou/cadenza-icons'
 import { Bubble, BubbleContent, BubbleReactions, Button } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Reactions overlap the bubble's edge by design, so rows need vertical room
 // between them — hence the larger gap. side picks the edge, align the corner.
@@ -12,7 +12,9 @@ export default function ReactionsDemo(): ReactElement {
       <Bubble variant="muted">
         <BubbleContent>Printed and sent to front of house.</BubbleContent>
         <BubbleReactions>
-          <span aria-label="two people reacted with a thumbs up" role="img">👍 2</span>
+          <span aria-label="two people reacted with a thumbs up" role="img">
+            👍 2
+          </span>
         </BubbleReactions>
       </Bubble>
       <Bubble align="end">

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Calendar, SidebarGroup, SidebarGroupContent } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 export function DatePicker(): ReactElement {

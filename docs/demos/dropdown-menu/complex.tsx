@@ -1,5 +1,12 @@
-import type { ReactElement } from 'react'
-import { AnimateIcon, LogOutIcon, MailIcon, MessageSquareIcon, SettingsIcon, UserIcon, UserPlusIcon } from '@gedatou/cadenza-icons'
+import {
+  AnimateIcon,
+  LogOutIcon,
+  MailIcon,
+  MessageSquareIcon,
+  SettingsIcon,
+  UserIcon,
+  UserPlusIcon,
+} from '@gedatou/cadenza-icons'
 import {
   Button,
   DropdownMenu,
@@ -14,14 +21,13 @@ import {
   DropdownMenuSubmenuTrigger,
   DropdownMenuTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Everything at once: groups + icons + shortcuts + a submenu in one menu.
 export default function ComplexDemo(): ReactElement {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
-        Open menu
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>Open menu</DropdownMenuTrigger>
       <DropdownMenuPopup>
         <DropdownMenuGroup>
           <DropdownMenuGroupLabel>My account</DropdownMenuGroupLabel>

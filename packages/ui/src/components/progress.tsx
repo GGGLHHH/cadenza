@@ -1,8 +1,9 @@
 'use client'
 
+import { Progress as AnimatedProgress } from '@animate-ui/react/primitives/base-ui/progress'
 import type { Progress as ProgressPrimitive } from '@base-ui/react/progress'
 import type { ReactElement } from 'react'
-import { Progress as AnimatedProgress } from '@animate-ui/react/primitives/base-ui/progress'
+
 import { findComposedPart } from '#lib/find-part'
 import { cn } from '#lib/utils'
 import { ProgressLabel, ProgressTrack } from '#primitives/progress'

@@ -1,7 +1,8 @@
-import type { ThemeEditorOpenChangeEventDetails } from '../src/components/theme-editor'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import type { ThemeEditorOpenChangeEventDetails } from '../src/components/theme-editor'
 import { ThemeEditor } from '../src/components/theme-editor'
 
 // jsdom 有完整的 CSSOM:把主题 token 以真实 <style> 挂进 head,
@@ -25,7 +26,7 @@ function createMemoryStorage(): Storage {
     clear: () => map.clear(),
     getItem: key => map.get(key) ?? null,
     key: index => [...map.keys()][index] ?? null,
-    removeItem: (key) => {
+    removeItem: key => {
       map.delete(key)
     },
     setItem: (key, value) => {
@@ -80,8 +81,9 @@ describe('themeEditor', () => {
     // user.clear 会触发「清空=撤销覆盖」回落默认值,后续键入变成追加——
     // 一次 change 事件才是「设为新值」
     fireEvent.change(primaryInput(), { target: { value: 'red' } })
-    const injected = [...document.querySelectorAll('style')]
-      .find(style => style.textContent?.includes(':root:not(.dark)'))
+    const injected = [...document.querySelectorAll('style')].find(style =>
+      style.textContent?.includes(':root:not(.dark)'),
+    )
     expect(injected?.textContent).toContain('--primary: red;')
   })
 
@@ -138,21 +140,15 @@ describe('themeEditor', () => {
     const originalCreate = URL.createObjectURL
     // eslint-disable-next-line ts/unbound-method
     const originalRevoke = URL.revokeObjectURL
-    URL.createObjectURL = (blob) => {
+    URL.createObjectURL = blob => {
       exported = blob as Blob
       return 'blob:mock'
     }
     URL.revokeObjectURL = () => {}
-    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(() => {})
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
     try {
       render(
-        <ThemeEditor
-          defaultOpen
-          exportFileName="my-theme.css"
-          groups={GROUPS}
-          storageKey={null}
-        />,
+        <ThemeEditor defaultOpen exportFileName="my-theme.css" groups={GROUPS} storageKey={null} />,
       )
       await waitFor(() => expect(primaryInput().value).toBe('#112233'))
       fireEvent.change(primaryInput(), { target: { value: 'teal' } })
@@ -162,8 +158,7 @@ describe('themeEditor', () => {
       expect(text).toContain(':root {')
       expect(text).toContain('--primary: teal;')
       expect(text).toContain('.dark,')
-    }
-    finally {
+    } finally {
       clickSpy.mockRestore()
       URL.createObjectURL = originalCreate
       URL.revokeObjectURL = originalRevoke
@@ -199,7 +194,8 @@ describe('themeEditor', () => {
   it('is open-controllable and cancel() vetoes the change', async () => {
     const user = userEvent.setup()
     const onOpenChange = vi.fn((_: boolean, details: ThemeEditorOpenChangeEventDetails) =>
-      details.cancel())
+      details.cancel(),
+    )
     render(
       <ThemeEditor groups={GROUPS} open={false} storageKey={null} onOpenChange={onOpenChange} />,
     )

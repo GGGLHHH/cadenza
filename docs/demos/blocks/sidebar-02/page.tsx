@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -11,6 +10,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../../lib/sidebar-frame'
 import { AppSidebar } from './components/app-sidebar'
 
@@ -24,7 +25,8 @@ export default function SidebarBlock02(): ReactElement {
         {/* The frame clips the page, so the inset scrolls in its place — the
             sticky header needs a scrolling ancestor. */}
         <SidebarInset className="overflow-y-auto">
-          <header className="
+          <header
+            className="
             sticky inset-bs-0 flex shrink-0 items-center gap-2 border-be
             bg-background px-4 block-16
           "
@@ -39,14 +41,16 @@ export default function SidebarBlock02(): ReactElement {
             />
             <Breadcrumb>
               <BreadcrumbList>
-                <BreadcrumbItem className="
+                <BreadcrumbItem
+                  className="
                   hidden
                   md:block
                 "
                 >
                   <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator className="
+                <BreadcrumbSeparator
+                  className="
                   hidden
                   md:block
                 "

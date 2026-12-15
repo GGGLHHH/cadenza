@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldLabel, Input } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A Field column = label + control + description. The label ties to the
 // control via htmlFor → id, control-agnostic — swap in any control that puts

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { zhCN } from 'date-fns/locale'
 import { describe, expect, it, vi } from 'vitest'
+
 import { Calendar } from '../src/components/calendar'
 
 const AUGUST_2026 = new Date(2026, 7, 1)
@@ -12,13 +13,13 @@ function captions(): HTMLElement[] {
 }
 
 describe('calendar', () => {
-  it('leaves the caption a plain label by default — the dropdowns are the pickers\' choice, not the calendar\'s', () => {
+  it("leaves the caption a plain label by default — the dropdowns are the pickers' choice, not the calendar's", () => {
     render(<Calendar mode="single" month={AUGUST_2026} />)
     expect(screen.queryByRole('combobox')).toBeNull()
   })
 
   describe('caption dropdowns', () => {
-    it('renders month and year as this library\'s Select, not a native one', () => {
+    it("renders month and year as this library's Select, not a native one", () => {
       render(<Calendar captionLayout="dropdown" mode="single" month={AUGUST_2026} />)
       expect(captions()).toHaveLength(2)
       // The vendored calendar's own dropdown is a real <select> laid over the
@@ -76,7 +77,7 @@ describe('calendar', () => {
       expect(years).toEqual(['2025', '2026', '2027'])
     })
 
-    it('speaks the calendar\'s language, not the browser\'s', async () => {
+    it("speaks the calendar's language, not the browser's", async () => {
       render(<Calendar captionLayout="dropdown" locale={zhCN} mode="single" month={AUGUST_2026} />)
       const user = userEvent.setup()
       await user.click(screen.getByRole('combobox', { name: /月份|month/i }))

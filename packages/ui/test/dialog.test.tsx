@@ -1,6 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { Dialog, DialogBody, DialogClose, DialogPopup, DialogTitle, DialogTrigger } from '../src/components/dialog'
+
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogPopup,
+  DialogTitle,
+  DialogTrigger,
+} from '../src/components/dialog'
 
 function openDialog(popupProps: Partial<Parameters<typeof DialogPopup>[0]> = {}): HTMLElement {
   const { baseElement } = render(
@@ -72,7 +80,7 @@ describe('dialogPopup structure', () => {
 // own handlers — so a caller's handler has to survive the merge. "Save" is an ordinary DialogClose with an onClick; if that were
 // swallowed the button would look fine and do nothing.
 describe('dialog caller handlers', () => {
-  it('keeps the trigger\'s own onClick', () => {
+  it("keeps the trigger's own onClick", () => {
     const onClick = vi.fn()
     render(
       <Dialog>
@@ -87,7 +95,7 @@ describe('dialog caller handlers', () => {
     expect(onClick).toHaveBeenCalledOnce()
   })
 
-  it('keeps a close button\'s own onClick', () => {
+  it("keeps a close button's own onClick", () => {
     const onClick = vi.fn()
     render(
       <Dialog defaultOpen>

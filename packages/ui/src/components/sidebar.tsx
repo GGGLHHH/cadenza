@@ -1,17 +1,38 @@
 'use client'
 
-import type { VariantProps } from 'class-variance-authority'
-import type { ComponentProps, CSSProperties, FocusEvent, PointerEvent, ReactElement, ReactNode } from 'react'
-import type { TooltipPopupProps } from './tooltip'
 import { Dialog as SheetPrimitive } from '@animate-ui/react/primitives/base-ui/dialog'
 import * as SidebarPrimitive from '@animate-ui/react/primitives/sidebar'
-import { motionTokens, useShouldReduceMotion, useTempoTransition } from '@animate-ui/react/utils/motion'
+import {
+  motionTokens,
+  useShouldReduceMotion,
+  useTempoTransition,
+} from '@animate-ui/react/utils/motion'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import { PanelLeftIcon } from '@gedatou/cadenza-icons'
+import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 import { animate, AnimatePresence, motion } from 'motion/react'
-import { createContext, use, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type {
+  ComponentProps,
+  CSSProperties,
+  FocusEvent,
+  PointerEvent,
+  ReactElement,
+  ReactNode,
+} from 'react'
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+
 import { cn } from '#lib/utils'
 import { Button } from '#primitives/button'
 import {
@@ -33,6 +54,8 @@ import {
   SidebarMenuSub as SidebarMenuSubPrimitive,
   SidebarSeparator,
 } from '#primitives/sidebar'
+
+import type { TooltipPopupProps } from './tooltip'
 import { Tooltip, TooltipPopup, TooltipTrigger } from './tooltip'
 
 /**
@@ -128,7 +151,11 @@ function MenuHighlightScope({ children }: { children: ReactNode }): ReactElement
   const [focused, setFocused] = useState<string | null>(null)
   const [active, setActive] = useState<string[]>([])
   const target = hovered ?? focused ?? active.at(-1) ?? null
-  const [moves, setMoves] = useState({ target, previous: null as string | null, lit: target !== null })
+  const [moves, setMoves] = useState({
+    target,
+    previous: null as string | null,
+    lit: target !== null,
+  })
   if (moves.target !== target)
     setMoves({ target, previous: moves.target, lit: moves.lit || moves.target !== null })
   const surfaceRef = useRef<HTMLElement | null>(null)
@@ -136,17 +163,19 @@ function MenuHighlightScope({ children }: { children: ReactNode }): ReactElement
     const previous = surfaceRef.current
     surfaceRef.current = element
     // Faded out (the pointer left a menu with no active button): nothing to glide from.
-    if (!previous?.isConnected || previous === element || Number(getComputedStyle(previous).opacity) < 0.01)
+    if (
+      !previous?.isConnected ||
+      previous === element ||
+      Number(getComputedStyle(previous).opacity) < 0.01
+    )
       return null
     return previous.getBoundingClientRect()
   }, [])
   const leaveTimerRef = useRef(0)
   const hover = useCallback((id: string | null) => {
     window.clearTimeout(leaveTimerRef.current)
-    if (id !== null)
-      setHovered(id)
-    else
-      leaveTimerRef.current = window.setTimeout(setHovered, LEAVE_DELAY, null)
+    if (id !== null) setHovered(id)
+    else leaveTimerRef.current = window.setTimeout(setHovered, LEAVE_DELAY, null)
   }, [])
   useEffect(() => () => window.clearTimeout(leaveTimerRef.current), [])
   const activate = useCallback((id: string) => {
@@ -154,7 +183,15 @@ function MenuHighlightScope({ children }: { children: ReactNode }): ReactElement
     return () => setActive(list => list.filter(other => other !== id))
   }, [])
   const value = useMemo(
-    () => ({ target, previous: moves.previous, fadesIn: moves.previous === null && moves.lit, takeOver, hover, focus: setFocused, activate }),
+    () => ({
+      target,
+      previous: moves.previous,
+      fadesIn: moves.previous === null && moves.lit,
+      takeOver,
+      hover,
+      focus: setFocused,
+      activate,
+    }),
     [target, moves.previous, moves.lit, takeOver, hover, activate],
   )
   return <MenuHighlightContext value={value}>{children}</MenuHighlightContext>
@@ -165,11 +202,18 @@ const INERT = ':disabled,[aria-disabled=true],[data-disabled]'
 
 // The button's own backgrounds give way to the surface beside it; `relative`
 // paints the button (its icon and text) above that surface.
-const HIGHLIGHTED_BUTTON_CLASSNAME = 'relative hover:bg-transparent active:bg-transparent data-active:bg-transparent data-open:hover:bg-transparent'
+const HIGHLIGHTED_BUTTON_CLASSNAME =
+  'relative hover:bg-transparent active:bg-transparent data-active:bg-transparent data-open:hover:bg-transparent'
 
-interface Box { top: number, left: number, width: number, height: number }
+interface Box {
+  top: number
+  left: number
+  width: number
+  height: number
+}
 
-const sameBox = (a: Box | null, b: Box): boolean => a !== null && a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height
+const sameBox = (a: Box | null, b: Box): boolean =>
+  a !== null && a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height
 
 /**
  * A button's part in the highlight: what it merges onto itself, and the
@@ -197,17 +241,24 @@ function useMenuHighlight(isActive: boolean, joins: boolean): MenuHighlightItem 
   const [box, setBox] = useState<Box | null>(null)
   const activate = scope?.activate
 
-  useLayoutEffect(() => (on && isActive && activate ? activate(id) : undefined), [on, isActive, activate, id])
+  useLayoutEffect(
+    () => (on && isActive && activate ? activate(id) : undefined),
+    [on, isActive, activate, id],
+  )
 
   // Measured all along, not when lit: the surface must mount on the right box
   // for Motion to glide it from the previous one. It follows the button
   // through the collapse to icons.
   useLayoutEffect(() => {
-    if (!on || !(node instanceof HTMLElement))
-      return
+    if (!on || !(node instanceof HTMLElement)) return
     const place = (): void => {
-      const next = { top: node.offsetTop, left: node.offsetLeft, width: node.offsetWidth, height: node.offsetHeight }
-      setBox(current => sameBox(current, next) ? current : next)
+      const next = {
+        top: node.offsetTop,
+        left: node.offsetLeft,
+        width: node.offsetWidth,
+        height: node.offsetHeight,
+      }
+      setBox(current => (sameBox(current, next) ? current : next))
     }
     // A measurement of the laid-out DOM, taken before paint.
     // eslint-disable-next-line react/set-state-in-effect
@@ -217,19 +268,18 @@ function useMenuHighlight(isActive: boolean, joins: boolean): MenuHighlightItem 
     return () => observer.disconnect()
   }, [on, node])
 
-  if (!on)
-    return null
+  if (!on) return null
   return {
     ref: setNode,
     className: HIGHLIGHTED_BUTTON_CLASSNAME,
     props: {
       onPointerEnter: (event: PointerEvent<HTMLElement>) => {
-        if (event.pointerType !== 'touch' && !event.currentTarget.matches(INERT))
-          scope.hover(id)
+        if (event.pointerType !== 'touch' && !event.currentTarget.matches(INERT)) scope.hover(id)
       },
       onPointerLeave: () => scope.hover(null),
       // Keyboard focus only: a click focuses too, and must not pin the surface.
-      onFocus: (event: FocusEvent<HTMLElement>) => scope.focus(event.currentTarget.matches(':focus-visible') ? id : null),
+      onFocus: (event: FocusEvent<HTMLElement>) =>
+        scope.focus(event.currentTarget.matches(':focus-visible') ? id : null),
       onBlur: (event: FocusEvent<HTMLElement>) => {
         // Moving on to another button: its focus takes over, no detour home.
         if (!(event.relatedTarget instanceof Element && event.relatedTarget.matches(MENU_BUTTONS)))
@@ -240,14 +290,24 @@ function useMenuHighlight(isActive: boolean, joins: boolean): MenuHighlightItem 
   }
 }
 
-function MenuHighlightSurface({ id, scope, box }: { id: string, scope: MenuHighlight, box: Box | null }): ReactElement {
+function MenuHighlightSurface({
+  id,
+  scope,
+  box,
+}: {
+  id: string
+  scope: MenuHighlight
+  box: Box | null
+}): ReactElement {
   const handingOff = scope.target !== null
   return (
     <AnimatePresence custom={handingOff} initial={false}>
       {/* Mounted before its box is measured, so the first paint (the active
           button at mount) does not fade in: the layout effect fills the box
           in before paint. */}
-      {scope.target === id && <GlidingSurface box={box} fadesIn={scope.fadesIn} key="surface" takeOver={scope.takeOver} />}
+      {scope.target === id && (
+        <GlidingSurface box={box} fadesIn={scope.fadesIn} key="surface" takeOver={scope.takeOver} />
+      )}
     </AnimatePresence>
   )
 }
@@ -261,7 +321,15 @@ function MenuHighlightSurface({ id, scope, box }: { id: string, scope: MenuHighl
  * box filled in after mount, every collapse to icons), and the next glide
  * then starts with a jump.
  */
-function GlidingSurface({ box, fadesIn, takeOver }: { box: Box | null, fadesIn: boolean, takeOver: MenuHighlight['takeOver'] }): ReactElement {
+function GlidingSurface({
+  box,
+  fadesIn,
+  takeOver,
+}: {
+  box: Box | null
+  fadesIn: boolean
+  takeOver: MenuHighlight['takeOver']
+}): ReactElement {
   const reduce = useShouldReduceMotion()
   const glide = useTempoTransition(motionTokens.spring.highlight)
   const fade = useTempoTransition(motionTokens.transition.color)
@@ -272,21 +340,23 @@ function GlidingSurface({ box, fadesIn, takeOver }: { box: Box | null, fadesIn: 
 
   useLayoutEffect(() => {
     const element = ref.current
-    if (!element)
-      return
+    if (!element) return
     takenRef.current ??= { from: takeOver(element) }
     const { from } = takenRef.current
     // Its own box without a glide still on it (a first run stopped midway).
     element.style.transform = 'none'
     const to = element.getBoundingClientRect()
-    if (!from || reduce || to.width === 0 || to.height === 0)
-      return
-    const controls = animate(element, {
-      x: [from.left - to.left, 0],
-      y: [from.top - to.top, 0],
-      scaleX: [from.width / to.width, 1],
-      scaleY: [from.height / to.height, 1],
-    }, glide)
+    if (!from || reduce || to.width === 0 || to.height === 0) return
+    const controls = animate(
+      element,
+      {
+        x: [from.left - to.left, 0],
+        y: [from.top - to.top, 0],
+        scaleX: [from.width / to.width, 1],
+        scaleY: [from.height / to.height, 1],
+      },
+      glide,
+    )
     return () => controls.stop()
     // Once, at mount: a surface glides in only when it takes over.
     // eslint-disable-next-line react/exhaustive-deps
@@ -312,7 +382,10 @@ function GlidingSurface({ box, fadesIn, takeOver }: { box: Box | null, fadesIn: 
       style={box ?? undefined}
       variants={{
         // Handing off, the old surface goes at once: the new one is it, moved.
-        hidden: (handing: boolean) => ({ opacity: 0, transition: handing ? { duration: 0 } : fade }),
+        hidden: (handing: boolean) => ({
+          opacity: 0,
+          transition: handing ? { duration: 0 } : fade,
+        }),
         shown: { opacity: 1, transition: fade },
       }}
     />
@@ -326,19 +399,18 @@ export type SidebarProviderProps = ComponentProps<typeof SidebarPrimitive.Provid
  * `animateOnHover={false}` drops the gliding highlight and keeps the buttons'
  * own hover and active backgrounds.
  */
-export function SidebarProvider({ animateOnHover = true, className, style, ...props }: SidebarProviderProps): ReactElement {
+export function SidebarProvider({
+  animateOnHover = true,
+  className,
+  style,
+  ...props
+}: SidebarProviderProps): ReactElement {
   return (
     <AnimateOnHoverContext value={animateOnHover}>
-      <SidebarPrimitive.Provider
-        animateOnHover={false}
-        className={cn(`
+      <SidebarPrimitive.Provider animateOnHover={false} className={cn(`
           group/sidebar-wrapper flex inline-full min-block-svh
           has-data-[variant=inset]:bg-sidebar
-        `, className)}
-        data-slot="sidebar-wrapper"
-        style={{ '--sidebar-width': SIDEBAR_WIDTH, '--sidebar-width-icon': SIDEBAR_WIDTH_ICON, ...style } as CSSProperties}
-        {...props}
-      />
+        `, className)} data-slot="sidebar-wrapper" style={{ '--sidebar-width': SIDEBAR_WIDTH, '--sidebar-width-icon': SIDEBAR_WIDTH_ICON, ...style } as CSSProperties} {...props} />
     </AnimateOnHoverContext>
   )
 }
@@ -352,12 +424,17 @@ export type SidebarProps = ComponentProps<'div'> & {
 // The vendored SheetContent's classes for a left / right sheet, minus its CSS
 // slide and fade — animate-ui's Dialog slides the popup in from `data-side` —
 // plus the sidebar's own size and colors.
-const SHEET_CLASSNAME = 'fixed z-50 flex flex-col gap-4 bg-clip-padding text-sm shadow-lg data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:border-l w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground'
-const SHEET_BACKDROP_CLASSNAME = 'fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs'
+const SHEET_CLASSNAME =
+  'fixed z-50 flex flex-col gap-4 bg-clip-padding text-sm shadow-lg data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:border-l w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground'
+const SHEET_BACKDROP_CLASSNAME =
+  'fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs'
 
-const GAP_CLASSNAME = 'relative w-(--sidebar-width) bg-transparent group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180'
-const CONTAINER_CLASSNAME = 'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex'
-const INNER_CLASSNAME = 'isolate flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border'
+const GAP_CLASSNAME =
+  'relative w-(--sidebar-width) bg-transparent group-data-[collapsible=offcanvas]:w-0 group-data-[side=right]:rotate-180'
+const CONTAINER_CLASSNAME =
+  'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex'
+const INNER_CLASSNAME =
+  'isolate flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border'
 
 /**
  * The panel. Three forms, as the vendored one: `collapsible="none"` is a plain
@@ -376,18 +453,18 @@ export function Sidebar({
 }: SidebarProps): ReactElement {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   const inset = variant === 'floating' || variant === 'inset'
-  const content = use(AnimateOnHoverContext) ? <MenuHighlightScope>{children}</MenuHighlightScope> : children
+  const content = use(AnimateOnHoverContext) ? (
+    <MenuHighlightScope>{children}</MenuHighlightScope>
+  ) : (
+    children
+  )
 
   if (collapsible === 'none') {
     return (
-      <SidebarPrimitive.Highlight
-        className={cn(`
+      <SidebarPrimitive.Highlight className={cn(`
           isolate flex flex-col bg-sidebar text-sidebar-foreground block-full
           inline-(--sidebar-width)
-        `, className)}
-        data-slot="sidebar"
-        {...props}
-      >
+        `, className)} data-slot="sidebar" {...props}>
         {content}
       </SidebarPrimitive.Highlight>
     )
@@ -411,7 +488,8 @@ export function Sidebar({
               <SheetPrimitive.Title>Sidebar</SheetPrimitive.Title>
               <SheetPrimitive.Description>Displays the mobile sidebar.</SheetPrimitive.Description>
             </div>
-            <SidebarPrimitive.Highlight className="
+            <SidebarPrimitive.Highlight
+              className="
               isolate flex flex-col block-full inline-full
             "
             >
@@ -435,37 +513,22 @@ export function Sidebar({
       data-state={state}
       data-variant={variant}
     >
-      <SidebarPrimitive.Gap
-        className={cn(
-          GAP_CLASSNAME,
-          inset
-            ? `
+      <SidebarPrimitive.Gap className={cn(GAP_CLASSNAME, inset ? `
               group-data-[collapsible=icon]:inline-[calc(var(--sidebar-width-icon)+(--spacing(4)))]
-            `
-            : 'group-data-[collapsible=icon]:inline-(--sidebar-width-icon)',
-        )}
-        data-slot="sidebar-gap"
-      />
-      <SidebarPrimitive.Container
-        className={cn(
-          CONTAINER_CLASSNAME,
-          inset
-            ? `
+            ` : 'group-data-[collapsible=icon]:inline-(--sidebar-width-icon)')} data-slot="sidebar-gap" />
+      <SidebarPrimitive.Container className={cn(CONTAINER_CLASSNAME, inset ? `
               p-2
               group-data-[collapsible=icon]:inline-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]
-            `
-            : `
+            ` : `
               group-data-[collapsible=icon]:inline-(--sidebar-width-icon)
               group-data-[side=left]:border-e
               group-data-[side=right]:border-s
-            `,
-          className,
-        )}
-        data-side={side}
-        data-slot="sidebar-container"
-        {...props}
-      >
-        <SidebarPrimitive.Highlight className={INNER_CLASSNAME} data-sidebar="sidebar" data-slot="sidebar-inner">
+            `, className)} data-side={side} data-slot="sidebar-container" {...props}>
+        <SidebarPrimitive.Highlight
+          className={INNER_CLASSNAME}
+          data-sidebar="sidebar"
+          data-slot="sidebar-inner"
+        >
           {content}
         </SidebarPrimitive.Highlight>
       </SidebarPrimitive.Container>
@@ -480,7 +543,11 @@ export type SidebarTriggerProps = ComponentProps<typeof Button>
  * Its panel icon narrows while the sidebar is closed; `children` is ignored,
  * as in the vendored trigger.
  */
-export function SidebarTrigger({ className, onClick, ...props }: SidebarTriggerProps): ReactElement {
+export function SidebarTrigger({
+  className,
+  onClick,
+  ...props
+}: SidebarTriggerProps): ReactElement {
   const { toggleSidebar, open, openMobile, isMobile } = useSidebar()
 
   return (
@@ -488,7 +555,7 @@ export function SidebarTrigger({ className, onClick, ...props }: SidebarTriggerP
       className={cn(className)}
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
-      onClick={(event) => {
+      onClick={event => {
         onClick?.(event)
         toggleSidebar()
       }}
@@ -505,7 +572,8 @@ export function SidebarTrigger({ className, onClick, ...props }: SidebarTriggerP
 
 export type SidebarRailProps = ComponentProps<'button'>
 
-const RAIL_CLASSNAME = 'absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2 in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize [[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar [[data-side=left][data-collapsible=offcanvas]_&]:-right-2 [[data-side=right][data-collapsible=offcanvas]_&]:-left-2'
+const RAIL_CLASSNAME =
+  'absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2 in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize [[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar [[data-side=left][data-collapsible=offcanvas]_&]:-right-2 [[data-side=right][data-collapsible=offcanvas]_&]:-left-2'
 
 /** The strip along the panel's edge that toggles it; out of the Tab order. */
 export function SidebarRail({ className, ...props }: SidebarRailProps): ReactElement {
@@ -526,8 +594,7 @@ export function SidebarRail({ className, ...props }: SidebarRailProps): ReactEle
   )
 }
 
-const sidebarMenuButtonVariants = cva(
-  `
+const sidebarMenuButtonVariants = cva(`
     peer/menu-button group/menu-button flex items-center gap-2 overflow-hidden
     rounded-md p-2 text-start text-sm ring-sidebar-ring outline-hidden
     transition-[width,height,padding] inline-full
@@ -545,37 +612,34 @@ const sidebarMenuButtonVariants = cva(
     data-active:text-sidebar-accent-foreground
     [&_svg]:shrink-0 [&_svg]:block-4 [&_svg]:inline-4
     [&>span:last-child]:truncate
-  `,
-  {
-    variants: {
-      variant: {
-        default: 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-        outline: `
+  `, {
+  variants: {
+    variant: {
+      default: 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+      outline: `
           bg-background shadow-[0_0_0_1px_var(--sidebar-border)]
           hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
           hover:shadow-[0_0_0_1px_var(--sidebar-accent)]
         `,
-      },
-      size: {
-        default: 'text-sm block-8',
-        sm: 'text-xs block-7',
-        lg: `
+    },
+    size: {
+      default: 'text-sm block-8',
+      sm: 'text-xs block-7',
+      lg: `
           text-sm block-12
           group-data-[collapsible=icon]:p-0!
         `,
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
     },
   },
-)
+  defaultVariants: {
+    variant: 'default',
+    size: 'default',
+  },
+})
 
-export type SidebarMenuButtonProps = useRender.ComponentProps<'button'>
-  & ComponentProps<'button'>
-  & VariantProps<typeof sidebarMenuButtonVariants>
-  & {
+export type SidebarMenuButtonProps = useRender.ComponentProps<'button'> &
+  ComponentProps<'button'> &
+  VariantProps<typeof sidebarMenuButtonVariants> & {
     isActive?: boolean
     /**
      * Shown beside the button while the panel is collapsed to icons. The object
@@ -606,7 +670,13 @@ export function SidebarMenuButton({
   const button = useRender({
     defaultTagName: 'button',
     props: mergeProps<'button'>(
-      { className: cn(sidebarMenuButtonVariants({ variant, size }), highlight?.className, className) },
+      {
+        className: cn(
+          sidebarMenuButtonVariants({ variant, size }),
+          highlight?.className,
+          className,
+        ),
+      },
       highlight?.props ?? {},
       props,
     ),
@@ -618,32 +688,32 @@ export function SidebarMenuButton({
   // The vendored popup takes `hidden={collapsed? …}` before the object's own
   // props, so `tooltip={{ children, hidden: false }}` shows it expanded too.
   const { hidden, ...popup } = typeof tooltip === 'object' ? tooltip : { children: tooltip }
-  const element = hasTooltip
-    ? (
-        // `disabled` rather than the vendored `hidden` on the popup: animate-ui's
-        // popup would still play its entrance, just unseen.
-        <Tooltip disabled={hidden ?? (state !== 'collapsed' || isMobile)}>
-          {button}
-          <TooltipPopup align="center" side="right" {...popup} />
-        </Tooltip>
-      )
-    : button
+  const element = hasTooltip ? (
+    // `disabled` rather than the vendored `hidden` on the popup: animate-ui's
+    // popup would still play its entrance, just unseen.
+    <Tooltip disabled={hidden ?? (state !== 'collapsed' || isMobile)}>
+      {button}
+      <TooltipPopup align="center" side="right" {...popup} />
+    </Tooltip>
+  ) : (
+    button
+  )
 
-  return highlight
-    ? (
-        <>
-          {highlight.surface}
-          {element}
-        </>
-      )
-    : element
+  return highlight ? (
+    <>
+      {highlight.surface}
+      {element}
+    </>
+  ) : (
+    element
+  )
 }
 
-const SUB_BUTTON_CLASSNAME = 'flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground'
+const SUB_BUTTON_CLASSNAME =
+  'flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground'
 
-export type SidebarMenuSubButtonProps = useRender.ComponentProps<'a'>
-  & ComponentProps<'a'>
-  & {
+export type SidebarMenuSubButtonProps = useRender.ComponentProps<'a'> &
+  ComponentProps<'a'> & {
     size?: 'sm' | 'md'
     isActive?: boolean
   }
@@ -659,20 +729,24 @@ export function SidebarMenuSubButton({
   const highlight = useMenuHighlight(isActive, true)
   const link = useRender({
     defaultTagName: 'a',
-    props: mergeProps<'a'>({ className: cn(SUB_BUTTON_CLASSNAME, highlight?.className, className) }, highlight?.props ?? {}, props),
+    props: mergeProps<'a'>(
+      { className: cn(SUB_BUTTON_CLASSNAME, highlight?.className, className) },
+      highlight?.props ?? {},
+      props,
+    ),
     ref: highlight?.ref,
     render,
     state: { slot: 'sidebar-menu-sub-button', sidebar: 'menu-sub-button', size, active: isActive },
   })
 
-  return highlight
-    ? (
-        <>
-          {highlight.surface}
-          {link}
-        </>
-      )
-    : link
+  return highlight ? (
+    <>
+      {highlight.surface}
+      {link}
+    </>
+  ) : (
+    link
+  )
 }
 
 export type SidebarMenuProps = ComponentProps<typeof SidebarMenuPrimitive>

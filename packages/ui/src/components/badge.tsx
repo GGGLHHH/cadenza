@@ -1,5 +1,6 @@
 import type { VariantProps } from 'class-variance-authority'
 import type { ComponentProps } from 'react'
+
 import { Badge, badgeVariants } from '#primitives/badge'
 
 /**

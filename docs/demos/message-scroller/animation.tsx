@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   MessageScroller,
@@ -10,7 +9,9 @@ import {
   Select,
 } from '@gedatou/cadenza-ui'
 import { motion, useReducedMotion } from 'motion/react'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { MessageRow } from './message-row'
 import { TRANSCRIPT, useFakeChat } from './transcript'
@@ -21,9 +22,9 @@ import { TRANSCRIPT, useFakeChat } from './transcript'
 const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 
 const PRESET_LABELS = {
-  'fade': 'Fade',
+  fade: 'Fade',
   'slide-up': 'Slide up',
-  'pop': 'Pop',
+  pop: 'Pop',
   'blur-fade': 'Blur fade',
 }
 
@@ -32,9 +33,9 @@ const ENTERED = { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
 const TRANSITION = { type: 'spring', bounce: 0.2, duration: 0.35 } as const
 
 const PRESETS: Record<string, Record<string, number | string>> = {
-  'fade': { opacity: 0 },
+  fade: { opacity: 0 },
   'slide-up': { opacity: 0, y: 10 },
-  'pop': { opacity: 0, scale: 0.94, y: 6 },
+  pop: { opacity: 0, scale: 0.94, y: 6 },
   'blur-fade': { opacity: 0, filter: 'blur(4px)', y: 6 },
 }
 
@@ -60,11 +61,7 @@ function AnimationBody(): ReactElement {
           // this library, and clearable={false} narrows the behaviour, not the type
           onValueChange={value => value !== null && setPreset(value)}
         />
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={sendNext}
-        >
+        <Button size="sm" variant="secondary" onClick={sendNext}>
           Send
         </Button>
       </div>
@@ -72,38 +69,35 @@ function AnimationBody(): ReactElement {
         <MessageScroller className="flex-1 rounded-xl border">
           <MessageScrollerViewport>
             <MessageScrollerContent className="gap-8 p-5">
-              {messages.map((message) => {
+              {messages.map(message => {
                 // Only a freshly sent anchor animates — the original transcript
                 // and every assistant row render as plain items, so the tree
                 // that re-renders on each streamed word carries one motion
                 // element, not fourteen. An assistant row that moved while its
                 // text streamed in would also be measured mid-tween.
-                const animates = message.role === 'user'
-                  && !ORIGINAL_IDS.has(message.id)
-                  && reducedMotion !== true
+                const animates =
+                  message.role === 'user' && !ORIGINAL_IDS.has(message.id) && reducedMotion !== true
 
-                return animates
-                  ? (
-                      <MotionMessageScrollerItem
-                        animate={ENTERED}
-                        initial={PRESETS[preset]}
-                        key={message.id}
-                        messageId={message.id}
-                        scrollAnchor
-                        transition={TRANSITION}
-                      >
-                        <MessageRow message={message} />
-                      </MotionMessageScrollerItem>
-                    )
-                  : (
-                      <MessageScrollerItem
-                        key={message.id}
-                        messageId={message.id}
-                        scrollAnchor={message.role === 'user'}
-                      >
-                        <MessageRow message={message} />
-                      </MessageScrollerItem>
-                    )
+                return animates ? (
+                  <MotionMessageScrollerItem
+                    animate={ENTERED}
+                    initial={PRESETS[preset]}
+                    key={message.id}
+                    messageId={message.id}
+                    scrollAnchor
+                    transition={TRANSITION}
+                  >
+                    <MessageRow message={message} />
+                  </MotionMessageScrollerItem>
+                ) : (
+                  <MessageScrollerItem
+                    key={message.id}
+                    messageId={message.id}
+                    scrollAnchor={message.role === 'user'}
+                  >
+                    <MessageRow message={message} />
+                  </MessageScrollerItem>
+                )
               })}
             </MessageScrollerContent>
           </MessageScrollerViewport>

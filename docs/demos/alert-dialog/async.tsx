@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   AlertDialog,
   AlertDialogClose,
@@ -10,6 +9,7 @@ import {
   AlertDialogTrigger,
   Button,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Async confirmation needs three things, none optional:
@@ -29,7 +29,7 @@ export default function AsyncDemo(): ReactElement {
 
   async function remove(): Promise<void> {
     setPending(true)
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       setTimeout(resolve, 1200)
     })
     setPending(false)
@@ -39,13 +39,7 @@ export default function AsyncDemo(): ReactElement {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <p className="text-sm text-muted-foreground">
-        Deleted
-        {' '}
-        {removed}
-        {' '}
-        times
-      </p>
+      <p className="text-sm text-muted-foreground">Deleted {removed} times</p>
 
       <AlertDialog
         open={open}
@@ -57,12 +51,16 @@ export default function AsyncDemo(): ReactElement {
           setOpen(next)
         }}
       >
-        <AlertDialogTrigger render={<Button variant="outline" />}>Delete account</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button variant="outline" />}>
+          Delete account
+        </AlertDialogTrigger>
         <AlertDialogPopup>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this account?</AlertDialogTitle>
             <AlertDialogDescription>
-              {pending ? 'Deleting, hang on -- closing is locked out meanwhile.' : 'Deleting takes 1.2s; the dialog locks up during it.'}
+              {pending
+                ? 'Deleting, hang on -- closing is locked out meanwhile.'
+                : 'Deleting takes 1.2s; the dialog locks up during it.'}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

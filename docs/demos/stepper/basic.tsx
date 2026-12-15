@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Stepper } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Default composition: omit children and steps renders the full
 // "numbered indicator + connector" bar. defaultValue picks the starting

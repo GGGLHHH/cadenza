@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Field,
   FieldDescription,
@@ -9,6 +8,7 @@ import {
   InputGroup,
   InputGroupInput,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A batch of related fields: FieldSet + FieldLegend name the whole group
 // (semantically native fieldset/legend); FieldGroup handles vertical layout

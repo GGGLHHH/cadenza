@@ -1,8 +1,20 @@
-import type { Step } from '@gedatou/cadenza-ai/mock'
-import type { ReactElement } from 'react'
 import { useChat, useUsageTracker } from '@gedatou/cadenza-ai'
-import { custom, error, finish, reasoning, sequence, sleep, structured, text, tool, usage } from '@gedatou/cadenza-ai/mock'
+import type { Step } from '@gedatou/cadenza-ai/mock'
+import {
+  custom,
+  error,
+  finish,
+  reasoning,
+  sequence,
+  sleep,
+  structured,
+  text,
+  tool,
+  usage,
+} from '@gedatou/cadenza-ai/mock'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -18,9 +30,14 @@ const tour: Step[] = [
   tool('get_time', { tz: 'Europe/Paris' }, { output: { iso: '2026-10-14T19:30:00+02:00' } }),
   text('**Text** streams word by word; '),
   sleep(600),
-  text('`sleep` held this sentence back for 600 ms. A `custom` event and a `structured` object follow.'),
+  text(
+    '`sleep` held this sentence back for 600 ms. A `custom` event and a `structured` object follow.',
+  ),
   custom('progress', { stage: 'summarising', percent: 80 }),
-  structured({ programme: ['Pavane', 'La Mer', 'Firebird'], interval: { after: 'La Mer', minutes: 20 } }),
+  structured({
+    programme: ['Pavane', 'La Mer', 'Firebird'],
+    interval: { after: 'La Mer', minutes: 20 },
+  }),
   usage({ inputTokens: 96, outputTokens: 48, reasoningTokens: 12 }),
   finish({ finishReason: 'stop' }),
 ]
@@ -28,7 +45,9 @@ const tour: Step[] = [
 function Body(): ReactElement {
   const tracker = useUsageTracker()
   const [events, setEvents] = useState<string[]>([])
-  const [fetcher] = useState(() => mockFetcher(sequence([tour, [error('The scripted provider is over quota.', 'rate_limited')]])))
+  const [fetcher] = useState(() =>
+    mockFetcher(sequence([tour, [error('The scripted provider is over quota.', 'rate_limited')]])),
+  )
   const chat = useChat({
     threadId: 'docs-scripted-basic',
     fetcher,
@@ -45,9 +64,7 @@ function Body(): ReactElement {
     <div className="flex flex-col gap-2">
       <ChatShell chat={chat} empty="Send once for the tour, again for the error." />
       <p aria-live="polite" className="text-xs text-muted-foreground">
-        custom events:
-        {' '}
-        {events.length === 0 ? '—' : events.join('; ')}
+        custom events: {events.length === 0 ? '—' : events.join('; ')}
         {' · usage: '}
         {tracker.lastRun === undefined ? '—' : `${tracker.lastRun.totalTokens} tokens`}
       </p>

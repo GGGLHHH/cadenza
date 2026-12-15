@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   ChartColumnIcon,
   FrameIcon,
@@ -18,7 +17,9 @@ import {
   SidebarMenuSkeleton,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { Suspense, use, useState } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 const projects = [
@@ -98,7 +99,11 @@ function NavProjectsSkeleton(): ReactElement {
   )
 }
 
-function NavProjects({ projectsPromise }: { projectsPromise: Promise<typeof projects> }): ReactElement {
+function NavProjects({
+  projectsPromise,
+}: {
+  projectsPromise: Promise<typeof projects>
+}): ReactElement {
   const projects = use(projectsPromise)
 
   return (

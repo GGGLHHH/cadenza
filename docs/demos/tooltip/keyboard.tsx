@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Button, Kbd, Tooltip, TooltipPopup, TooltipTrigger } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Kbd inside a tooltip inverts its colours on its own — the vendored Kbd
 // styles key on the popup's `tooltip-content` slot

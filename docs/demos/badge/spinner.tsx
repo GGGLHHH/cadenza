@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Badge, Spinner } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A Spinner inside a badge is decoration: aria-hidden keeps its role="status"
 // out of the accessibility tree, and data-icon trims the padding like an icon

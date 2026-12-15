@@ -1,7 +1,5 @@
-import type { DataTableColumn } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { ColumnsIcon } from '@gedatou/cadenza-icons'
+import type { DataTableColumn } from '@gedatou/cadenza-ui'
 import {
   Button,
   DataTable,
@@ -14,7 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 import { personColumns } from './columns'
 

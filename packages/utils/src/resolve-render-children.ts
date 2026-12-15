@@ -4,7 +4,9 @@ import type { ReactNode } from 'react'
  * Dual-form children: a plain node, or a function of the component's state
  * (which always includes `defaultChildren`).
  */
-export type RenderChildren<V> = ReactNode | ((values: V & { defaultChildren: ReactNode | undefined }) => ReactNode)
+export type RenderChildren<V> =
+  | ReactNode
+  | ((values: V & { defaultChildren: ReactNode | undefined }) => ReactNode)
 
 /**
  * Resolve dual-form children against the state a wrapper has computed, so
@@ -29,8 +31,7 @@ export function resolveRenderChildren<V>(
   values: V,
   defaultChildren?: ReactNode,
 ): ReactNode {
-  const computed = typeof children === 'function'
-    ? children({ ...values, defaultChildren })
-    : children
+  const computed =
+    typeof children === 'function' ? children({ ...values, defaultChildren }) : children
   return computed ?? defaultChildren
 }

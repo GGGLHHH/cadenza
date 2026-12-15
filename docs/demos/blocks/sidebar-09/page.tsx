@@ -1,4 +1,3 @@
-import type { CSSProperties, ReactElement } from 'react'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -11,6 +10,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@gedatou/cadenza-ui'
+import type { CSSProperties, ReactElement } from 'react'
+
 import { SidebarFrame } from '../../lib/sidebar-frame'
 import { AppSidebar } from './components/app-sidebar'
 
@@ -28,7 +29,8 @@ export default function SidebarBlock09(): ReactElement {
       >
         <AppSidebar />
         <SidebarInset>
-          <header className="
+          <header
+            className="
             sticky inset-bs-0 flex shrink-0 items-center gap-2 border-be
             bg-background p-4
           "
@@ -43,14 +45,16 @@ export default function SidebarBlock09(): ReactElement {
             />
             <Breadcrumb>
               <BreadcrumbList>
-                <BreadcrumbItem className="
+                <BreadcrumbItem
+                  className="
                   hidden
                   md:block
                 "
                 >
                   <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator className="
+                <BreadcrumbSeparator
+                  className="
                   hidden
                   md:block
                 "

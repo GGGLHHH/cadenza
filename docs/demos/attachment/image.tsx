@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Attachment,
   AttachmentContent,
@@ -6,6 +5,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // An inline SVG stands in for a real upload here so the demo needs no network.
 const SCORE = `data:image/svg+xml,${encodeURIComponent(

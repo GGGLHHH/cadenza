@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Marker, MarkerContent, MarkerIcon, Spinner } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // role="status" is what makes assistive tech announce the row when it
 // appears — without it a screen reader only finds the update if the reader

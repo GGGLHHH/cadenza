@@ -1,11 +1,13 @@
 'use client'
 
-import type { KeyboardEvent, PointerEvent, ReactElement } from 'react'
 import { Switch as SwitchPrimitive } from '@animate-ui/react/primitives/base-ui/switch'
 import { useReducedMotion } from 'motion/react'
+import type { KeyboardEvent, PointerEvent, ReactElement } from 'react'
 import { useRef } from 'react'
+
 import { MIN_PRESS, replayPress } from '#lib/press'
 import { cn, dataAttr } from '#lib/utils'
+
 import { Spinner } from './spinner'
 
 /**
@@ -84,21 +86,19 @@ function useThumbStretchEcho(inert: boolean): {
     pressedAtRef.current = performance.now()
   }
   const end = (root: HTMLElement): void => {
-    if (inert || reduce || performance.now() - pressedAtRef.current >= MIN_PRESS)
-      return
+    if (inert || reduce || performance.now() - pressedAtRef.current >= MIN_PRESS) return
     // A frame on: this release is still on its way to `window`, where it would
     // end the replay the moment Motion began listening for one.
     requestAnimationFrame(() => replayPress(root))
   }
-  const isPressKey = (event: KeyboardEvent<HTMLElement>): boolean => event.key === ' ' || event.key === 'Enter'
+  const isPressKey = (event: KeyboardEvent<HTMLElement>): boolean =>
+    event.key === ' ' || event.key === 'Enter'
   return {
-    onKeyDown: (event) => {
-      if (isPressKey(event) && !event.repeat)
-        start()
+    onKeyDown: event => {
+      if (isPressKey(event) && !event.repeat) start()
     },
-    onKeyUp: (event) => {
-      if (isPressKey(event))
-        end(event.currentTarget)
+    onKeyUp: event => {
+      if (isPressKey(event)) end(event.currentTarget)
     },
     onPointerDown: start,
     onPointerUp: event => end(event.currentTarget),
@@ -151,19 +151,19 @@ export function Switch({
       )}
       {...props}
       // Chained, so a caller's own pointer and key handlers still run.
-      onKeyDown={(event) => {
+      onKeyDown={event => {
         echo.onKeyDown(event)
         onKeyDown?.(event)
       }}
-      onKeyUp={(event) => {
+      onKeyUp={event => {
         echo.onKeyUp(event)
         onKeyUp?.(event)
       }}
-      onPointerDown={(event) => {
+      onPointerDown={event => {
         echo.onPointerDown()
         onPointerDown?.(event)
       }}
-      onPointerUp={(event) => {
+      onPointerUp={event => {
         echo.onPointerUp(event)
         onPointerUp?.(event)
       }}
@@ -201,9 +201,7 @@ export function Switch({
             aria-hidden
             className={cn(
               'text-muted-foreground',
-              size === 'sm'
-                ? 'block-2 inline-2'
-                : 'block-3 inline-3',
+              size === 'sm' ? 'block-2 inline-2' : 'block-3 inline-3',
             )}
           />
         )}

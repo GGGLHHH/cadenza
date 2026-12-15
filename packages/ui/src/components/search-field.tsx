@@ -1,22 +1,19 @@
 'use client'
 
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import type { ChangeEventDetails, GenericEventDetails } from '#lib/change-event-details'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { SearchIcon, XIcon } from '@gedatou/cadenza-icons'
 import { resolveRenderChildren, useControllableState } from '@gedatou/cadenza-utils'
 import { useDebounceFn } from 'ahooks'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { createContext, use, useCallback } from 'react'
+
+import type { ChangeEventDetails, GenericEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails, createGenericEventDetails } from '#lib/change-event-details'
 import { cn, dataAttr } from '#lib/utils'
+
 // The seam versions, not the primitives: their prop types carry the full Base UI
 // contract (function className on the control, ref), so ours inherit it.
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from './input-group'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from './input-group'
 
 /**
  * The published SearchField family.
@@ -41,8 +38,12 @@ import {
  */
 
 /** Why the text changed. Clearing is a reason, not a separate callback. */
-export type SearchFieldChangeEventReason
-  = 'input-change' | 'clear-press' | 'escape-key' | 'imperative-action' | 'none'
+export type SearchFieldChangeEventReason =
+  | 'input-change'
+  | 'clear-press'
+  | 'escape-key'
+  | 'imperative-action'
+  | 'none'
 
 export type SearchFieldChangeEventDetails = ChangeEventDetails<SearchFieldChangeEventReason>
 
@@ -75,7 +76,10 @@ export interface SearchQueryOptions {
    * Gets its own `eventDetails` (same reason and event as the raw change);
    * `cancel()` keeps the settled query from updating.
    */
-  onQueryValueChange?: (value: string | undefined, eventDetails: SearchFieldChangeEventDetails) => void
+  onQueryValueChange?: (
+    value: string | undefined,
+    eventDetails: SearchFieldChangeEventDetails,
+  ) => void
   /** Debounce interval in ms. */
   debounceMs?: number
 }
@@ -117,8 +121,7 @@ export function useSearchQuery({
   const commitQuery = useCallback(
     (next: string | undefined, eventDetails: SearchFieldChangeEventDetails) => {
       onQueryValueChange?.(next, eventDetails)
-      if (!eventDetails.isCanceled)
-        setQuery(next)
+      if (!eventDetails.isCanceled) setQuery(next)
     },
     [onQueryValueChange, setQuery],
   )
@@ -127,10 +130,12 @@ export function useSearchQuery({
   const { run: commit, cancel } = useDebounceFn(commitQuery, { wait: debounceMs })
 
   const setValue = useCallback(
-    (next: string, eventDetails: SearchFieldChangeEventDetails = createChangeEventDetails('none')) => {
+    (
+      next: string,
+      eventDetails: SearchFieldChangeEventDetails = createChangeEventDetails('none'),
+    ) => {
       onValueChange?.(next, eventDetails)
-      if (eventDetails.isCanceled)
-        return
+      if (eventDetails.isCanceled) return
       setText(next)
       const normalized = next.trim()
       // The query layer gets fresh details (same reason and event): its
@@ -144,18 +149,18 @@ export function useSearchQuery({
   )
 
   const resetSearch = useCallback(
-    (eventDetails: SearchFieldChangeEventDetails = createChangeEventDetails('imperative-action')) => {
+    (
+      eventDetails: SearchFieldChangeEventDetails = createChangeEventDetails('imperative-action'),
+    ) => {
       onValueChange?.('', eventDetails)
-      if (eventDetails.isCanceled)
-        return
+      if (eventDetails.isCanceled) return
       // Clearing is an explicit act, so it skips the debounce entirely —
       // waiting 300ms to drop a filter reads as lag, not as smoothing.
       cancel()
       setText('')
       const queryDetails = createChangeEventDetails(eventDetails.reason, eventDetails.event)
       onQueryValueChange?.(undefined, queryDetails)
-      if (!queryDetails.isCanceled)
-        setQuery(undefined)
+      if (!queryDetails.isCanceled) setQuery(undefined)
     },
     [cancel, onValueChange, onQueryValueChange, setQuery, setText],
   )
@@ -172,23 +177,24 @@ export interface SearchFieldState {
 }
 
 interface SearchFieldContextValue extends SearchFieldState {
-  'value': string
+  value: string
   /** The clear affordance's master switch (root's `clearable`, default true). */
-  'clearable': boolean
-  'setValue': (value: string, eventDetails?: SearchFieldChangeEventDetails) => void
-  'clear': (eventDetails?: SearchFieldChangeEventDetails) => void
-  'submit': (eventDetails: SearchFieldSubmitEventDetails) => void
+  clearable: boolean
+  setValue: (value: string, eventDetails?: SearchFieldChangeEventDetails) => void
+  clear: (eventDetails?: SearchFieldChangeEventDetails) => void
+  submit: (eventDetails: SearchFieldSubmitEventDetails) => void
   'aria-label'?: string
 }
 
 const SearchFieldContext = createContext<SearchFieldContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  SearchFieldContext.displayName = 'SearchFieldContext'
+if (process.env.NODE_ENV !== 'production') SearchFieldContext.displayName = 'SearchFieldContext'
 
 function useSearchFieldContext(): SearchFieldContextValue {
   const context = use(SearchFieldContext)
   if (context === null)
-    throw new Error('cadenza-ui: SearchFieldContext is missing. SearchField parts must be placed within <SearchField>.')
+    throw new Error(
+      'cadenza-ui: SearchFieldContext is missing. SearchField parts must be placed within <SearchField>.',
+    )
   return context
 }
 
@@ -196,33 +202,34 @@ function useSearchFieldContext(): SearchFieldContextValue {
 // the root is a `<div>`, so React declares a native handler under that name and
 // an intersection would demand a callback satisfying both signatures. Ours is
 // destructured out and never reaches the element.
-export type SearchFieldProps
-  = Omit<ComponentProps<'div'>, 'children' | 'defaultValue' | 'onChange' | 'onSubmit'>
-    & SearchQueryOptions
-    & {
-      disabled?: boolean
-      readOnly?: boolean
-      /**
-       * The clear affordance's master switch, default ON — `false` removes the
-       * clear button everywhere, an explicitly composed `SearchFieldClear`
-       * included. Escape-to-clear stays: that is the search input's own
-       * keyboard semantic, not the button's.
-       */
-      clearable?: boolean
-      /** Placeholder for the default composition's input. */
-      placeholder?: string
-      /** Fires on Enter, with the current raw text and why it fired. */
-      onSubmit?: (value: string, eventDetails: SearchFieldSubmitEventDetails) => void
-      /**
-       * Replaces the default composition (icon, input, clear button). Compose
-       * the parts yourself to add a shortcut hint, a filter button, a second
-       * addon — see the docs' composition example. A function receives the
-       * field's state plus the default composition as `defaultChildren` —
-       * nothing is injected, but extending beats rebuilding:
-       * `{({ defaultChildren }) => …}`.
-       */
-      children?: ReactNode | ((state: SearchFieldState & { defaultChildren: ReactNode }) => ReactNode)
-    }
+export type SearchFieldProps = Omit<
+  ComponentProps<'div'>,
+  'children' | 'defaultValue' | 'onChange' | 'onSubmit'
+> &
+  SearchQueryOptions & {
+    disabled?: boolean
+    readOnly?: boolean
+    /**
+     * The clear affordance's master switch, default ON — `false` removes the
+     * clear button everywhere, an explicitly composed `SearchFieldClear`
+     * included. Escape-to-clear stays: that is the search input's own
+     * keyboard semantic, not the button's.
+     */
+    clearable?: boolean
+    /** Placeholder for the default composition's input. */
+    placeholder?: string
+    /** Fires on Enter, with the current raw text and why it fired. */
+    onSubmit?: (value: string, eventDetails: SearchFieldSubmitEventDetails) => void
+    /**
+     * Replaces the default composition (icon, input, clear button). Compose
+     * the parts yourself to add a shortcut hint, a filter button, a second
+     * addon — see the docs' composition example. A function receives the
+     * field's state plus the default composition as `defaultChildren` —
+     * nothing is injected, but extending beats rebuilding:
+     * `{({ defaultChildren }) => …}`.
+     */
+    children?: ReactNode | ((state: SearchFieldState & { defaultChildren: ReactNode }) => ReactNode)
+  }
 
 /**
  * The text input. It reads the field's text, its handlers and its accessible
@@ -256,7 +263,7 @@ export function SearchFieldInput({
       // Chained after the spread, like onKeyDown below: the field's text is
       // wired through this handler, and a caller listening in must not silently
       // freeze the input on its controlled value.
-      onChange={(event) => {
+      onChange={event => {
         field.setValue(
           event.target.value,
           createChangeEventDetails('input-change', event.nativeEvent),
@@ -265,10 +272,9 @@ export function SearchFieldInput({
       }}
       // Chained, not left to the spread: a caller listening for keys must not
       // silently take Escape-to-clear away.
-      onKeyDown={(event) => {
+      onKeyDown={event => {
         onKeyDown?.(event)
-        if (event.defaultPrevented)
-          return
+        if (event.defaultPrevented) return
         if (event.key === 'Escape')
           field.clear(createChangeEventDetails('escape-key', event.nativeEvent))
         if (event.key === 'Enter')
@@ -295,8 +301,7 @@ export function SearchFieldClear({
   ...props
 }: ComponentProps<typeof InputGroupButton>): ReactElement | null {
   const field = useSearchFieldContext()
-  if (!field.clearable)
-    return null
+  if (!field.clearable) return null
   return (
     <InputGroupAddon
       align="inline-end"
@@ -306,8 +311,8 @@ export function SearchFieldClear({
       {/* Hovering the button plays the ✕'s animation (animate-ui's icon). */}
       <AnimateIcon animateOnHover asChild>
         <InputGroupButton
-        // English aria-only fallback, the house pattern ('Search', 'Loading'):
-        // it never renders visibly, and a caller-passed aria-label wins.
+          // English aria-only fallback, the house pattern ('Search', 'Loading'):
+          // it never renders visibly, and a caller-passed aria-label wins.
           aria-label="Clear search"
           className={cn('rounded-full', className)}
           data-slot="search-field-clear"
@@ -317,7 +322,7 @@ export function SearchFieldClear({
           tabIndex={-1}
           {...props}
           // After the spread for the same reason as the input's onKeyDown.
-          onClick={(event) => {
+          onClick={event => {
             onClick?.(event)
             if (!event.defaultPrevented)
               field.clear(createChangeEventDetails('clear-press', event.nativeEvent))
@@ -364,11 +369,11 @@ export function SearchField({
   // exception to the provider-value-must-memo rule.)
   const context: SearchFieldContextValue = {
     ...state,
-    'value': search.value,
-    'clearable': clearable,
-    'setValue': search.setValue,
-    'clear': search.resetSearch,
-    'submit': eventDetails => onSubmit?.(search.value, eventDetails),
+    value: search.value,
+    clearable: clearable,
+    setValue: search.setValue,
+    clear: search.resetSearch,
+    submit: eventDetails => onSubmit?.(search.value, eventDetails),
     'aria-label': ariaLabel,
   }
 

@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { SearchField } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Disabled: the whole field is uneditable, and the clear button goes
 // inert along with it

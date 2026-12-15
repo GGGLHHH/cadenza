@@ -1,6 +1,6 @@
 import type { CascaderNode } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Cascader } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Stepwise async + infinite loading, one loader covers it all: the state
 // and city levels lazy-load level by level (returning a bare array =

@@ -18,14 +18,11 @@ export function findComposedPart<P>(
   part: (props: P) => ReactNode,
 ): P | undefined {
   for (const child of Children.toArray(children)) {
-    if (!isValidElement(child))
-      continue
-    if (child.type === part)
-      return child.props as P
+    if (!isValidElement(child)) continue
+    if (child.type === part) return child.props as P
     if (child.type === Fragment) {
       const found = findComposedPart((child.props as { children?: ReactNode }).children, part)
-      if (found !== undefined)
-        return found
+      if (found !== undefined) return found
     }
   }
   return undefined

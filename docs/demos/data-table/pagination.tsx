@@ -1,7 +1,8 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataPagination, DataTable } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
+import type { Person } from '../lib/people'
 import { usePersonPage } from '../lib/use-person-page'
 import { personColumns } from './columns'
 import { tableSlots } from './slots'
@@ -28,7 +29,7 @@ export default function PaginationDemo(): ReactElement {
         rowsPerPageLabel="Per page"
         summary={({ total: totalCount }) => `${totalCount} rows in total`}
         total={total}
-        onLimitChange={(next) => {
+        onLimitChange={next => {
           setLimit(next)
           setPage(1)
         }}

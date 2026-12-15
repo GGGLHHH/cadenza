@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+
 import { i18n } from '@/lib/i18n'
 
 /**

@@ -1,7 +1,8 @@
 import type { DataTableColumn } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
 import { DataTable } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
+import type { Person } from '../lib/people'
 import { PEOPLE } from '../lib/people'
 
 const columns: DataTableColumn<Person>[] = [
@@ -10,11 +11,5 @@ const columns: DataTableColumn<Person>[] = [
 ]
 
 export default function BasicDemo(): ReactElement {
-  return (
-    <DataTable<Person>
-      aria-label="Composers"
-      columns={columns}
-      items={PEOPLE.slice(0, 5)}
-    />
-  )
+  return <DataTable<Person> aria-label="Composers" columns={columns} items={PEOPLE.slice(0, 5)} />
 }

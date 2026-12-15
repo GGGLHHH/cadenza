@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { ChevronRightIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
@@ -16,6 +15,8 @@ import {
   SidebarMenuSubItem,
   SidebarProvider,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SidebarFrame } from '../lib/sidebar-frame'
 
 const items = [
@@ -166,7 +167,8 @@ export default function SidebarMenuCollapsibleDemo(): ReactElement {
                       <SidebarMenuItem>
                         <CollapsibleTrigger render={<SidebarMenuButton />}>
                           <span>{item.title}</span>
-                          <ChevronRightIcon className="
+                          <ChevronRightIcon
+                            className="
                             ms-auto transition-transform
                             group-data-open/collapsible:rotate-90
                           "
@@ -176,9 +178,7 @@ export default function SidebarMenuCollapsibleDemo(): ReactElement {
                           <SidebarMenuSub>
                             {item.items.map(subItem => (
                               <SidebarMenuSubItem key={subItem.title}>
-                                <SidebarMenuSubButton
-                                  render={<a href={subItem.url} />}
-                                >
+                                <SidebarMenuSubButton render={<a href={subItem.url} />}>
                                   <span>{subItem.title}</span>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>

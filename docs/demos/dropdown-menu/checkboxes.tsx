@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   DropdownMenu,
@@ -8,15 +7,14 @@ import {
   DropdownMenuPopup,
   DropdownMenuTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Checkbox items: a click toggles in place and the menu stays open — a
 // settings menu survives its own switches.
 export default function CheckboxesDemo(): ReactElement {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
-        View
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>View</DropdownMenuTrigger>
       <DropdownMenuPopup>
         {/* GroupLabel must sit inside a Group (or RadioGroup) — Base UI wires aria-labelledby through the group's context */}
         <DropdownMenuGroup>

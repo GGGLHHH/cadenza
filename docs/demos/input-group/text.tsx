@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Text prefixes and suffixes: InputGroupText embeds fixed protocol heads,
 // units, and domain suffixes inside the same border, so users never have to

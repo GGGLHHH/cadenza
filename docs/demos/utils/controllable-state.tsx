@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { useControllableState } from '@gedatou/cadenza-utils'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
 
 // One component: pass value and it is controlled; pass only defaultValue
@@ -33,7 +34,9 @@ export default function ControllableDemo(): ReactElement {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-4">
-        <span className="text-sm text-muted-foreground inline-44">Uncontrolled (defaultValue=1), state lives inside the component:</span>
+        <span className="text-sm text-muted-foreground inline-44">
+          Uncontrolled (defaultValue=1), state lives inside the component:
+        </span>
         <Stepper defaultValue={1} />
       </div>
       <div className="flex items-center gap-4">

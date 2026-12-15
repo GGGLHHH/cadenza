@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { AnimateIcon, ChevronDownIcon } from '@gedatou/cadenza-icons'
 import { Button, Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // Minimal composition: trigger + panel. The expand/collapse height transition
 // is a default of the seam layer -- this demo writes zero animation classes.
@@ -14,7 +14,8 @@ export default function BasicDemo(): ReactElement {
           render={<Button variant="outline" />}
         >
           Can I use this in commercial projects?
-          <ChevronDownIcon className="
+          <ChevronDownIcon
+            className="
             transition-transform
             group-data-panel-open/trigger:rotate-180
           "

@@ -1,6 +1,9 @@
 'use client'
 
+import { Popover as PopoverPrimitive } from '@animate-ui/react/primitives/base-ui/popover'
+import { useControllableState } from '@gedatou/cadenza-utils'
 import type { ReactElement, ReactNode } from 'react'
+import { createContext, use, useMemo } from 'react'
 import type {
   Color,
   ColorAreaProps as RACColorAreaProps,
@@ -8,10 +11,6 @@ import type {
   ColorSliderProps as RACColorSliderProps,
   ColorSwatchProps as RACColorSwatchProps,
 } from 'react-aria-components'
-import type { ChangeEventDetails } from '#lib/change-event-details'
-import { Popover as PopoverPrimitive } from '@animate-ui/react/primitives/base-ui/popover'
-import { useControllableState } from '@gedatou/cadenza-utils'
-import { createContext, use, useMemo } from 'react'
 import {
   parseColor,
   ColorArea as RACColorArea,
@@ -23,6 +22,8 @@ import {
   Input as RACInput,
   SliderTrack as RACSliderTrack,
 } from 'react-aria-components'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { findComposedPart } from '#lib/find-part'
 import { popupClassName } from '#lib/popup'
@@ -60,19 +61,20 @@ export type ColorPickerChangeEventReason = 'control-change' | 'none'
 export type ColorPickerChangeEventDetails = ChangeEventDetails<ColorPickerChangeEventReason>
 
 interface ColorPickerContextValue {
-  'disabled': boolean
-  'id'?: string
+  disabled: boolean
+  id?: string
   'aria-label'?: string
 }
 
 const ColorPickerContext = createContext<ColorPickerContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  ColorPickerContext.displayName = 'ColorPickerContext'
+if (process.env.NODE_ENV !== 'production') ColorPickerContext.displayName = 'ColorPickerContext'
 
 function useColorPickerContext(): ColorPickerContextValue {
   const context = use(ColorPickerContext)
   if (context === null)
-    throw new Error('cadenza-ui: ColorPickerContext is missing. ColorPicker parts must be placed within <ColorPicker>.')
+    throw new Error(
+      'cadenza-ui: ColorPickerContext is missing. ColorPicker parts must be placed within <ColorPicker>.',
+    )
   return context
 }
 
@@ -87,42 +89,42 @@ const THUMB_CLASSNAME = `
 
 export interface ColorPickerProps {
   /** Controlled value. Strings are parsed with React Aria's `parseColor`. */
-  'value'?: Color | string
+  value?: Color | string
   /** Uncontrolled initial value. Defaults to black. */
-  'defaultValue'?: Color | string
+  defaultValue?: Color | string
   /**
    * Fires on every change with why it happened. The value is React Aria's
    * `Color` — call `.toString('hex' | 'hexa' | 'css' | …)` for a string.
    * `eventDetails.cancel()` rejects the change entirely.
    */
-  'onValueChange'?: (value: Color, eventDetails: ColorPickerChangeEventDetails) => void
+  onValueChange?: (value: Color, eventDetails: ColorPickerChangeEventDetails) => void
   /** Controlled popup state. */
-  'open'?: boolean
+  open?: boolean
   /** Whether the popup is initially open. */
-  'defaultOpen'?: boolean
+  defaultOpen?: boolean
   /** Base UI's popover callback, `cancel()` and reasons included. */
-  'onOpenChange'?: PopoverPrimitive.Root.Props['onOpenChange']
+  onOpenChange?: PopoverPrimitive.Root.Props['onOpenChange']
   /** Fires after the popup's open/close animation completes. */
-  'onOpenChangeComplete'?: PopoverPrimitive.Root.Props['onOpenChangeComplete']
+  onOpenChangeComplete?: PopoverPrimitive.Root.Props['onOpenChangeComplete']
   /** Imperative popup actions (`unmount`, `close`), Base UI's own type. */
-  'actionsRef'?: PopoverPrimitive.Root.Props['actionsRef']
+  actionsRef?: PopoverPrimitive.Root.Props['actionsRef']
   /** Base UI's modal switch, pinned to `false`: an inline control must not lock the page. */
-  'modal'?: PopoverPrimitive.Root.Props['modal']
+  modal?: PopoverPrimitive.Root.Props['modal']
   /**
    * With a name, a hidden input serialises the value for the form —
    * `#rrggbb`, or `#rrggbbaa` while the colour is translucent.
    */
-  'name'?: string
-  'disabled'?: boolean
+  name?: string
+  disabled?: boolean
   /** Forwarded to the default composition's trigger, so a `FieldLabel htmlFor` reaches it. */
-  'id'?: string
+  id?: string
   /** Accessible name for the default composition's trigger. */
   'aria-label'?: string
   /**
    * Replaces the default composition (the swatch trigger). Compose the parts
    * yourself; the popup stays present unless a `ColorPickerPopup` is composed.
    */
-  'children'?: ReactNode | ReactNode[]
+  children?: ReactNode | ReactNode[]
 }
 
 export function ColorPicker({
@@ -142,11 +144,11 @@ export function ColorPicker({
   value: valueProp,
 }: ColorPickerProps): ReactElement {
   const parsedValue = useMemo(
-    () => typeof valueProp === 'string' ? parseColor(valueProp) : valueProp,
+    () => (typeof valueProp === 'string' ? parseColor(valueProp) : valueProp),
     [valueProp],
   )
   const parsedDefault = useMemo(
-    () => typeof defaultValue === 'string' ? parseColor(defaultValue) : defaultValue,
+    () => (typeof defaultValue === 'string' ? parseColor(defaultValue) : defaultValue),
     [defaultValue],
   )
   const [color, setColorState] = useControllableState<Color>({
@@ -162,13 +164,12 @@ export function ColorPicker({
     eventDetails: ColorPickerChangeEventDetails = createChangeEventDetails('none'),
   ): void => {
     onValueChange?.(next, eventDetails)
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
     setColorState(next)
   }
 
   const context = useMemo<ColorPickerContextValue>(
-    () => ({ disabled, 'id': id, 'aria-label': ariaLabel }),
+    () => ({ disabled, id: id, 'aria-label': ariaLabel }),
     [disabled, id, ariaLabel],
   )
 
@@ -199,7 +200,9 @@ export function ColorPicker({
             disabled={disabled}
             name={name}
             type="hidden"
-            value={color.getChannelValue('alpha') < 1 ? color.toString('hexa') : color.toString('hex')}
+            value={
+              color.getChannelValue('alpha') < 1 ? color.toString('hexa') : color.toString('hex')
+            }
           />
         )}
       </ColorPickerContext>
@@ -226,7 +229,9 @@ export function ColorPickerTrigger({
       // label element can reach the trigger: an `id` means a `FieldLabel
       // htmlFor` is expected to name it, and an aria-label would outrank the
       // label in the accessible-name computation and silence it.
-      aria-label={picker['aria-label'] ?? (picker.id === undefined ? 'Open color picker' : undefined)}
+      aria-label={
+        picker['aria-label'] ?? (picker.id === undefined ? 'Open color picker' : undefined)
+      }
       data-slot="color-picker-trigger"
       disabled={picker.disabled}
       id={picker.id}
@@ -248,9 +253,10 @@ export function ColorPickerTrigger({
 // React Aria's function className/style take *its* render-prop shape, not this
 // library's Base UI (state) contract — the seam narrows them honestly. `style`
 // is the seam's own here (the checkerboard backdrop), so it is omitted too.
-export type ColorPickerSwatchProps
-  = Omit<RACColorSwatchProps, 'children' | 'className' | 'style'>
-    & { className?: string }
+export type ColorPickerSwatchProps = Omit<
+  RACColorSwatchProps,
+  'children' | 'className' | 'style'
+> & { className?: string }
 
 /**
  * The current colour as a small tile over a checkerboard, so translucency
@@ -273,17 +279,15 @@ export function ColorPickerSwatch({ className, ...props }: ColorPickerSwatchProp
   )
 }
 
-export type ColorPickerPopupProps
-  = Omit<PopoverPrimitive.Popup.Props, 'children'>
-    & Pick<PopoverPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
-    & {
-      /**
-       * Replaces the popup's default content (area, hue and alpha sliders,
-       * hex field). Leaving parts out IS the configuration — an opaque-only
-       * picker simply composes without the alpha slider.
-       */
-      children?: ReactNode | ReactNode[]
-    }
+export type ColorPickerPopupProps = Omit<PopoverPrimitive.Popup.Props, 'children'> &
+  Pick<PopoverPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
+    /**
+     * Replaces the popup's default content (area, hue and alpha sliders,
+     * hex field). Leaving parts out IS the configuration — an opaque-only
+     * picker simply composes without the alpha slider.
+     */
+    children?: ReactNode | ReactNode[]
+  }
 
 /**
  * Portal + Positioner + Popup in one part, anchored to the trigger — the
@@ -326,9 +330,9 @@ export function ColorPickerPopup({
   )
 }
 
-export type ColorPickerAreaProps
-  = Omit<RACColorAreaProps, 'children' | 'className' | 'style'>
-    & { className?: string }
+export type ColorPickerAreaProps = Omit<RACColorAreaProps, 'children' | 'className' | 'style'> & {
+  className?: string
+}
 
 /**
  * The two-dimensional field — saturation across, brightness up, in HSB by
@@ -350,9 +354,10 @@ export function ColorPickerArea({ className, ...props }: ColorPickerAreaProps): 
   )
 }
 
-export type ColorPickerSliderProps
-  = Omit<RACColorSliderProps, 'children' | 'className' | 'style'>
-    & { className?: string }
+export type ColorPickerSliderProps = Omit<
+  RACColorSliderProps,
+  'children' | 'className' | 'style'
+> & { className?: string }
 
 /**
  * A single-channel slider. `channel="hue"` and `channel="alpha"` are the
@@ -386,9 +391,9 @@ export function ColorPickerSlider({
   )
 }
 
-export type ColorPickerInputProps
-  = Omit<RACColorFieldProps, 'children' | 'className' | 'style'>
-    & { className?: string }
+export type ColorPickerInputProps = Omit<RACColorFieldProps, 'children' | 'className' | 'style'> & {
+  className?: string
+}
 
 /**
  * The text field — hex by default, one channel with `channel`. `className`
@@ -396,20 +401,14 @@ export type ColorPickerInputProps
  */
 export function ColorPickerInput({ className, ...props }: ColorPickerInputProps): ReactElement {
   return (
-    <RACColorField
-      aria-label="Hex color"
-      data-slot="color-picker-input"
-      {...props}
-    >
-      <RACInput
-        className={cn(`
+    <RACColorField aria-label="Hex color" data-slot="color-picker-input" {...props}>
+      <RACInput className={cn(`
           rounded-md border border-input bg-transparent px-2 font-mono text-xs
           outline-none block-7 inline-full
           focus-visible:border-ring focus-visible:ring-[3px]
           focus-visible:ring-ring/50
           data-disabled:opacity-50
-        `, className)}
-      />
+        `, className)} />
     </RACColorField>
   )
 }

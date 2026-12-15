@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Field,
   FieldDescription,
@@ -8,6 +7,7 @@ import {
   InputOTPSeparator,
   InputOTPSlot,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // The protocol is React DOM's, not the one this library's other controls
@@ -24,10 +24,9 @@ export default function ControlledDemo(): ReactElement {
       <InputOTP
         id="input-otp-controlled"
         maxLength={6}
-        onChange={(next) => {
+        onChange={next => {
           setValue(next)
-          if (next.length < 6)
-            setLog('Not complete yet')
+          if (next.length < 6) setLog('Not complete yet')
         }}
         onComplete={(next: string) => setLog(`Received ${next}, verifying…`)}
         value={value}

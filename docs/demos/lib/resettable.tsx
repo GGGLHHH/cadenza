@@ -1,6 +1,6 @@
-import type { ReactElement, ReactNode } from 'react'
 import { AnimateIcon, RefreshCwIcon } from '@gedatou/cadenza-icons'
 import { Button } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 import { Fragment, useState } from 'react'
 
 // Demo-only scaffolding. Every stateful demo accumulates state you cannot undo
@@ -28,8 +28,7 @@ export function ResettableDemo({
     <div className={`
       mx-auto flex flex-col gap-2 inline-full
       ${className}
-    `}
-    >
+    `}>
       <div className="flex justify-end">
         <AnimateIcon animateOnHover asChild>
           <Button

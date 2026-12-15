@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { SearchField } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Basics: value updates instantly as you type, while queryValue settles

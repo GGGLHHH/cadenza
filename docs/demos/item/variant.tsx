@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   Item,
@@ -7,6 +6,7 @@ import {
   ItemDescription,
   ItemTitle,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The three surfaces side by side: default is borderless, outline draws the
 // border, muted tints the background — each mirrored as data-variant.

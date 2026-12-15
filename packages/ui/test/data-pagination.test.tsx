@@ -1,14 +1,21 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+
 import { DataPagination } from '../src/components/data-pagination'
 
 // The page buttons as rendered: numbers, `…` for an ellipsis, `[n]` for the current page.
 function pages(): string {
-  return [...document.querySelectorAll('[data-slot=pagination-link], [data-slot=pagination-ellipsis]')]
-    .map(slot => slot.matches('[data-slot=pagination-ellipsis]')
-      ? '…'
-      : slot.getAttribute('aria-current') === 'page' ? `[${slot.textContent}]` : slot.textContent)
+  return [
+    ...document.querySelectorAll('[data-slot=pagination-link], [data-slot=pagination-ellipsis]'),
+  ]
+    .map(slot =>
+      slot.matches('[data-slot=pagination-ellipsis]')
+        ? '…'
+        : slot.getAttribute('aria-current') === 'page'
+          ? `[${slot.textContent}]`
+          : slot.textContent,
+    )
     .join(' ')
 }
 
@@ -48,9 +55,15 @@ describe('dataPagination', () => {
 
   it('disables backward controls on the first page and forward on the last', async () => {
     render(<DataPagination defaultPage={5} total={100} />)
-    expect(screen.getByRole('button', { name: 'Next page' }).matches('[disabled], [aria-disabled=true]')).toBe(true)
+    expect(
+      screen.getByRole('button', { name: 'Next page' }).matches('[disabled], [aria-disabled=true]'),
+    ).toBe(true)
     await userEvent.click(screen.getByRole('button', { name: '1' }))
-    expect(screen.getByRole('button', { name: 'Previous page' }).matches('[disabled], [aria-disabled=true]')).toBe(true)
+    expect(
+      screen
+        .getByRole('button', { name: 'Previous page' })
+        .matches('[disabled], [aria-disabled=true]'),
+    ).toBe(true)
   })
 
   it('keeps a controlled page pinned to the prop while still reporting the change', async () => {
@@ -99,6 +112,9 @@ describe('dataPagination', () => {
     const user = userEvent.setup()
     await user.click(screen.getByRole('combobox', { name: /Rows per page/ }))
     await user.click(await screen.findByRole('option', { name: '50' }))
-    expect(onLimitChange).toHaveBeenCalledWith(50, expect.objectContaining({ reason: 'item-press' }))
+    expect(onLimitChange).toHaveBeenCalledWith(
+      50,
+      expect.objectContaining({ reason: 'item-press' }),
+    )
   })
 })

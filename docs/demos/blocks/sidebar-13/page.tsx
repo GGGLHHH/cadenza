@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+
 import { SettingsDialog } from './components/settings-dialog'
 
 // shadcn's sidebar-13 block: a settings dialog with a non-collapsible Sidebar

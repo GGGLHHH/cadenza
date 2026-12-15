@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { CheckIcon, ChevronRightIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
@@ -12,6 +11,7 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { Fragment } from 'react'
 
 export function Calendars({
@@ -27,10 +27,7 @@ export function Calendars({
       {calendars.map((calendar, index) => (
         <Fragment key={calendar.name}>
           <SidebarGroup key={calendar.name}>
-            <Collapsible
-              defaultOpen={index === 0}
-              className="group/collapsible"
-            >
+            <Collapsible defaultOpen={index === 0} className="group/collapsible">
               <SidebarGroupLabel
                 className="
                   group/label text-sm text-sidebar-foreground inline-full
@@ -38,9 +35,9 @@ export function Calendars({
                 "
                 render={<CollapsibleTrigger />}
               >
-                {calendar.name}
-                {' '}
-                <ChevronRightIcon className="
+                {calendar.name}{' '}
+                <ChevronRightIcon
+                  className="
                   ms-auto transition-transform
                   group-data-open/collapsible:rotate-90
                 "
@@ -63,7 +60,8 @@ export function Calendars({
                               data-[active=true]:bg-sidebar-primary
                             "
                           >
-                            <CheckIcon className="
+                            <CheckIcon
+                              className="
                               hidden block-3 inline-3
                               group-data-[active=true]/calendar-item:block
                             "

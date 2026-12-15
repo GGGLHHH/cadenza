@@ -1,7 +1,8 @@
 'use client'
+import { cn, dataAttr, Spinner } from '@gedatou/cadenza-ui'
 import type { StructuredOutputPart } from '@tanstack/ai/client'
 import type { ReactElement } from 'react'
-import { cn, dataAttr, Spinner } from '@gedatou/cadenza-ui'
+
 import { Markdown } from './markdown'
 
 export interface StructuredOutputProps {
@@ -32,10 +33,7 @@ export function StructuredOutput({ part, className }: StructuredOutputProps): Re
       )}
       {part.status === 'complete' && <Markdown content={jsonBlock(part.data)} />}
       {part.status === 'error' && (
-        <p
-          data-slot="structured-output-error"
-          className="text-sm text-destructive"
-        >
+        <p data-slot="structured-output-error" className="text-sm text-destructive">
           {part.errorMessage}
         </p>
       )}

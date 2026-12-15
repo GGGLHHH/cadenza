@@ -11,6 +11,8 @@
     "dev": "pnpm -r --parallel run dev",
     "lint": "eslint",
     "fix": "eslint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "test": "vitest",
     "typecheck": "tsc && pnpm -r run typecheck",
     "size": "node scripts/size-budget.mjs",
@@ -36,6 +38,7 @@
     "jsdom": "catalog:testing",
     "motion": "catalog:ui",
     "nano-staged": "catalog:cli",
+    "oxfmt": "catalog:cli",
     "publint": "catalog:cli",
     "simple-git-hooks": "catalog:cli",
     "skills": "catalog:cli",
@@ -47,8 +50,5 @@
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm i --frozen-lockfile --ignore-scripts --offline && npx nano-staged"
-  },
-  "nano-staged": {
-    "*": "eslint --fix --no-error-on-unmatched-pattern"
   }
 }

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
 import { expect, it } from 'vitest'
 
 /**
@@ -27,7 +28,10 @@ function hashDir(dir: string): Record<string, string> {
       .sort()
       .map(file => [
         `${dir}/${file}`,
-        createHash('sha256').update(readFileSync(join(SRC, dir, file))).digest('hex').slice(0, 16),
+        createHash('sha256')
+          .update(readFileSync(join(SRC, dir, file)))
+          .digest('hex')
+          .slice(0, 16),
       ]),
   )
 }

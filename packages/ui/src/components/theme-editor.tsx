@@ -1,13 +1,15 @@
 'use client'
 
-import type { ReactElement } from 'react'
-import type { ChangeEventDetails } from '#lib/change-event-details'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { PaletteIcon, Redo2Icon, Undo2Icon, XIcon } from '@gedatou/cadenza-icons'
 import { useControllableState } from '@gedatou/cadenza-utils'
+import type { ReactElement } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { cn, dataAttr } from '#lib/utils'
+
 import { Button } from './button'
 import { ColorPicker } from './color-picker'
 import { ScrollArea } from './scroll-area'
@@ -46,11 +48,9 @@ export interface ThemeEditorGroup {
 }
 
 /** Why the panel opened or closed. */
-export type ThemeEditorOpenChangeEventReason
-  = 'trigger-press' | 'close-press' | 'escape-key'
+export type ThemeEditorOpenChangeEventReason = 'trigger-press' | 'close-press' | 'escape-key'
 
-export type ThemeEditorOpenChangeEventDetails
-  = ChangeEventDetails<ThemeEditorOpenChangeEventReason>
+export type ThemeEditorOpenChangeEventDetails = ChangeEventDetails<ThemeEditorOpenChangeEventReason>
 
 /** The library's own semantic colour tokens, grouped the way styles.css groups them. */
 const DEFAULT_GROUPS: ThemeEditorGroup[] = [
@@ -99,18 +99,14 @@ interface ThemeHistory {
 function readStoredOverrides(storageKey: string, tokens: Set<string>): ThemeOverrides | null {
   try {
     const raw = localStorage.getItem(storageKey)
-    if (raw === null)
-      return null
+    if (raw === null) return null
     const parsed: unknown = JSON.parse(raw)
-    if (typeof parsed !== 'object' || parsed === null)
-      return null
+    if (typeof parsed !== 'object' || parsed === null) return null
     const record = parsed as Record<string, unknown>
     const readMap = (value: unknown): TokenMap => {
-      if (typeof value !== 'object' || value === null)
-        return {}
+      if (typeof value !== 'object' || value === null) return {}
       return Object.fromEntries(
-        Object.entries(value).filter(([token, v]) =>
-          tokens.has(token) && typeof v === 'string'),
+        Object.entries(value).filter(([token, v]) => tokens.has(token) && typeof v === 'string'),
       )
     }
     const stored: ThemeOverrides = {
@@ -118,12 +114,12 @@ function readStoredOverrides(storageKey: string, tokens: Set<string>): ThemeOver
       dark: readMap(record.dark),
       radius: typeof record.radius === 'string' ? record.radius : null,
     }
-    const empty = stored.radius === null
-      && Object.keys(stored.light).length === 0
-      && Object.keys(stored.dark).length === 0
+    const empty =
+      stored.radius === null &&
+      Object.keys(stored.light).length === 0 &&
+      Object.keys(stored.dark).length === 0
     return empty ? null : stored
-  }
-  catch {
+  } catch {
     return null
   }
 }
@@ -142,23 +138,19 @@ function readStylesheetDefaults(tokens: string[]): ThemeDefaults {
         const isDark = rule.selectorText.includes('.dark')
         const isRoot = !isDark && rule.selectorText.includes(':root')
 
-        if (!isDark && !isRoot)
-          continue
+        if (!isDark && !isRoot) continue
 
         const target = isDark ? dark : light
         for (const token of tokens) {
           const value = rule.style.getPropertyValue(token).trim()
-          if (value !== '')
-            target[token] = value
+          if (value !== '') target[token] = value
         }
 
         if (isRoot) {
           const value = rule.style.getPropertyValue('--radius').trim()
-          if (value !== '')
-            radius = value
+          if (value !== '') radius = value
         }
-      }
-      else if ('cssRules' in rule) {
+      } else if ('cssRules' in rule) {
         walk((rule as CSSGroupingRule).cssRules)
       }
     }
@@ -167,8 +159,7 @@ function readStylesheetDefaults(tokens: string[]): ThemeDefaults {
   for (const sheet of Array.from(document.styleSheets)) {
     try {
       walk(sheet.cssRules)
-    }
-    catch {
+    } catch {
       // Cross-origin stylesheets refuse cssRules; skip them.
     }
   }
@@ -189,14 +180,10 @@ interface ParsedColor {
 }
 
 function parseToSrgb(value: string): ParsedColor | null {
-  if (typeof CSS === 'undefined' || !CSS.supports('color', value))
-    return null
+  if (typeof CSS === 'undefined' || !CSS.supports('color', value)) return null
 
-  sharedCtx ??= document
-    .createElement('canvas')
-    .getContext('2d', { willReadFrequently: true })
-  if (sharedCtx === null)
-    return null
+  sharedCtx ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  if (sharedCtx === null) return null
 
   sharedCtx.clearRect(0, 0, 1, 1)
   sharedCtx.fillStyle = value
@@ -204,9 +191,7 @@ function parseToSrgb(value: string): ParsedColor | null {
   const [r, g, b, alpha] = sharedCtx.getImageData(0, 0, 1, 1).data
 
   return {
-    hex: `#${[r, g, b]
-      .map(channel => channel.toString(16).padStart(2, '0'))
-      .join('')}`,
+    hex: `#${[r, g, b].map(channel => channel.toString(16).padStart(2, '0')).join('')}`,
     alpha,
   }
 }
@@ -239,13 +224,11 @@ function parseThemeCss(text: string, tokens: Set<string>): ThemeOverrides {
       const trimmed = value.trim()
 
       if (token === '--radius') {
-        if (!isDark)
-          radius = trimmed
+        if (!isDark) radius = trimmed
         continue
       }
 
-      if (!tokens.has(token))
-        continue
+      if (!tokens.has(token)) continue
 
       const target = isDark ? dark : light
       target[token] = trimmed
@@ -289,23 +272,25 @@ function TokenRow({
   // stylesheet values arrive as lab(), which parseColor does not accept.
   const lastValidRef = useRef<ParsedColor | null>(null)
   const parsed = parseToSrgb(value.trim())
-  if (parsed !== null)
-    lastValidRef.current = parsed
+  if (parsed !== null) lastValidRef.current = parsed
   const swatch = parsed ?? lastValidRef.current
-  const pickerValue = swatch === null
-    ? '#000000'
-    : swatch.alpha < 255
-      ? swatch.hex + swatch.alpha.toString(16).padStart(2, '0')
-      : swatch.hex
+  const pickerValue =
+    swatch === null
+      ? '#000000'
+      : swatch.alpha < 255
+        ? swatch.hex + swatch.alpha.toString(16).padStart(2, '0')
+        : swatch.hex
 
   return (
     <div className="flex items-center gap-2">
       <ColorPicker
         aria-label={token}
         value={pickerValue}
-        onValueChange={(color) => {
+        onValueChange={color => {
           // Keep translucency: alpha tokens store back as 8-digit hex.
-          onChange(color.getChannelValue('alpha') < 1 ? color.toString('hexa') : color.toString('hex'))
+          onChange(
+            color.getChannelValue('alpha') < 1 ? color.toString('hexa') : color.toString('hex'),
+          )
         }}
       />
       <span className="shrink-0 truncate font-mono text-xs inline-26" title={token}>
@@ -329,48 +314,48 @@ function TokenRow({
 
 export interface ThemeEditorProps {
   /** Token rows by group. Defaults to the library's own semantic colour tokens. */
-  'groups'?: ThemeEditorGroup[]
+  groups?: ThemeEditorGroup[]
   /**
    * localStorage key the edits persist under, `null` to not persist at all.
    * Persisted edits are restored on mount, and clearing every edit clears the
    * entry.
    */
-  'storageKey'?: string | null
+  storageKey?: string | null
   /** Controlled panel state. */
-  'open'?: boolean
+  open?: boolean
   /** Whether the panel is initially open. */
-  'defaultOpen'?: boolean
+  defaultOpen?: boolean
   /** Fires when the panel opens or closes. `cancel()` keeps it where it is. */
-  'onOpenChange'?: (open: boolean, eventDetails: ThemeEditorOpenChangeEventDetails) => void
+  onOpenChange?: (open: boolean, eventDetails: ThemeEditorOpenChangeEventDetails) => void
   /**
    * Root of the floating stack — a plain `<div>`, so this is honestly a
    * string. It carries the `fixed` positioning; override the inset utilities
    * to move the editor, or `static` to lay it inline.
    */
-  'className'?: string
+  className?: string
   /** Accessible name for the floating button. */
   'aria-label'?: string
   /** The panel's visible title. */
-  'titleLabel'?: string
+  titleLabel?: string
   /** Mode badge while the light set is being edited. */
-  'editingLightLabel'?: string
+  editingLightLabel?: string
   /** Mode badge while the dark set is being edited. */
-  'editingDarkLabel'?: string
-  'undoLabel'?: string
-  'redoLabel'?: string
-  'resetLabel'?: string
-  'importLabel'?: string
+  editingDarkLabel?: string
+  undoLabel?: string
+  redoLabel?: string
+  resetLabel?: string
+  importLabel?: string
   /** The import view's confirm button. */
-  'applyLabel'?: string
-  'cancelLabel'?: string
+  applyLabel?: string
+  cancelLabel?: string
   /** The export button — downloads both full token sets as a CSS file. */
-  'exportLabel'?: string
+  exportLabel?: string
   /** File name the export downloads under. */
-  'exportFileName'?: string
+  exportFileName?: string
   /** Accessible name for the panel's close button. */
-  'closeLabel'?: string
+  closeLabel?: string
   /** Shown when pasted CSS yields no editable token. */
-  'importErrorLabel'?: string
+  importErrorLabel?: string
 }
 
 export function ThemeEditor({
@@ -425,8 +410,7 @@ export function ThemeEditor({
     // mount fills it in, the previous session's edits included.
     // eslint-disable-next-line react/set-state-in-effect
     setDefaults(readStylesheetDefaults(managedTokens))
-    if (storageKey === null)
-      return
+    if (storageKey === null) return
     const stored = readStoredOverrides(storageKey, tokenSet)
     if (stored !== null) {
       // The restore is history's blank baseline, not an undoable step.
@@ -441,25 +425,23 @@ export function ThemeEditor({
       hydratedRef.current = true
       return
     }
-    if (storageKey === null)
-      return
-    const empty = overrides.radius === null
-      && Object.keys(overrides.light).length === 0
-      && Object.keys(overrides.dark).length === 0
+    if (storageKey === null) return
+    const empty =
+      overrides.radius === null &&
+      Object.keys(overrides.light).length === 0 &&
+      Object.keys(overrides.dark).length === 0
     try {
-      if (empty)
-        localStorage.removeItem(storageKey)
-      else
-        localStorage.setItem(storageKey, JSON.stringify(overrides))
-    }
-    catch {
+      if (empty) localStorage.removeItem(storageKey)
+      else localStorage.setItem(storageKey, JSON.stringify(overrides))
+    } catch {
       // Quota, private mode — persistence failing must not break editing.
     }
   }, [overrides, storageKey])
 
-  const hasOverrides = overrides.radius !== null
-    || Object.keys(overrides.light).length > 0
-    || Object.keys(overrides.dark).length > 0
+  const hasOverrides =
+    overrides.radius !== null ||
+    Object.keys(overrides.light).length > 0 ||
+    Object.keys(overrides.dark).length > 0
 
   // Live injection carries only the edits. The light arm needs the :not()
   // guard: an unguarded :root written after the library's `.dark` rule would
@@ -467,16 +449,13 @@ export function ThemeEditor({
   const injectedCss = useMemo(() => {
     const parts: string[] = []
 
-    if (overrides.radius !== null)
-      parts.push(`:root { --radius: ${overrides.radius}; }`)
+    if (overrides.radius !== null) parts.push(`:root { --radius: ${overrides.radius}; }`)
 
     const light = declarations(overrides.light)
-    if (light !== '')
-      parts.push(`:root:not(.dark):not([data-theme=dark]) {\n${light}\n}`)
+    if (light !== '') parts.push(`:root:not(.dark):not([data-theme=dark]) {\n${light}\n}`)
 
     const dark = declarations(overrides.dark)
-    if (dark !== '')
-      parts.push(`.dark,\n[data-theme=dark] {\n${dark}\n}`)
+    if (dark !== '') parts.push(`.dark,\n[data-theme=dark] {\n${dark}\n}`)
 
     return parts.join('\n\n')
   }, [overrides])
@@ -484,8 +463,7 @@ export function ThemeEditor({
   // Export is both sets in full: the `.dark` block trailing the `:root` one
   // makes source order at the paste site settle dark mode, no guard needed.
   const exportCss = useMemo(() => {
-    if (defaults === null)
-      return ''
+    if (defaults === null) return ''
 
     const light: TokenMap = {
       '--radius': overrides.radius ?? defaults.radius,
@@ -498,11 +476,9 @@ export function ThemeEditor({
   }, [defaults, overrides])
 
   const setOpen = (next: boolean, eventDetails: ThemeEditorOpenChangeEventDetails): void => {
-    if (next === open)
-      return
+    if (next === open) return
     onOpenChange?.(next, eventDetails)
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
     setOpenState(next)
     if (!next) {
       // Closed panels reopen on the edit view, not a stale import textarea.
@@ -517,22 +493,19 @@ export function ThemeEditor({
     update: (prev: ThemeOverrides) => ThemeOverrides,
     origin: string | null,
   ): void {
-    setHistory((prev) => {
+    setHistory(prev => {
       const present = update(prev.present)
       const merge = origin !== null && prev.lastOrigin === origin
-      const past = merge
-        ? prev.past
-        : [...prev.past, prev.present].slice(-HISTORY_LIMIT)
+      const past = merge ? prev.past : [...prev.past, prev.present].slice(-HISTORY_LIMIT)
       // A new step abandons the redo stack — fork-and-drop, the standard.
       return { past, present, future: [], lastOrigin: origin }
     })
   }
 
   function undo(): void {
-    setHistory((prev) => {
+    setHistory(prev => {
       const previous = prev.past.at(-1)
-      if (previous === undefined)
-        return prev
+      if (previous === undefined) return prev
       // lastOrigin breaks here: editing the same token after an undo is a new
       // step, never a merge into the step just rolled back.
       return {
@@ -545,10 +518,9 @@ export function ThemeEditor({
   }
 
   function redo(): void {
-    setHistory((prev) => {
+    setHistory(prev => {
       const next = prev.future[0]
-      if (next === undefined)
-        return prev
+      if (next === undefined) return prev
       return {
         past: [...prev.past, prev.present].slice(-HISTORY_LIMIT),
         present: next,
@@ -559,16 +531,14 @@ export function ThemeEditor({
   }
 
   function setToken(token: string, value: string): void {
-    applyChange((prev) => {
+    applyChange(prev => {
       const next = { ...prev[mode] }
 
       // Emptying the field revokes the override and falls back to the
       // stylesheet default — a stored '' would inject `--token: ;`, a legal
       // empty custom property that silently blanks the colour.
-      if (value.trim() === '')
-        delete next[token]
-      else
-        next[token] = value
+      if (value.trim() === '') delete next[token]
+      else next[token] = value
 
       return { ...prev, [mode]: next }
     }, `token:${mode}:${token}`)
@@ -576,9 +546,10 @@ export function ThemeEditor({
 
   function applyImport(): void {
     const parsed = parseThemeCss(importText, tokenSet)
-    const count = Object.keys(parsed.light).length
-      + Object.keys(parsed.dark).length
-      + (parsed.radius !== null ? 1 : 0)
+    const count =
+      Object.keys(parsed.light).length +
+      Object.keys(parsed.dark).length +
+      (parsed.radius !== null ? 1 : 0)
 
     if (count === 0) {
       setImportError(true)
@@ -586,11 +557,14 @@ export function ThemeEditor({
     }
 
     // Merge, not replace: pasting three tokens must not wipe other edits.
-    applyChange(prev => ({
-      light: { ...prev.light, ...parsed.light },
-      dark: { ...prev.dark, ...parsed.dark },
-      radius: parsed.radius ?? prev.radius,
-    }), null)
+    applyChange(
+      prev => ({
+        light: { ...prev.light, ...parsed.light },
+        dark: { ...prev.dark, ...parsed.dark },
+        radius: parsed.radius ?? prev.radius,
+      }),
+      null,
+    )
     setImporting(false)
     setImportText('')
     setImportError(false)
@@ -599,13 +573,9 @@ export function ThemeEditor({
   const radiusValue = overrides.radius ?? defaults?.radius ?? '0.625rem'
 
   return (
-    <div
-      data-slot="theme-editor"
-      data-open={dataAttr(open)}
-      className={cn(`
+    <div data-slot="theme-editor" data-open={dataAttr(open)} className={cn(`
         fixed inset-e-4 inset-be-4 z-40 flex flex-col items-end gap-3
-      `, className)}
-    >
+      `, className)}>
       {injectedCss !== '' && <style>{injectedCss}</style>}
 
       {open && (
@@ -613,7 +583,7 @@ export function ThemeEditor({
           role="dialog"
           aria-label={titleLabel}
           data-slot="theme-editor-panel"
-          onKeyDown={(event) => {
+          onKeyDown={event => {
             if (event.key === 'Escape')
               setOpen(false, createChangeEventDetails('escape-key', event.nativeEvent))
           }}
@@ -627,7 +597,8 @@ export function ThemeEditor({
               border and the fade spans the full width. */}
           <div className="flex items-center gap-2 p-4 pbe-0">
             <span className="text-sm font-medium">{titleLabel}</span>
-            <span className="
+            <span
+              className="
               rounded-full border px-2 py-0.5 text-xs text-muted-foreground
             "
             >
@@ -640,173 +611,175 @@ export function ThemeEditor({
                 variant="ghost"
                 className="ms-auto"
                 onClick={event =>
-                  setOpen(false, createChangeEventDetails('close-press', event.nativeEvent))}
+                  setOpen(false, createChangeEventDetails('close-press', event.nativeEvent))
+                }
               >
                 <XIcon />
               </Button>
             </AnimateIcon>
           </div>
 
-          {defaults !== null && (importing
-            ? (
-                <div className="flex flex-col gap-2 p-4 pbs-3">
-                  <textarea
-                    aria-label={importLabel}
-                    value={importText}
-                    onChange={(event) => {
-                      setImportText(event.target.value)
-                      setImportError(false)
-                    }}
-                    placeholder={':root {\n  --primary: oklch(0.6 0.2 260);\n}\n\n.dark {\n  --primary: …;\n}'}
-                    className="
+          {defaults !== null &&
+            (importing ? (
+              <div className="flex flex-col gap-2 p-4 pbs-3">
+                <textarea
+                  aria-label={importLabel}
+                  value={importText}
+                  onChange={event => {
+                    setImportText(event.target.value)
+                    setImportError(false)
+                  }}
+                  placeholder={
+                    ':root {\n  --primary: oklch(0.6 0.2 260);\n}\n\n.dark {\n  --primary: …;\n}'
+                  }
+                  className="
                       resize-y rounded-md border border-input bg-transparent p-2
                       font-mono text-xs min-block-40
                       focus-visible:ring-2 focus-visible:ring-ring
                       focus-visible:outline-none
                     "
-                  />
-                  {importError && (
-                    <p className="text-xs text-destructive">{importErrorLabel}</p>
-                  )}
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => {
-                        setImporting(false)
-                        setImportError(false)
-                      }}
-                    >
-                      {cancelLabel}
-                    </Button>
-                    <Button size="sm" onClick={applyImport}>{applyLabel}</Button>
-                  </div>
-                </div>
-              )
-            : (
-                <>
-                  <div className="flex items-center gap-2 px-4 pbs-3">
-                    <AnimateIcon animateOnHover asChild>
-                      <Button
-                        aria-label={undoLabel}
-                        size="icon-sm"
-                        variant="ghost"
-                        disabled={history.past.length === 0}
-                        onClick={undo}
-                      >
-                        <Undo2Icon />
-                      </Button>
-                    </AnimateIcon>
-                    <AnimateIcon animateOnHover asChild>
-                      <Button
-                        aria-label={redoLabel}
-                        size="icon-sm"
-                        variant="ghost"
-                        disabled={history.future.length === 0}
-                        onClick={redo}
-                      >
-                        <Redo2Icon />
-                      </Button>
-                    </AnimateIcon>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      disabled={!hasOverrides}
-                      onClick={() => {
-                        applyChange(() => ({ light: {}, dark: {}, radius: null }), null)
-                      }}
-                    >
-                      {resetLabel}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="ms-auto"
-                      onClick={() => setImporting(true)}
-                    >
-                      {importLabel}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => {
-                        // A file download, not a clipboard write: the browser's
-                        // own download UI is the feedback, no notice state here.
-                        const url = URL.createObjectURL(
-                          new Blob([exportCss], { type: 'text/css' }),
-                        )
-                        const anchor = document.createElement('a')
-                        anchor.href = url
-                        anchor.download = exportFileName
-                        anchor.click()
-                        URL.revokeObjectURL(url)
-                      }}
-                    >
-                      {exportLabel}
-                    </Button>
-                  </div>
-                  <ScrollArea
-                    fade
-                    // The height cap goes on the viewport, not the root: the
-                    // viewport's `block-full` needs a definite parent height
-                    // to resolve, and a max-height root is not one — capping
-                    // the viewport itself is what actually clips.
-                    viewportClassName="max-block-[min(55svh,32rem)]"
+                />
+                {importError && <p className="text-xs text-destructive">{importErrorLabel}</p>}
+                <div className="flex justify-end gap-2">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      setImporting(false)
+                      setImportError(false)
+                    }}
                   >
-                    <div className="flex flex-col gap-4 p-4 pbs-3">
-                      <div className="flex items-center gap-3">
-                        {/* The seam contract: visible wording names the slider
+                    {cancelLabel}
+                  </Button>
+                  <Button size="sm" onClick={applyImport}>
+                    {applyLabel}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-2 px-4 pbs-3">
+                  <AnimateIcon animateOnHover asChild>
+                    <Button
+                      aria-label={undoLabel}
+                      size="icon-sm"
+                      variant="ghost"
+                      disabled={history.past.length === 0}
+                      onClick={undo}
+                    >
+                      <Undo2Icon />
+                    </Button>
+                  </AnimateIcon>
+                  <AnimateIcon animateOnHover asChild>
+                    <Button
+                      aria-label={redoLabel}
+                      size="icon-sm"
+                      variant="ghost"
+                      disabled={history.future.length === 0}
+                      onClick={redo}
+                    >
+                      <Redo2Icon />
+                    </Button>
+                  </AnimateIcon>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    disabled={!hasOverrides}
+                    onClick={() => {
+                      applyChange(() => ({ light: {}, dark: {}, radius: null }), null)
+                    }}
+                  >
+                    {resetLabel}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="ms-auto"
+                    onClick={() => setImporting(true)}
+                  >
+                    {importLabel}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      // A file download, not a clipboard write: the browser's
+                      // own download UI is the feedback, no notice state here.
+                      const url = URL.createObjectURL(new Blob([exportCss], { type: 'text/css' }))
+                      const anchor = document.createElement('a')
+                      anchor.href = url
+                      anchor.download = exportFileName
+                      anchor.click()
+                      URL.revokeObjectURL(url)
+                    }}
+                  >
+                    {exportLabel}
+                  </Button>
+                </div>
+                <ScrollArea
+                  fade
+                  // The height cap goes on the viewport, not the root: the
+                  // viewport's `block-full` needs a definite parent height
+                  // to resolve, and a max-height root is not one — capping
+                  // the viewport itself is what actually clips.
+                  viewportClassName="max-block-[min(55svh,32rem)]"
+                >
+                  <div className="flex flex-col gap-4 p-4 pbs-3">
+                    <div className="flex items-center gap-3">
+                      {/* The seam contract: visible wording names the slider
                           through aria-labelledby, which Base UI forwards into
                           the thumb's input. */}
-                        <span
-                          id="theme-editor-radius-label"
-                          className="shrink-0 font-mono text-xs inline-26"
-                        >
-                          radius
-                        </span>
-                        <Slider
-                          aria-labelledby="theme-editor-radius-label"
-                          min={0}
-                          max={1.5}
-                          step={0.025}
-                          value={Number.parseFloat(radiusValue)}
-                          onValueChange={(next) => {
+                      <span
+                        id="theme-editor-radius-label"
+                        className="shrink-0 font-mono text-xs inline-26"
+                      >
+                        radius
+                      </span>
+                      <Slider
+                        aria-labelledby="theme-editor-radius-label"
+                        min={0}
+                        max={1.5}
+                        step={0.025}
+                        value={Number.parseFloat(radiusValue)}
+                        onValueChange={next => {
                           // Drag callbacks can carry float32 noise
                           // (0.6750000119…); round before it lands anywhere.
-                            const rounded = Math.round(next * 1000) / 1000
-                            applyChange(prev => ({ ...prev, radius: `${rounded}rem` }), 'radius')
-                          }}
-                          className="flex-1"
-                        />
-                        <span className="
+                          const rounded = Math.round(next * 1000) / 1000
+                          applyChange(prev => ({ ...prev, radius: `${rounded}rem` }), 'radius')
+                        }}
+                        className="flex-1"
+                      />
+                      <span
+                        className="
                           shrink-0 font-mono text-xs tabular-nums
                         "
-                        >
-                          {radiusValue}
-                        </span>
-                      </div>
-                      {groups.map(group => (
-                        <div key={group.label} className="flex flex-col gap-1.5">
-                          <div className="
+                      >
+                        {radiusValue}
+                      </span>
+                    </div>
+                    {groups.map(group => (
+                      <div key={group.label} className="flex flex-col gap-1.5">
+                        <div
+                          className="
                             text-xs font-medium text-muted-foreground
                           "
-                          >
-                            {group.label}
-                          </div>
-                          {group.tokens.map(token => (
-                            <TokenRow
-                              key={token}
-                              token={token}
-                              value={overrides[mode][token] ?? defaults[mode][token] ?? ''}
-                              onChange={next => setToken(token, next)}
-                            />
-                          ))}
+                        >
+                          {group.label}
                         </div>
-                      ))}
-                    </div>
-                  </ScrollArea>
-                </>
-              ))}
+                        {group.tokens.map(token => (
+                          <TokenRow
+                            key={token}
+                            token={token}
+                            value={overrides[mode][token] ?? defaults[mode][token] ?? ''}
+                            onChange={next => setToken(token, next)}
+                          />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </ScrollArea>
+              </>
+            ))}
         </div>
       )}
 
@@ -817,7 +790,7 @@ export function ThemeEditor({
           data-slot="theme-editor-trigger"
           size="icon-lg"
           className="rounded-full shadow-lg"
-          onClick={(event) => {
+          onClick={event => {
             const reason = open ? 'close-press' : 'trigger-press'
             setOpen(!open, createChangeEventDetails(reason, event.nativeEvent))
           }}

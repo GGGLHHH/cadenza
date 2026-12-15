@@ -1,9 +1,4 @@
-import type { ReactElement, ReactNode } from 'react'
-import {
-  ChevronRightIcon,
-  EllipsisIcon,
-  PlusIcon,
-} from '@gedatou/cadenza-icons'
+import { ChevronRightIcon, EllipsisIcon, PlusIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
   CollapsiblePanel,
@@ -19,6 +14,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 
 export function NavWorkspaces({
   workspaces,

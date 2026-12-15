@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Button,
   Dialog,
@@ -13,6 +12,7 @@ import {
   FieldLabel,
   Input,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 const INITIAL_NAME = 'Maurice Ravel'
@@ -36,7 +36,7 @@ export default function AsyncDemo(): ReactElement {
 
   async function save(): Promise<void> {
     setPending(true)
-    await new Promise((resolve) => {
+    await new Promise(resolve => {
       setTimeout(resolve, 1200)
     })
     setName(draft)
@@ -47,9 +47,7 @@ export default function AsyncDemo(): ReactElement {
   return (
     <div className="flex flex-col items-center gap-3">
       <p className="text-sm text-muted-foreground">
-        Current display name:
-        {' '}
-        <span className="font-medium text-foreground">{name}</span>
+        Current display name: <span className="font-medium text-foreground">{name}</span>
       </p>
 
       <Dialog
@@ -70,7 +68,9 @@ export default function AsyncDemo(): ReactElement {
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>
-              {pending ? 'Saving -- ✕, the backdrop, and Esc are all locked out right now.' : 'Saving takes 1.2s; the dialog locks up meanwhile.'}
+              {pending
+                ? 'Saving -- ✕, the backdrop, and Esc are all locked out right now.'
+                : 'Saving takes 1.2s; the dialog locks up meanwhile.'}
             </DialogDescription>
           </DialogHeader>
           <Field>

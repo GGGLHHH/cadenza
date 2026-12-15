@@ -1,9 +1,10 @@
-import type { RadioGroupChangeEventDetails, RadioGroupProps } from '../src/components/radio-group'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { expect, it, vi } from 'vitest'
+
 import { Field, FieldLabel, FieldLegend, FieldSet } from '../src/components/field'
+import type { RadioGroupChangeEventDetails, RadioGroupProps } from '../src/components/radio-group'
 import { RadioGroup, RadioGroupItem } from '../src/components/radio-group'
 
 // Written out rather than `Parameters<typeof RadioGroup>[0]`: that instantiates

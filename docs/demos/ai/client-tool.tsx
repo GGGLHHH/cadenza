@@ -1,10 +1,11 @@
-import type { Script } from '@gedatou/cadenza-ai/mock'
-import type { ReactElement } from 'react'
 import { toolDefinition, useChat } from '@gedatou/cadenza-ai'
+import type { Script } from '@gedatou/cadenza-ai/mock'
 import { clientResultOf, text, tool } from '@gedatou/cadenza-ai/mock'
 import { Button } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 import { z } from 'zod'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -22,13 +23,11 @@ const getLocale = toolDefinition({
 })
 
 // Each ask pauses on a client tool; the resumed turn reads the result back.
-const script: Script = (ctx) => {
+const script: Script = ctx => {
   const viewport = clientResultOf(ctx, 'call-1')
-  if (viewport !== undefined)
-    return [text(`Your window is ${JSON.stringify(viewport)}.`)]
+  if (viewport !== undefined) return [text(`Your window is ${JSON.stringify(viewport)}.`)]
   const locale = clientResultOf(ctx, 'call-2')
-  if (locale !== undefined)
-    return [text(`Your locale is ${JSON.stringify(locale)}.`)]
+  if (locale !== undefined) return [text(`Your locale is ${JSON.stringify(locale)}.`)]
   return /locale|language/i.test(ctx.lastUserText)
     ? [tool('get_locale', {}, { client: true, toolCallId: 'call-2' })]
     : [tool('get_viewport', {}, { client: true, toolCallId: 'call-1' })]
@@ -39,7 +38,10 @@ function Body(): ReactElement {
   const chat = useChat({ threadId: 'docs-client-tool', fetcher, tools: [getViewport, getLocale] })
   const waiting = chat.messages
     .flatMap(message => message.parts)
-    .some(part => part.type === 'tool-call' && part.name === 'get_locale' && part.state === 'input-complete')
+    .some(
+      part =>
+        part.type === 'tool-call' && part.name === 'get_locale' && part.state === 'input-complete',
+    )
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap gap-2">
@@ -62,7 +64,13 @@ function Body(): ReactElement {
         <Button
           size="sm"
           disabled={!waiting}
-          onClick={() => void chat.addToolResult({ toolCallId: 'call-2', tool: 'get_locale', output: { locale: navigator.language } })}
+          onClick={() =>
+            void chat.addToolResult({
+              toolCallId: 'call-2',
+              tool: 'get_locale',
+              output: { locale: navigator.language },
+            })
+          }
         >
           Answer by hand
         </Button>

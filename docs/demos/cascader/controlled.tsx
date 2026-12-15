@@ -1,6 +1,6 @@
 import type { CascaderNode } from '@gedatou/cadenza-ui'
-import type { ReactElement } from 'react'
 import { Cascader } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // The controlled trio: value / defaultValue / onValueChange. The value is
@@ -39,9 +39,7 @@ export default function ControlledDemo(): ReactElement {
         onValueChange={setValue}
       />
       <p className="text-sm text-muted-foreground">
-        value:
-        {' '}
-        {value === null ? 'null' : JSON.stringify(value)}
+        value: {value === null ? 'null' : JSON.stringify(value)}
       </p>
     </div>
   )

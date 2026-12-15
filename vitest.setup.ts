@@ -63,11 +63,19 @@ if (typeof Element !== 'undefined' && typeof Element.prototype.animate !== 'func
 Object.assign(globalThis, { BASE_UI_ANIMATIONS_DISABLED: true })
 
 if (typeof Element !== 'undefined' && typeof Element.prototype.getAnimations !== 'function') {
-  Object.defineProperty(Element.prototype, 'getAnimations', { value: () => [], writable: true, configurable: true })
+  Object.defineProperty(Element.prototype, 'getAnimations', {
+    value: () => [],
+    writable: true,
+    configurable: true,
+  })
 }
 
 if (typeof window !== 'undefined' && !('SVGGeometryElement' in window)) {
-  Object.defineProperty(window, 'SVGGeometryElement', { value: class extends SVGElement {}, writable: true, configurable: true })
+  Object.defineProperty(window, 'SVGGeometryElement', {
+    value: class extends SVGElement {},
+    writable: true,
+    configurable: true,
+  })
 }
 
 // ahooks pulls in the intersection-observer polyfill, which installs itself
@@ -83,8 +91,12 @@ if (typeof window !== 'undefined') {
     configurable: true,
     // Getters, not fields: the polyfill checks the prototype.
     value: class {
-      get intersectionRatio(): number { return 0 }
-      get isIntersecting(): boolean { return false }
+      get intersectionRatio(): number {
+        return 0
+      }
+      get isIntersecting(): boolean {
+        return false
+      }
     },
   })
   Object.defineProperty(window, 'IntersectionObserver', {
@@ -97,7 +109,9 @@ if (typeof window !== 'undefined') {
       observe(): void {}
       unobserve(): void {}
       disconnect(): void {}
-      takeRecords(): [] { return [] }
+      takeRecords(): [] {
+        return []
+      }
     },
   })
 }

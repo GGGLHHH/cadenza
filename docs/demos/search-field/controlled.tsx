@@ -1,6 +1,7 @@
-import type { ReactElement } from 'react'
 import { SearchField } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { DemoButton } from '../lib/demo-button'
 
 // Controlled: the text lives in external state and the component only

@@ -1,11 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
+
 import { FieldLabel, FieldLegend, FieldTitle } from '../src/components/field'
 
 it('required 在三个标签形部件上都渲染 aria-hidden 的红星', () => {
   render(
     <>
-      <FieldLabel htmlFor="a" required>姓名</FieldLabel>
+      <FieldLabel htmlFor="a" required>
+        姓名
+      </FieldLabel>
       <FieldLegend required>声部</FieldLegend>
       <FieldTitle required>音量</FieldTitle>
     </>,

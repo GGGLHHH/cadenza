@@ -1,5 +1,4 @@
 import type { ToolRendererProps } from '@gedatou/cadenza-ai'
-import type { ReactElement } from 'react'
 import {
   ApprovalActions,
   ApprovalApprove,
@@ -11,7 +10,9 @@ import {
 } from '@gedatou/cadenza-ai'
 import { approvalOf, sequence, text, tool } from '@gedatou/cadenza-ai/mock'
 import { Input } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
+
 import { ResettableDemo } from '../lib/resettable'
 import { ChatShell } from './chat-shell'
 import { mockFetcher } from './mock'
@@ -23,7 +24,7 @@ import { move } from './tools'
 // Once the reader has answered, both buttons disable.
 
 function argsOf(value: unknown): Record<string, unknown> {
-  return typeof value === 'object' && value !== null ? value as Record<string, unknown> : {}
+  return typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {}
 }
 
 function MoveCard({ part, result, interrupt, streaming }: ToolRendererProps): ReactElement {
@@ -31,12 +32,15 @@ function MoveCard({ part, result, interrupt, streaming }: ToolRendererProps): Re
   const [edited, setEdited] = useState<string | null>(null)
   const to = edited ?? (typeof args.to === 'string' ? args.to : '')
   return (
-    <ToolCallCard part={part} result={result} interrupt={interrupt} streaming={streaming} defaultOpen>
+    <ToolCallCard
+      part={part}
+      result={result}
+      interrupt={interrupt}
+      streaming={streaming}
+      defaultOpen
+    >
       {interrupt !== undefined && (
-        <ApprovalActions
-          interrupt={interrupt}
-          className="flex flex-wrap items-center gap-2"
-        >
+        <ApprovalActions interrupt={interrupt} className="flex flex-wrap items-center gap-2">
           <Input
             aria-label="Move to"
             value={to}
@@ -56,15 +60,23 @@ const renderers = definePartRenderers({
 })
 
 function Body(): ReactElement {
-  const [fetcher] = useState(() => mockFetcher(sequence([
-    [tool('move', { work: 'Firebird', to: 'before interval' }, { approval: true })],
-    (ctx) => {
-      const decision = approvalOf(ctx, 'call-1')
-      return decision?.approved
-        ? [tool.result('call-1', { moved: true, args: decision.editedArgs ?? null }), text('Moved.')]
-        : [text('Left where it was.')]
-    },
-  ]), { toolCallId: () => 'call-1' }))
+  const [fetcher] = useState(() =>
+    mockFetcher(
+      sequence([
+        [tool('move', { work: 'Firebird', to: 'before interval' }, { approval: true })],
+        ctx => {
+          const decision = approvalOf(ctx, 'call-1')
+          return decision?.approved
+            ? [
+                tool.result('call-1', { moved: true, args: decision.editedArgs ?? null }),
+                text('Moved.'),
+              ]
+            : [text('Left where it was.')]
+        },
+      ]),
+      { toolCallId: () => 'call-1' },
+    ),
+  )
   const chat = useChat({ threadId: 'docs-approval', fetcher, tools: [move] })
   return (
     <PartRenderersProvider renderers={renderers}>

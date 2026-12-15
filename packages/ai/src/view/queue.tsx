@@ -1,9 +1,17 @@
 'use client'
+import { AnimateIcon, XIcon } from '@gedatou/cadenza-icons'
 import type { GenericEventDetails } from '@gedatou/cadenza-ui'
+import {
+  Button,
+  createGenericEventDetails,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemGroup,
+  ItemTitle,
+} from '@gedatou/cadenza-ui'
 import type { QueuedMessage } from '@tanstack/ai-client'
 import type { ReactElement, ReactNode } from 'react'
-import { AnimateIcon, XIcon } from '@gedatou/cadenza-icons'
-import { Button, createGenericEventDetails, Item, ItemActions, ItemContent, ItemGroup, ItemTitle } from '@gedatou/cadenza-ui'
 
 export interface QueueListProps {
   queue: readonly QueuedMessage[]
@@ -14,11 +22,9 @@ export interface QueueListProps {
 }
 
 function queuedText(message: QueuedMessage): string {
-  if (typeof message.content === 'string')
-    return message.content
+  if (typeof message.content === 'string') return message.content
   const { content } = message.content
-  if (typeof content === 'string')
-    return content
+  if (typeof content === 'string') return content
   return content.map(part => (part.type === 'text' ? part.content : `[${part.type}]`)).join(' ')
 }
 
@@ -37,7 +43,9 @@ export function QueueList({ children, className, onCancel, queue }: QueueListPro
                 aria-label="Cancel"
                 size="icon-xs"
                 variant="ghost"
-                onClick={event => onCancel(message.id, createGenericEventDetails('none', event.nativeEvent))}
+                onClick={event =>
+                  onCancel(message.id, createGenericEventDetails('none', event.nativeEvent))
+                }
               >
                 <XIcon />
               </Button>

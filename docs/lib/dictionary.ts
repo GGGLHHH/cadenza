@@ -82,7 +82,8 @@ const dictionaries = {
     },
     playground: {
       title: 'Playground',
-      description: 'Talk to a real model with your own API key — threads on the left, the conversation on the right',
+      description:
+        'Talk to a real model with your own API key — threads on the left, the conversation on the right',
     },
     search: {
       placeholder: 'Search docs...',
@@ -110,18 +111,20 @@ const dictionaries = {
         github: 'GitHub',
       },
       install: 'Installation',
-      installNote: 'styles.css ships with @source, so Tailwind picks up every class the components use — no extra configuration.',
+      installNote:
+        'styles.css ships with @source, so Tailwind picks up every class the components use — no extra configuration.',
       showcase: 'These are not screenshots',
-      showcaseNote: 'Every block below is a real component running on this page — click a title for the full API.',
+      showcaseNote:
+        'Every block below is a real component running on this page — click a title for the full API.',
       features: 'Why this shape',
       featureList: [
         {
           title: 'Behaviour goes to Base UI',
-          body: 'Keyboard navigation, focus management and ARIA semantics are all Base UI\'s job; the component layer only decides how it looks.',
+          body: "Keyboard navigation, focus management and ARIA semantics are all Base UI's job; the component layer only decides how it looks.",
         },
         {
           title: 'className in two forms',
-          body: 'Any className landing on a Base UI slot can be a string or a (state) => string; each component page\'s state table doubles as the dictionary for that argument.',
+          body: "Any className landing on a Base UI slot can be a string or a (state) => string; each component page's state table doubles as the dictionary for that argument.",
         },
         {
           title: 'Themes editable live',

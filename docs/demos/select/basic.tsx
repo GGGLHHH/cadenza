@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Select } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // One-liner: omit children and the full default composition renders — trigger,
 // value display, clear ✕, popup, and options all come from items. Clear is on

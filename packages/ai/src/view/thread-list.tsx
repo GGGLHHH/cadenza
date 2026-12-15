@@ -1,11 +1,24 @@
 'use client'
-import type { ButtonProps, ChangeEventDetails } from '@gedatou/cadenza-ui'
-import type { ComponentProps, KeyboardEvent, ReactElement, ReactNode } from 'react'
-import type { ThreadIndex, ThreadMeta } from '../runtime/threads'
 import { AnimateIcon, ArchiveIcon, PencilIcon, TrashIcon } from '@gedatou/cadenza-icons'
-import { Button, cn, createChangeEventDetails, dataAttr, Input, Item, ItemActions, ItemContent, ItemDescription, ItemTitle, ScrollArea } from '@gedatou/cadenza-ui'
+import type { ButtonProps, ChangeEventDetails } from '@gedatou/cadenza-ui'
+import {
+  Button,
+  cn,
+  createChangeEventDetails,
+  dataAttr,
+  Input,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+  ScrollArea,
+} from '@gedatou/cadenza-ui'
 import { useControllableState } from '@gedatou/cadenza-utils'
+import type { ComponentProps, KeyboardEvent, ReactElement, ReactNode } from 'react'
 import { createContext, use, useCallback, useMemo, useRef, useState } from 'react'
+
+import type { ThreadIndex, ThreadMeta } from '../runtime/threads'
 
 export type ThreadListChangeEventReason = 'item-press' | 'none'
 export type ThreadListChangeEventDetails = ChangeEventDetails<ThreadListChangeEventReason>
@@ -18,13 +31,14 @@ interface ThreadListContextValue {
 }
 
 const ThreadListContext = createContext<ThreadListContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  ThreadListContext.displayName = 'ThreadListContext'
+if (process.env.NODE_ENV !== 'production') ThreadListContext.displayName = 'ThreadListContext'
 
 function useThreadList(): ThreadListContextValue {
   const context = use(ThreadListContext)
   if (context === null)
-    throw new Error('cadenza-ai: ThreadListContext is missing. ThreadList parts must be placed within <ThreadList>.')
+    throw new Error(
+      'cadenza-ai: ThreadListContext is missing. ThreadList parts must be placed within <ThreadList>.',
+    )
   return context
 }
 
@@ -42,12 +56,14 @@ if (process.env.NODE_ENV !== 'production')
 function useThreadListItemContext(): ThreadListItemContextValue {
   const context = use(ThreadListItemContext)
   if (context === null)
-    throw new Error('cadenza-ai: ThreadListItemContext is missing. ThreadListItem parts must be placed within <ThreadListItem>.')
+    throw new Error(
+      'cadenza-ai: ThreadListItemContext is missing. ThreadListItem parts must be placed within <ThreadListItem>.',
+    )
   return context
 }
 
 /** The row a `ThreadListItem` action sits in. */
-export function useThreadListItem(): { thread: ThreadMeta, active: boolean } {
+export function useThreadListItem(): { thread: ThreadMeta; active: boolean } {
   const { thread, active } = useThreadListItemContext()
   return { thread, active }
 }
@@ -72,14 +88,28 @@ export interface ThreadListProps {
  * current thread is the controlled `value`, and selecting a row (or `ThreadListNew`
  * creating one) reports through `onValueChange(id, details)`.
  */
-export function ThreadList({ index, threads, value, defaultValue, onValueChange, children, className, untitled }: ThreadListProps): ReactElement {
+export function ThreadList({
+  index,
+  threads,
+  value,
+  defaultValue,
+  onValueChange,
+  children,
+  className,
+  untitled,
+}: ThreadListProps): ReactElement {
   const [current, setCurrent] = useControllableState({ value, defaultValue })
-  const select = useCallback((id: string, details: ThreadListChangeEventDetails) => {
-    onValueChange(id, details)
-    if (!details.isCanceled)
-      setCurrent(id)
-  }, [onValueChange, setCurrent])
-  const context = useMemo<ThreadListContextValue>(() => ({ index, value: current, select, untitled }), [index, current, select, untitled])
+  const select = useCallback(
+    (id: string, details: ThreadListChangeEventDetails) => {
+      onValueChange(id, details)
+      if (!details.isCanceled) setCurrent(id)
+    },
+    [onValueChange, setCurrent],
+  )
+  const context = useMemo<ThreadListContextValue>(
+    () => ({ index, value: current, select, untitled }),
+    [index, current, select, untitled],
+  )
   return (
     <ThreadListContext value={context}>
       <ScrollArea className={className}>
@@ -111,7 +141,10 @@ export function ThreadListGroup({ children, className }: ThreadListGroupProps): 
 
 export type ThreadListGroupLabelProps = ComponentProps<'div'>
 
-export function ThreadListGroupLabel({ className, ...props }: ThreadListGroupLabelProps): ReactElement {
+export function ThreadListGroupLabel({
+  className,
+  ...props
+}: ThreadListGroupLabelProps): ReactElement {
   return (
     <div
       data-slot="thread-list-group-label"
@@ -145,30 +178,29 @@ export function ThreadListItem({ thread, children, className }: ThreadListItemPr
   // Enter / Escape settle the edit; the blur that follows their unmount must not commit again.
   const settledRef = useRef(false)
   const active = value === thread.id
-  const context = useMemo<ThreadListItemContextValue>(() => ({
-    thread,
-    active,
-    renaming,
-    setRenaming: (next) => {
-      settledRef.current = false
-      setRenaming(next)
-    },
-  }), [thread, active, renaming])
+  const context = useMemo<ThreadListItemContextValue>(
+    () => ({
+      thread,
+      active,
+      renaming,
+      setRenaming: next => {
+        settledRef.current = false
+        setRenaming(next)
+      },
+    }),
+    [thread, active, renaming],
+  )
 
   const finish = (title: string | null): void => {
-    if (settledRef.current)
-      return
+    if (settledRef.current) return
     settledRef.current = true
     const next = title?.trim() ?? ''
-    if (next !== '' && next !== thread.title)
-      index.rename(thread.id, next)
+    if (next !== '' && next !== thread.title) index.rename(thread.id, next)
     setRenaming(false)
   }
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
-    if (event.key === 'Enter')
-      finish(event.currentTarget.value)
-    else if (event.key === 'Escape')
-      finish(null)
+    if (event.key === 'Enter') finish(event.currentTarget.value)
+    else if (event.key === 'Escape') finish(null)
   }
 
   return (
@@ -184,28 +216,28 @@ export function ThreadListItem({ thread, children, className }: ThreadListItemPr
         className={cn('data-active:bg-muted', className)}
       >
         <ItemContent>
-          {renaming
-            ? (
-                <Input
-                  autoFocus
-                  defaultValue={thread.title}
-                  onKeyDown={onKeyDown}
-                  onBlur={event => finish(event.currentTarget.value)}
-                />
-              )
-            : (
-                <button
-                  type="button"
-                  className="
+          {renaming ? (
+            <Input
+              autoFocus
+              defaultValue={thread.title}
+              onKeyDown={onKeyDown}
+              onBlur={event => finish(event.currentTarget.value)}
+            />
+          ) : (
+            <button
+              type="button"
+              className="
                     flex flex-col items-start rounded-md text-start outline-none
                     min-inline-0
                   "
-                  onClick={event => select(thread.id, createChangeEventDetails('item-press', event.nativeEvent))}
-                >
-                  <ItemTitle>{thread.title !== '' ? thread.title : untitled}</ItemTitle>
-                  {thread.preview !== '' && <ItemDescription>{thread.preview}</ItemDescription>}
-                </button>
-              )}
+              onClick={event =>
+                select(thread.id, createChangeEventDetails('item-press', event.nativeEvent))
+              }
+            >
+              <ItemTitle>{thread.title !== '' ? thread.title : untitled}</ItemTitle>
+              {thread.preview !== '' && <ItemDescription>{thread.preview}</ItemDescription>}
+            </button>
+          )}
         </ItemContent>
         {children !== undefined && <ItemActions>{children}</ItemActions>}
       </Item>
@@ -223,7 +255,11 @@ function handled(onClick: ButtonProps['onClick'], event: ButtonClickEvent): bool
 export type ThreadListRenameProps = ButtonProps
 
 /** Switches the row to its inline rename input. */
-export function ThreadListRename({ children, onClick, ...props }: ThreadListRenameProps): ReactElement {
+export function ThreadListRename({
+  children,
+  onClick,
+  ...props
+}: ThreadListRenameProps): ReactElement {
   const { setRenaming } = useThreadListItemContext()
   return (
     <AnimateIcon animateOnHover asChild>
@@ -232,9 +268,8 @@ export function ThreadListRename({ children, onClick, ...props }: ThreadListRena
         variant="ghost"
         size="icon-xs"
         {...props}
-        onClick={(event) => {
-          if (!handled(onClick, event))
-            setRenaming(true)
+        onClick={event => {
+          if (!handled(onClick, event)) setRenaming(true)
         }}
       >
         {children ?? <PencilIcon />}
@@ -246,7 +281,11 @@ export function ThreadListRename({ children, onClick, ...props }: ThreadListRena
 export type ThreadListArchiveProps = ButtonProps
 
 /** Toggles `archived` through the index. */
-export function ThreadListArchive({ children, onClick, ...props }: ThreadListArchiveProps): ReactElement {
+export function ThreadListArchive({
+  children,
+  onClick,
+  ...props
+}: ThreadListArchiveProps): ReactElement {
   const { index } = useThreadList()
   const { thread } = useThreadListItemContext()
   return (
@@ -256,9 +295,8 @@ export function ThreadListArchive({ children, onClick, ...props }: ThreadListArc
         variant="ghost"
         size="icon-xs"
         {...props}
-        onClick={(event) => {
-          if (!handled(onClick, event))
-            index.archive(thread.id, !thread.archived)
+        onClick={event => {
+          if (!handled(onClick, event)) index.archive(thread.id, !thread.archived)
         }}
       >
         {children ?? <ArchiveIcon />}
@@ -270,7 +308,11 @@ export function ThreadListArchive({ children, onClick, ...props }: ThreadListArc
 export type ThreadListDeleteProps = ButtonProps
 
 /** Removes the thread from the index. Confirmation is the caller's — wrap it in an `AlertDialog`. */
-export function ThreadListDelete({ children, onClick, ...props }: ThreadListDeleteProps): ReactElement {
+export function ThreadListDelete({
+  children,
+  onClick,
+  ...props
+}: ThreadListDeleteProps): ReactElement {
   const { index } = useThreadList()
   const { thread } = useThreadListItemContext()
   return (
@@ -280,9 +322,8 @@ export function ThreadListDelete({ children, onClick, ...props }: ThreadListDele
         variant="ghost"
         size="icon-xs"
         {...props}
-        onClick={(event) => {
-          if (!handled(onClick, event))
-            index.remove(thread.id)
+        onClick={event => {
+          if (!handled(onClick, event)) index.remove(thread.id)
         }}
       >
         {children ?? <TrashIcon />}
@@ -301,9 +342,8 @@ export function ThreadListNew({ onClick, ...props }: ThreadListNewProps): ReactE
       data-slot="thread-list-new"
       variant="outline"
       {...props}
-      onClick={(event) => {
-        if (handled(onClick, event))
-          return
+      onClick={event => {
+        if (handled(onClick, event)) return
         const thread = index.create()
         select(thread.id, createChangeEventDetails('item-press', event.nativeEvent))
       }}

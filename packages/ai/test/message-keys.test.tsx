@@ -1,9 +1,11 @@
 import type { UIMessage } from '@tanstack/ai-client'
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+
 import { nextMessageKeys, useMessageKeys } from '../src/runtime/message-keys'
 
-const m = (id: string, role: 'user' | 'assistant' = 'assistant'): UIMessage => ({ id, role, parts: [] }) as UIMessage
+const m = (id: string, role: 'user' | 'assistant' = 'assistant'): UIMessage =>
+  ({ id, role, parts: [] }) as UIMessage
 
 describe('message keys', () => {
   it('keeps the key of a message TanStack renames in place', () => {
@@ -12,7 +14,9 @@ describe('message keys', () => {
     const renamed = nextMessageKeys(first, [m('u1', 'user'), m('server-1')])
     expect(renamed.keys.get('server-1')).toBe('client-1')
     // and it sticks for later renders
-    expect(nextMessageKeys(renamed, [m('u1', 'user'), m('server-1')]).keys.get('server-1')).toBe('client-1')
+    expect(nextMessageKeys(renamed, [m('u1', 'user'), m('server-1')]).keys.get('server-1')).toBe(
+      'client-1',
+    )
   })
 
   it('does not inherit across a clear, a role change, or from a message that is still there', () => {
@@ -27,7 +31,9 @@ describe('message keys', () => {
   })
 
   it('useMessageKeys returns the carried key after a rename', () => {
-    const { result, rerender } = renderHook(({ messages }) => useMessageKeys(messages), { initialProps: { messages: [m('u1', 'user'), m('client-1')] } })
+    const { result, rerender } = renderHook(({ messages }) => useMessageKeys(messages), {
+      initialProps: { messages: [m('u1', 'user'), m('client-1')] },
+    })
     expect(result.current(m('client-1'))).toBe('client-1')
     rerender({ messages: [m('u1', 'user'), m('server-1')] })
     expect(result.current(m('server-1'))).toBe('client-1')

@@ -1,11 +1,5 @@
+import { Field, FieldError, FieldLabel, InputGroup, InputGroupInput } from '@gedatou/cadenza-ui'
 import type { ReactElement } from 'react'
-import {
-  Field,
-  FieldError,
-  FieldLabel,
-  InputGroup,
-  InputGroupInput,
-} from '@gedatou/cadenza-ui'
 import { useState } from 'react'
 
 // FieldError renders external validation errors (the errors array is the same

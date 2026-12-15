@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { SearchIcon } from '@gedatou/cadenza-icons'
 import {
   Empty,
@@ -12,6 +11,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // EmptyContent takes any control, not just buttons: an InputGroup turns the
 // empty state into the place where the next search starts

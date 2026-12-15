@@ -1,5 +1,6 @@
-import type { AnyFieldApi, AnyFormApi } from '../src'
 import { describe, expect, it } from 'vitest'
+
+import type { AnyFieldApi, AnyFormApi } from '../src'
 import { fieldControlProps, requiredFields } from '../src'
 
 // 协议级测试:不引 zod,手写最小 Standard Schema —— 对 emptyValues 出 issue
@@ -80,10 +81,16 @@ describe('fieldControlProps 的 aria-required', () => {
     const form = {
       options: {
         defaultValues: {},
-        validators: { onChange: { '~standard': { validate: () => {
-          calls += 1
-          return { issues: [{ path: ['a'] }] }
-        } } } },
+        validators: {
+          onChange: {
+            '~standard': {
+              validate: () => {
+                calls += 1
+                return { issues: [{ path: ['a'] }] }
+              },
+            },
+          },
+        },
       },
       state: { submissionAttempts: 0 },
     } as unknown as AnyFormApi
@@ -97,7 +104,9 @@ describe('fieldControlProps 的 aria-required', () => {
     const form = {
       options: {
         defaultValues: { name: '', bio: '' },
-        validators: { onChange: { '~standard': { validate: () => ({ issues: [{ path: ['name'] }] }) } } },
+        validators: {
+          onChange: { '~standard': { validate: () => ({ issues: [{ path: ['name'] }] }) } },
+        },
       },
       state: { submissionAttempts: 0 },
     } as unknown as AnyFormApi

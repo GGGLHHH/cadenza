@@ -1,7 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
-import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarGroupTooltip } from '../src/components/avatar'
+
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarGroupTooltip,
+} from '../src/components/avatar'
 
 function Group() {
   return (

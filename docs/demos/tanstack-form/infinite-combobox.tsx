@@ -1,11 +1,4 @@
-import type { ReactElement } from 'react'
-import type { Person } from '../lib/people'
-import {
-  fieldErrors,
-  fieldInvalidState,
-  formProps,
-  useForm,
-} from '@gedatou/cadenza-form'
+import { fieldErrors, fieldInvalidState, formProps, useForm } from '@gedatou/cadenza-form'
 import {
   Button,
   Field,
@@ -17,11 +10,14 @@ import {
   InfiniteSelectLoadingMore,
   useInfiniteComboboxState,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
+
 import { selectSlots } from '../infinite-select/slots'
 import { DemoButton } from '../lib/demo-button'
+import type { Person } from '../lib/people'
 import { getOption } from '../lib/people'
 import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 
@@ -31,7 +27,10 @@ import { useFakeInfiniteList } from '../lib/use-fake-infinite-list'
 // display; name renders a hidden input next to the trigger (outside the
 // popup, not unmounted on close), triggerId hooks into htmlFor
 const schema = z.object({
-  composerId: z.string().nullable().refine(value => value !== null, 'Select a composer'),
+  composerId: z
+    .string()
+    .nullable()
+    .refine(value => value !== null, 'Select a composer'),
 })
 
 export default function InfiniteComboboxDemo(): ReactElement {
@@ -44,7 +43,8 @@ export default function InfiniteComboboxDemo(): ReactElement {
     onSubmit: ({ formApi, value }) => {
       toast('Submitted the following:', {
         description: (
-          <pre className="
+          <pre
+            className="
             mbs-2 overflow-x-auto rounded-md bg-code p-4 text-code-foreground
             inline-[320px]
           "
@@ -59,17 +59,16 @@ export default function InfiniteComboboxDemo(): ReactElement {
   })
 
   return (
-    <form
-      {...formProps(form)}
-      className="mx-auto inline-full max-inline-sm"
-    >
+    <form {...formProps(form)} className="mx-auto inline-full max-inline-sm">
       <FieldGroup>
         <form.Field name="composerId">
-          {(field) => {
+          {field => {
             const { errorId, invalid } = fieldInvalidState(field)
             return (
               <Field data-invalid={invalid || undefined}>
-                <FieldLabel htmlFor="composer-trigger" required>Favorite composer</FieldLabel>
+                <FieldLabel htmlFor="composer-trigger" required>
+                  Favorite composer
+                </FieldLabel>
                 <InfiniteCombobox<Person>
                   getOption={getOption}
                   list={list}
@@ -78,7 +77,7 @@ export default function InfiniteComboboxDemo(): ReactElement {
                   state={state}
                   triggerId="composer-trigger"
                   value={field.state.value}
-                  onValueChange={(item) => {
+                  onValueChange={item => {
                     setPicked(item)
                     field.handleChange(item?.id ?? null)
                   }}
@@ -93,9 +92,7 @@ export default function InfiniteComboboxDemo(): ReactElement {
                   {selectSlots}
                   <InfiniteSelectLoadingMore>Loading more…</InfiniteSelectLoadingMore>
                 </InfiniteCombobox>
-                <FieldDescription>
-                  The form persists the id, not the object.
-                </FieldDescription>
+                <FieldDescription>The form persists the id, not the object.</FieldDescription>
                 <FieldError id={errorId} errors={fieldErrors(field)} />
               </Field>
             )

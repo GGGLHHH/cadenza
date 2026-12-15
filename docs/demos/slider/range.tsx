@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Field, FieldDescription, FieldTitle, Slider } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 // Range: defaultValue / value is an array, and it grows one thumb per
@@ -24,11 +24,9 @@ export default function RangeDemo(): ReactElement {
         value={price}
       />
       <FieldDescription className="tabular-nums">
-        $
-        {price[0]}
+        ${price[0]}
         {' – $'}
-        {price[1]}
-        ; on submit, price appears twice -- one input per thumb.
+        {price[1]}; on submit, price appears twice -- one input per thumb.
       </FieldDescription>
     </Field>
   )

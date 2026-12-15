@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+
 import type { ComponentPreviewAlign } from '@/components/component-preview-tabs'
 import { ComponentPreviewTabs } from '@/components/component-preview-tabs'
 import { ComponentSource } from '@/components/component-source'

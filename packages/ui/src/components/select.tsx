@@ -1,23 +1,21 @@
 'use client'
 
-import type { Select as SelectPrimitive } from '@base-ui/react/select'
-import type { ComponentProps, ReactElement, ReactNode, RefObject } from 'react'
-import type { ChangeEventDetails } from '#lib/change-event-details'
-import type { SelectTrigger as SelectTriggerPrimitive } from '#primitives/select'
 import { AnimateIcon } from '@animate-ui/react/icons'
 import { Select as AnimatedSelect } from '@animate-ui/react/primitives/base-ui/select'
+import type { Select as SelectPrimitive } from '@base-ui/react/select'
 import { ChevronDownIcon, ChevronUpDownIcon, ChevronUpIcon, XIcon } from '@gedatou/cadenza-icons'
 import { useControllableState } from '@gedatou/cadenza-utils'
+import type { ComponentProps, ReactElement, ReactNode, RefObject } from 'react'
 import { createContext, use, useMemo, useRef } from 'react'
+
+import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { findComposedPart } from '#lib/find-part'
 import { isOwnLabelPress, LABEL_PRESS_REASONS } from '#lib/own-label-press'
 import { cn, dataAttr } from '#lib/utils'
-import {
-  SelectGroup,
-  SelectLabel,
-  SelectSeparator,
-} from '#primitives/select'
+import type { SelectTrigger as SelectTriggerPrimitive } from '#primitives/select'
+import { SelectGroup, SelectLabel, SelectSeparator } from '#primitives/select'
+
 import { IndicatorCheck } from '../icons/indicator-check'
 import { Spinner } from './spinner'
 
@@ -121,8 +119,9 @@ export type SelectChangeEventReason = SelectPrimitive.Root.ChangeEventReason | '
 export type SelectChangeEventDetails = ChangeEventDetails<SelectChangeEventReason>
 
 /** What `onValueChange` reports: the item value, `null` for a cleared single, an array under `multiple`. */
-type SelectValueOf<Value, Multiple extends boolean | undefined>
-  = Parameters<NonNullable<SelectPrimitive.Root.Props<Value, Multiple>['onValueChange']>>[0]
+type SelectValueOf<Value, Multiple extends boolean | undefined> = Parameters<
+  NonNullable<SelectPrimitive.Root.Props<Value, Multiple>['onValueChange']>
+>[0]
 
 /**
  * A generic alias, not `ComponentProps<typeof Select>`: the root is generic
@@ -130,37 +129,45 @@ type SelectValueOf<Value, Multiple extends boolean | undefined>
  * `onValueChange`'s value would degrade to non-generic. `onValueChange` is
  * re-declared for the widened reason union (`'clear-press'`).
  */
-export type SelectProps<Value = string, Multiple extends boolean | undefined = false>
-  = Omit<SelectPrimitive.Root.Props<Value, Multiple>, 'onValueChange'> & {
-    /** `eventDetails.cancel()` rejects the change — a `SelectClear` press included. */
-    'onValueChange'?: (value: SelectValueOf<Value, Multiple>, eventDetails: SelectChangeEventDetails) => void
-    /**
-     * The clear affordance's master switch, default ON: the default
-     * compositions render a `SelectClear` and an explicitly composed one
-     * works — `clearable={false}` removes it everywhere. A boolean ability
-     * adjective, not a part you can forget.
-     */
-    'clearable'?: boolean
-    /**
-     * Marks a change as in flight (a save round-trip, say): the trigger stays
-     * focusable but the popup will not open (`readOnly` underneath, the form
-     * controls' "focusable but inert" channel — Button has to assemble the
-     * same thing from `disabled` + `focusableWhenDisabled`), a spinner stands
-     * in the chevron's spot and the clear affordance steps aside.
-     */
-    'pending'?: boolean
-    /** Placeholder for the default compositions' `SelectValue`. Ignored once you write the trigger's children. */
-    'placeholder'?: string
-    /**
-     * Accessible name for the default composition's trigger — the no-visible-
-     * label case. With a `FieldLabel htmlFor` pointed at the root's `id`
-     * (Base UI routes it to the trigger) this is unnecessary. Ignored once
-     * you write your own trigger.
-     */
-    'aria-label'?: string
-  }
-export type SelectPopupProps = AnimatedSelect.Popup.Props
-  & Pick<AnimatedSelect.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'>
+export type SelectProps<Value = string, Multiple extends boolean | undefined = false> = Omit<
+  SelectPrimitive.Root.Props<Value, Multiple>,
+  'onValueChange'
+> & {
+  /** `eventDetails.cancel()` rejects the change — a `SelectClear` press included. */
+  onValueChange?: (
+    value: SelectValueOf<Value, Multiple>,
+    eventDetails: SelectChangeEventDetails,
+  ) => void
+  /**
+   * The clear affordance's master switch, default ON: the default
+   * compositions render a `SelectClear` and an explicitly composed one
+   * works — `clearable={false}` removes it everywhere. A boolean ability
+   * adjective, not a part you can forget.
+   */
+  clearable?: boolean
+  /**
+   * Marks a change as in flight (a save round-trip, say): the trigger stays
+   * focusable but the popup will not open (`readOnly` underneath, the form
+   * controls' "focusable but inert" channel — Button has to assemble the
+   * same thing from `disabled` + `focusableWhenDisabled`), a spinner stands
+   * in the chevron's spot and the clear affordance steps aside.
+   */
+  pending?: boolean
+  /** Placeholder for the default compositions' `SelectValue`. Ignored once you write the trigger's children. */
+  placeholder?: string
+  /**
+   * Accessible name for the default composition's trigger — the no-visible-
+   * label case. With a `FieldLabel htmlFor` pointed at the root's `id`
+   * (Base UI routes it to the trigger) this is unnecessary. Ignored once
+   * you write your own trigger.
+   */
+  'aria-label'?: string
+}
+export type SelectPopupProps = AnimatedSelect.Popup.Props &
+  Pick<
+    AnimatedSelect.Positioner.Props,
+    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
+  >
 export type SelectGroupProps = ComponentProps<typeof SelectGroup>
 export type SelectItemProps = SelectPrimitive.Item.Props
 export type SelectLabelProps = ComponentProps<typeof SelectLabel>
@@ -198,13 +205,14 @@ interface SelectContextValue {
 }
 
 const SelectContext = createContext<SelectContextValue | null>(null)
-if (process.env.NODE_ENV !== 'production')
-  SelectContext.displayName = 'SelectContext'
+if (process.env.NODE_ENV !== 'production') SelectContext.displayName = 'SelectContext'
 
 function useSelectContext(): SelectContextValue {
   const context = use(SelectContext)
   if (context === null)
-    throw new Error('cadenza-ui: SelectContext is missing. Select parts must be placed within <Select>.')
+    throw new Error(
+      'cadenza-ui: SelectContext is missing. Select parts must be placed within <Select>.',
+    )
   return context
 }
 
@@ -216,24 +224,22 @@ function useSelectContext(): SelectContextValue {
  * imperative value channel and its own context is private. The controlled
  * empty value is `null` for single, `[]` for `multiple`.
  */
-export function Select<Value = string, Multiple extends boolean | undefined = false>(
-  {
-    'aria-label': ariaLabel,
-    children,
-    clearable = true,
-    defaultValue,
-    disabled = false,
-    modal = false,
-    multiple,
-    onOpenChange,
-    onValueChange,
-    pending,
-    placeholder,
-    readOnly = false,
-    value: valueProp,
-    ...props
-  }: SelectProps<Value, Multiple>,
-): ReactElement {
+export function Select<Value = string, Multiple extends boolean | undefined = false>({
+  'aria-label': ariaLabel,
+  children,
+  clearable = true,
+  defaultValue,
+  disabled = false,
+  modal = false,
+  multiple,
+  onOpenChange,
+  onValueChange,
+  pending,
+  placeholder,
+  readOnly = false,
+  value: valueProp,
+  ...props
+}: SelectProps<Value, Multiple>): ReactElement {
   type StateValue = SelectValueOf<Value, Multiple>
   const [value, setValue] = useControllableState<StateValue>({
     value: valueProp as StateValue | undefined,
@@ -243,8 +249,7 @@ export function Select<Value = string, Multiple extends boolean | undefined = fa
 
   const handleValueChange = (next: StateValue, eventDetails: SelectChangeEventDetails): void => {
     onValueChange?.(next, eventDetails)
-    if (eventDetails.isCanceled)
-      return
+    if (eventDetails.isCanceled) return
     setValue(next)
   }
   // The context's clear() reads through a ref so the memoised value does not
@@ -280,8 +285,10 @@ export function Select<Value = string, Multiple extends boolean | undefined = fa
     // wrong one is what this removes.
     if (!nextOpen && LABEL_PRESS_REASONS.has(eventDetails.reason)) {
       const target = eventDetails.event.target
-      if (isOwnLabelPress(eventDetails.event, triggerRef.current)
-        || (target instanceof Node && containerRef.current?.contains(target) === true)) {
+      if (
+        isOwnLabelPress(eventDetails.event, triggerRef.current) ||
+        (target instanceof Node && containerRef.current?.contains(target) === true)
+      ) {
         eventDetails.cancel()
       }
     }
@@ -289,26 +296,29 @@ export function Select<Value = string, Multiple extends boolean | undefined = fa
     // read-only select opens for browsing. `pending` promises it stays shut,
     // so the open is refused here, where every opening path (press, keys,
     // typeahead) arrives.
-    if (nextOpen && pending === true)
-      eventDetails.cancel()
+    if (nextOpen && pending === true) eventDetails.cancel()
     onOpenChange?.(nextOpen, eventDetails)
   }
 
   const filled = multiple === true ? Array.isArray(value) && value.length > 0 : value != null
-  const context = useMemo<SelectContextValue>(() => ({
-    filled,
-    disabled,
-    readOnly,
-    pending,
-    clearable,
-    placeholder,
-    clear: event => handleValueChangeRef.current(
-      (multiple === true ? [] : null) as StateValue,
-      createChangeEventDetails('clear-press', event),
-    ),
-    triggerRef,
-    containerRef,
-  }), [filled, disabled, readOnly, pending, clearable, placeholder, multiple])
+  const context = useMemo<SelectContextValue>(
+    () => ({
+      filled,
+      disabled,
+      readOnly,
+      pending,
+      clearable,
+      placeholder,
+      clear: event =>
+        handleValueChangeRef.current(
+          (multiple === true ? [] : null) as StateValue,
+          createChangeEventDetails('clear-press', event),
+        ),
+      triggerRef,
+      containerRef,
+    }),
+    [filled, disabled, readOnly, pending, clearable, placeholder, multiple],
+  )
 
   return (
     <SelectContext value={context}>
@@ -346,28 +356,37 @@ export function Select<Value = string, Multiple extends boolean | undefined = fa
  * Base UI, Combobox included). A dev warning points at the composition path
  * when headings would be lost.
  */
-function renderDefaultOptions(items: SelectPrimitive.Root.Props<unknown, false>['items']): ReactNode {
-  if (items === undefined)
-    return null
+function renderDefaultOptions(
+  items: SelectPrimitive.Root.Props<unknown, false>['items'],
+): ReactNode {
+  if (items === undefined) return null
   if (!Array.isArray(items)) {
     return Object.entries(items).map(([value, label]) => (
-      <SelectItem key={value} value={value}>{label}</SelectItem>
+      <SelectItem key={value} value={value}>
+        {label}
+      </SelectItem>
     ))
   }
   // Non-empty: `[].every` is true, and an empty list (data still loading) is no group.
-  const isGrouped = items.length > 0 && items.every(entry => typeof entry === 'object' && entry !== null && 'items' in entry)
+  const isGrouped =
+    items.length > 0 &&
+    items.every(entry => typeof entry === 'object' && entry !== null && 'items' in entry)
   if (isGrouped && process.env.NODE_ENV !== 'production') {
     console.error(
-      'cadenza-ui: grouped `items` render as a flat list in the default composition — '
-      + 'group headings are composition vocabulary (Base UI usage). '
-      + 'Write SelectPopup with SelectGroup/SelectLabel to render groups.',
+      'cadenza-ui: grouped `items` render as a flat list in the default composition — ' +
+        'group headings are composition vocabulary (Base UI usage). ' +
+        'Write SelectPopup with SelectGroup/SelectLabel to render groups.',
     )
   }
   const flatItems = isGrouped
-    ? (items as ReadonlyArray<{ items: ReadonlyArray<{ label: ReactNode, value: unknown }> }>).flatMap(group => group.items)
-    : (items as ReadonlyArray<{ label: ReactNode, value: unknown }>)
+    ? (
+        items as ReadonlyArray<{ items: ReadonlyArray<{ label: ReactNode; value: unknown }> }>
+      ).flatMap(group => group.items)
+    : (items as ReadonlyArray<{ label: ReactNode; value: unknown }>)
   return flatItems.map(item => (
-    <SelectItem key={String(item.value)} value={item.value}>{item.label}</SelectItem>
+    <SelectItem key={String(item.value)} value={item.value}>
+      {item.label}
+    </SelectItem>
   ))
 }
 
@@ -443,8 +462,23 @@ export function SelectPopup({
  * never drift into stacking or both vanishing, and no stylesheet rule is
  * involved.
  */
-export function SelectTrigger({ children, className, ref, ...props }: SelectTriggerProps): ReactElement {
-  const { filled, disabled, readOnly, pending, clearable, placeholder, clear, triggerRef, containerRef } = useSelectContext()
+export function SelectTrigger({
+  children,
+  className,
+  ref,
+  ...props
+}: SelectTriggerProps): ReactElement {
+  const {
+    filled,
+    disabled,
+    readOnly,
+    pending,
+    clearable,
+    placeholder,
+    clear,
+    triggerRef,
+    containerRef,
+  } = useSelectContext()
   // No children → the trigger's own default composition: a SelectValue wired
   // to the root's placeholder, plus the clear affordance (`clearable` gates
   // it). An explicitly composed SelectClear works the same — clearable stays
@@ -453,7 +487,8 @@ export function SelectTrigger({ children, className, ref, ...props }: SelectTrig
   const composedClearProps = autoComposed ? {} : findComposedPart(children, SelectClear)
   const clearProps = clearable ? composedClearProps : undefined
   const pendingVisible = pending === true
-  const clearVisible = clearProps !== undefined && filled && !disabled && !readOnly && !pendingVisible
+  const clearVisible =
+    clearProps !== undefined && filled && !disabled && !readOnly && !pendingVisible
   const trigger = (
     <SelectTriggerPart
       className={cn(
@@ -470,12 +505,10 @@ export function SelectTrigger({ children, className, ref, ...props }: SelectTrig
       )}
       // Claimed, not taken: the caller's ref still gets the element. The root
       // needs it to recognise presses on this control's own label.
-      ref={(node) => {
+      ref={node => {
         triggerRef.current = node
-        if (typeof ref === 'function')
-          ref(node)
-        else if (ref !== null && ref !== undefined)
-          ref.current = node
+        if (typeof ref === 'function') ref(node)
+        else if (ref !== null && ref !== undefined) ref.current = node
       }}
       {...props}
       // Derived from the root's `pending`, after the spread — same rule as
@@ -494,18 +527,18 @@ export function SelectTrigger({ children, className, ref, ...props }: SelectTrig
           "
           data-slot="select-pending"
         >
-          <Spinner
-            aria-hidden
-            className="text-muted-foreground block-4 inline-4"
-          />
+          <Spinner aria-hidden className="text-muted-foreground block-4 inline-4" />
         </span>
       )}
     </SelectTriggerPart>
   )
-  if (clearProps === undefined)
-    return trigger
+  if (clearProps === undefined) return trigger
   return (
-    <span className="relative inline-flex inline-fit" data-slot="select-trigger-container" ref={containerRef}>
+    <span
+      className="relative inline-flex inline-fit"
+      data-slot="select-trigger-container"
+      ref={containerRef}
+    >
       {trigger}
       {clearVisible && <SelectClearOverlay {...clearProps} clear={clear} />}
     </span>
@@ -545,22 +578,18 @@ function SelectClearOverlay({
         aria-label={ariaLabel}
         data-slot="select-clear"
         type="button"
-        className={cn(
-          `
+        className={cn(`
             absolute inset-e-2 inset-bs-1/2 flex -translate-y-1/2 items-center
             justify-center rounded-sm text-muted-foreground outline-none
             hover:text-foreground
             focus-visible:ring-2 focus-visible:ring-ring/50
-          `,
-          className,
-        )}
+          `, className)}
         {...props}
         // After the spread, same as SearchFieldClear: a caller listening for
         // clicks must not silently take clearing away.
-        onClick={(event) => {
+        onClick={event => {
           onClick?.(event)
-          if (!event.defaultPrevented)
-            clear(event.nativeEvent)
+          if (!event.defaultPrevented) clear(event.nativeEvent)
         }}
         // Base UI's own clear does exactly this, with the same one-line reason
         // (`ComboboxClear.js:96-98`, "Avoid stealing focus from the input"): a
@@ -570,7 +599,7 @@ function SelectClearOverlay({
         // outside the popup's own elements and the dismissal machinery would
         // read a genuine focus-out. Cancelling the mousedown default is what
         // keeps a press on the control's own part from reading as leaving it.
-        onMouseDown={(event) => {
+        onMouseDown={event => {
           onMouseDown?.(event)
           event.preventDefault()
         }}
@@ -584,9 +613,15 @@ function SelectClearOverlay({
 // The vendored trigger's classes and composition, its chevron swapped for
 // animate-ui's animated one, which hovering the trigger plays. The vendored
 // part renders a Tabler icon and is byte-pinned.
-const TRIGGER_CLASSNAME = 'flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4'
+const TRIGGER_CLASSNAME =
+  "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 
-function SelectTriggerPart({ className, size = 'default', children, ...props }: SelectTriggerProps): ReactElement {
+function SelectTriggerPart({
+  className,
+  size = 'default',
+  children,
+  ...props
+}: SelectTriggerProps): ReactElement {
   return (
     <AnimateIcon animateOnHover asChild>
       <AnimatedSelect.Trigger
@@ -596,12 +631,14 @@ function SelectTriggerPart({ className, size = 'default', children, ...props }: 
         {...props}
       >
         {children}
-        <AnimatedSelect.Icon render={(
-          <ChevronUpDownIcon className="
+        <AnimatedSelect.Icon
+          render={
+            <ChevronUpDownIcon
+              className="
             pointer-events-none text-muted-foreground block-4 inline-4
           "
-          />
-        )}
+            />
+          }
         />
       </AnimatedSelect.Trigger>
     </AnimateIcon>
@@ -614,18 +651,12 @@ function SelectScrollArrow({ direction }: { direction: 'up' | 'down' }): ReactEl
   const Arrow = direction === 'up' ? AnimatedSelect.ScrollUpArrow : AnimatedSelect.ScrollDownArrow
   return (
     <AnimateIcon animateOnHover asChild>
-      <Arrow
-        className={cn(
-          direction === 'up' ? 'inset-bs-0' : 'inset-be-0',
-          `
+      <Arrow className={cn(direction === 'up' ? 'inset-bs-0' : 'inset-be-0', `
             z-10 flex cursor-default items-center justify-center bg-popover py-1
             inline-full
             [&_svg:not([class*='size-'])]:block-4
             [&_svg:not([class*='size-'])]:inline-4
-          `,
-        )}
-        data-slot={`select-scroll-${direction}-button`}
-      >
+          `)} data-slot={`select-scroll-${direction}-button`}>
         {direction === 'up' ? <ChevronUpIcon /> : <ChevronDownIcon />}
       </Arrow>
     </AnimateIcon>
@@ -641,17 +672,10 @@ export type SelectEmptyProps = ComponentProps<'div'>
  * that makes it work: with no data, render no empty `SelectGroup` shell.
  */
 export function SelectEmpty({ className, ...props }: SelectEmptyProps): ReactElement {
-  return (
-    <div
-      className={cn(`
+  return <div className={cn(`
         hidden px-2 py-3 text-center text-sm text-muted-foreground
         only:block
-      `, className)}
-      data-slot="select-empty"
-      role="status"
-      {...props}
-    />
-  )
+      `, className)} data-slot="select-empty" role="status" {...props} />
 }
 
 /**
@@ -664,9 +688,7 @@ export function SelectEmpty({ className, ...props }: SelectEmptyProps): ReactEle
  */
 export function SelectItem({ children, className, ...props }: SelectItemProps): ReactElement {
   return (
-    <AnimatedSelect.Item
-      className={cn(
-        `
+    <AnimatedSelect.Item className={cn(`
           relative flex cursor-default items-center gap-1.5 rounded-md py-1
           ps-1.5 pe-8 text-sm outline-hidden select-none inline-full
           data-highlighted:bg-accent data-highlighted:text-accent-foreground
@@ -676,26 +698,23 @@ export function SelectItem({ children, className, ...props }: SelectItemProps): 
           [&_svg:not([class*='size-'])]:block-4
           [&_svg:not([class*='size-'])]:inline-4
           *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2
-        `,
-        className,
-      )}
-      data-slot="select-item"
-      {...props}
-    >
-      <AnimatedSelect.ItemText className="
+        `, className)} data-slot="select-item" {...props}>
+      <AnimatedSelect.ItemText
+        className="
         flex flex-1 shrink-0 gap-2 whitespace-nowrap
       "
       >
         {children}
       </AnimatedSelect.ItemText>
       <AnimatedSelect.ItemIndicator
-        render={(
-          <span className="
+        render={
+          <span
+            className="
             pointer-events-none absolute inset-e-2 flex items-center
             justify-center block-4 inline-4
           "
           />
-        )}
+        }
       >
         {/* The bare check: animate-ui's indicator animates it (see IndicatorCheck). */}
         <IndicatorCheck className="pointer-events-none" />
@@ -719,8 +738,4 @@ export function SelectValue({ className, ...props }: SelectValueProps): ReactEle
   )
 }
 
-export {
-  SelectGroup,
-  SelectLabel,
-  SelectSeparator,
-}
+export { SelectGroup, SelectLabel, SelectSeparator }

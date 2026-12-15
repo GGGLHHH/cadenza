@@ -1,4 +1,3 @@
-import type { ComponentProps, ReactElement } from 'react'
 import {
   ArchiveIcon,
   FileIcon,
@@ -22,7 +21,9 @@ import {
   Switch,
   useSidebar,
 } from '@gedatou/cadenza-ui'
+import type { ComponentProps, ReactElement } from 'react'
 import { useState } from 'react'
+
 import { NavUser } from './nav-user'
 
 // This is sample data
@@ -79,7 +80,7 @@ const data = {
       subject: 'Re: Project Update',
       date: 'Yesterday',
       teaser:
-        'Thanks for the update. The progress looks great so far.\nLet\'s schedule a call to discuss the next steps.',
+        "Thanks for the update. The progress looks great so far.\nLet's schedule a call to discuss the next steps.",
     },
     {
       name: 'Bob Johnson',
@@ -87,7 +88,7 @@ const data = {
       subject: 'Weekend Plans',
       date: '2 days ago',
       teaser:
-        'Hey everyone! I\'m thinking of organizing a team outing this weekend.\nWould you be interested in a hiking trip or a beach day?',
+        "Hey everyone! I'm thinking of organizing a team outing this weekend.\nWould you be interested in a hiking trip or a beach day?",
     },
     {
       name: 'Emily Davis',
@@ -95,7 +96,7 @@ const data = {
       subject: 'Re: Question about Budget',
       date: '2 days ago',
       teaser:
-        'I\'ve reviewed the budget numbers you sent over.\nCan we set up a quick call to discuss some potential adjustments?',
+        "I've reviewed the budget numbers you sent over.\nCan we set up a quick call to discuss some potential adjustments?",
     },
     {
       name: 'Michael Wilson',
@@ -103,7 +104,7 @@ const data = {
       subject: 'Important Announcement',
       date: '1 week ago',
       teaser:
-        'Please join us for an all-hands meeting this Friday at 3 PM.\nWe have some exciting news to share about the company\'s future.',
+        "Please join us for an all-hands meeting this Friday at 3 PM.\nWe have some exciting news to share about the company's future.",
     },
     {
       name: 'Sarah Brown',
@@ -111,7 +112,7 @@ const data = {
       subject: 'Re: Feedback on Proposal',
       date: '1 week ago',
       teaser:
-        'Thank you for sending over the proposal. I\'ve reviewed it and have some thoughts.\nCould we schedule a meeting to discuss my feedback in detail?',
+        "Thank you for sending over the proposal. I've reviewed it and have some thoughts.\nCould we schedule a meeting to discuss my feedback in detail?",
     },
     {
       name: 'David Lee',
@@ -119,7 +120,7 @@ const data = {
       subject: 'New Project Idea',
       date: '1 week ago',
       teaser:
-        'I\'ve been brainstorming and came up with an interesting project concept.\nDo you have time this week to discuss its potential impact and feasibility?',
+        "I've been brainstorming and came up with an interesting project concept.\nDo you have time this week to discuss its potential impact and feasibility?",
     },
     {
       name: 'Olivia Wilson',
@@ -127,7 +128,7 @@ const data = {
       subject: 'Vacation Plans',
       date: '1 week ago',
       teaser:
-        'Just a heads up that I\'ll be taking a two-week vacation next month.\nI\'ll make sure all my projects are up to date before I leave.',
+        "Just a heads up that I'll be taking a two-week vacation next month.\nI'll make sure all my projects are up to date before I leave.",
     },
     {
       name: 'James Martin',
@@ -135,7 +136,7 @@ const data = {
       subject: 'Re: Conference Registration',
       date: '1 week ago',
       teaser:
-        'I\'ve completed the registration for the upcoming tech conference.\nLet me know if you need any additional information from my end.',
+        "I've completed the registration for the upcoming tech conference.\nLet me know if you need any additional information from my end.",
     },
     {
       name: 'Sophia White',
@@ -143,7 +144,7 @@ const data = {
       subject: 'Team Dinner',
       date: '1 week ago',
       teaser:
-        'To celebrate our recent project success, I\'d like to organize a team dinner.\nAre you available next Friday evening? Please let me know your preferences.',
+        "To celebrate our recent project success, I'd like to organize a team dinner.\nAre you available next Friday evening? Please let me know your preferences.",
     },
   ],
 }
@@ -173,12 +174,9 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton
-                size="lg"
-                className="md:p-0 md:block-8"
-                render={<a href="#" />}
-              >
-                <div className="
+              <SidebarMenuButton size="lg" className="md:p-0 md:block-8" render={<a href="#" />}>
+                <div
+                  className="
                   flex aspect-square items-center justify-center rounded-lg
                   bg-sidebar-primary text-sidebar-primary-foreground block-8
                   inline-8
@@ -196,7 +194,8 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupContent className="
+            <SidebarGroupContent
+              className="
               px-1.5
               md:px-0
             "
@@ -209,12 +208,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
                       onClick={() => {
                         setActiveItem(item)
                         const mail = data.mails.sort(() => Math.random() - 0.5)
-                        setMails(
-                          mail.slice(
-                            0,
-                            Math.max(5, Math.floor(Math.random() * 10) + 1),
-                          ),
-                        )
+                        setMails(mail.slice(0, Math.max(5, Math.floor(Math.random() * 10) + 1)))
                         setOpen(true)
                       }}
                       isActive={activeItem?.title === item.title}
@@ -248,9 +242,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
       >
         <SidebarHeader className="gap-3.5 border-be p-4">
           <div className="flex items-center justify-between inline-full">
-            <div className="text-base font-medium text-foreground">
-              {activeItem?.title}
-            </div>
+            <div className="text-base font-medium text-foreground">{activeItem?.title}</div>
             <Label className="flex items-center gap-2 text-sm">
               <span>Unreads</span>
               <Switch className="shadow-none" />
@@ -273,12 +265,11 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactE
                   "
                 >
                   <div className="flex items-center gap-2 inline-full">
-                    <span>{mail.name}</span>
-                    {' '}
-                    <span className="ms-auto text-xs">{mail.date}</span>
+                    <span>{mail.name}</span> <span className="ms-auto text-xs">{mail.date}</span>
                   </div>
                   <span className="font-medium">{mail.subject}</span>
-                  <span className="
+                  <span
+                    className="
                     line-clamp-2 text-xs whitespace-break-spaces inline-65
                   "
                   >

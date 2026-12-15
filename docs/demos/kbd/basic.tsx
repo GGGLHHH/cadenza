@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Kbd } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // A single key at a glance: muted chip, fixed height, sans label
 export default function BasicDemo(): ReactElement {

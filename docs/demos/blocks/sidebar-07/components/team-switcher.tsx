@@ -1,4 +1,3 @@
-import type { ReactElement, ReactNode } from 'react'
 import { ChevronUpDownIcon, PlusIcon } from '@gedatou/cadenza-icons'
 import {
   DropdownMenu,
@@ -14,6 +13,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 import { useState } from 'react'
 
 export function TeamSwitcher({
@@ -35,7 +35,7 @@ export function TeamSwitcher({
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={(
+            render={
               <SidebarMenuButton
                 size="lg"
                 className="
@@ -43,9 +43,10 @@ export function TeamSwitcher({
                   data-popup-open:text-sidebar-accent-foreground
                 "
               />
-            )}
+            }
           >
-            <div className="
+            <div
+              className="
               flex aspect-square items-center justify-center rounded-lg
               bg-sidebar-primary text-sidebar-primary-foreground block-8
               inline-8
@@ -75,7 +76,8 @@ export function TeamSwitcher({
                   onClick={() => setActiveTeam(team)}
                   className="gap-2 p-2"
                 >
-                  <div className="
+                  <div
+                    className="
                     flex items-center justify-center rounded-md border block-6
                     inline-6
                   "
@@ -83,26 +85,22 @@ export function TeamSwitcher({
                     {team.logo}
                   </div>
                   {team.name}
-                  <DropdownMenuShortcut>
-                    ⌘
-                    {index + 1}
-                  </DropdownMenuShortcut>
+                  <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem className="gap-2 p-2">
-                <div className="
+                <div
+                  className="
                   flex items-center justify-center rounded-md border
                   bg-transparent block-6 inline-6
                 "
                 >
                   <PlusIcon className="block-4 inline-4" />
                 </div>
-                <div className="font-medium text-muted-foreground">
-                  Add team
-                </div>
+                <div className="font-medium text-muted-foreground">Add team</div>
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuPopup>

@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { PanelLeftIcon } from '@gedatou/cadenza-icons'
 import {
   Breadcrumb,
@@ -11,27 +10,26 @@ import {
   Separator,
   useSidebar,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { SearchForm } from './search-form'
 
 export function SiteHeader(): ReactElement {
   const { toggleSidebar } = useSidebar()
 
   return (
-    <header className="
+    <header
+      className="
       sticky inset-bs-0 z-50 flex items-center border-be bg-background
       inline-full
     "
     >
-      <div className="
+      <div
+        className="
         flex items-center gap-2 px-4 block-(--header-height) inline-full
       "
       >
-        <Button
-          className="block-8 inline-8"
-          variant="ghost"
-          size="icon"
-          onClick={toggleSidebar}
-        >
+        <Button className="block-8 inline-8" variant="ghost" size="icon" onClick={toggleSidebar}>
           <PanelLeftIcon />
         </Button>
         <Separator
@@ -41,7 +39,8 @@ export function SiteHeader(): ReactElement {
             data-vertical:self-auto data-vertical:block-4
           "
         />
-        <Breadcrumb className="
+        <Breadcrumb
+          className="
           hidden
           sm:block
         "
@@ -56,7 +55,8 @@ export function SiteHeader(): ReactElement {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <SearchForm className="
+        <SearchForm
+          className="
           inline-full
           sm:ms-auto sm:inline-auto
         "

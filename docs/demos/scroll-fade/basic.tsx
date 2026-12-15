@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react'
 import { ScrollFade } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
+
 import { PEOPLE } from '../lib/people'
 
 // A plain scrolling element: each edge with more to scroll fades, and the rows

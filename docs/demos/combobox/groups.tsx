@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Combobox,
   ComboboxCollection,
@@ -10,6 +9,7 @@ import {
   ComboboxList,
   ComboboxPopup,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The only key grouped data must have is items — that is how Base UI decides
 // "this is a group"; call the group name whatever you like, value by
@@ -32,7 +32,11 @@ const SECTIONS: Section[] = [
 export default function GroupsDemo(): ReactElement {
   return (
     <Combobox<string> items={SECTIONS}>
-      <ComboboxInput aria-label="Instrument" className="max-inline-sm" placeholder="Search instruments" />
+      <ComboboxInput
+        aria-label="Instrument"
+        className="max-inline-sm"
+        placeholder="Search instruments"
+      />
       <ComboboxPopup>
         <ComboboxEmpty>No matching instruments</ComboboxEmpty>
         <ComboboxList>
@@ -41,7 +45,9 @@ export default function GroupsDemo(): ReactElement {
               <ComboboxGroupLabel>{section.value}</ComboboxGroupLabel>
               <ComboboxCollection>
                 {(instrument: string) => (
-                  <ComboboxItem key={instrument} value={instrument}>{instrument}</ComboboxItem>
+                  <ComboboxItem key={instrument} value={instrument}>
+                    {instrument}
+                  </ComboboxItem>
                 )}
               </ComboboxCollection>
             </ComboboxGroup>

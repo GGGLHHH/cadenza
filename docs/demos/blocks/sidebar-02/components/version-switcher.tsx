@@ -1,9 +1,4 @@
-import type { ReactElement } from 'react'
-import {
-  CheckIcon,
-  ChevronUpDownIcon,
-  GalleryVerticalEndIcon,
-} from '@gedatou/cadenza-icons'
+import { CheckIcon, ChevronUpDownIcon, GalleryVerticalEndIcon } from '@gedatou/cadenza-icons'
 import {
   DropdownMenu,
   DropdownMenuItem,
@@ -13,6 +8,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 import { useState } from 'react'
 
 export function VersionSwitcher({
@@ -28,7 +24,7 @@ export function VersionSwitcher({
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={(
+            render={
               <SidebarMenuButton
                 size="lg"
                 className="
@@ -36,38 +32,27 @@ export function VersionSwitcher({
                   data-popup-open:text-sidebar-accent-foreground
                 "
               />
-            )}
+            }
           >
-            <div className="
+            <div
+              className="
               flex aspect-square items-center justify-center rounded-lg
               bg-sidebar-primary text-sidebar-primary-foreground block-8
               inline-8
             "
             >
-              <GalleryVerticalEndIcon
-                animateOnHover
-                className="block-4 inline-4"
-              />
+              <GalleryVerticalEndIcon animateOnHover className="block-4 inline-4" />
             </div>
             <div className="flex flex-col gap-0.5 leading-none">
               <span className="font-medium">Documentation</span>
-              <span className="">
-                v
-                {selectedVersion}
-              </span>
+              <span className="">v{selectedVersion}</span>
             </div>
             <ChevronUpDownIcon className="ms-auto" />
           </DropdownMenuTrigger>
           <DropdownMenuPopup align="start">
             {versions.map(version => (
-              <DropdownMenuItem
-                key={version}
-                onClick={() => setSelectedVersion(version)}
-              >
-                v
-                {version}
-                {' '}
-                {version === selectedVersion && <CheckIcon className="ms-auto" />}
+              <DropdownMenuItem key={version} onClick={() => setSelectedVersion(version)}>
+                v{version} {version === selectedVersion && <CheckIcon className="ms-auto" />}
               </DropdownMenuItem>
             ))}
           </DropdownMenuPopup>

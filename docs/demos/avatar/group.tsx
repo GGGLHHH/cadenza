@@ -1,5 +1,11 @@
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupTooltip,
+  AvatarImage,
+} from '@gedatou/cadenza-ui'
 import type { ReactElement } from 'react'
-import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupTooltip, AvatarImage } from '@gedatou/cadenza-ui'
 
 // One picture; the rest fall back to initials
 const PEOPLE = [

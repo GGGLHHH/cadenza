@@ -1,4 +1,3 @@
-import type { ReactElement, ReactNode } from 'react'
 import { ChevronRightIcon } from '@gedatou/cadenza-icons'
 import {
   Collapsible,
@@ -13,6 +12,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement, ReactNode } from 'react'
 
 export function NavMain({
   items,
@@ -39,12 +39,11 @@ export function NavMain({
             className="group/collapsible"
             render={<SidebarMenuItem />}
           >
-            <CollapsibleTrigger
-              render={<SidebarMenuButton tooltip={item.title} />}
-            >
+            <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
               {item.icon}
               <span>{item.title}</span>
-              <ChevronRightIcon className="
+              <ChevronRightIcon
+                className="
                 ms-auto transition-transform duration-200
                 group-data-open/collapsible:rotate-90
               "

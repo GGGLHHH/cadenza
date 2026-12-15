@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+
 import { Field, FieldLabel } from '../src/components/field'
 import { Input } from '../src/components/input'
 import { Textarea } from '../src/components/textarea'
@@ -11,7 +12,11 @@ it('keeps the Base UI props the vendored type had flattened away', async () => {
   render(
     <Field>
       <FieldLabel htmlFor="title">曲目</FieldLabel>
-      <Input className={state => (state.disabled ? 'off' : 'on')} id="title" onValueChange={onValueChange} />
+      <Input
+        className={state => (state.disabled ? 'off' : 'on')}
+        id="title"
+        onValueChange={onValueChange}
+      />
     </Field>,
   )
 

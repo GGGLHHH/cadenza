@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import {
   Avatar,
   AvatarFallback,
@@ -11,6 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@gedatou/cadenza-ui'
+import type { ReactElement } from 'react'
 
 // The avatar as the trigger of an account menu: the trigger is a real button,
 // the avatar sits inside it

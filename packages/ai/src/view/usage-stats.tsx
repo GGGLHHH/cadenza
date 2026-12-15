@@ -1,9 +1,10 @@
 'use client'
+import { cn, Progress } from '@gedatou/cadenza-ui'
 import type { ReactElement, ReactNode } from 'react'
+import { useId, useMemo } from 'react'
+
 import type { Model, TokenUsage } from '../catalog/types'
 import type { ModalitySlice } from '../catalog/usage-metrics'
-import { cn, Progress } from '@gedatou/cadenza-ui'
-import { useId, useMemo } from 'react'
 import { usageMetrics } from '../catalog/usage-metrics'
 
 /**
@@ -60,16 +61,29 @@ export interface UsageStatsProps {
 }
 
 const PERCENT = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 })
-const USD = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 4 })
+const USD = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 4,
+})
 
-function Tile({ label, value, bar, children }: { label: string, value: string, bar?: number, children?: ReactNode }): ReactElement {
+function Tile({
+  label,
+  value,
+  bar,
+  children,
+}: {
+  label: string
+  value: string
+  bar?: number
+  children?: ReactNode
+}): ReactElement {
   const id = useId()
   return (
-    <div
-      data-slot="usage-stat"
-      className="flex flex-col gap-1 rounded-md border p-3"
-    >
-      <dt id={id} className="text-xs text-muted-foreground">{label}</dt>
+    <div data-slot="usage-stat" className="flex flex-col gap-1 rounded-md border p-3">
+      <dt id={id} className="text-xs text-muted-foreground">
+        {label}
+      </dt>
       <dd className="flex flex-col gap-1.5">
         <span className="text-lg tabular-nums">{value}</span>
         {bar !== undefined && <Progress value={Math.min(bar, 1) * 100} aria-labelledby={id} />}
@@ -79,14 +93,17 @@ function Tile({ label, value, bar, children }: { label: string, value: string, b
   )
 }
 
-function Breakdown({ slices, labels }: { slices: readonly ModalitySlice[], labels: UsageStatsLabels }): ReactElement {
+function Breakdown({
+  slices,
+  labels,
+}: {
+  slices: readonly ModalitySlice[]
+  labels: UsageStatsLabels
+}): ReactElement {
   return (
     <span className="flex flex-col gap-0.5 text-xs text-muted-foreground">
       {slices.map(slice => (
-        <span
-          key={slice.kind}
-          className="flex justify-between gap-2 tabular-nums"
-        >
+        <span key={slice.kind} className="flex justify-between gap-2 tabular-nums">
           <span>{labels.modality[slice.kind]}</span>
           <span>{PERCENT.format(slice.share)}</span>
         </span>
@@ -109,7 +126,12 @@ function Breakdown({ slices, labels }: { slices: readonly ModalitySlice[], label
  * few lines the caller writes anyway, keeping that wording and those variants
  * where they belong.
  */
-export function UsageStats({ usage, model, labels: labelsProp, className }: UsageStatsProps): ReactElement {
+export function UsageStats({
+  usage,
+  model,
+  labels: labelsProp,
+  className,
+}: UsageStatsProps): ReactElement {
   const labels = useMemo(() => ({ ...DEFAULT_USAGE_STATS_LABELS, ...labelsProp }), [labelsProp])
   const m = useMemo(() => usageMetrics(usage, model), [usage, model])
   return (
@@ -117,12 +139,36 @@ export function UsageStats({ usage, model, labels: labelsProp, className }: Usag
       data-slot="usage-stats"
       className={cn('grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2', className)}
     >
-      {m.cacheHitRate !== undefined && <Tile label={labels.cacheHit} value={PERCENT.format(m.cacheHitRate)} bar={m.cacheHitRate} />}
-      {m.cacheWriteRate !== undefined && <Tile label={labels.cacheWrite} value={PERCENT.format(m.cacheWriteRate)} bar={m.cacheWriteRate} />}
-      {m.outputRatio !== undefined && <Tile label={labels.outputRatio} value={`${m.outputRatio.toFixed(2)}×`} />}
-      {m.reasoningShare !== undefined && <Tile label={labels.reasoningShare} value={PERCENT.format(m.reasoningShare)} bar={m.reasoningShare} />}
-      {m.contextRatio !== undefined && <Tile label={labels.contextUsed} value={PERCENT.format(m.contextRatio)} bar={m.contextRatio} />}
-      {m.cacheSavings !== undefined && <Tile label={labels.cacheSaved} value={USD.format(m.cacheSavings)} />}
+      {m.cacheHitRate !== undefined && (
+        <Tile label={labels.cacheHit} value={PERCENT.format(m.cacheHitRate)} bar={m.cacheHitRate} />
+      )}
+      {m.cacheWriteRate !== undefined && (
+        <Tile
+          label={labels.cacheWrite}
+          value={PERCENT.format(m.cacheWriteRate)}
+          bar={m.cacheWriteRate}
+        />
+      )}
+      {m.outputRatio !== undefined && (
+        <Tile label={labels.outputRatio} value={`${m.outputRatio.toFixed(2)}×`} />
+      )}
+      {m.reasoningShare !== undefined && (
+        <Tile
+          label={labels.reasoningShare}
+          value={PERCENT.format(m.reasoningShare)}
+          bar={m.reasoningShare}
+        />
+      )}
+      {m.contextRatio !== undefined && (
+        <Tile
+          label={labels.contextUsed}
+          value={PERCENT.format(m.contextRatio)}
+          bar={m.contextRatio}
+        />
+      )}
+      {m.cacheSavings !== undefined && (
+        <Tile label={labels.cacheSaved} value={USD.format(m.cacheSavings)} />
+      )}
       {m.promptModalities.length > 1 && (
         <Tile label={labels.promptModalities} value={String(usage.promptTokens)}>
           <Breakdown slices={m.promptModalities} labels={labels} />
