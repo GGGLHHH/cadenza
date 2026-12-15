@@ -170,12 +170,21 @@ catalogs:
     '@eslint-react/eslint-plugin':
       specifier: ^5.30.9
       version: 5.30.9
+    '@tanstack/eslint-plugin-query':
+      specifier: ^5.108.7
+      version: 5.108.7
+    '@tanstack/eslint-plugin-router':
+      specifier: ^1.163.0
+      version: 1.163.0
     bumpp:
       specifier: ^12.3.0
       version: 12.3.0
     changelogen:
       specifier: ^0.6.2
       version: 0.6.2
+    eslint:
+      specifier: ^10.16.0
+      version: 10.16.0
     eslint-plugin-antfu:
       specifier: ^3.3.2
       version: 3.3.2
@@ -431,9 +440,9 @@ importers:
       '@antfu/ni':
         specifier: catalog:cli
         version: 30.6.0
-      '@eslint-react/eslint-plugin':
-        specifier: catalog:cli
-        version: 5.30.9(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+      '@gedatou/cadenza-oxc':
+        specifier: workspace:*
+        version: link:packages/oxc
       '@testing-library/react':
         specifier: catalog:testing
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -458,15 +467,6 @@ importers:
       changelogen:
         specifier: catalog:cli
         version: 0.6.2
-      eslint-plugin-antfu:
-        specifier: catalog:cli
-        version: 3.3.2(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
-      eslint-plugin-better-tailwindcss:
-        specifier: catalog:cli
-        version: 4.12.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))(tailwindcss@4.3.5)(typescript@6.0.3)
-      eslint-plugin-regexp:
-        specifier: catalog:cli
-        version: 3.3.3(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
       jsdom:
         specifier: catalog:testing
         version: 31.2.0
@@ -783,6 +783,49 @@ importers:
       tsdown:
         specifier: catalog:cli
         version: 0.23.10(publint@0.3.25)(tsx@4.23.15)(typescript@6.0.3)
+      typescript:
+        specifier: catalog:cli
+        version: 6.0.3
+
+  packages/oxc:
+    dependencies:
+      '@eslint-react/eslint-plugin':
+        specifier: catalog:cli
+        version: 5.30.9(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+      '@tanstack/eslint-plugin-query':
+        specifier: catalog:cli
+        version: 5.108.7(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+      '@tanstack/eslint-plugin-router':
+        specifier: catalog:cli
+        version: 1.163.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+      eslint:
+        specifier: catalog:cli
+        version: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-plugin-antfu:
+        specifier: catalog:cli
+        version: 3.3.2(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-better-tailwindcss:
+        specifier: catalog:cli
+        version: 4.12.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))(tailwindcss@4.3.5)(typescript@6.0.3)
+      eslint-plugin-regexp:
+        specifier: catalog:cli
+        version: 3.3.3(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
+    devDependencies:
+      '@types/node':
+        specifier: catalog:types
+        version: 26.6.12
+      oxfmt:
+        specifier: catalog:cli
+        version: 0.82.0
+      oxlint:
+        specifier: catalog:cli
+        version: 1.97.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: catalog:cli
+        version: 7.0.2009
+      tailwindcss:
+        specifier: catalog:ui
+        version: 4.3.5
       typescript:
         specifier: catalog:cli
         version: 6.0.3
@@ -2897,6 +2940,20 @@ packages:
   '@tanstack/devtools-event-client@0.5.1':
     resolution: {integrity: sha512-MiBx6Ybr65MFatCnk8IJzhGxd4hvsvEap4aT0gXOC274rV4hm0UPNHxznB5KGYtu84aXrIAsJEBElqzdPe+eeg==}
     engines: {node: '>=18'}
+
+  '@tanstack/eslint-plugin-query@5.108.7':
+    resolution: {integrity: sha512-acjT5n+B2hEy9tFcdMfOwldVh/qwlwocux+XeSRurxcIfhkclzhEVybYTx0casD8AkSNa6Blsjii4qe2faOr6A==}
+    peerDependencies:
+      eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
+      typescript: ^5.6.0 || ^6.0.0 || ^7.0.0
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@tanstack/eslint-plugin-router@1.163.0':
+    resolution: {integrity: sha512-KcPWK5MrNLHPZX73rlCfRAwveISKgQxcEkI9WojUyOIxgpYjdB27W4IY/13CGC/0xIsnCrgvWEYD2FSasdHyQQ==}
+    peerDependencies:
+      eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
   '@tanstack/form-core@1.33.6':
     resolution: {integrity: sha512-kyJN+qYVIxv4dXatQzKkay++NwEDkwS2hmZe80lRGxs4i+AbWKAucbKPndYgwSczbEoZms2VRqNeR+WnM4jucg==}
@@ -7624,6 +7681,27 @@ snapshots:
   '@tanstack/devtools-event-client@0.4.4': {}
 
   '@tanstack/devtools-event-client@0.5.1': {}
+
+  '@tanstack/eslint-plugin-query@5.108.7(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
+    dependencies:
+      '@typescript-eslint/utils': 8.76.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+      eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
+    optionalDependencies:
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+
+  '@tanstack/eslint-plugin-router@1.163.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
+    dependencies:
+      '@typescript-eslint/utils': 8.76.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+      eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
+      - tsrs
+      - typescript
 
   '@tanstack/form-core@1.33.6':
     dependencies:

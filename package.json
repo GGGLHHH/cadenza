@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@antfu/ni": "catalog:cli",
-    "@eslint-react/eslint-plugin": "catalog:cli",
+    "@gedatou/cadenza-oxc": "workspace:*",
     "@testing-library/react": "catalog:testing",
     "@testing-library/user-event": "catalog:testing",
     "@types/node": "catalog:types",
@@ -30,9 +30,6 @@
     "@vitejs/plugin-react": "catalog:testing",
     "bumpp": "catalog:cli",
     "changelogen": "catalog:cli",
-    "eslint-plugin-antfu": "catalog:cli",
-    "eslint-plugin-better-tailwindcss": "catalog:cli",
-    "eslint-plugin-regexp": "catalog:cli",
     "jsdom": "catalog:testing",
     "motion": "catalog:ui",
     "nano-staged": "catalog:cli",

@@ -48,7 +48,8 @@ for (const entry of readdirSync(join(root, 'packages'), { withFileTypes: true })
   const dir = join(root, 'packages', entry.name)
   if (!entry.isDirectory() || !existsSync(join(dir, 'package.json'))) continue
   const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
-  if (pkg.private) continue
+  // No build script: the package is published as it is (packages/oxc) and never reaches a browser.
+  if (pkg.private || !pkg.scripts?.build) continue
   if (!existsSync(join(dir, 'dist'))) {
     errors.push(`${pkg.name}: no dist — run \`pnpm --filter "@gedatou/*" run build\` first`)
   } else sizes[pkg.name] = measure(join(dir, 'dist'))

@@ -1,17 +1,10 @@
+import shared from '@gedatou/cadenza-oxc/oxfmt'
 import { defineConfig } from 'oxfmt'
 
-// Layout belongs to oxfmt alone; oxlint has no spacing or line-break rules switched on.
-// Pinned exactly in the catalog: it is pre-1.0, so an upgrade may re-format the repository. Commit
-// that on its own.
+// The layout options are in packages/oxc/oxfmt.js, shared with basereact. oxfmt is pinned exactly in
+// the catalog: it is pre-1.0, so an upgrade may re-format the repository. Commit that on its own.
 export default defineConfig({
-  // Same width as basereact and as rustfmt's max_width in the Rust repositories.
-  printWidth: 100,
-  semi: false,
-  singleQuote: true,
-  arrowParens: 'avoid',
-  sortImports: true,
-  // Every package.json here keeps its hand-written field order.
-  sortPackageJson: false,
+  ...shared,
   sortTailwindcss: {
     // The published styles.css leaves out `@import "tailwindcss"`, so it does not resolve alone.
     stylesheet: './docs/app/globals.css',
