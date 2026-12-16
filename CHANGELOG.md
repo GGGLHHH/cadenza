@@ -2,6 +2,14 @@
 
 All packages of this repository share one version. Each section is written at release time from the commits since the previous tag, by `pnpm release` (see bump.config.ts).
 
+## v0.12.2
+
+[compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.12.1...v0.12.2)
+
+### 📦 Build
+
+- **oxc:** Share the lint, format and tsconfig rules as a package ([5ed6246](https://github.com/GGGLHHH/cadenza/commit/5ed6246))
+
 ## v0.12.1
 
 [compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.12.0...v0.12.1)
