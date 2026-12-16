@@ -7,11 +7,8 @@ catalogMode: prefer
 minimumReleaseAge: 0
 
 trustPolicy: no-downgrade
-# semver@6.3.1 (published 2023-07-10) lost provenance relative to earlier releases.
-# Reached only via @babel/core <- @vitejs/plugin-react, which React needs.
 trustPolicyExclude:
-  - semver@6.3.1
-  # reselect@5.1.1 (published 2024-06-01) likewise lost provenance.
+  # reselect@5.1.1 (published 2024-06-01) lost provenance relative to earlier releases.
   # Reached only via recharts, which the chart component needs.
   - reselect@5.1.1
 
