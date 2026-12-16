@@ -34,16 +34,6 @@ updates:
           - oxlint
           - oxlint-tsgolint
           - oxfmt
-    ignore:
-      # motion has to stay inside the peer range of @animate-ui/react, the animation layer under ui
-      # and icons. That range admits 15 as of 2.5.1, but motion 15 changes behaviour the components
-      # rely on (SVG values written as styles instead of attributes, a new pathSpacing default,
-      # exiting elements made inert, layout and drag loaded on demand), and 0.11.0 shipped with it by
-      # mistake. The move is a change of its own, with the animations checked in a browser: remove
-      # this entry there.
-      - dependency-name: motion
-        update-types:
-          - 'version-update:semver-major'
 
   - package-ecosystem: github-actions
     directory: /

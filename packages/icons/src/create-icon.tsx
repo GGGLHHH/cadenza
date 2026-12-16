@@ -59,6 +59,39 @@ const MOTION: Record<IconTag, ElementType> = {
   rect: motion.rect,
 }
 
+const completed = /* @__PURE__ */ new WeakMap<Variants, Variants>()
+
+/**
+ * A shape's variants, with the two things Motion 15 stopped doing by itself
+ * added to its `initial` state (where the icon's own values still win):
+ * - a drawn stroke's gap became `1 - pathLength`, which starts the next dash on
+ *   the path's very end: its round cap shows there as a dot until the stroke
+ *   arrives. A gap as long as the path keeps that dash off it.
+ * - animating a whole `transform` string sets no origin any more: the shape
+ *   turns around the viewBox's corner and flies out of the icon.
+ *
+ * Cached, as `getVariants` hands out the same objects on every render.
+ */
+function completeVariants(variants: Variants | undefined): Variants | undefined {
+  if (variants === undefined) return undefined
+  const cached = completed.get(variants)
+  if (cached) return cached
+  const animated = new Set(Object.values(variants).flatMap(variant => Object.keys(variant)))
+  const { initial } = variants
+  const result: Variants = {
+    ...variants,
+    initial: {
+      ...(animated.has('pathLength') ? { pathSpacing: 1 } : {}),
+      ...(animated.has('transform')
+        ? { transformBox: 'fill-box', transformOrigin: '50% 50%' }
+        : {}),
+      ...(typeof initial === 'function' ? {} : initial),
+    },
+  }
+  completed.set(variants, result)
+  return result
+}
+
 function renderNodes(
   nodes: readonly IconNode[],
   variants: Record<string, Variants>,
@@ -70,10 +103,10 @@ function renderNodes(
     if (mode === null) return createElement(tag, { key: index, ...attrs }, inner)
     const own =
       typeof mode === 'string'
-        ? { variants: variants[mode], initial: 'initial', animate: controls }
+        ? { variants: completeVariants(variants[mode]), initial: 'initial', animate: controls }
         : mode.variants === undefined
           ? {}
-          : { variants: variants[mode.variants] }
+          : { variants: completeVariants(variants[mode.variants]) }
     return createElement(MOTION[tag], { key: index, ...attrs, ...own }, inner)
   })
 }
@@ -104,7 +137,7 @@ export function createIcon<A extends IconAnimations>(
       options.svg === undefined
         ? {}
         : {
-            ...(options.svg === true ? {} : { variants: variants[options.svg] }),
+            ...(options.svg === true ? {} : { variants: completeVariants(variants[options.svg]) }),
             initial: 'initial',
             animate: controls,
           }

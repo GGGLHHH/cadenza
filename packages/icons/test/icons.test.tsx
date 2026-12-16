@@ -1,5 +1,5 @@
 import { pathClassName } from '@animate-ui/react/icons'
-import { render } from '@testing-library/react'
+import { render, waitFor } from '@testing-library/react'
 import type { ComponentType } from 'react'
 import { expect, it } from 'vitest'
 
@@ -58,4 +58,38 @@ it("draws the drawn icons with the stroke-draw class beside the caller's", () =>
   )
   // React hoists the <style href precedence> into the head.
   expect(document.head.querySelector('style[data-href="animate-ui-icon-path"]')).not.toBeNull()
+})
+
+// Motion 15's own gap is `1 - pathLength`: the next dash would start on the
+// path's very end, and its round cap show there as a dot while the stroke draws.
+it('keeps a gap as long as the path behind every drawn stroke', () => {
+  let drawn = 0
+  for (const [name, Icon] of all) {
+    for (const animation of [undefined, 'path']) {
+      const { container, unmount } = render(<Icon animation={animation} />)
+      for (const shape of container.querySelectorAll('[stroke-dasharray]')) {
+        drawn += 1
+        expect(shape.getAttribute('stroke-dasharray')?.split(' ')[1], name).toBe('1')
+      }
+      unmount()
+    }
+  }
+  expect(drawn).toBeGreaterThan(0)
+})
+
+// Motion 15 gives an SVG shape an origin only for `x`, `scale` and the like. A
+// variant animating a whole `transform` would turn around the viewBox's corner.
+it.each([
+  ['CreditCardIcon', 'default'],
+  ['MapPinIcon', 'rotate'],
+  ['PinIcon', 'rotate'],
+])('%s turns around its own centre', async (name, animation) => {
+  const Icon = (icons as unknown as Record<string, ComponentType<Record<string, unknown>>>)[name]!
+  const { container } = render(<Icon animate={animation} />)
+  const group = container.querySelector<SVGGElement>('g')!
+  await waitFor(() => expect(group.style.transform).toContain('360deg'))
+  expect(group.style.transformOrigin).toBe('50% 50%')
+  expect(group.style.getPropertyValue('transform-box') || group.getAttribute('transform-box')).toBe(
+    'fill-box',
+  )
 })
