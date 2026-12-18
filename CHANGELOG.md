@@ -2,6 +2,19 @@
 
 All packages of this repository share one version. Each section is written at release time from the commits since the previous tag, by `pnpm release` (see bump.config.ts).
 
+## v0.13.1
+
+[compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.13.0...v0.13.1)
+
+### 🩹 Fixes
+
+- **ui:** Keep the dialog's gap when a form wraps the fields and footer ([b4eb82f](https://github.com/GGGLHHH/cadenza/commit/b4eb82f))
+
+### 📦 Build
+
+- **deps:** Bump the minor-and-patch group with 2 updates ([#40](https://github.com/GGGLHHH/cadenza/pull/40))
+- **deps:** Bump semver for the redos advisory ([a91de78](https://github.com/GGGLHHH/cadenza/commit/a91de78))
+
 ## v0.13.0
 
 [compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.12.2...v0.13.0)
