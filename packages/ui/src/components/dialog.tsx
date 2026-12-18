@@ -170,12 +170,27 @@ const BACKDROP_CLASSNAME = `
 // fills the leftover space and stays shrinkable regardless of how many siblings
 // there are, whereas a grid would need `grid-template-rows` written out and
 // would break the moment a header or footer is left off.
+//
+// A form dialog wraps its fields and the footer in one `<form>` (the submit
+// button has to sit inside it), which turns them into a single grid item: the
+// popup's `gap-4` then lands around the form but never inside it, and the last
+// field runs straight into the footer's border. So a form that is a direct
+// child lays itself out the way the popup would — the same grid and gap — and
+// one that holds a `DialogBody` gets the inside-scrolling layout one level
+// down: the popup still caps and goes flex, the form becomes the shrinkable
+// flex column the body fills. The `:has()` variant outranks the plain one, so
+// that form is flex, not grid.
 const POPUP_CLASSNAME = `
   relative m-auto grid gap-4 rounded-xl bg-popover p-4 text-sm
   text-popover-foreground ring-1 ring-foreground/10 outline-none
   inline-full
   has-[>[data-slot=dialog-body]]:flex has-[>[data-slot=dialog-body]]:max-block-full
   has-[>[data-slot=dialog-body]]:flex-col
+  [&>form]:grid [&>form]:gap-4
+  has-[>form>[data-slot=dialog-body]]:flex has-[>form>[data-slot=dialog-body]]:max-block-full
+  has-[>form>[data-slot=dialog-body]]:flex-col
+  [&>form:has(>[data-slot=dialog-body])]:flex [&>form:has(>[data-slot=dialog-body])]:flex-col
+  [&>form:has(>[data-slot=dialog-body])]:min-block-0
   sm:max-inline-sm
 `
 

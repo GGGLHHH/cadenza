@@ -255,6 +255,42 @@ focusable but unresponsive, its label veiled by a spinner, its width unchanged.
 On failure **do nothing**: `setOpen(false)` was never called, so the box is
 naturally still open — surface the error and let the user retry.
 
+## Forms
+
+A form dialog wraps the fields and the footer in one `<form>`: the submit
+button has to be inside the form, and Enter in a field only submits then. Put
+that `<form>` straight under `DialogPopup`; it needs no classes of its own.
+
+<ComponentPreview name="dialog/form" />
+
+```tsx
+<DialogPopup>
+  <DialogHeader>…</DialogHeader>
+  <form onSubmit={submit}>
+    <FieldGroup>…</FieldGroup>
+    <DialogFooter>
+      <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+      <Button type="submit">Save</Button>
+    </DialogFooter>
+  </form>
+</DialogPopup>
+```
+
+The popup itself is `grid gap-4`, and the gap only falls between its direct
+children. Once a `<form>` wraps the fields and the footer, the popup sees one
+grid item: the gap never reaches between them, and the last field runs straight
+into the footer's border. So the popup has a rule for a `<form>` among its
+direct children: it lays itself out with the same `grid gap-4`.
+
+A `DialogBody` inside the form still switches to
+[inside scrolling](#header-and-footer-pinned-only-the-middle-scrolls): the popup
+looks one level down (`popup:has(> form > [data-slot=dialog-body])`), caps and
+turns into a vertical flex, and the form becomes the shrinkable vertical flex
+whose body fills what height is left.
+
+Wrap the `<form>` in another element (a layout `<div>`, say) and neither rule
+reaches it.
+
 ## Imperative opening
 
 `createDialogHandle()` builds a handle that wires the dialog to its triggers —
@@ -379,7 +415,7 @@ For targeting from outside, use `data-slot`:
 | `dialog-viewport` | the full-screen scroll viewport |
 | `dialog-popup` | the dialog itself |
 | `dialog-header` / `dialog-footer` | header / footer |
-| `dialog-body` | the scroll region under inner scroll; the popup's `:has()` matches exactly this name |
+| `dialog-body` | the scroll region under inner scroll; the popup's `:has()` matches exactly this name (directly under the popup, or in a `<form>` directly under it) |
 | `dialog-title` / `dialog-description` | title / description |
 | `dialog-close` | the close button (the corner ✕ included) |
 

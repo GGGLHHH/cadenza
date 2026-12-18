@@ -80,6 +80,7 @@ const registry: Record<string, ComponentType> = {
   'dialog/scroll-inside': lazy(async () => import('./dialog/scroll-inside')),
   'dialog/controlled': lazy(async () => import('./dialog/controlled')),
   'dialog/async': lazy(async () => import('./dialog/async')),
+  'dialog/form': lazy(async () => import('./dialog/form')),
   'dialog/handle': lazy(async () => import('./dialog/handle')),
   'dropdown-menu/basic': lazy(async () => import('./dropdown-menu/basic')),
   'dropdown-menu/submenu': lazy(async () => import('./dropdown-menu/submenu')),

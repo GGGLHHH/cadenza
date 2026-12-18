@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
+  DialogFooter,
   DialogPopup,
   DialogTitle,
   DialogTrigger,
@@ -151,6 +152,48 @@ describe('dialogBody', () => {
     expect(body!.className).toContain('min-block-0')
     // ScrollFade writes the overflow inline, on the same element it masks.
     expect(body!.style.overflowY).toBe('auto')
+  })
+})
+
+// A form dialog puts the fields and the footer in one <form> so the submit
+// button sits inside it. That makes the form the popup's only grid item, and
+// the popup's gap never reaches between the last field and the footer.
+describe('dialogPopup with a form', () => {
+  function popupClasses(): string[] {
+    const { baseElement } = render(
+      <Dialog defaultOpen>
+        <DialogPopup>
+          <DialogTitle>标题</DialogTitle>
+          <form>
+            <input aria-label="名称" />
+            <DialogFooter>
+              <button type="submit">保存</button>
+            </DialogFooter>
+          </form>
+        </DialogPopup>
+      </Dialog>,
+    )
+    const [popup] = slot(baseElement, 'dialog-popup')
+    return popup!.className.split(/\s+/)
+  }
+
+  it("lays a direct-child form out with the popup's own grid and gap", () => {
+    const classes = popupClasses()
+
+    expect(classes).toContain('gap-4')
+    expect(classes).toContain('[&>form]:grid')
+    expect(classes).toContain('[&>form]:gap-4')
+  })
+
+  // DialogBody inside the form: the popup cannot see it with `:has(> body)`,
+  // so it looks one level down, and the form becomes the shrinkable column.
+  it('switches to inside scrolling when the form holds a DialogBody', () => {
+    const classes = popupClasses()
+
+    expect(classes).toContain('has-[>form>[data-slot=dialog-body]]:flex')
+    expect(classes).toContain('has-[>form>[data-slot=dialog-body]]:max-block-full')
+    expect(classes).toContain('[&>form:has(>[data-slot=dialog-body])]:flex')
+    expect(classes).toContain('[&>form:has(>[data-slot=dialog-body])]:min-block-0')
   })
 })
 

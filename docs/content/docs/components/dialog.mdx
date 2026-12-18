@@ -226,6 +226,36 @@ async function save() {
 失败时**什么都不用做**：`setOpen(false)` 没被调用，框自然还开着，把错误显示出来
 让用户重试即可。
 
+## 表单
+
+表单弹窗把字段和页脚一起包进 `<form>`：提交按钮得在表单里面，字段里按回车才会提交。
+这个 `<form>` 直接放在 `DialogPopup` 下面就行，不用给它写类名。
+
+<ComponentPreview name="dialog/form" />
+
+```tsx
+<DialogPopup>
+  <DialogHeader>…</DialogHeader>
+  <form onSubmit={submit}>
+    <FieldGroup>…</FieldGroup>
+    <DialogFooter>
+      <DialogClose render={<Button variant="outline" />}>取消</DialogClose>
+      <Button type="submit">保存</Button>
+    </DialogFooter>
+  </form>
+</DialogPopup>
+```
+
+弹层自己是 `grid gap-4`，间距只落在直接子元素之间；包了一层 `<form>` 之后，字段和页脚
+在弹层眼里成了一个格子，间距到不了它们中间，最后一个字段会直接贴在页脚的分隔线上。所以
+弹层对直接子元素里的 `<form>` 另有一条规则：让它按同样的 `grid gap-4` 排。
+
+表单里放 `DialogBody` 也照样切成[内滚](#页眉页脚钉住只滚中间)：弹层往下多看一层
+（`弹层:has(> form > [data-slot=dialog-body])`），封顶并改成纵向 flex，表单自己变成
+可收缩的纵向 flex，滚动区在表单里撑满剩下的高度。
+
+`<form>` 外面再套一层元素（比如为了布局加的 `<div>`），这两条规则就都够不着了。
+
 ## 命令式打开
 
 `createDialogHandle()` 造一个句柄，把对话框和触发器接起来 —— 触发器不必是它的
@@ -337,7 +367,7 @@ DOM 上的 `data-*`，Tailwind 直接当变体写（`data-starting-style:opacity
 | `dialog-viewport` | 铺满屏幕的滚动视口 |
 | `dialog-popup` | 对话框本体 |
 | `dialog-header` / `dialog-footer` | 页眉 / 页脚 |
-| `dialog-body` | 内滚时的滚动区；弹层的 `:has()` 就认这个名字 |
+| `dialog-body` | 内滚时的滚动区；弹层的 `:has()` 就认这个名字（直接放在弹层下，或放在弹层下的 `<form>` 里） |
 | `dialog-title` / `dialog-description` | 标题 / 描述 |
 | `dialog-close` | 关闭按钮（含右上角 ✕） |
 
