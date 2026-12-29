@@ -14,6 +14,7 @@ import { Button } from './button'
 import { ColorPicker } from './color-picker'
 import { ScrollArea } from './scroll-area'
 import { Slider } from './slider'
+import { Tooltip, TooltipPopup, TooltipTrigger } from './tooltip'
 
 /**
  * The published ThemeEditor.
@@ -296,9 +297,12 @@ function TokenRow({
           )
         }}
       />
-      <span className="shrink-0 truncate font-mono text-xs inline-26" title={token}>
-        {token.slice(2)}
-      </span>
+      <Tooltip>
+        <TooltipTrigger render={<span className="shrink-0 truncate font-mono text-xs inline-26" />}>
+          {token.slice(2)}
+        </TooltipTrigger>
+        <TooltipPopup>{token}</TooltipPopup>
+      </Tooltip>
       <input
         type="text"
         aria-label={`${token} value`}

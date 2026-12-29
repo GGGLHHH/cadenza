@@ -306,7 +306,8 @@ function CustomTrigger() {
 ## SidebarRail
 
 `SidebarRail` is a thin button along the panel's edge: click it to toggle; hovering
-shows a line and a resize cursor:
+shows a line, a resize cursor and a tooltip that follows the pointer. The tooltip and
+screen readers use the same text; pass `aria-label` to translate it:
 
 ```tsx
 <Sidebar>
@@ -499,11 +500,12 @@ The toggle button. It is shadcn's `Button` (defaults `variant="ghost"`, `size="i
 
 ### SidebarRail
 
-The toggle strip at the panel's edge. Renders a `<button>` with `aria-label` and
-`title` both `Toggle Sidebar`, and `tabIndex={-1}`.
+The toggle strip at the panel's edge. Renders a `<button>` with
+`tabIndex={-1}`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `aria-label` | `string` | `'Toggle Sidebar'` | read by screen readers and shown in the tooltip |
 | `onClick` | `MouseEventHandler` | toggles the panel | **replaces the toggle** when passed — not chained |
 | `className` | `string` | — | lands on the `<button>` |
 | rest | `<button>` attributes + `ref` | — | passed through |

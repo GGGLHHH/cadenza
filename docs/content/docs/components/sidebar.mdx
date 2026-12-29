@@ -284,7 +284,7 @@ function CustomTrigger() {
 
 ## SidebarRail
 
-`SidebarRail` 是贴在面板边缘的一条细窄按钮，点它开合，鼠标移上去显示一条边线和缩放光标：
+`SidebarRail` 是贴在面板边缘的一条细窄按钮，点它开合，鼠标移上去显示一条边线、缩放光标和跟着指针走的提示。提示和读屏用同一段文案，翻译时传 `aria-label`：
 
 ```tsx
 <Sidebar>
@@ -455,10 +455,11 @@ function CustomTrigger() {
 
 ### SidebarRail
 
-面板边缘的开合细条。渲染一个 `<button>`，`aria-label` 和 `title` 都是 `Toggle Sidebar`，`tabIndex={-1}`。
+面板边缘的开合细条。渲染一个 `<button>`，`tabIndex={-1}`。
 
 | Prop | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `aria-label` | `string` | `'Toggle Sidebar'` | 读屏文案，也是悬停提示的内容 |
 | `onClick` | `MouseEventHandler` | 开合面板 | **传了会顶掉开合**，不是串联 |
 | `className` | `string` | — | 落在 `<button>` 上 |
 | 其余 | `<button>` 原生属性 + `ref` | — | 透传 |

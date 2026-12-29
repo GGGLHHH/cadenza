@@ -12,6 +12,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
+  SidebarRail,
   SidebarTrigger,
   TooltipProvider,
 } from '../src'
@@ -34,6 +35,34 @@ it('toggles the panel from the trigger and from ⌘B', () => {
   expect(panel.getAttribute('data-collapsible')).toBe('icon')
   fireEvent.keyDown(window, { key: 'b', metaKey: true })
   expect(panel.getAttribute('data-state')).toBe('expanded')
+})
+
+// One text for both: the library's tooltip, never a native `title`.
+it('shows the rail its translated label in a tooltip and still toggles', async () => {
+  const user = userEvent.setup()
+  const { container } = render(
+    <TooltipProvider>
+      <SidebarProvider>
+        <Sidebar collapsible="icon">
+          <SidebarRail aria-label="收起侧边栏" />
+        </Sidebar>
+      </SidebarProvider>
+    </TooltipProvider>,
+  )
+  const rail = screen.getByRole('button', { name: '收起侧边栏' })
+  expect(rail.dataset.slot).toBe('sidebar-rail')
+  expect(rail.hasAttribute('title')).toBe(false)
+  await user.hover(rail)
+  const tooltip = await waitFor(() => {
+    const popup = document.querySelector('[data-slot=tooltip-content]')
+    expect(popup).not.toBeNull()
+    return popup!
+  })
+  expect(tooltip.textContent).toBe('收起侧边栏')
+  await user.click(rail)
+  expect(container.querySelector('[data-slot=sidebar]')!.getAttribute('data-state')).toBe(
+    'collapsed',
+  )
 })
 
 // One surface, the active button's background: it rests there, follows the
