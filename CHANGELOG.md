@@ -2,6 +2,14 @@
 
 All packages of this repository share one version. Each section is written at release time from the commits since the previous tag, by `pnpm release` (see bump.config.ts).
 
+## v0.13.2
+
+[compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.13.1...v0.13.2)
+
+### 🩹 Fixes
+
+- **ui:** Show the sidebar rail and token names in the library tooltip ([2b88dab](https://github.com/GGGLHHH/cadenza/commit/2b88dab))
+
 ## v0.13.1
 
 [compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.13.0...v0.13.1)
