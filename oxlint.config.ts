@@ -86,6 +86,21 @@ export default defineConfig({
   },
   overrides: [
     {
+      // A native tooltip has the browser's looks and delay, and keyboards and touch never see it.
+      // Not for docs/: its blocks follow shadcn's.
+      files: ['packages/*/src/**/*.tsx'],
+      rules: {
+        'react/forbid-dom-props': [
+          'error',
+          {
+            forbid: [
+              { message: "Use the library's Tooltip, not a native title.", propName: 'title' },
+            ],
+          },
+        ],
+      },
+    },
+    {
       // What gets published has to state its return types.
       files: ['packages/*/src/**'],
       rules: {
