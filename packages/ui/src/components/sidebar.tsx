@@ -114,17 +114,8 @@ const SIDEBAR_WIDTH_ICON = '3rem'
 
 const AnimateOnHoverContext = createContext(true)
 
+/** What the buttons call on. Never changes, so none of them renders for a hover. */
 interface MenuHighlight {
-  /** Where the surface sits: the hovered button, else the keyboard-focused one, else the active one. */
-  target: string | null
-  /** Where it sat before: a button lit next glides in from there rather than fading in. */
-  previous: string | null
-  /**
-   * Lit from nothing after having been lit before (the pointer back on a menu
-   * with no active button): fade in. The first lighting — the active button,
-   * registered just after mount — shows at once.
-   */
-  fadesIn: boolean
   /**
    * Makes `element` the lit surface and returns where the one before it is on
    * screen right now — mid-glide included — for the new one to glide from.
@@ -139,6 +130,28 @@ interface MenuHighlight {
 const MenuHighlightContext = createContext<MenuHighlight | null>(null)
 if (process.env.NODE_ENV !== 'production') {
   MenuHighlightContext.displayName = 'SidebarMenuHighlightContext'
+}
+
+interface MenuHighlightPlace {
+  /** Where the surface sits: the hovered button, else the keyboard-focused one, else the active one. */
+  target: string | null
+  /**
+   * Lit from nothing after having been lit before (the pointer back on a menu
+   * with no active button): fade in. The first lighting — the active button,
+   * registered just after mount — shows at once.
+   */
+  fadesIn: boolean
+}
+
+// A context of its own because it changes with every button the pointer
+// crosses. Only the surfaces read it, not the buttons with their icons and
+// tooltips.
+const MenuHighlightPlaceContext = createContext<MenuHighlightPlace>({
+  target: null,
+  fadesIn: false,
+})
+if (process.env.NODE_ENV !== 'production') {
+  MenuHighlightPlaceContext.displayName = 'SidebarMenuHighlightPlaceContext'
 }
 
 // Crossing the gap between two buttons leaves one a few ms before entering
@@ -185,19 +198,18 @@ function MenuHighlightScope({ children }: { children: ReactNode }): ReactElement
     setActive(list => [...list, id])
     return () => setActive(list => list.filter(other => other !== id))
   }, [])
-  const value = useMemo(
-    () => ({
-      target,
-      previous: moves.previous,
-      fadesIn: moves.previous === null && moves.lit,
-      takeOver,
-      hover,
-      focus: setFocused,
-      activate,
-    }),
-    [target, moves.previous, moves.lit, takeOver, hover, activate],
+  const highlight = useMemo(
+    () => ({ takeOver, hover, focus: setFocused, activate }),
+    [takeOver, hover, activate],
   )
-  return <MenuHighlightContext value={value}>{children}</MenuHighlightContext>
+  // Lit after another button, it glides in from there rather than fading in.
+  const fadesIn = moves.previous === null && moves.lit
+  const place = useMemo(() => ({ target, fadesIn }), [target, fadesIn])
+  return (
+    <MenuHighlightContext value={highlight}>
+      <MenuHighlightPlaceContext value={place}>{children}</MenuHighlightPlaceContext>
+    </MenuHighlightContext>
+  )
 }
 
 const MENU_BUTTONS = '[data-sidebar=menu-button],[data-sidebar=menu-sub-button]'
@@ -298,27 +310,28 @@ function useMenuHighlight(isActive: boolean, joins: boolean): MenuHighlightItem 
         }
       },
     },
-    surface: <MenuHighlightSurface box={box} id={id} scope={scope} />,
+    surface: <MenuHighlightSurface box={box} id={id} takeOver={scope.takeOver} />,
   }
 }
 
 function MenuHighlightSurface({
   id,
-  scope,
+  takeOver,
   box,
 }: {
   id: string
-  scope: MenuHighlight
+  takeOver: MenuHighlight['takeOver']
   box: Box | null
 }): ReactElement {
-  const handingOff = scope.target !== null
+  const { target, fadesIn } = use(MenuHighlightPlaceContext)
+  const handingOff = target !== null
   return (
     <AnimatePresence custom={handingOff} initial={false}>
       {/* Mounted before its box is measured, so the first paint (the active
           button at mount) does not fade in: the layout effect fills the box
           in before paint. */}
-      {scope.target === id && (
-        <GlidingSurface box={box} fadesIn={scope.fadesIn} key="surface" takeOver={scope.takeOver} />
+      {target === id && (
+        <GlidingSurface box={box} fadesIn={fadesIn} key="surface" takeOver={takeOver} />
       )}
     </AnimatePresence>
   )
