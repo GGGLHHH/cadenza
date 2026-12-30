@@ -17,6 +17,7 @@ import type { ChangeEventDetails, GenericEventDetails } from '#lib/change-event-
 import { createChangeEventDetails, createGenericEventDetails } from '#lib/change-event-details'
 import type { Key, Selection, SortDescriptor } from '#lib/collections'
 import { findComposedPart } from '#lib/find-part'
+import { Kept, madeFrom } from '#lib/kept'
 import { cn, dataAttr } from '#lib/utils'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '#primitives/table'
 
@@ -45,7 +46,15 @@ export type DataTableColumnWidth = number | `${number}` | `${number}%`
 export interface DataTableColumn<T> {
   id: string
   header: ReactNode
-  /** Cell content. `index` is the row's position in the loaded list. */
+  /**
+   * Cell content. `index` is the row's position in the loaded list.
+   *
+   * Called for every row on screen each time the table renders, so what it reads
+   * — the clock, say — stays current. The cell is rendered again only for
+   * something new: a new `cell` function, a new item, a result that differs from
+   * what is on screen. A component inside that reads the clock by itself is not
+   * refreshed along with the table: read it here and pass it down.
+   */
   cell: (item: T, index: number) => ReactNode
   /**
    * Marks the cell that labels its row for screen readers. Exactly one column
@@ -451,6 +460,11 @@ const DEFAULT_MAX_HEIGHT = 480
 /** The synthesized checkbox column's id — never a caller's. */
 const SELECTION_COLUMN_ID = '__cadenza-selection'
 
+/** Its `cell`, never a new one: a new `cell` would have every row's checkbox rendered. */
+function selectionCell(): null {
+  return null
+}
+
 /**
  * Fires `onLoadMore` when the tail of the table scrolls into view, a viewport
  * early by default. A `<tr>` because a `<tbody>` may only contain rows; it is
@@ -592,7 +606,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
       // Filled in at render time — both cells need the selection state, which
       // is not in scope where the column list is built.
       header: null,
-      cell: () => null,
+      cell: selectionCell,
       width: 44,
       // Keep the pinned block contiguous when the leading data columns pin.
       pinned: columns.some(column => column.pinned === 'start') ? 'start' : undefined,
@@ -613,6 +627,21 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
         : { insetInlineEnd: pinnedLayout.offsets.get(column.id) }),
     }
   }
+
+  // This render, to the cells: what they share is compared once for all of them.
+  const pass = {}
+
+  // The same for every row, so worked out per column rather than per cell. On
+  // every render, though: a caller may change its array of columns in place.
+  const bodyColumns = allColumns.map(column => ({
+    cellClassName: cn(
+      column.id === rowHeaderId && 'font-normal text-foreground',
+      column.pinned && cn('z-10', PINNED_BODY_CELL_CLASSNAME),
+      column.className,
+    ),
+    column,
+    style: cellStyle(column),
+  }))
 
   // ── Convenience selection layer (cross-page archive). Active only when the
   //    caller opted into value/defaultValue/onValueChange; otherwise the raw
@@ -988,31 +1017,27 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
                     ? { 'data-index': row.index, ref: virtualizer.measureElement }
                     : {})}
                 >
-                  {allColumns.map(column => {
-                    const cellClassName = cn(
-                      column.pinned && cn('z-10', PINNED_BODY_CELL_CLASSNAME),
-                      column.className,
-                    )
+                  {bodyColumns.map(({ cellClassName, column, style }) => {
+                    const content = renderCell(column, row)
                     // The row-header column is a <th scope="row">: that is
                     // what makes a screen reader announce the row by its name
                     // instead of reading every cell bare.
-                    return column.id === rowHeaderId ? (
-                      <TableHead
-                        className={cn('font-normal text-foreground', cellClassName)}
+                    return (
+                      <Kept
+                        from={madeFrom(content, column.cell, row.item)}
                         key={column.id}
-                        scope="row"
-                        style={cellStyle(column)}
+                        pass={pass}
                       >
-                        {renderCell(column, row)}
-                      </TableHead>
-                    ) : (
-                      <TableCell
-                        className={cellClassName}
-                        key={column.id}
-                        style={cellStyle(column)}
-                      >
-                        {renderCell(column, row)}
-                      </TableCell>
+                        {column.id === rowHeaderId ? (
+                          <TableHead className={cellClassName} scope="row" style={style}>
+                            {content}
+                          </TableHead>
+                        ) : (
+                          <TableCell className={cellClassName} style={style}>
+                            {content}
+                          </TableCell>
+                        )}
+                      </Kept>
                     )
                   })}
                 </TableRow>

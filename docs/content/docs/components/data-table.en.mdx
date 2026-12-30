@@ -51,11 +51,14 @@ the cell content. `aria-label` is required — the table is one large region wit
 no landing spot like `FieldLabel htmlFor`, so the accessible name can only come
 from here.
 
-Two conventions:
+Three conventions:
 
 - `rowHeader` marks the column that "represents the row" (screen readers speak
   it when announcing the row); unmarked, the first column is the default.
 - Row keys default to `item.id`; pass `getRowId` when the data has no `id` field.
+- `cell` is called each time the table renders, but a cell with nothing new in it
+  is not rendered again. If a component in a cell reads the clock or the like by
+  itself, see [Rendering again](#rendering-again) first.
 
 ## Anatomy
 
@@ -643,6 +646,47 @@ The cost: while scrolling, the scrollbar jitters slightly as measured values
 replace estimates, and every row adds a measurement overhead — **use fixed row
 height when rows are uniform**, and save `dynamicRowHeight` for tables that are
 genuinely variable.
+
+## Rendering again
+
+The table calls `cell` for every row on screen each time it renders, but a cell
+is rendered again only when there is something new in it:
+
+- the column's `cell` is a new function, or the row's item is a new object
+  (unless `cell` returned plain text: the same text needs no rendering);
+- what `cell` returned differs from what the cell shows. An object handed to a
+  component has to be the same one with the same content, so an item changed in
+  place is noticed; what cannot be seen into (an instance of a class, a `Map`, a
+  very large object) counts as changed.
+
+Most cells need no thought: reading the clock in `cell` ("3 min ago", "expired")
+stays current, and a press calls the callback of the latest render even in a
+cell that was not rendered again. (To that end, what a component gets under
+`on…` is a function that forwards to yours; do not compare it with another one.)
+
+The main thing to look out for is **a component inside a cell that, while
+rendering, reads something it was neither given nor subscribes to** — the clock,
+a module variable, an i18next instance (react-i18next's `<Trans>` does). The
+table does not refresh it along the way. Read it in `cell` and pass it down, let
+the component subscribe by itself (`useTranslation()`, a timer of its own), or
+give the column a new `cell` when that thing changes.
+
+Two more things to avoid:
+
+- handing a whole query result (what `useQuery()` returns) to a component in a
+  cell. Comparing reads all of its fields, so react-query takes the page to use
+  every one of them and renders it more often on a refetch. Pass the fields the
+  component needs;
+- a function named `on…` that is called while rendering, like antd's `onRow`.
+  Anything named `on…` is taken for an event handler: a new one alone does not
+  render the cell.
+
+The other way round, when `cell` is a new function on every render, the cells
+that hold components are rendered every time — never wrong, just wasted work. In
+a table with many rows, keep the column definitions outside the component or in
+`useMemo`, and the callbacks they use in `useCallback`. The same goes for
+objects, arrays and functions made inside `cell` and passed to a component; only
+`style` and callbacks named `on…` are exempt.
 
 ## State and className
 
