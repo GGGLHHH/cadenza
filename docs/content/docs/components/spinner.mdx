@@ -5,11 +5,12 @@ description: 加载指示 —— animate-ui 的动画 Loader，role="status" 的
 
 <ComponentPreview name="spinner/basic" />
 
-animate-ui 的动画 `Loader` —— 八根辐条依次变暗、一直循环（来自
+animate-ui 的动画 `Loader` —— 八根辐条依次变暗、一直循环（形状和节奏来自
 [动画图标](/docs/components/icons)），带 `role="status"`。底下是纯 svg，
 不是 Base UI 部件 —— 没有任何 state，`className` 只收字符串，其余原生 svg
 属性（含 `ref`）原样透传。尺寸默认 `block-4 inline-4`、颜色继承文字色，两者都从
-`className` 改。
+`className` 改。动画直接用浏览器的 `animate()`，不经过 Motion：首屏只放一个
+Spinner 时不会把动画库一起下载。系统开了「减少动画」就静止不转。
 
 它也是全库加载反馈的那颗零件：[Button](/docs/components/button) 的 `pending`、
 [LoadingOverlay](/docs/components/loading-overlay) 的默认内容、
