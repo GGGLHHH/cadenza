@@ -366,6 +366,8 @@ interface DataTableRowEntry<T> {
   index: number
 }
 
+const NO_ROWS: never[] = []
+
 function defaultGetRowId(item: unknown): string {
   return String((item as { id: unknown }).id)
 }
@@ -578,7 +580,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // lands through the `children` slot, rendered in the empty body row whenever
   // `hasRows` is false.
   const showRows = !isError
-  const displayRows = showRows ? rows : []
+  const displayRows = showRows ? rows : NO_ROWS
   // No columns is a state of its own — every column hidden through
   // DataTableColumnsSelect, say. Rows without a single cell would collapse the
   // card into a stack of border lines, so the body falls back to the status
@@ -659,13 +661,22 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     fallback: [],
   })
 
+  // ── Selection, wired by hand now that the base is a native <table>. The
+  //    effective set is the convenience layer's archive when it is in use, and
+  //    the raw passthrough otherwise. ──
+  const effectiveSelected = usesSelectionValue
+    ? selectedIds
+    : [...(selectedKeys === 'all' ? rows.map(row => row.id) : (selectedKeys ?? []))].map(String)
+  // Asked about every row, and the archive may hold many more ids than the page has rows.
+  const selectedSet = new Set(effectiveSelected)
+
   // `ids` is authoritative; this cache only echoes item objects for ids whose
   // page happens to be loaded. Page flips swap `items` wholesale, so selected
   // objects are remembered across pages here.
   const selectedItemsCacheRef = useRef<Map<string, T>>(new Map())
   if (usesSelectionValue) {
     for (const row of rows) {
-      if (selectedIds.includes(row.id)) selectedItemsCacheRef.current.set(row.id, row.item)
+      if (selectedSet.has(row.id)) selectedItemsCacheRef.current.set(row.id, row.item)
     }
   }
 
@@ -739,12 +750,22 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // must run unconditionally (rules of hooks); count 0 keeps it inert when
   // virtualization is off.
   const scrollRef = useRef<HTMLDivElement | null>(null)
+  // New functions only for new rows or a new row height. The virtualizer lays
+  // the whole list out again whenever `getItemKey` is a new function — an
+  // inline one had it walk every row on every scroll tick — and it does not
+  // watch `estimateSize`, so a new height has to bring a new `getItemKey`.
+  const rowLayout = useMemo(
+    () => ({
+      estimateSize: () => rowHeight,
+      getItemKey: (index: number) => displayRows[index]?.id ?? index,
+    }),
+    [displayRows, rowHeight],
+  )
   // oxlint-disable-next-line react/incompatible-library -- not compiled by React Compiler, and the result is not memoised
   const virtualizer = useVirtualizer({
+    ...rowLayout,
     count: virtualized ? displayRows.length : 0,
     getScrollElement: () => scrollRef.current,
-    estimateSize: () => rowHeight,
-    getItemKey: index => displayRows[index]?.id ?? index,
     overscan: 12,
     initialRect: { width: 800, height: effectiveMaxHeight ?? DEFAULT_MAX_HEIGHT },
   })
@@ -807,12 +828,6 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     '--scroll-fade-pin-r': `${pinnedLayout.endTotal}px`,
   } as CSSProperties
 
-  // ── Selection, wired by hand now that the base is a native <table>. The
-  //    effective set is the convenience layer's archive when it is in use, and
-  //    the raw passthrough otherwise. ──
-  const effectiveSelected = usesSelectionValue
-    ? selectedIds
-    : [...(selectedKeys === 'all' ? rows.map(row => row.id) : (selectedKeys ?? []))].map(String)
   const emitSelection = (selection: Selection, eventDetails: DataTableChangeEventDetails): void => {
     // User callbacks run before any state write; the raw observer first, then
     // the convenience layer — a cancel() at either level stops the commit.
@@ -820,10 +835,6 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     if (eventDetails.isCanceled) return
     if (usesSelectionValue) handleSelectionValueChange(selection, eventDetails)
   }
-  const loadedIds = rows.map(row => row.id)
-  const allLoadedSelected =
-    loadedIds.length > 0 && loadedIds.every(id => effectiveSelected.includes(id))
-  const someLoadedSelected = loadedIds.some(id => effectiveSelected.includes(id))
 
   const toggleRow = (
     id: string,
@@ -866,7 +877,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
       return (
         <Checkbox
           aria-label={selectRowLabel}
-          checked={effectiveSelected.includes(row.id)}
+          checked={selectedSet.has(row.id)}
           onCheckedChange={(next, details) =>
             toggleRow(row.id, next, createChangeEventDetails('item-press', details.event))
           }
@@ -879,6 +890,9 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   const renderHeader = (column: DataTableColumn<T>): ReactNode => {
     if (hasSelectionColumn && column.id === SELECTION_COLUMN_ID) {
       if (selectionMode !== 'multiple') return null
+      const loadedIds = rows.map(row => row.id)
+      const allLoadedSelected = loadedIds.length > 0 && loadedIds.every(id => selectedSet.has(id))
+      const someLoadedSelected = loadedIds.some(id => selectedSet.has(id))
       return (
         <Checkbox
           aria-label={selectAllLabel}
@@ -967,6 +981,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
           <>
             {padStart > 0 && spacerRow('__cadenza-pad-start', padStart)}
             {windowRows.map(row => {
+              const selected = selectedSet.has(row.id)
               // One activation path for pointer and keyboard. A clickable
               // row that only answers the mouse locks keyboard users out of
               // the gesture entirely — and with `selectionColumn` off (the
@@ -976,11 +991,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
                   ? (): void => onRowAction(row.item)
                   : rowClickSelects
                     ? (event: Event): void =>
-                        toggleRow(
-                          row.id,
-                          !effectiveSelected.includes(row.id),
-                          createChangeEventDetails('item-press', event),
-                        )
+                        toggleRow(row.id, !selected, createChangeEventDetails('item-press', event))
                     : undefined
               return (
                 <TableRow
@@ -991,7 +1002,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
                   // row carries `data-selected` (what the rest of the library
                   // and Base UI speak) and the class that actually reads it.
                   className="data-selected:bg-muted"
-                  data-selected={dataAttr(effectiveSelected.includes(row.id))}
+                  data-selected={dataAttr(selected)}
                   data-slot="data-table-row"
                   key={row.id}
                   style={virtualized && !dynamicRowHeight ? { blockSize: rowHeight } : undefined}

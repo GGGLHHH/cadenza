@@ -15,8 +15,9 @@ import { Progress, ProgressValue } from '../src/components/progress'
  * proportion to its rows.
  */
 
-const { onCheckboxRender } = vi.hoisted(() => ({
+const { onCheckboxRender, onVirtualizerOptions } = vi.hoisted(() => ({
   onCheckboxRender: vi.fn<(label: string | undefined) => void>(),
+  onVirtualizerOptions: vi.fn<(options: { getItemKey?: unknown }) => void>(),
 }))
 
 vi.mock(import('../src/components/checkbox'), async importOriginal => {
@@ -26,6 +27,17 @@ vi.mock(import('../src/components/checkbox'), async importOriginal => {
     Checkbox: props => {
       onCheckboxRender(props['aria-label'])
       return <actual.Checkbox {...props} />
+    },
+  }
+})
+
+vi.mock(import('@tanstack/react-virtual'), async importOriginal => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    useVirtualizer: options => {
+      onVirtualizerOptions(options)
+      return actual.useVirtualizer(options)
     },
   }
 })
@@ -108,6 +120,7 @@ async function renderPage(): Promise<void> {
 beforeEach(() => {
   onRender.mockClear()
   onCheckboxRender.mockClear()
+  onVirtualizerOptions.mockClear()
 })
 
 describe('dataTable leaves alone what did not change', () => {
@@ -517,6 +530,11 @@ describe('dataTable virtualized', () => {
     role: 'Composer',
   }))
   const names: DataTableColumn<Person>[] = [columns[0]!]
+  const spacers = (): string[] =>
+    [...document.querySelectorAll<HTMLElement>('[data-slot=data-table-spacer]')].map(
+      row => row.style.blockSize,
+    )
+
   it('renders only the rows that scroll into the window', () => {
     render(<DataTable aria-label="People" columns={names} items={many} virtualized />)
     const inWindow = (): string[] => screen.getAllByRole('rowheader').map(cell => cell.textContent)
@@ -530,8 +548,39 @@ describe('dataTable virtualized', () => {
     expect(inWindow().some(name => before.has(name))).toBe(true)
     expect(onRender.mock.calls.flat()).toStrictEqual(arrived)
   })
-})
 
+  it('lays the list out again only for new rows or a new row height', () => {
+    const table = (rowHeight: number, items = many): ReactElement => (
+      <DataTable
+        aria-label="People"
+        columns={names}
+        items={items}
+        rowHeight={rowHeight}
+        virtualized
+      />
+    )
+    // The virtualizer walks every row whenever `getItemKey` is a new function.
+    const layouts = (): number =>
+      new Set(onVirtualizerOptions.mock.calls.map(([options]) => options.getItemKey)).size
+    const { rerender } = render(table(40))
+    rerender(table(40))
+    rerender(table(40))
+    expect(layouts()).toBe(1)
+    const total = 500 * 40
+    const rows = document.querySelectorAll('[data-slot=data-table-row]').length
+    expect(spacers()).toStrictEqual([`${total - rows * 40}px`])
+
+    // It does not watch `estimateSize`: a new height has to get through all the same.
+    rerender(table(20))
+    expect(layouts()).toBe(2)
+    const shorter = document.querySelectorAll('[data-slot=data-table-row]').length
+    expect(spacers()).toStrictEqual([`${500 * 20 - shorter * 20}px`])
+
+    rerender(table(20, many.slice(0, 300)))
+    expect(layouts()).toBe(3)
+    expect(spacers()).toStrictEqual([`${300 * 20 - shorter * 20}px`])
+  })
+})
 describe('dataTable after any run of updates', () => {
   /** Park–Miller: the same steps on every run. */
   function picker(seed: number): (below: number) => number {
