@@ -47,17 +47,12 @@ import { cn } from '#lib/utils'
 export type TooltipProps = TooltipPrimitive.Root.Props
 /** `onOpenChange`'s second argument: `reason` (`'trigger-hover'`, `'trigger-focus'`, `'escape-key'`, …) and `cancel()`. */
 export type TooltipChangeEventDetails = TooltipPrimitive.Root.ChangeEventDetails
-export type TooltipProviderProps = TooltipPrimitive.Provider.Props
 export type TooltipTriggerProps = TooltipPrimitive.Trigger.Props
 export type TooltipTriggerState = TooltipPrimitive.Trigger.State
 /** Popup props plus the four positioner knobs it forwards. */
 export type TooltipPopupProps = TooltipPrimitive.Popup.Props &
   Pick<TooltipPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>
 export type TooltipPopupState = TooltipPrimitive.Popup.State
-
-export function TooltipProvider({ delay = 0, ...props }: TooltipProviderProps): ReactElement {
-  return <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} {...props} />
-}
 
 export function Tooltip(props: TooltipProps): ReactElement {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
@@ -124,3 +119,6 @@ export function TooltipPopup({
     </TooltipPrimitive.Portal>
   )
 }
+
+export { TooltipProvider } from './tooltip-provider'
+export type { TooltipProviderProps } from './tooltip-provider'

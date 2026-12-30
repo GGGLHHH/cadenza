@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../src/components/tooltip'
@@ -38,4 +39,23 @@ it('resolves a function className against the popup state', () => {
     </Tooltip>,
   )
   expect(getPopup().className).toContain('is-open')
+})
+
+it('opens at once inside a provider, which hands its delay to the tooltips below', async () => {
+  const user = userEvent.setup()
+  const tooltip = (
+    <Tooltip>
+      <TooltipTrigger>Hover</TooltipTrigger>
+      <TooltipPopup>Add to library</TooltipPopup>
+    </Tooltip>
+  )
+  const alone = render(tooltip)
+  await user.hover(screen.getByText('Hover'))
+  // Base UI's own default is 600ms.
+  expect(document.querySelector('[data-slot="tooltip-content"]')).toBeNull()
+  alone.unmount()
+
+  render(<TooltipProvider>{tooltip}</TooltipProvider>)
+  await user.hover(screen.getByText('Hover'))
+  expect(await screen.findByText('Add to library')).not.toBeNull()
 })

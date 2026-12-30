@@ -43,7 +43,9 @@ Tooltip
 `TooltipProvider` is the optional fourth part: wrap a group of tooltips in it
 to share one open delay (the vendored default is `delay={0}`, so grouped
 tooltips open instantly). Without it every trigger times itself — Base UI's
-default is 600 ms; a trigger's own `delay` wins either way.
+default is 600 ms; a trigger's own `delay` wins either way. It is a module of
+its own: around the whole app, it does not bring the popup and the animation
+library into the first screen.
 
 ## Side
 
