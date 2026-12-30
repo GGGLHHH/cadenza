@@ -15,7 +15,8 @@ blank skeleton screen.
 cross-fade (exempt under `motion-reduce`). Hiding transitions `visibility`
 along with it: on exit it disappears only once the fade completes, and once
 gone it **leaves the accessibility tree** — no ghost "Loading" announcements,
-and no clicks blocked.
+and no clicks blocked. A `Spinner` inside stops turning at that point too: a
+hidden overlay has no animation running.
 
 ## Usage
 

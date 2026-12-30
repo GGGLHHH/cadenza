@@ -1,7 +1,8 @@
 import { useMotionTokens, useShouldReduceMotion } from '@animate-ui/react/utils/motion'
 import type { ComponentProps, ReactElement } from 'react'
-import { useEffect, useImperativeHandle, useRef } from 'react'
+import { use, useEffect, useImperativeHandle, useRef } from 'react'
 
+import { HiddenSpinnerContext } from '#lib/hidden-spinner'
 import { cn } from '#lib/utils'
 
 /**
@@ -54,14 +55,16 @@ export function Spinner({ className, ref, ...props }: SpinnerProps): ReactElemen
   const svgRef = useRef<SVGSVGElement | null>(null)
   // Claimed, not taken: the caller's ref still gets the element.
   useImperativeHandle<SVGSVGElement | null, SVGSVGElement | null>(ref, () => svgRef.current, [])
+  const hidden = use(HiddenSpinnerContext)
   // What animate-ui's provider and the system ask of every animation in the library.
   const reduceMotion = useShouldReduceMotion()
   const { tempo } = useMotionTokens()
+  const turning = !hidden && !reduceMotion
 
   useEffect(() => {
     const svg = svgRef.current
     // Test environments lack `animate`.
-    if (reduceMotion || typeof svg?.animate !== 'function') return
+    if (!turning || typeof svg?.animate !== 'function') return
     const duration = TURN * tempo
     const fades = [...svg.children].map((spoke, index) =>
       spoke.animate(
@@ -77,7 +80,7 @@ export function Spinner({ className, ref, ...props }: SpinnerProps): ReactElemen
     return () => {
       for (const fade of fades) fade.cancel()
     }
-  }, [reduceMotion, tempo])
+  }, [turning, tempo])
 
   return (
     <svg

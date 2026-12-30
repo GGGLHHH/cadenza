@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactElement } from 'react'
+import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 
+import { HiddenSpinnerContext } from '#lib/hidden-spinner'
 import { cn, dataAttr } from '#lib/utils'
 
 import { Spinner } from './spinner'
@@ -25,9 +27,10 @@ export interface LoadingOverlayProps extends ComponentProps<'div'> {
  * Keep it rendered and toggle `loading`: both directions cross-fade in CSS
  * (150ms, motion-reduce exempt). `visibility` rides the same transition, so
  * the hidden overlay leaves the accessibility tree — no phantom "Loading"
- * announcements — and flips late on exit, letting the fade finish. Plain div
- * underneath, no Base UI state to be a function of: `className` is a string,
- * everything else spreads, `ref` included.
+ * announcements — and flips late on exit, letting the fade finish. Only then
+ * does a spinner inside stop turning, too. Plain div underneath, no Base UI
+ * state to be a function of: `className` is a string, everything else spreads,
+ * `ref` included.
  *
  * It blocks the pointer, not the keyboard — Tab still reaches the controls
  * underneath (Mantine and antd behave the same). Truly sealing the region
@@ -37,12 +40,46 @@ export function LoadingOverlay({
   loading = false,
   className,
   children,
+  ref,
   ...props
 }: LoadingOverlayProps): ReactElement {
+  const overlayRef = useRef<HTMLDivElement | null>(null)
+  // Claimed, not taken: the caller's ref still gets the element.
+  useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(
+    ref,
+    () => overlayRef.current,
+    [],
+  )
+  // Seen from the render that sets `loading` until the fade-out is over.
+  const [seen, setSeen] = useState(loading)
+  if (loading && !seen) setSeen(true)
+
+  useEffect(() => {
+    if (loading || !seen) return
+    // The overlay's own animations, as Base UI asks a closing popup for its:
+    // right for any duration a caller sets, and empty where there is no fade to
+    // wait for (reduced motion, a `display: none` ancestor, a load that ended
+    // before it was painted). Test environments lack the method.
+    const overlay = overlayRef.current
+    const fades = typeof overlay?.getAnimations === 'function' ? overlay.getAnimations() : []
+    if (fades.length === 0) {
+      setSeen(false)
+      return
+    }
+    let current = true
+    void Promise.allSettled(fades.map(fade => fade.finished)).then(() => {
+      if (current) setSeen(false)
+    })
+    return () => {
+      current = false
+    }
+  }, [loading, seen])
+
   return (
     <div
       data-slot="loading-overlay"
       data-loading={dataAttr(loading)}
+      ref={overlayRef}
       className={cn(
         // rounded-[inherit] is load-bearing: Chromium does not clip
         // backdrop-filter by an ancestor's rounded overflow — only the
@@ -60,7 +97,7 @@ export function LoadingOverlay({
       )}
       {...props}
     >
-      {children ?? <Spinner />}
+      <HiddenSpinnerContext value={!seen}>{children ?? <Spinner />}</HiddenSpinnerContext>
     </div>
   )
 }
