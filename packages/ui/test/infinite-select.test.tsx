@@ -1,8 +1,15 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactElement } from 'react'
+import { useState } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
-import type { InfiniteSelectOption } from '../src/components/infinite-select'
+import type {
+  InfiniteSelectItemRenderParams,
+  InfiniteSelectListProps,
+  InfiniteSelectOption,
+  InfiniteSelectProps,
+} from '../src/components/infinite-select'
 import {
   InfiniteSelect,
   InfiniteSelectEmpty,
@@ -612,4 +619,180 @@ describe('infiniteSelect selection', () => {
     expect(document.querySelector('[data-slot="infinite-select-input-group"]')).toBeNull()
     expect(screen.getAllByRole('option')).toHaveLength(2)
   })
+})
+
+describe('infiniteSelect rows', () => {
+  interface City {
+    id: string
+    label: string
+  }
+  const cities = (count: number): City[] =>
+    Array.from({ length: count }, (_, index) => ({ id: `c${index}`, label: `City ${index}` }))
+  const all = cities(6)
+
+  const onRender = vi.fn<(text: string) => void>()
+
+  /** Stands in for what a row is made of, and reports each of its renders. */
+  function Probe({ text, onPress }: { text: string; onPress: () => void }): ReactElement {
+    onRender(text)
+    return (
+      <button type="button" onClick={onPress}>
+        {text}
+      </button>
+    )
+  }
+
+  type Row = InfiniteSelectItemRenderParams<City>
+  type Props = Partial<InfiniteSelectProps<City>> &
+    Pick<InfiniteSelectListProps<City>, 'itemClassName'> & {
+      renderItem?: (row: Row) => ReactElement
+    }
+
+  function cityRow({ item, selected }: Row): ReactElement {
+    return <Probe text={selected ? `${item.label} picked` : item.label} onPress={() => {}} />
+  }
+
+  /** The page around the list, holding the search text as an app does. */
+  function Picker({ props }: { props: (count: number) => Props }): ReactElement {
+    const [count, setCount] = useState(0)
+    const [text, setText] = useState('')
+    const { itemClassName, renderItem = cityRow, ...rest } = props(count)
+    return (
+      <>
+        <button type="button" onClick={() => setCount(count + 1)}>
+          page
+        </button>
+        <InfiniteSelect<City>
+          {...({
+            getOption,
+            inputValue: text,
+            items: all,
+            onInputValueChange: setText,
+            ...rest,
+          } as InfiniteSelectProps<City>)}
+        >
+          <InfiniteSelectInputGroup placeholder="Search" />
+          <InfiniteSelectList<City> itemClassName={itemClassName} renderItem={renderItem} />
+        </InfiniteSelect>
+      </>
+    )
+  }
+
+  it('stay as they are when the next page lands below them', async () => {
+    render(<Picker props={count => ({ items: all.slice(0, count === 0 ? 4 : 6) })} />)
+    onRender.mockClear()
+    await userEvent.click(screen.getByRole('button', { name: 'page' }))
+    // The new ones, once more when their entrance has begun.
+    expect(new Set(onRender.mock.calls.flat())).toStrictEqual(new Set(['City 4', 'City 5']))
+  })
+
+  it('stay as they are while the search text changes', async () => {
+    const itemClassName = ({ selected }: { selected: boolean }): string =>
+      selected ? 'font-bold' : ''
+    render(<Picker props={() => ({ itemClassName })} />)
+    onRender.mockClear()
+    await userEvent.type(screen.getByRole('combobox'), 'ci')
+    expect(onRender).not.toHaveBeenCalled()
+  })
+
+  it('stay as they are when another one is picked', async () => {
+    render(<Picker props={() => ({ selectionMode: 'multiple', defaultValue: [] })} />)
+    onRender.mockClear()
+    await userEvent.click(screen.getByText('City 2'))
+    expect(onRender.mock.calls).toStrictEqual([['City 2 picked']])
+  })
+
+  it('take the callbacks of a new renderItem, however alike the rows look', async () => {
+    const onPress = vi.fn<(id: string, count: number) => void>()
+    render(
+      <Picker
+        props={count => ({
+          renderItem: ({ item }) => (
+            <Probe text={item.label} onPress={() => onPress(item.id, count)} />
+          ),
+        })}
+      />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'page' }))
+    await userEvent.click(screen.getByText('City 3'))
+    expect(onPress.mock.calls).toStrictEqual([['c3', 1]])
+  })
+
+  // The <Trans> of react-i18next: it reads the language, but subscribes to nothing.
+  let language = 'en'
+  function Trans({ i18nKey }: { i18nKey: string }): ReactElement {
+    return <i>{`${i18nKey} (${language})`}</i>
+  }
+  function translatedRow({ item }: Row): ReactElement {
+    return <Trans i18nKey={item.label} />
+  }
+
+  it.each<[string, () => Props]>([
+    ['renderItem', () => ({ renderItem: row => translatedRow(row) })],
+    ['item', () => ({ items: all.map(city => ({ ...city })), renderItem: translatedRow })],
+  ])('render for a new %s what looks further than its props', async (_, props) => {
+    language = 'en'
+    render(<Picker props={props} />)
+    language = 'zh'
+    await userEvent.click(screen.getByRole('button', { name: 'page' }))
+    expect(screen.getByText('City 0 (zh)')).not.toBeNull()
+  })
+
+  it('share what all of them are given: it is looked through once', async () => {
+    const ownKeys = vi.fn<(target: object) => (string | symbol)[]>(Reflect.ownKeys)
+    const zones = new Proxy<Record<string, string>>({ c1: 'UTC' }, { ownKeys })
+    function Zone({ id, all: byId }: { id: string; all: Record<string, string> }): ReactElement {
+      return <i>{byId[id]}</i>
+    }
+    const renderItem = vi.fn<(row: Row) => ReactElement>(({ item }) => (
+      <Zone all={zones} id={item.id} />
+    ))
+    render(<Picker props={() => ({ renderItem })} />)
+    await userEvent.click(screen.getByRole('button', { name: 'page' }))
+    expect(screen.getByText('UTC')).not.toBeNull()
+    expect(ownKeys).toHaveBeenCalledTimes(renderItem.mock.calls.length / all.length)
+  })
+
+  it('know whether they are picked even where only a callback asks', async () => {
+    const onPress = vi.fn<(selected: boolean) => void>()
+    // Nothing on screen differs between the two states: the callback has to.
+    function quiet({ item, selected }: Row): ReactElement {
+      return <Probe text={item.label} onPress={() => onPress(selected)} />
+    }
+    render(
+      <Picker props={() => ({ defaultValue: [], renderItem: quiet, selectionMode: 'multiple' })} />,
+    )
+    await userEvent.click(screen.getByText('City 1'))
+    await userEvent.click(screen.getByText('City 1'))
+    expect(onPress.mock.calls).toStrictEqual([[false], [true]])
+  })
+
+  it.each([false, true])(
+    'take over a new itemClassName function (virtualized: %s)',
+    virtualized => {
+      const list = (dense: boolean): ReactElement => (
+        <InfiniteSelect
+          aria-label="Cities"
+          getOption={getOption}
+          items={all}
+          value="c1"
+          virtualized={virtualized}
+        >
+          <InfiniteSelectList
+            itemClassName={({ selected }) =>
+              `${dense ? 'py-0' : 'py-4'} ${selected ? 'font-bold' : ''}`
+            }
+          />
+        </InfiniteSelect>
+      )
+      const { rerender } = render(list(false))
+      const classesOf = (name: string): string[] => [
+        ...screen.getByRole('option', { name }).classList,
+      ]
+      expect(classesOf('City 1')).toContain('py-4')
+      rerender(list(true))
+      expect(classesOf('City 0')).toContain('py-0')
+      expect(classesOf('City 1')).toStrictEqual(expect.arrayContaining(['py-0', 'font-bold']))
+    },
+  )
 })

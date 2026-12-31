@@ -17,6 +17,7 @@ import type { ChangeEventDetails, GenericEventDetails } from '#lib/change-event-
 import { createChangeEventDetails, createGenericEventDetails } from '#lib/change-event-details'
 import type { Key, Selection, SortDescriptor } from '#lib/collections'
 import { findComposedPart } from '#lib/find-part'
+import { Kept, madeFrom } from '#lib/kept'
 import { cn, dataAttr } from '#lib/utils'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '#primitives/table'
 
@@ -45,7 +46,15 @@ export type DataTableColumnWidth = number | `${number}` | `${number}%`
 export interface DataTableColumn<T> {
   id: string
   header: ReactNode
-  /** Cell content. `index` is the row's position in the loaded list. */
+  /**
+   * Cell content. `index` is the row's position in the loaded list.
+   *
+   * Called for every row on screen each time the table renders, so what it reads
+   * — the clock, say — stays current. The cell is rendered again only for
+   * something new: a new `cell` function, a new item, a result that differs from
+   * what is on screen. A component inside that reads the clock by itself is not
+   * refreshed along with the table: read it here and pass it down.
+   */
   cell: (item: T, index: number) => ReactNode
   /**
    * Marks the cell that labels its row for screen readers. Exactly one column
@@ -357,6 +366,8 @@ interface DataTableRowEntry<T> {
   index: number
 }
 
+const NO_ROWS: never[] = []
+
 function defaultGetRowId(item: unknown): string {
   return String((item as { id: unknown }).id)
 }
@@ -450,6 +461,11 @@ const DEFAULT_MAX_HEIGHT = 480
 
 /** The synthesized checkbox column's id — never a caller's. */
 const SELECTION_COLUMN_ID = '__cadenza-selection'
+
+/** Its `cell`, never a new one: a new `cell` would have every row's checkbox rendered. */
+function selectionCell(): null {
+  return null
+}
 
 /**
  * Fires `onLoadMore` when the tail of the table scrolls into view, a viewport
@@ -564,7 +580,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // lands through the `children` slot, rendered in the empty body row whenever
   // `hasRows` is false.
   const showRows = !isError
-  const displayRows = showRows ? rows : []
+  const displayRows = showRows ? rows : NO_ROWS
   // No columns is a state of its own — every column hidden through
   // DataTableColumnsSelect, say. Rows without a single cell would collapse the
   // card into a stack of border lines, so the body falls back to the status
@@ -592,7 +608,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
       // Filled in at render time — both cells need the selection state, which
       // is not in scope where the column list is built.
       header: null,
-      cell: () => null,
+      cell: selectionCell,
       width: 44,
       // Keep the pinned block contiguous when the leading data columns pin.
       pinned: columns.some(column => column.pinned === 'start') ? 'start' : undefined,
@@ -614,6 +630,21 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     }
   }
 
+  // This render, to the cells: what they share is compared once for all of them.
+  const pass = {}
+
+  // The same for every row, so worked out per column rather than per cell. On
+  // every render, though: a caller may change its array of columns in place.
+  const bodyColumns = allColumns.map(column => ({
+    cellClassName: cn(
+      column.id === rowHeaderId && 'font-normal text-foreground',
+      column.pinned && cn('z-10', PINNED_BODY_CELL_CLASSNAME),
+      column.className,
+    ),
+    column,
+    style: cellStyle(column),
+  }))
+
   // ── Convenience selection layer (cross-page archive). Active only when the
   //    caller opted into value/defaultValue/onValueChange; otherwise the raw
   //    `selectedKeys` passthrough below is what drives the rows. Controlled-ness
@@ -630,13 +661,22 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     fallback: [],
   })
 
+  // ── Selection, wired by hand now that the base is a native <table>. The
+  //    effective set is the convenience layer's archive when it is in use, and
+  //    the raw passthrough otherwise. ──
+  const effectiveSelected = usesSelectionValue
+    ? selectedIds
+    : [...(selectedKeys === 'all' ? rows.map(row => row.id) : (selectedKeys ?? []))].map(String)
+  // Asked about every row, and the archive may hold many more ids than the page has rows.
+  const selectedSet = new Set(effectiveSelected)
+
   // `ids` is authoritative; this cache only echoes item objects for ids whose
   // page happens to be loaded. Page flips swap `items` wholesale, so selected
   // objects are remembered across pages here.
   const selectedItemsCacheRef = useRef<Map<string, T>>(new Map())
   if (usesSelectionValue) {
     for (const row of rows) {
-      if (selectedIds.includes(row.id)) selectedItemsCacheRef.current.set(row.id, row.item)
+      if (selectedSet.has(row.id)) selectedItemsCacheRef.current.set(row.id, row.item)
     }
   }
 
@@ -710,12 +750,22 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   // must run unconditionally (rules of hooks); count 0 keeps it inert when
   // virtualization is off.
   const scrollRef = useRef<HTMLDivElement | null>(null)
+  // New functions only for new rows or a new row height. The virtualizer lays
+  // the whole list out again whenever `getItemKey` is a new function — an
+  // inline one had it walk every row on every scroll tick — and it does not
+  // watch `estimateSize`, so a new height has to bring a new `getItemKey`.
+  const rowLayout = useMemo(
+    () => ({
+      estimateSize: () => rowHeight,
+      getItemKey: (index: number) => displayRows[index]?.id ?? index,
+    }),
+    [displayRows, rowHeight],
+  )
   // oxlint-disable-next-line react/incompatible-library -- not compiled by React Compiler, and the result is not memoised
   const virtualizer = useVirtualizer({
+    ...rowLayout,
     count: virtualized ? displayRows.length : 0,
     getScrollElement: () => scrollRef.current,
-    estimateSize: () => rowHeight,
-    getItemKey: index => displayRows[index]?.id ?? index,
     overscan: 12,
     initialRect: { width: 800, height: effectiveMaxHeight ?? DEFAULT_MAX_HEIGHT },
   })
@@ -778,12 +828,6 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     '--scroll-fade-pin-r': `${pinnedLayout.endTotal}px`,
   } as CSSProperties
 
-  // ── Selection, wired by hand now that the base is a native <table>. The
-  //    effective set is the convenience layer's archive when it is in use, and
-  //    the raw passthrough otherwise. ──
-  const effectiveSelected = usesSelectionValue
-    ? selectedIds
-    : [...(selectedKeys === 'all' ? rows.map(row => row.id) : (selectedKeys ?? []))].map(String)
   const emitSelection = (selection: Selection, eventDetails: DataTableChangeEventDetails): void => {
     // User callbacks run before any state write; the raw observer first, then
     // the convenience layer — a cancel() at either level stops the commit.
@@ -791,10 +835,6 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
     if (eventDetails.isCanceled) return
     if (usesSelectionValue) handleSelectionValueChange(selection, eventDetails)
   }
-  const loadedIds = rows.map(row => row.id)
-  const allLoadedSelected =
-    loadedIds.length > 0 && loadedIds.every(id => effectiveSelected.includes(id))
-  const someLoadedSelected = loadedIds.some(id => effectiveSelected.includes(id))
 
   const toggleRow = (
     id: string,
@@ -837,7 +877,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
       return (
         <Checkbox
           aria-label={selectRowLabel}
-          checked={effectiveSelected.includes(row.id)}
+          checked={selectedSet.has(row.id)}
           onCheckedChange={(next, details) =>
             toggleRow(row.id, next, createChangeEventDetails('item-press', details.event))
           }
@@ -850,6 +890,9 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
   const renderHeader = (column: DataTableColumn<T>): ReactNode => {
     if (hasSelectionColumn && column.id === SELECTION_COLUMN_ID) {
       if (selectionMode !== 'multiple') return null
+      const loadedIds = rows.map(row => row.id)
+      const allLoadedSelected = loadedIds.length > 0 && loadedIds.every(id => selectedSet.has(id))
+      const someLoadedSelected = loadedIds.some(id => selectedSet.has(id))
       return (
         <Checkbox
           aria-label={selectAllLabel}
@@ -938,6 +981,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
           <>
             {padStart > 0 && spacerRow('__cadenza-pad-start', padStart)}
             {windowRows.map(row => {
+              const selected = selectedSet.has(row.id)
               // One activation path for pointer and keyboard. A clickable
               // row that only answers the mouse locks keyboard users out of
               // the gesture entirely — and with `selectionColumn` off (the
@@ -947,11 +991,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
                   ? (): void => onRowAction(row.item)
                   : rowClickSelects
                     ? (event: Event): void =>
-                        toggleRow(
-                          row.id,
-                          !effectiveSelected.includes(row.id),
-                          createChangeEventDetails('item-press', event),
-                        )
+                        toggleRow(row.id, !selected, createChangeEventDetails('item-press', event))
                     : undefined
               return (
                 <TableRow
@@ -962,7 +1002,7 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
                   // row carries `data-selected` (what the rest of the library
                   // and Base UI speak) and the class that actually reads it.
                   className="data-selected:bg-muted"
-                  data-selected={dataAttr(effectiveSelected.includes(row.id))}
+                  data-selected={dataAttr(selected)}
                   data-slot="data-table-row"
                   key={row.id}
                   style={virtualized && !dynamicRowHeight ? { blockSize: rowHeight } : undefined}
@@ -988,31 +1028,27 @@ export function DataTable<T>(props: DataTableProps<T>): ReactElement {
                     ? { 'data-index': row.index, ref: virtualizer.measureElement }
                     : {})}
                 >
-                  {allColumns.map(column => {
-                    const cellClassName = cn(
-                      column.pinned && cn('z-10', PINNED_BODY_CELL_CLASSNAME),
-                      column.className,
-                    )
+                  {bodyColumns.map(({ cellClassName, column, style }) => {
+                    const content = renderCell(column, row)
                     // The row-header column is a <th scope="row">: that is
                     // what makes a screen reader announce the row by its name
                     // instead of reading every cell bare.
-                    return column.id === rowHeaderId ? (
-                      <TableHead
-                        className={cn('font-normal text-foreground', cellClassName)}
+                    return (
+                      <Kept
+                        from={madeFrom(content, column.cell, row.item)}
                         key={column.id}
-                        scope="row"
-                        style={cellStyle(column)}
+                        pass={pass}
                       >
-                        {renderCell(column, row)}
-                      </TableHead>
-                    ) : (
-                      <TableCell
-                        className={cellClassName}
-                        key={column.id}
-                        style={cellStyle(column)}
-                      >
-                        {renderCell(column, row)}
-                      </TableCell>
+                        {column.id === rowHeaderId ? (
+                          <TableHead className={cellClassName} scope="row" style={style}>
+                            {content}
+                          </TableHead>
+                        ) : (
+                          <TableCell className={cellClassName} style={style}>
+                            {content}
+                          </TableCell>
+                        )}
+                      </Kept>
                     )
                   })}
                 </TableRow>

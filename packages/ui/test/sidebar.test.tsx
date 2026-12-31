@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it } from 'vitest'
+import type { ComponentProps, ReactElement } from 'react'
+import { expect, it, vi } from 'vitest'
 
 import {
   Sidebar,
@@ -93,6 +94,53 @@ it('keeps one highlight that rests on the active button and follows the hover', 
   await waitFor(() => expect(lit()).toStrictEqual(['收件箱']))
   await user.unhover(screen.getByRole('button', { name: '收件箱' }))
   await waitFor(() => expect(lit()).toStrictEqual(['首页']))
+})
+
+// Every button is a tooltip and an icon, and the pointer crosses many on its way
+// down the menu: only the highlight may render for that.
+it('moves the highlight without rendering a single button again', async () => {
+  const user = userEvent.setup()
+  const onRender = vi.fn<(name: unknown) => void>()
+  function Probe({ children, ...props }: ComponentProps<'button'>): ReactElement {
+    onRender(children)
+    return (
+      <button type="button" {...props}>
+        {children}
+      </button>
+    )
+  }
+  render(
+    <SidebarProvider>
+      <Sidebar collapsible="none">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton isActive render={<Probe />} tooltip="首页">
+              首页
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton render={<Probe />}>收件箱</SidebarMenuButton>
+            <SidebarMenuSub>
+              <SidebarMenuSubItem>
+                <SidebarMenuSubButton render={<Probe />}>归档</SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            </SidebarMenuSub>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </Sidebar>
+    </SidebarProvider>,
+  )
+  const surfaces = (): (string | null)[] =>
+    [...document.querySelectorAll<HTMLElement>('[data-slot=sidebar-menu-highlight]')]
+      .filter(surface => surface.style.opacity !== '0')
+      .map(surface => surface.nextElementSibling!.textContent)
+  expect(surfaces()).toStrictEqual(['首页'])
+  onRender.mockClear()
+  for (const name of ['收件箱', '归档', '首页']) {
+    await user.hover(screen.getByRole('button', { name }))
+    await waitFor(() => expect(surfaces()).toStrictEqual([name]))
+  }
+  expect(onRender).not.toHaveBeenCalled()
 })
 
 // Expanded, a tooltip stays disabled — unless the object form says

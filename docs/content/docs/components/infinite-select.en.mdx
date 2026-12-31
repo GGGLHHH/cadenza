@@ -466,7 +466,9 @@ reopening after the popup closes clears the search automatically.
 
 What `renderItem` replaces is the row's **content**, not the row itself — the
 `Combobox.Item` shell stays, and keyboard navigation and selection semantics
-are untouched. Signature:
+are untouched. A row with nothing new in it is not rendered again, by the rule
+of [DataTable's cells](/en/docs/components/data-table#rendering-again).
+Signature:
 
 ```ts
 renderItem?: (params: InfiniteSelectItemRenderParams<T>) => ReactNode

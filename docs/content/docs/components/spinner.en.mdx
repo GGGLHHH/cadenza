@@ -5,12 +5,15 @@ description: A loading indicator — animate-ui's animated Loader, a semantic sv
 
 <ComponentPreview name="spinner/basic" />
 
-animate-ui's animated `Loader` — eight spokes dimming in turn, looping (from
-the [animated icons](/en/docs/components/icons)) — with `role="status"`.
-Underneath is a plain svg, not a Base UI part — no state at all, `className`
-only takes a string, and the remaining native svg attributes (`ref` included)
-are passed through as-is. Size defaults to `block-4 inline-4`, colour inherits
-the text colour, and both change from `className`.
+animate-ui's animated `Loader` — eight spokes dimming in turn, looping (shape
+and timing from the [animated icons](/en/docs/components/icons)) — with
+`role="status"`. Underneath is a plain svg, not a Base UI part — no state at
+all, `className` only takes a string, and the remaining native svg attributes
+(`ref` included) are passed through as-is. Size defaults to
+`block-4 inline-4`, colour inherits the text colour, and both change from
+`className`. It is animated with the browser's own `animate()`, not through
+Motion: a first screen that only shows a Spinner does not download the
+animation library. With the system's reduced motion on, it stands still.
 
 It is also the one moving part of loading feedback across the library:
 [Button](/en/docs/components/button)'s `pending`,

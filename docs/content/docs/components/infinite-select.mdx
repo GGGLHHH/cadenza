@@ -385,7 +385,8 @@ function usePersonList(query: string | undefined): InfiniteSelectAdapterProps<Pe
 ## 自定义行内容
 
 `renderItem` 替换的是行**内容**，不是行本身 —— `Combobox.Item` 外壳保留，
-键盘导航和选中语义不受影响。签名：
+键盘导航和选中语义不受影响。没有新东西的行不重新渲染，规则同 DataTable 的
+[单元格](/docs/components/data-table#重新渲染)。签名：
 
 ```ts
 renderItem?: (params: InfiniteSelectItemRenderParams<T>) => ReactNode

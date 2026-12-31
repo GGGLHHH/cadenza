@@ -16,6 +16,7 @@ import type { ChangeEventDetails } from '#lib/change-event-details'
 import { createChangeEventDetails } from '#lib/change-event-details'
 import { findComposedPart } from '#lib/find-part'
 import { InfiniteSelectHostContext } from '#lib/infinite-select-host'
+import { Kept, madeFrom } from '#lib/kept'
 import { cn, dataAttr } from '#lib/utils'
 import { Separator } from '#primitives/separator'
 
@@ -964,29 +965,53 @@ export function InfiniteSelectList<T = unknown>(
     }
   }, [arrivals.delays])
 
+  // This render, to the rows: what they share is compared once for all of them.
+  const pass = {}
+
+  // One for all rows, and the same one between renders: a function
+  // `itemClassName` makes `cn` return a new function on every call.
+  const rowClassName = useMemo(
+    () =>
+      cn(
+        // Positioned, so it paints above the gliding surface. No color
+        // transition: in a popup animate-ui lifts the row's own background the
+        // moment it lights, and a transition would turn that lift into a 150ms
+        // fade — the row's own fill showing beside the gliding one.
+        `
+          group/option relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5
+          text-sm/5 text-popover-foreground outline-none select-none
+        `,
+        inPopup && 'data-highlighted:bg-muted',
+        `
+          data-selected:not-data-highlighted:bg-muted/50
+          data-disabled:cursor-not-allowed data-disabled:opacity-50
+        `,
+        itemClassName,
+      ),
+    [inPopup, itemClassName],
+  )
+
   const renderOption = (item: T, index: number): ReactElement => {
     const option = getOption(item)
-    const isSelected = selectedIds.includes(option.id)
+    const content = renderItem
+      ? renderItem({
+          item,
+          option,
+          index,
+          selected: selectedIds.includes(option.id),
+          disabled: option.disabled ?? false,
+          selectionMode,
+        })
+      : option.label
     const row = (
-      // Positioned, so it paints above the gliding surface. No color
-      // transition: in a popup animate-ui lifts the row's own background the
-      // moment it lights, and a transition would turn that lift into a 150ms
-      // fade — the row's own fill showing beside the gliding one.
-      <AnimatedCombobox.Item className={cn(`
-        group/option relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5
-        text-sm/5 text-popover-foreground outline-none select-none
-      `, inPopup && 'data-highlighted:bg-muted', `data-selected:not-data-highlighted:bg-muted/50`, `
-        data-disabled:cursor-not-allowed data-disabled:opacity-50
-      `, itemClassName)} data-slot="infinite-select-item" disabled={option.disabled} value={option.id}>
+      <AnimatedCombobox.Item
+        className={rowClassName}
+        data-slot="infinite-select-item"
+        disabled={option.disabled}
+        value={option.id}
+      >
         {renderItem ? (
-          renderItem({
-            item,
-            option,
-            index,
-            selected: isSelected,
-            disabled: option.disabled ?? false,
-            selectionMode,
-          })
+          content
         ) : (
           <>
             {/* State lives on the row's data-selected (Base UI writes it);
@@ -1009,7 +1034,7 @@ export function InfiniteSelectList<T = unknown>(
                 </AnimatedCombobox.ItemIndicator>
               </span>
             )}
-            <span className="flex-1 truncate min-inline-0">{option.label}</span>
+            <span className="flex-1 truncate min-inline-0">{content}</span>
             {!isMultiple && (
               <AnimatedCombobox.ItemIndicator
                 render={<span className="flex shrink-0 text-primary block-4 inline-4" />}
@@ -1022,15 +1047,19 @@ export function InfiniteSelectList<T = unknown>(
       </AnimatedCombobox.Item>
     )
     return (
-      <Arrival key={option.id} delay={arrivals.delays.get(option.id)}>
-        {inPopup ? (
-          row
-        ) : (
-          <HighlightItem asChild value={option.id}>
-            {row}
-          </HighlightItem>
-        )}
-      </Arrival>
+      // The list renders for every keystroke in the search field, for every
+      // pick, and three times over for a page that lands (its rows' arrival).
+      <Kept from={madeFrom(content, renderItem ?? getOption, item)} key={option.id} pass={pass}>
+        <Arrival delay={arrivals.delays.get(option.id)}>
+          {inPopup ? (
+            row
+          ) : (
+            <HighlightItem asChild value={option.id}>
+              {row}
+            </HighlightItem>
+          )}
+        </Arrival>
+      </Kept>
     )
   }
 
