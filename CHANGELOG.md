@@ -2,6 +2,36 @@
 
 All packages of this repository share one version. Each section is written at release time from the commits since the previous tag, by `pnpm release` (see bump.config.ts).
 
+## v0.14.0
+
+[compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.13.2...v0.14.0)
+
+### 🔥 Fewer renders, a lighter first screen
+
+No API changed, and the components look and behave as before, except for two things inside `DataTable` cells and `InfiniteSelect` rows. A cell is now rendered again only for a new `cell` function, a new item, or a result that differs from what it shows; a row likewise, with `renderItem`. So check for these:
+
+- **A component in a cell that reads something by itself while it renders is no longer refreshed along with the table**: the clock, a module variable, an i18next instance as react-i18next's `<Trans>` does. Read the value in `cell` and pass it down, let the component subscribe to it, or give the column a new `cell` when it changes.
+- **The callbacks it gets under `on…` are functions that forward to yours**, so that a press calls the latest one even in a cell that was not rendered again. Comparing one with `===` to another function no longer works, and a function named `on…` that is called while rendering (like antd's `onRow`) does not render the cell when it alone changes.
+
+Nothing else needs a change: `cell` is still called on every render, so what it reads is current, and an item changed in place is noticed. What is worth knowing:
+
+- **Tables profit when `cell` is the same function between renders.** Keep the column definitions outside the component or in `useMemo`, and the callbacks they use in `useCallback`; with a new `cell` every time a table renders as much as before. Wrapping the columns in new objects on the way (`columns.map(column => ({ ...defaults, ...column }))`) is fine.
+- **`Spinner` runs on the browser's `animate()` instead of Motion**, with the same shape and timing, and stands still inside a hidden `LoadingOverlay` or an idle `Button`. `TooltipProvider` is a module of its own. An app whose entry uses only these no longer has Motion and the popups in it.
+
+### 🔥 Performance
+
+- **ui:** Render a table cell again only when its content changes ([1192ff0](https://github.com/GGGLHHH/cadenza/commit/1192ff0))
+- **ui:** Stop walking every loaded row on each render of a table ([6e4edf9](https://github.com/GGGLHHH/cadenza/commit/6e4edf9))
+- **ui:** Render only the rows of an InfiniteSelect that changed ([c992671](https://github.com/GGGLHHH/cadenza/commit/c992671))
+- **ui:** Run the spinner without Motion ([c3dd58e](https://github.com/GGGLHHH/cadenza/commit/c3dd58e))
+- **ui:** Stop the spinner of a hidden loading overlay ([e807b4c](https://github.com/GGGLHHH/cadenza/commit/e807b4c))
+- **ui:** Give the tooltip provider a module of its own ([6225d48](https://github.com/GGGLHHH/cadenza/commit/6225d48))
+- **ui:** Move the sidebar highlight without rendering the buttons ([ab8362c](https://github.com/GGGLHHH/cadenza/commit/ab8362c))
+
+### 📖 Documentation
+
+- **changelog:** Describe the render and size savings ([d3884cb](https://github.com/GGGLHHH/cadenza/commit/d3884cb))
+
 ## v0.13.2
 
 [compare changes](https://github.com/GGGLHHH/cadenza/compare/v0.13.1...v0.13.2)
